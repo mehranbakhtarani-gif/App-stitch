@@ -1,0 +1,87 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+function readProjectFile(relPath: string): string {
+  return fs.readFileSync(path.resolve(process.cwd(), relPath), 'utf8');
+}
+
+const primitivesSrc = readProjectFile('src/components/ui/DesignLawsPrimitives.tsx');
+const cssSrc = readProjectFile('src/index.css');
+const searchSrc = readProjectFile('src/components/SmartGlobalSearch.tsx');
+const appSrc = readProjectFile('src/App.tsx');
+const dashboardSrc = readProjectFile('src/components/DashboardView.tsx');
+const quickEntrySrc = readProjectFile('src/components/MobileQuickEntrySheet.tsx');
+const invoicesSrc = readProjectFile('src/components/InvoicesView.tsx');
+const treasurySrc = readProjectFile('src/components/TreasuryView.tsx');
+
+// 1. All 8 reusable 20-Design-Laws primitives are exported cleanly
+for (const symbol of [
+  'export const ParetoQuickLaunchStrip',
+  'export const DailyAccountingProgressCard',
+  'export const CleanPragnanzAndDirectCharts',
+  'export const ConnectedStatusStepper',
+  'export const ProgressiveDisclosurePanel',
+  'export const TeslerAutoDefaultsStrip',
+  'export const InlineActiveUserHint',
+  'export const PeakEndCompletionCard',
+]) {
+  assert.ok(
+    primitivesSrc.includes(symbol),
+    `Expected DesignLawsPrimitives.tsx to export ${symbol}`
+  );
+}
+
+// 2. Crisp "After" Precision Minimalism theme system (Light + Dark + Mobile/Tablet 44px touch targets)
+for (const token of [
+  '.apex-law-card',
+  '.apex-law-von-restorff',
+  '.apex-law-peer-tile',
+  '.apex-law-common-region',
+  '#2563eb',
+  '#f8fafc',
+  '#0b1120',
+  'min-height: 44px',
+]) {
+  assert.ok(cssSrc.includes(token), `Expected src/index.css to define ${token}`);
+}
+
+// 3. Law 12 (Recognition over Recall) in SmartGlobalSearch.tsx
+assert.ok(searchSrc.includes('apex_recent_searches_v1'), 'Expected persistent recent searches key');
+assert.ok(searchSrc.includes('جستجوها و مراجعات اخیر'), 'Expected Recent searches section in modal');
+assert.ok(searchSrc.includes('جستجوهای اخیر (انتخاب سریع)'), 'Expected Recent dropdown in inline search box');
+
+// 4. Law 7 (Serial Position Effect) in App.tsx desktop sidebar & mobile drawer
+assert.ok(appSrc.includes('Law 7 (Serial Position Effect)'), 'Expected Serial Position Effect footer in App.tsx');
+assert.ok(appSrc.includes('ثبت سریع فاکتور'), 'Expected anchored primary CTA in desktop sidebar footer');
+assert.ok(appSrc.includes('ثبت سریع فاکتور جدید'), 'Expected anchored primary CTA in mobile drawer footer');
+
+// 5. DashboardView wires Pareto (13), Von Restorff (3), Zeigarnik (4), Goal-Gradient (10), Prägnanz (6), Cognitive Load (18)
+assert.ok(dashboardSrc.includes('ParetoQuickLaunchStrip'), 'Expected ParetoQuickLaunchStrip in DashboardView');
+assert.ok(dashboardSrc.includes('DailyAccountingProgressCard'), 'Expected DailyAccountingProgressCard in DashboardView');
+assert.ok(dashboardSrc.includes('CleanPragnanzAndDirectCharts'), 'Expected CleanPragnanzAndDirectCharts in DashboardView');
+assert.ok(!dashboardSrc.includes('AurelaSpatialOsSection'), 'DashboardView must not import deleted AurelaSpatialOsSection');
+
+// 6. MobileQuickEntrySheet wires Proximity (2), Tesler (5), Progressive Disclosure (8), Parkinson (15), Default Effect (19), Peak-End (20)
+for (const marker of [
+  'TeslerAutoDefaultsStrip',
+  'ProgressiveDisclosurePanel',
+  'PeakEndCompletionCard',
+  'apex-law-common-region',
+  'مبلغ آماده:',
+  'مقدار سریع:',
+  'پیش‌فرض',
+]) {
+  assert.ok(
+    quickEntrySrc.includes(marker),
+    `Expected MobileQuickEntrySheet.tsx to include ${marker}`
+  );
+}
+
+// 7. InvoicesView & TreasuryView wire Law 16 (Uniform Connectedness) & Law 17 (Paradox of the Active User)
+assert.ok(invoicesSrc.includes('ConnectedStatusStepper'), 'Expected ConnectedStatusStepper in InvoicesView');
+assert.ok(invoicesSrc.includes('InlineActiveUserHint'), 'Expected InlineActiveUserHint in InvoicesView');
+assert.ok(treasurySrc.includes('ConnectedStatusStepper'), 'Expected ConnectedStatusStepper in TreasuryView');
+assert.ok(treasurySrc.includes('InlineActiveUserHint'), 'Expected InlineActiveUserHint in TreasuryView');
+
+console.log('ALL 20 DESIGN LAWS UI VERIFICATION TESTS PASSED');

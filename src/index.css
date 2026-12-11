@@ -1,0 +1,3211 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Vazirmatn', ui-monospace, monospace;
+    --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    --apex-backdrop-blur: 14px;
+    --apex-backdrop-blur-strip: 14px;
+    --apex-backdrop-blur-popover: 16px;
+    --apex-backdrop-blur-card: 10px;
+
+    /* Dual-Theme Architectural Financial Palette (Cool Porcelain Light Mode) */
+    --apex-canvas: #f4f7fc;
+    --apex-surface: #ffffff;
+    --apex-surface-subtle: #f1f5fb;
+    --apex-border: rgba(148, 163, 184, 0.28);
+    --apex-ink: #0f172a;
+    --apex-ink-muted: #64748b;
+
+    /* Semantic Financial Module Accents */
+    --apex-primary: #3b66f5;      /* Electric Cobalt — Primary Navigation, Active States & Charts */
+    --apex-treasury: #6087ff;     /* Cobalt Soft — Secondary & Expenses */
+    --apex-income: #059669;       /* Restrained Emerald — Positive Trends, In-Stock & Revenue */
+    --apex-income-soft: rgba(16, 185, 129, 0.09);
+    --apex-income-border: rgba(16, 185, 129, 0.24);
+    --apex-alert: #e11d48;        /* Restrained Coral Rose — Critical & Out of Stock */
+    --apex-alert-soft: rgba(244, 63, 94, 0.09);
+    --apex-alert-border: rgba(244, 63, 94, 0.24);
+    --apex-warning: #d97706;      /* Warm Amber — Low Stock & Due Alerts */
+    --apex-warning-soft: rgba(245, 158, 11, 0.1);
+    --apex-warning-border: rgba(245, 158, 11, 0.26);
+    --apex-analytics: #3b66f5;    /* Electric Cobalt — Reports & Intelligence */
+  }
+
+  .dark {
+    --apex-canvas: #070b18;
+    --apex-surface: #10182e;
+    --apex-surface-subtle: #151f3a;
+    --apex-border: rgba(148, 163, 184, 0.15);
+    --apex-ink: #f8fafc;
+    --apex-ink-muted: #94a3b8;
+    --apex-primary: #4f75ff;
+    --apex-income: #34d399;
+    --apex-income-soft: rgba(16, 185, 129, 0.14);
+    --apex-income-border: rgba(52, 211, 153, 0.24);
+    --apex-alert: #fb7185;
+    --apex-alert-soft: rgba(244, 63, 94, 0.14);
+    --apex-alert-border: rgba(251, 113, 133, 0.24);
+    --apex-warning: #fbbf24;
+    --apex-warning-soft: rgba(245, 158, 11, 0.14);
+    --apex-warning-border: rgba(251, 191, 36, 0.26);
+  }
+
+  /* Warm Accounting Paper Theme (کاغذ حسابداری کم‌فشار برای کار طولانی) */
+  .theme-paper {
+    --apex-canvas: #f4efe2;
+    --apex-surface: #fdfaf2;
+    --apex-surface-subtle: #efe8d8;
+    --apex-border: rgba(92, 74, 46, 0.16);
+    --apex-ink: #241e16;
+    --apex-ink-muted: #6c6151;
+    --apex-primary: #0f766e;
+    --apex-income: #047857;
+    --apex-income-soft: rgba(4, 120, 87, 0.08);
+    --apex-income-border: rgba(4, 120, 87, 0.22);
+    --apex-alert: #be123c;
+    --apex-alert-soft: rgba(190, 18, 60, 0.08);
+    --apex-alert-border: rgba(190, 18, 60, 0.22);
+    --apex-warning: #b45309;
+    --apex-warning-soft: rgba(180, 83, 9, 0.09);
+    --apex-warning-border: rgba(180, 83, 9, 0.24);
+  }
+
+  .theme-paper body {
+    background-color: #f4efe2;
+    color: #241e16;
+  }
+
+  .theme-paper .bg-white,
+  .theme-paper .bg-white\/95,
+  .theme-paper .bg-white\/90,
+  .theme-paper .bg-white\/85 {
+    background-color: #fdfaf2 !important;
+  }
+
+  .theme-paper .bg-\[\#F4F7FC\],
+  .theme-paper .bg-\[\#F6F9FF\],
+  .theme-paper .bg-\[\#F8FAFE\],
+  .theme-paper .bg-\[\#EFF4FD\]\/75 {
+    background-color: #f3ecda !important;
+  }
+
+  .theme-paper .bg-slate-50,
+  .theme-paper .bg-slate-50\/70,
+  .theme-paper .bg-slate-50\/60,
+  .theme-paper .bg-slate-100 {
+    background-color: #efe8d8 !important;
+  }
+
+  .theme-paper .border-slate-200,
+  .theme-paper .border-slate-200\/90,
+  .theme-paper .border-slate-200\/80,
+  .theme-paper .border-slate-100,
+  .theme-paper .border-\[\#E2EAF7\] {
+    border-color: #dfd5bf !important;
+  }
+
+  .theme-paper .text-slate-900,
+  .theme-paper .text-slate-950,
+  .theme-paper .text-\[\#0F172A\] {
+    color: #241e16 !important;
+  }
+
+  .theme-paper .text-slate-700,
+  .theme-paper .text-slate-600 {
+    color: #4a4033 !important;
+  }
+
+  .theme-paper .text-slate-500 {
+    color: #6c6151 !important;
+  }
+
+  html {
+    /* Keep viewport width stable when dialogs lock body scrolling. */
+    scrollbar-gutter: stable;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--apex-canvas);
+    color: var(--apex-ink);
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    font-feature-settings: "tnum" on, "lnum" on;
+    background-color: var(--apex-canvas);
+    color: var(--apex-ink);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  @media screen {
+    html,
+    body,
+    #root {
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+  }
+
+  /* Global unified styling for all select dropdowns across the application */
+  select {
+    @apply px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500/40 cursor-pointer;
+  }
+
+  /* High-visibility accessible keyboard focus ring for rapid accounting data entry */
+  :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--apex-primary);
+    outline-offset: 2px;
+  }
+
+  /* Faded activity placeholders that vanish immediately when the user focuses/selects any field */
+  input::placeholder,
+  textarea::placeholder {
+    color: rgba(100, 116, 139, 0.62);
+    opacity: 1;
+    transition: opacity 110ms var(--ease-smooth), color 110ms var(--ease-smooth);
+  }
+
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: rgba(148, 163, 184, 0.52);
+  }
+
+  input:focus::placeholder,
+  textarea:focus::placeholder {
+    color: transparent !important;
+    opacity: 0 !important;
+  }
+
+  /* Crisp tactile micro-interaction on native buttons without interfering with Glisse .lg-* physics */
+  button:not(:disabled):not([class*="lg-"]):active {
+    transform: scale(0.985);
+    transition: transform 110ms var(--ease-smooth);
+  }
+}
+
+.tabular-nums,
+table td,
+table th,
+[data-sensitive-money="true"] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" on, "lnum" on;
+}
+
+.font-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft financial surface elevation */
+.apex-surface {
+  background-color: var(--apex-surface);
+  border-color: var(--apex-border);
+}
+
+/* Subtle primary-theme pulse wave for active PeerJS Mesh sync controls */
+@keyframes apex-mesh-pulse-wave {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--apex-primary) 42%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 9px color-mix(in srgb, var(--apex-primary) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--apex-primary) 0%, transparent);
+  }
+}
+
+.dark .apex-mesh-pulse-wave,
+.dark .apex-mesh-pulse-wave-fast {
+  --apex-mesh-ring-color: rgba(45, 212, 191, 0.42);
+}
+
+@keyframes apex-mesh-pulse-wave-dark {
+  0% {
+    box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.42);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(45, 212, 191, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(45, 212, 191, 0);
+  }
+}
+
+.apex-mesh-pulse-wave {
+  animation: apex-mesh-pulse-wave 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.apex-mesh-pulse-wave-fast {
+  animation: apex-mesh-pulse-wave 1.25s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.dark .apex-mesh-pulse-wave {
+  animation: apex-mesh-pulse-wave-dark 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.dark .apex-mesh-pulse-wave-fast {
+  animation: apex-mesh-pulse-wave-dark 1.25s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Safe-area bottom spacing for notched mobile devices */
+.pb-safe {
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}
+
+/* Custom sleek scrollbar: cleanly hidden on touch/mobile & auto-hiding at rest on desktop */
+@media (hover: none), (pointer: coarse), (max-width: 1023px) {
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.28) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.28);
+    border-radius: 999px;
+    transition: background-color 180ms ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--apex-primary) 55%, transparent);
+  }
+
+  .apex-autohide-scroll {
+    scrollbar-color: transparent transparent;
+  }
+
+  .apex-autohide-scroll::-webkit-scrollbar-thumb {
+    background: transparent;
+  }
+
+  .apex-autohide-scroll[data-scrolling="true"],
+  .apex-autohide-scroll:hover {
+    scrollbar-color: rgba(100, 116, 139, 0.34) transparent;
+  }
+
+  .apex-autohide-scroll[data-scrolling="true"]::-webkit-scrollbar-thumb,
+  .apex-autohide-scroll:hover::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.34);
+  }
+
+  .apex-autohide-scroll::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--apex-primary) 55%, transparent);
+  }
+}
+
+/* Respect user motion preferences strictly */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Global Financial Table Density & Data-Volume Adaptive Scaling (Screen Only) */
+@media screen {
+  html[data-table-density="comfortable"] table:not(.no-density-scale) {
+    --tbl-cell-py: 0.65rem;
+    --tbl-cell-px: 0.85rem;
+    --tbl-head-py: 0.7rem;
+    --tbl-head-px: 0.85rem;
+    --tbl-font-size: 0.785rem;
+    --tbl-head-font-size: 0.725rem;
+    --tbl-line-height: 1.5;
+  }
+
+  /* Smart data-volume adaptation: tables with 20+ rows gently tighten in comfortable mode for effortless scanning */
+  html[data-table-density="comfortable"][data-table-volume-adaptive="on"]
+    table:not(.no-density-scale):has(> tbody > tr:nth-child(20)) {
+    --tbl-cell-py: 0.45rem;
+    --tbl-cell-px: 0.72rem;
+    --tbl-head-py: 0.52rem;
+    --tbl-head-px: 0.72rem;
+    --tbl-font-size: 0.745rem;
+    --tbl-head-font-size: 0.7rem;
+    --tbl-line-height: 1.4;
+  }
+
+  html[data-table-density="compact"] table:not(.no-density-scale) {
+    --tbl-cell-py: 0.32rem;
+    --tbl-cell-px: 0.58rem;
+    --tbl-head-py: 0.4rem;
+    --tbl-head-px: 0.58rem;
+    --tbl-font-size: 0.71rem;
+    --tbl-head-font-size: 0.675rem;
+    --tbl-line-height: 1.32;
+  }
+
+  /* High-volume tables (25+ rows) in compact mode tighten slightly further for maximum rows above the fold */
+  html[data-table-density="compact"][data-table-volume-adaptive="on"]
+    table:not(.no-density-scale):has(> tbody > tr:nth-child(25)) {
+    --tbl-cell-py: 0.24rem;
+    --tbl-cell-px: 0.5rem;
+    --tbl-head-py: 0.34rem;
+    --tbl-head-px: 0.5rem;
+    --tbl-font-size: 0.6875rem;
+    --tbl-head-font-size: 0.655rem;
+    --tbl-line-height: 1.24;
+  }
+
+  html[data-table-density] table:not(.no-density-scale) > thead > tr > th {
+    padding-top: var(--tbl-head-py);
+    padding-bottom: var(--tbl-head-py);
+    padding-inline: var(--tbl-head-px);
+    font-size: var(--tbl-head-font-size);
+    line-height: var(--tbl-line-height);
+  }
+
+  html[data-table-density] table:not(.no-density-scale) > tbody > tr > td,
+  html[data-table-density] table:not(.no-density-scale) > tfoot > tr > td,
+  html[data-table-density] table:not(.no-density-scale) > tfoot > tr > th {
+    padding-top: var(--tbl-cell-py);
+    padding-bottom: var(--tbl-cell-py);
+    padding-inline: var(--tbl-cell-px);
+    font-size: var(--tbl-font-size);
+    line-height: var(--tbl-line-height);
+  }
+
+  /* Preserve compact form inputs inside editable financial ledger rows without clipping */
+  html[data-table-density="compact"] table:not(.no-density-scale) td input:not([type="checkbox"]):not([type="radio"]),
+  html[data-table-density="compact"] table:not(.no-density-scale) td select {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    font-size: 0.72rem;
+  }
+
+  /* RTL Sticky primary column on horizontal scroll */
+  .apex-sticky-col {
+    position: sticky;
+    right: 0;
+    z-index: 10;
+    background-color: var(--apex-surface);
+    box-shadow: -4px 0 10px -6px rgba(15, 23, 42, 0.14);
+  }
+
+  thead .apex-sticky-col {
+    z-index: 15;
+    background-color: var(--apex-surface-subtle);
+  }
+
+  .dark .apex-sticky-col {
+    box-shadow: -4px 0 12px -6px rgba(0, 0, 0, 0.48);
+  }
+}
+
+/* Crisp Zero-Blur Module & Tab Transitions (razor-sharp text on mobile & desktop) */
+@keyframes apexModuleEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.apex-module-enter {
+  animation: apexModuleEnter var(--apex-module-duration, 150ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Native View Transitions API silky Dark <-> Light theme dissolve (Video 00:13 -> 00:14) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fallback transient cross-fade when View Transitions API is unavailable */
+html.apex-theme-morphing,
+html.apex-theme-morphing body,
+html.apex-theme-morphing aside,
+html.apex-theme-morphing header,
+html.apex-theme-morphing main,
+html.apex-theme-morphing .glisse-panel,
+html.apex-theme-morphing .glisse-card-elevate,
+html.apex-theme-morphing .glisse-table-surface,
+html.apex-theme-morphing .apex-bento-glass {
+  transition:
+    background-color 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-module-enter {
+    animation: none;
+  }
+}
+
+html[data-reduce-motion="on"] .apex-module-enter {
+  animation: none !important;
+}
+
+/* Unified 120fps GPU-Composited Shimmer Skeletons (Zero-Repaint Translate3d Sweep) */
+@keyframes apexShimmerTranslate {
+  0% {
+    transform: translate3d(100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.apex-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(148, 163, 184, 0.16);
+  transform: translateZ(0);
+}
+
+.apex-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.52) 48%,
+    transparent 100%
+  );
+  transform: translate3d(100%, 0, 0);
+  animation: apexShimmerTranslate 1.25s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: var(--apex-shimmer-delay, 0ms);
+  will-change: transform;
+}
+
+.dark .apex-shimmer {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dark .apex-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 100%
+  );
+}
+
+.theme-paper .apex-shimmer {
+  background-color: rgba(120, 113, 108, 0.14);
+}
+
+.theme-paper .apex-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 252, 245, 0.56) 50%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-shimmer::after {
+    animation: none;
+    display: none;
+  }
+}
+
+html[data-reduce-motion="on"] .apex-shimmer::after {
+  animation: none;
+  display: none;
+}
+
+/* Financial Table Visual Modes: Excel Gridlines, Zebra Striping, Crosshair Hover & Resizable Columns */
+@media screen {
+  /* Excel-style crisp vertical & horizontal cell gridlines */
+  html[data-table-gridlines="on"] table:not(.no-gridlines) > thead > tr > th,
+  html[data-table-gridlines="on"] table:not(.no-gridlines) > tbody > tr > td,
+  html[data-table-gridlines="on"] table:not(.no-gridlines) > tfoot > tr > td,
+  html[data-table-gridlines="on"] table:not(.no-gridlines) > tfoot > tr > th {
+    border-inline-end: 1px solid rgba(148, 163, 184, 0.22);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  }
+
+  .dark html[data-table-gridlines="on"] table:not(.no-gridlines) > thead > tr > th,
+  html.dark[data-table-gridlines="on"] table:not(.no-gridlines) > thead > tr > th,
+  html.dark[data-table-gridlines="on"] table:not(.no-gridlines) > tbody > tr > td,
+  html.dark[data-table-gridlines="on"] table:not(.no-gridlines) > tfoot > tr > td,
+  html.dark[data-table-gridlines="on"] table:not(.no-gridlines) > tfoot > tr > th {
+    border-inline-end-color: rgba(148, 163, 184, 0.14);
+    border-bottom-color: rgba(148, 163, 184, 0.13);
+  }
+
+  /* Subtle Zebra Striping for effortless wide-row scanning */
+  html[data-table-zebra="on"] table:not(.no-zebra) > tbody > tr:nth-child(even) {
+    background-color: rgba(241, 245, 249, 0.55);
+  }
+
+  html.dark[data-table-zebra="on"] table:not(.no-zebra) > tbody > tr:nth-child(even) {
+    background-color: rgba(30, 41, 59, 0.34);
+  }
+
+  /* Crosshair Row + Column Hover Highlight */
+  html[data-table-crosshair="on"] table:not(.no-crosshair) > tbody > tr:hover > td {
+    background-color: rgba(13, 148, 136, 0.055);
+  }
+
+  html.dark[data-table-crosshair="on"] table:not(.no-crosshair) > tbody > tr:hover > td {
+    background-color: rgba(45, 212, 191, 0.065);
+  }
+
+  html[data-table-crosshair="on"] table:not(.no-crosshair) td.apex-col-hover,
+  html[data-table-crosshair="on"] table:not(.no-crosshair) th.apex-col-hover {
+    background-color: rgba(13, 148, 136, 0.065) !important;
+  }
+
+  html.dark[data-table-crosshair="on"] table:not(.no-crosshair) td.apex-col-hover,
+  html.dark[data-table-crosshair="on"] table:not(.no-crosshair) th.apex-col-hover {
+    background-color: rgba(45, 212, 191, 0.075) !important;
+  }
+
+  html[data-table-crosshair="on"] table:not(.no-crosshair) > tbody > tr:hover > td.apex-col-hover {
+    background-color: rgba(13, 148, 136, 0.13) !important;
+  }
+
+  html.dark[data-table-crosshair="on"] table:not(.no-crosshair) > tbody > tr:hover > td.apex-col-hover {
+    background-color: rgba(45, 212, 191, 0.15) !important;
+  }
+
+  /* RTL Resizable Column Handle on Table Headers */
+  .apex-resizable-th {
+    position: relative;
+  }
+
+  .apex-col-resizer {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: 7px;
+    cursor: col-resize;
+    user-select: none;
+    touch-action: none;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .apex-col-resizer::after {
+    content: '';
+    width: 2px;
+    height: 60%;
+    border-radius: 999px;
+    background-color: transparent;
+    transition: background-color 120ms ease, height 120ms ease;
+  }
+
+  .apex-resizable-th:hover .apex-col-resizer::after {
+    background-color: rgba(148, 163, 184, 0.45);
+  }
+
+  .apex-col-resizer:hover::after,
+  .apex-col-resizer.is-resizing::after {
+    background-color: #0d9488;
+    height: 100%;
+  }
+
+  /* =========================================================================
+     GLASSMORPHIC BENTO GRID + BALANCE-AWARE SMART GLOW
+     Restrained, ambient optical edge lighting that subtly shifts between
+     neutral serenity (balanced) and warm warning/alert (imbalance/audit risk).
+     ========================================================================= */
+  .apex-bento-glass {
+    position: relative;
+    z-index: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transform-origin: center center;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.86) 0%,
+      rgba(248, 250, 252, 0.72) 100%
+    );
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    border: 1px solid rgba(226, 232, 240, 0.82);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.85) inset,
+      0 8px 28px -12px rgba(15, 23, 42, 0.08);
+    transition:
+      transform 190ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 200ms ease,
+      box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      background 220ms ease,
+      backdrop-filter 220ms ease;
+  }
+
+  .dark .apex-bento-glass {
+    background: linear-gradient(
+      145deg,
+      rgba(22, 28, 42, 0.78) 0%,
+      rgba(15, 20, 32, 0.68) 100%
+    );
+    border-color: rgba(148, 163, 184, 0.14);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+      0 14px 36px -16px rgba(0, 0, 0, 0.65);
+  }
+
+  .theme-paper .apex-bento-glass {
+    background: linear-gradient(
+      145deg,
+      rgba(254, 252, 246, 0.9) 0%,
+      rgba(246, 240, 227, 0.78) 100%
+    );
+    border-color: rgba(214, 199, 174, 0.75);
+  }
+
+  .apex-bento-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: calc(1.15 * var(--apex-glow-intensity, 0.75));
+    transition: background 300ms ease, opacity 200ms ease;
+  }
+
+  /* Crystalline Refractive Glass Rim (brightens & clarifies edges on hover) */
+  .apex-bento-glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.22;
+    background: radial-gradient(
+      340px circle at var(--apex-mx, 50%) var(--apex-my, 0%),
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(255, 255, 255, 0.42) 48%,
+      rgba(255, 255, 255, 0.12) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark .apex-bento-glass::after {
+    opacity: 0.26;
+    background: radial-gradient(
+      360px circle at var(--apex-mx, 50%) var(--apex-my, 0%),
+      rgba(255, 255, 255, 0.56) 0%,
+      rgba(226, 232, 240, 0.22) 48%,
+      rgba(255, 255, 255, 0.06) 100%
+    );
+  }
+
+  /* Smart Hover-Elevate: +5% Scale, Deepened Box Shadow & Clearer Translucent Glass Edges */
+  @media (hover: hover) and (pointer: fine) {
+    .apex-bento-glass:not([data-hover-elevate="off"]):hover,
+    .apex-bento-glass:not([data-hover-elevate="off"]):focus-visible {
+      z-index: 25;
+      transform: translate3d(0, -4px, 0) scale(1.05);
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(248, 250, 252, 0.62) 100%
+      );
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      border-color: rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.98) inset,
+        0 0 0 1px rgba(255, 255, 255, 0.45) inset,
+        0 24px 52px -14px rgba(15, 23, 42, 0.19),
+        0 10px 24px -10px rgba(15, 23, 42, 0.11);
+    }
+
+    .dark .apex-bento-glass:not([data-hover-elevate="off"]):hover,
+    .dark .apex-bento-glass:not([data-hover-elevate="off"]):focus-visible {
+      background: linear-gradient(
+        145deg,
+        rgba(28, 36, 54, 0.7) 0%,
+        rgba(17, 23, 38, 0.56) 100%
+      );
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-color: rgba(255, 255, 255, 0.34);
+      box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.24) inset,
+        0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+        0 28px 60px -14px rgba(0, 0, 0, 0.85),
+        0 12px 28px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    .theme-paper .apex-bento-glass:not([data-hover-elevate="off"]):hover,
+    .theme-paper .apex-bento-glass:not([data-hover-elevate="off"]):focus-visible {
+      background: linear-gradient(
+        145deg,
+        rgba(254, 252, 246, 0.82) 0%,
+        rgba(246, 240, 227, 0.66) 100%
+      );
+      border-color: rgba(255, 253, 247, 0.92);
+    }
+
+    .apex-bento-glass:not([data-hover-elevate="off"]):hover::after,
+    .apex-bento-glass:not([data-hover-elevate="off"]):focus-visible::after {
+      opacity: 1;
+    }
+
+    /* Prevent Hover-Elevate conflict when parent slot is dragging or customizing */
+    [data-hover-elevate="off"] .apex-bento-glass:hover,
+    [data-hover-elevate="off"] .apex-bento-glass:focus-visible {
+      transform: translate3d(0, 0, 0) scale(1);
+      z-index: 1;
+    }
+
+    /* Elevate parent grid wrappers so the +5% scaled card floats cleanly above siblings */
+    .apex-bento-motion-item:has(.apex-bento-glass:not([data-hover-elevate="off"]):hover),
+    .apex-bento-motion-item:has(.apex-bento-glass:not([data-hover-elevate="off"]):focus-visible),
+    [data-bento-slot="true"]:has(.apex-bento-glass:not([data-hover-elevate="off"]):hover),
+    [data-bento-slot="true"]:has(.apex-bento-glass:not([data-hover-elevate="off"]):focus-visible) {
+      position: relative;
+      z-index: 25 !important;
+    }
+  }
+
+  /* Neutral Balanced Smart Glow — calm icy slate/teal/indigo optical sheen */
+  .apex-bento-glow-neutral {
+    border-color: rgba(99, 102, 241, calc(0.08 + 0.24 * var(--apex-glow-intensity, 0.75)));
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.88) inset,
+      0 10px 30px -14px rgba(79, 70, 229, calc(0.18 * var(--apex-glow-intensity, 0.75))),
+      0 0 calc(26px * var(--apex-glow-intensity, 0.75)) -10px rgba(99, 102, 241, calc(0.24 * var(--apex-glow-intensity, 0.75)));
+  }
+  .apex-bento-glow-neutral::before {
+    background: radial-gradient(
+      115% 75% at 88% 0%,
+      rgba(99, 102, 241, 0.115) 0%,
+      rgba(20, 184, 166, 0.055) 42%,
+      transparent 76%
+    );
+  }
+  .dark .apex-bento-glow-neutral {
+    border-color: rgba(129, 140, 248, calc(0.08 + 0.24 * var(--apex-glow-intensity, 0.75)));
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.07) inset,
+      0 14px 36px -14px rgba(0, 0, 0, 0.7),
+      0 0 calc(32px * var(--apex-glow-intensity, 0.75)) -10px rgba(99, 102, 241, calc(0.34 * var(--apex-glow-intensity, 0.75)));
+  }
+  .dark .apex-bento-glow-neutral::before {
+    background: radial-gradient(
+      115% 75% at 88% 0%,
+      rgba(129, 140, 248, 0.17) 0%,
+      rgba(45, 212, 191, 0.08) 44%,
+      transparent 78%
+    );
+  }
+
+  /* Warning Smart Glow — subtle warm amber edge glow (pending drafts / caution) */
+  .apex-bento-glow-warning {
+    border-color: rgba(245, 158, 11, calc(0.1 + 0.36 * var(--apex-glow-intensity, 0.75)));
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.85) inset,
+      0 10px 30px -12px rgba(217, 119, 6, calc(0.22 * var(--apex-glow-intensity, 0.75))),
+      0 0 calc(28px * var(--apex-glow-intensity, 0.75)) -10px rgba(245, 158, 11, calc(0.28 * var(--apex-glow-intensity, 0.75)));
+  }
+  .apex-bento-glow-warning::before {
+    background: radial-gradient(
+      115% 75% at 88% 0%,
+      rgba(245, 158, 11, 0.145) 0%,
+      rgba(251, 191, 36, 0.055) 45%,
+      transparent 78%
+    );
+  }
+  .dark .apex-bento-glow-warning {
+    border-color: rgba(251, 191, 36, calc(0.1 + 0.34 * var(--apex-glow-intensity, 0.75)));
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.07) inset,
+      0 14px 36px -14px rgba(0, 0, 0, 0.72),
+      0 0 calc(34px * var(--apex-glow-intensity, 0.75)) -10px rgba(245, 158, 11, calc(0.38 * var(--apex-glow-intensity, 0.75)));
+  }
+  .dark .apex-bento-glow-warning::before {
+    background: radial-gradient(
+      115% 75% at 88% 0%,
+      rgba(251, 191, 36, 0.2) 0%,
+      rgba(245, 158, 11, 0.08) 45%,
+      transparent 78%
+    );
+  }
+
+  /* Unbalanced / Critical Smart Glow — unmistakable yet restrained rose-amber optical glow */
+  .apex-bento-glow-danger {
+    border-color: rgba(244, 63, 94, calc(0.12 + 0.42 * var(--apex-glow-intensity, 0.75)));
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.85) inset,
+      0 12px 32px -12px rgba(225, 29, 72, calc(0.28 * var(--apex-glow-intensity, 0.75))),
+      0 0 calc(32px * var(--apex-glow-intensity, 0.75)) -10px rgba(244, 63, 94, calc(0.34 * var(--apex-glow-intensity, 0.75)));
+  }
+  .apex-bento-glow-danger::before {
+    background: radial-gradient(
+      115% 78% at 88% 0%,
+      rgba(244, 63, 94, 0.165) 0%,
+      rgba(245, 158, 11, 0.065) 48%,
+      transparent 80%
+    );
+  }
+  .dark .apex-bento-glow-danger {
+    border-color: rgba(251, 113, 133, calc(0.12 + 0.4 * var(--apex-glow-intensity, 0.75)));
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+      0 14px 38px -14px rgba(0, 0, 0, 0.78),
+      0 0 calc(38px * var(--apex-glow-intensity, 0.75)) -10px rgba(244, 63, 94, calc(0.44 * var(--apex-glow-intensity, 0.75)));
+  }
+  .dark .apex-bento-glow-danger::before {
+    background: radial-gradient(
+      115% 78% at 88% 0%,
+      rgba(251, 113, 133, 0.22) 0%,
+      rgba(245, 158, 11, 0.085) 48%,
+      transparent 80%
+    );
+  }
+
+  /* Balance-Aware Deepened Box Shadow & Translucent Glass Edge on Hover */
+  @media (hover: hover) and (pointer: fine) {
+    .apex-bento-glow-neutral:not([data-hover-elevate="off"]):hover,
+    .apex-bento-glow-neutral:not([data-hover-elevate="off"]):focus-visible {
+      border-color: rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.98) inset,
+        0 0 0 1px rgba(129, 140, 248, calc(0.14 + 0.22 * var(--apex-glow-intensity, 0.75))) inset,
+        0 24px 52px -14px rgba(15, 23, 42, 0.16),
+        0 14px 34px -12px rgba(79, 70, 229, calc(0.28 * var(--apex-glow-intensity, 0.75))),
+        0 0 calc(38px * var(--apex-glow-intensity, 0.75)) -8px rgba(99, 102, 241, calc(0.34 * var(--apex-glow-intensity, 0.75)));
+    }
+    .dark .apex-bento-glow-neutral:not([data-hover-elevate="off"]):hover,
+    .dark .apex-bento-glow-neutral:not([data-hover-elevate="off"]):focus-visible {
+      border-color: rgba(199, 210, 254, calc(0.24 + 0.24 * var(--apex-glow-intensity, 0.75)));
+      box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.24) inset,
+        0 0 0 1px rgba(165, 180, 252, calc(0.1 + 0.18 * var(--apex-glow-intensity, 0.75))) inset,
+        0 28px 60px -14px rgba(0, 0, 0, 0.86),
+        0 0 calc(46px * var(--apex-glow-intensity, 0.75)) -8px rgba(129, 140, 248, calc(0.48 * var(--apex-glow-intensity, 0.75)));
+    }
+
+    .apex-bento-glow-warning:not([data-hover-elevate="off"]):hover,
+    .apex-bento-glow-warning:not([data-hover-elevate="off"]):focus-visible {
+      border-color: rgba(254, 243, 199, 0.92);
+      box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.96) inset,
+        0 0 0 1px rgba(245, 158, 11, calc(0.18 + 0.28 * var(--apex-glow-intensity, 0.75))) inset,
+        0 24px 52px -14px rgba(15, 23, 42, 0.16),
+        0 14px 34px -10px rgba(217, 119, 6, calc(0.32 * var(--apex-glow-intensity, 0.75))),
+        0 0 calc(40px * var(--apex-glow-intensity, 0.75)) -8px rgba(245, 158, 11, calc(0.38 * var(--apex-glow-intensity, 0.75)));
+    }
+    .dark .apex-bento-glow-warning:not([data-hover-elevate="off"]):hover,
+    .dark .apex-bento-glow-warning:not([data-hover-elevate="off"]):focus-visible {
+      border-color: rgba(253, 230, 138, calc(0.26 + 0.28 * var(--apex-glow-intensity, 0.75)));
+      box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.22) inset,
+        0 0 0 1px rgba(251, 191, 36, calc(0.14 + 0.22 * var(--apex-glow-intensity, 0.75))) inset,
+        0 28px 60px -14px rgba(0, 0, 0, 0.88),
+        0 0 calc(48px * var(--apex-glow-intensity, 0.75)) -8px rgba(245, 158, 11, calc(0.5 * var(--apex-glow-intensity, 0.75)));
+    }
+
+    .apex-bento-glow-danger:not([data-hover-elevate="off"]):hover,
+    .apex-bento-glow-danger:not([data-hover-elevate="off"]):focus-visible {
+      border-color: rgba(255, 228, 230, 0.94);
+      box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.96) inset,
+        0 0 0 1px rgba(244, 63, 94, calc(0.2 + 0.32 * var(--apex-glow-intensity, 0.75))) inset,
+        0 26px 54px -14px rgba(15, 23, 42, 0.18),
+        0 14px 36px -10px rgba(225, 29, 72, calc(0.36 * var(--apex-glow-intensity, 0.75))),
+        0 0 calc(44px * var(--apex-glow-intensity, 0.75)) -8px rgba(244, 63, 94, calc(0.44 * var(--apex-glow-intensity, 0.75)));
+    }
+    .dark .apex-bento-glow-danger:not([data-hover-elevate="off"]):hover,
+    .dark .apex-bento-glow-danger:not([data-hover-elevate="off"]):focus-visible {
+      border-color: rgba(254, 205, 211, calc(0.26 + 0.32 * var(--apex-glow-intensity, 0.75)));
+      box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.22) inset,
+        0 0 0 1px rgba(251, 113, 133, calc(0.16 + 0.24 * var(--apex-glow-intensity, 0.75))) inset,
+        0 28px 62px -14px rgba(0, 0, 0, 0.9),
+        0 0 calc(50px * var(--apex-glow-intensity, 0.75)) -8px rgba(244, 63, 94, calc(0.54 * var(--apex-glow-intensity, 0.75)));
+    }
+  }
+
+  /* Focus Mode: Glow Completely Disabled (Glow Intensity = 0%) */
+  html[data-glow-disabled="true"] .apex-bento-glass::before {
+    opacity: 0 !important;
+  }
+  html[data-glow-disabled="true"] .apex-bento-glow-neutral,
+  html[data-glow-disabled="true"] .apex-bento-glow-warning,
+  html[data-glow-disabled="true"] .apex-bento-glow-danger {
+    border-color: rgba(203, 213, 225, 0.85);
+    box-shadow: 0 2px 12px -6px rgba(15, 23, 42, 0.06);
+  }
+  html.dark[data-glow-disabled="true"] .apex-bento-glow-neutral,
+  html.dark[data-glow-disabled="true"] .apex-bento-glow-warning,
+  html.dark[data-glow-disabled="true"] .apex-bento-glow-danger {
+    border-color: rgba(148, 163, 184, 0.14);
+    box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.55);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-glow-disabled="true"] .apex-bento-glass:not([data-hover-elevate="off"]):hover,
+    html[data-glow-disabled="true"] .apex-bento-glass:not([data-hover-elevate="off"]):focus-visible {
+      border-color: rgba(255, 255, 255, 0.94);
+      box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.96) inset,
+        0 22px 48px -14px rgba(15, 23, 42, 0.17),
+        0 8px 20px -10px rgba(15, 23, 42, 0.1);
+    }
+    html.dark[data-glow-disabled="true"] .apex-bento-glass:not([data-hover-elevate="off"]):hover,
+    html.dark[data-glow-disabled="true"] .apex-bento-glass:not([data-hover-elevate="off"]):focus-visible {
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.2) inset,
+        0 26px 56px -14px rgba(0, 0, 0, 0.84);
+    }
+  }
+
+  /* Reduced-Motion Accessibility: Keep crisp luminous edge & shadow, suppress scale lift */
+  @media (prefers-reduced-motion: reduce) {
+    .apex-bento-glass:hover,
+    .apex-bento-glass:focus-visible {
+      transform: none !important;
+    }
+  }
+  html[data-reduce-motion="on"] .apex-bento-glass:hover,
+  html[data-reduce-motion="on"] .apex-bento-glass:focus-visible {
+    transform: none !important;
+  }
+
+  /* =========================================================================
+     OPTION 1: SPECIALIZED PALETTES & READABILITY TEXT SCALE
+     ========================================================================= */
+  html[data-text-scale="sm"] {
+    font-size: 14.5px;
+  }
+  html[data-text-scale="md"] {
+    font-size: 16px;
+  }
+  html[data-text-scale="lg"] {
+    font-size: 17.5px;
+  }
+
+  /* Banking Navy Palette */
+  html[data-palette="navy"] {
+    --apex-primary: #1d4ed8;
+    --apex-treasury: #3b82f6;
+    --apex-analytics: #1d4ed8;
+    --color-indigo-50: #eff6ff;
+    --color-indigo-100: #dbeafe;
+    --color-indigo-200: #bfdbfe;
+    --color-indigo-300: #93c5fd;
+    --color-indigo-400: #60a5fa;
+    --color-indigo-500: #2563eb;
+    --color-indigo-600: #1d4ed8;
+    --color-indigo-700: #1e40af;
+    --color-indigo-800: #1e3a8a;
+    --color-indigo-900: #172554;
+    --color-indigo-950: #0f172a;
+  }
+  html[data-palette="navy"] body {
+    background-color: #f2f5fa;
+  }
+  html.dark[data-palette="navy"] body {
+    background-color: #070d19;
+  }
+  html[data-palette="navy"] .bg-indigo-600,
+  html[data-palette="navy"] .bg-\[\#3B66F5\] {
+    background-color: #1d4ed8;
+  }
+  html[data-palette="navy"] .hover\:bg-indigo-700:hover,
+  html[data-palette="navy"] .hover\:bg-\[\#2554EB\]:hover {
+    background-color: #1e40af;
+  }
+  html[data-palette="navy"] .text-indigo-600,
+  html[data-palette="navy"] .text-\[\#2554EB\],
+  html[data-palette="navy"] .text-\[\#3B66F5\] {
+    color: #1d4ed8;
+  }
+  html.dark[data-palette="navy"] .text-\[\#3B66F5\],
+  html.dark[data-palette="navy"] .text-\[\#2554EB\] {
+    color: #60a5fa;
+  }
+
+  /* Financial Emerald Palette */
+  html[data-palette="emerald"] {
+    --apex-primary: #047857;
+    --apex-treasury: #10b981;
+    --apex-analytics: #059669;
+    --color-indigo-50: #ecfdf5;
+    --color-indigo-100: #d1fae5;
+    --color-indigo-200: #a7f3d0;
+    --color-indigo-300: #6ee7b7;
+    --color-indigo-400: #34d399;
+    --color-indigo-500: #10b981;
+    --color-indigo-600: #047857;
+    --color-indigo-700: #065f46;
+    --color-indigo-800: #064e3b;
+    --color-indigo-900: #022c22;
+    --color-indigo-950: #011f18;
+  }
+  html[data-palette="emerald"] body {
+    background-color: #f3f9f6;
+  }
+  html.dark[data-palette="emerald"] body {
+    background-color: #051310;
+  }
+  html[data-palette="emerald"] .bg-indigo-600,
+  html[data-palette="emerald"] .bg-\[\#3B66F5\] {
+    background-color: #047857;
+  }
+  html[data-palette="emerald"] .hover\:bg-indigo-700:hover,
+  html[data-palette="emerald"] .hover\:bg-\[\#2554EB\]:hover {
+    background-color: #065f46;
+  }
+  html[data-palette="emerald"] .text-indigo-600,
+  html[data-palette="emerald"] .text-\[\#2554EB\],
+  html[data-palette="emerald"] .text-\[\#3B66F5\] {
+    color: #047857;
+  }
+  html.dark[data-palette="emerald"] .text-\[\#3B66F5\],
+  html.dark[data-palette="emerald"] .text-\[\#2554EB\] {
+    color: #34d399;
+  }
+
+  /* High-Contrast OLED Black Palette (optimized for dark mode) */
+  html.dark[data-palette="oled"] body {
+    background-color: #000000 !important;
+  }
+  html.dark[data-palette="oled"] .apex-bento-glass {
+    background: linear-gradient(
+      145deg,
+      rgba(12, 12, 16, 0.92) 0%,
+      rgba(4, 4, 8, 0.9) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+  html.dark[data-palette="oled"] .dark\:bg-slate-900,
+  html.dark[data-palette="oled"] .dark\:bg-slate-950 {
+    background-color: #060609;
+  }
+
+  /* =========================================================================
+     OPTION 4: PRIVACY BLUR MODE (EXECUTIVE PRESENTATION PROTECTION - Alt+H)
+     Blurs financial figures cleanly while keeping all UI labels crisp.
+     ========================================================================= */
+  html[data-privacy-blur="on"] .tabular-nums:not(.apex-privacy-unblur),
+  html[data-privacy-blur="on"] [data-sensitive-money="true"] {
+    filter: blur(6.5px);
+    user-select: none;
+    transition: filter 160ms var(--ease-smooth);
+  }
+
+  html[data-privacy-blur="on"] .recharts-tooltip-wrapper,
+  html[data-privacy-blur="on"] .recharts-cartesian-axis-tick-value {
+    filter: blur(5.5px);
+  }
+
+  /* =========================================================================
+     OPTION 3: FINANCIAL TABLE HEATMAP MODE (PROPORTIONAL MAGNITUDE TINTS)
+     ========================================================================= */
+  html[data-table-heatmap="on"] td[data-heat-level="1"] {
+    background-color: rgba(13, 148, 136, 0.045) !important;
+  }
+  html[data-table-heatmap="on"] td[data-heat-level="2"] {
+    background-color: rgba(13, 148, 136, 0.09) !important;
+  }
+  html[data-table-heatmap="on"] td[data-heat-level="3"] {
+    background-color: rgba(13, 148, 136, 0.145) !important;
+  }
+  html[data-table-heatmap="on"] td[data-heat-level="4"] {
+    background-color: rgba(13, 148, 136, 0.21) !important;
+  }
+  html[data-table-heatmap="on"] td[data-heat-level="5"] {
+    background-color: rgba(13, 148, 136, 0.28) !important;
+    font-weight: 700;
+  }
+
+  html[data-table-heatmap="on"] td[data-heat-sign="neg"][data-heat-level="2"] {
+    background-color: rgba(244, 63, 94, 0.085) !important;
+  }
+  html[data-table-heatmap="on"] td[data-heat-sign="neg"][data-heat-level="3"] {
+    background-color: rgba(244, 63, 94, 0.14) !important;
+  }
+  html[data-table-heatmap="on"] td[data-heat-sign="neg"][data-heat-level="4"] {
+    background-color: rgba(244, 63, 94, 0.2) !important;
+  }
+  html[data-table-heatmap="on"] td[data-heat-sign="neg"][data-heat-level="5"] {
+    background-color: rgba(244, 63, 94, 0.27) !important;
+    font-weight: 700;
+  }
+
+  html.dark[data-table-heatmap="on"] td[data-heat-level="2"] {
+    background-color: rgba(45, 212, 191, 0.09) !important;
+  }
+  html.dark[data-table-heatmap="on"] td[data-heat-level="3"] {
+    background-color: rgba(45, 212, 191, 0.15) !important;
+  }
+  html.dark[data-table-heatmap="on"] td[data-heat-level="4"] {
+    background-color: rgba(45, 212, 191, 0.22) !important;
+  }
+  html.dark[data-table-heatmap="on"] td[data-heat-level="5"] {
+    background-color: rgba(45, 212, 191, 0.29) !important;
+  }
+  html.dark[data-table-heatmap="on"] td[data-heat-sign="neg"][data-heat-level="3"],
+  html.dark[data-table-heatmap="on"] td[data-heat-sign="neg"][data-heat-level="4"],
+  html.dark[data-table-heatmap="on"] td[data-heat-sign="neg"][data-heat-level="5"] {
+    background-color: rgba(251, 113, 133, 0.22) !important;
+  }
+
+  /* =========================================================================
+     INLINE DATA BARS IN FINANCIAL TABLES (PROPORTIONAL MAGNITUDE BARS)
+     ========================================================================= */
+  html[data-table-databars="on"] td[data-databar="pos"] {
+    background-image: linear-gradient(
+      to left,
+      rgba(99, 102, 241, 0.14) 0%,
+      rgba(20, 184, 166, 0.11) var(--apex-databar-pct, 0%),
+      transparent var(--apex-databar-pct, 0%)
+    ) !important;
+    background-repeat: no-repeat !important;
+  }
+
+  html[data-table-databars="on"] td[data-databar="neg"] {
+    background-image: linear-gradient(
+      to left,
+      rgba(244, 63, 94, 0.18) 0%,
+      rgba(244, 63, 94, 0.09) var(--apex-databar-pct, 0%),
+      transparent var(--apex-databar-pct, 0%)
+    ) !important;
+    background-repeat: no-repeat !important;
+  }
+
+  html.dark[data-table-databars="on"] td[data-databar="pos"] {
+    background-image: linear-gradient(
+      to left,
+      rgba(129, 140, 248, 0.22) 0%,
+      rgba(45, 212, 191, 0.13) var(--apex-databar-pct, 0%),
+      transparent var(--apex-databar-pct, 0%)
+    ) !important;
+  }
+
+  html.dark[data-table-databars="on"] td[data-databar="neg"] {
+    background-image: linear-gradient(
+      to left,
+      rgba(251, 113, 133, 0.24) 0%,
+      rgba(251, 113, 133, 0.1) var(--apex-databar-pct, 0%),
+      transparent var(--apex-databar-pct, 0%)
+    ) !important;
+  }
+
+  /* =========================================================================
+     EXCEL-STYLE QUICK NUMERIC CELL SELECTION HIGHLIGHT
+     ========================================================================= */
+  td.apex-cell-selected {
+    outline: 1.5px solid rgba(79, 70, 229, 0.85) !important;
+    outline-offset: -1.5px;
+    background-color: rgba(79, 70, 229, 0.12) !important;
+  }
+
+  html.dark td.apex-cell-selected {
+    outline-color: rgba(129, 140, 248, 0.9) !important;
+    background-color: rgba(99, 102, 241, 0.24) !important;
+  }
+
+  /* =========================================================================
+     SMART 120FPS GPU COMPOSITING FOR BENTO STAGGERED ENTRANCE
+     ========================================================================= */
+  .apex-bento-motion-item {
+    will-change: auto;
+  }
+
+  /* =========================================================================
+     ENHANCED TRANSLUCENT GLASSMORPHIC NAVIGATION BARS (SINGLE AUTHORITATIVE RULE SET)
+     ========================================================================= */
+  .apex-glass-bar {
+    position: relative;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.80) 0%,
+      rgba(248, 250, 252, 0.62) 55%,
+      rgba(255, 255, 255, 0.72) 100%
+    );
+    backdrop-filter: blur(var(--apex-backdrop-blur, 22px)) saturate(185%);
+    -webkit-backdrop-filter: blur(var(--apex-backdrop-blur, 22px)) saturate(185%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.96) inset,
+      0 -1px 0 0 rgba(15, 23, 42, 0.04) inset,
+      0 12px 34px -14px rgba(15, 23, 42, 0.16);
+  }
+
+  .dark .apex-glass-bar {
+    background: linear-gradient(
+      135deg,
+      rgba(22, 30, 48, 0.78) 0%,
+      rgba(13, 18, 30, 0.60) 55%,
+      rgba(20, 28, 46, 0.72) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.20) inset,
+      0 -1px 0 0 rgba(0, 0, 0, 0.42) inset,
+      0 18px 44px -14px rgba(0, 0, 0, 0.78);
+  }
+
+  .theme-paper .apex-glass-bar {
+    background: linear-gradient(
+      135deg,
+      rgba(254, 252, 246, 0.88) 0%,
+      rgba(246, 240, 227, 0.68) 100%
+    );
+    border-color: rgba(255, 253, 247, 0.84);
+  }
+
+  /* User-Selectable Top Bar Glassiness Levels */
+  .apex-glass-bar[data-bar-glass="frosted"] {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(248, 250, 252, 0.76) 100%);
+    backdrop-filter: blur(calc(var(--apex-backdrop-blur, 22px) * 0.9)) saturate(165%);
+    -webkit-backdrop-filter: blur(calc(var(--apex-backdrop-blur, 22px) * 0.9)) saturate(165%);
+  }
+  .dark .apex-glass-bar[data-bar-glass="frosted"] {
+    background: linear-gradient(135deg, rgba(20, 26, 40, 0.90) 0%, rgba(12, 17, 28, 0.76) 100%);
+  }
+  .theme-paper .apex-glass-bar[data-bar-glass="frosted"] {
+    background: linear-gradient(135deg, rgba(254, 252, 246, 0.92) 0%, rgba(246, 240, 227, 0.78) 100%);
+  }
+
+  .apex-glass-bar[data-bar-glass="classic"] {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(calc(var(--apex-backdrop-blur, 22px) * 0.6)) saturate(140%);
+    -webkit-backdrop-filter: blur(calc(var(--apex-backdrop-blur, 22px) * 0.6)) saturate(140%);
+    border-color: rgba(226, 232, 240, 0.92);
+  }
+  .dark .apex-glass-bar[data-bar-glass="classic"] {
+    background: rgba(16, 22, 34, 0.95);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+  .theme-paper .apex-glass-bar[data-bar-glass="classic"] {
+    background: rgba(252, 248, 238, 0.96);
+  }
+
+  /* Shared Frosted Glass Dropdowns & Popovers for Top Navigation */
+  .apex-glass-popover {
+    background: linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.86) 0%,
+      rgba(248, 251, 255, 0.76) 100%
+    );
+    backdrop-filter: blur(var(--apex-backdrop-blur-popover, 22px)) saturate(185%);
+    -webkit-backdrop-filter: blur(var(--apex-backdrop-blur-popover, 22px)) saturate(185%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.95) inset,
+      0 20px 50px -16px rgba(15, 23, 42, 0.24);
+  }
+  .dark .apex-glass-popover {
+    background: linear-gradient(
+      148deg,
+      rgba(20, 29, 48, 0.88) 0%,
+      rgba(12, 18, 32, 0.82) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.16) inset,
+      0 24px 56px -14px rgba(0, 0, 0, 0.82);
+  }
+  .theme-paper .apex-glass-popover {
+    background: linear-gradient(
+      148deg,
+      rgba(254, 252, 246, 0.94) 0%,
+      rgba(246, 240, 227, 0.88) 100%
+    );
+    border-color: rgba(180, 145, 90, 0.30);
+  }
+
+  html.dark[data-palette="oled"] .apex-glass-bar {
+    background: linear-gradient(
+      135deg,
+      rgba(10, 10, 14, 0.84) 0%,
+      rgba(4, 4, 8, 0.72) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  html[data-glass-depth="solid"] .apex-glass-bar,
+  html[data-glass-depth="solid"] .apex-glass-popover {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #ffffff !important;
+    border-color: rgba(203, 213, 225, 0.95) !important;
+  }
+  html.dark[data-glass-depth="solid"] .apex-glass-bar,
+  html.dark[data-glass-depth="solid"] .apex-glass-popover {
+    background: #101624 !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+  }
+  html.theme-paper[data-glass-depth="solid"] .apex-glass-bar,
+  html.theme-paper[data-glass-depth="solid"] .apex-glass-popover {
+    background: #fbf8f0 !important;
+    border-color: rgba(180, 145, 90, 0.36) !important;
+  }
+
+  /* =========================================================================
+     OPTION 1: GLASS BLUR & OPACITY DEPTH (SOLID / SOFT / DEEP)
+     ========================================================================= */
+  html[data-glass-depth="solid"] .apex-bento-glass {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #ffffff !important;
+  }
+  html.dark[data-glass-depth="solid"] .apex-bento-glass {
+    background: #121722 !important;
+  }
+  html.theme-paper[data-glass-depth="solid"] .apex-bento-glass {
+    background: #fbf8f0 !important;
+  }
+
+  html[data-glass-depth="soft"] .apex-bento-glass {
+    backdrop-filter: blur(var(--apex-backdrop-blur-card, 16px)) saturate(130%);
+    -webkit-backdrop-filter: blur(var(--apex-backdrop-blur-card, 16px)) saturate(130%);
+  }
+
+  html[data-glass-depth="deep"] .apex-bento-glass {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(248, 250, 252, 0.54) 100%
+    );
+    backdrop-filter: blur(var(--apex-backdrop-blur, 24px)) saturate(185%);
+    -webkit-backdrop-filter: blur(var(--apex-backdrop-blur, 24px)) saturate(185%);
+  }
+  html.dark[data-glass-depth="deep"] .apex-bento-glass {
+    background: linear-gradient(
+      145deg,
+      rgba(20, 26, 40, 0.64) 0%,
+      rgba(12, 16, 28, 0.5) 100%
+    );
+    backdrop-filter: blur(var(--apex-backdrop-blur, 24px)) saturate(185%);
+    -webkit-backdrop-filter: blur(var(--apex-backdrop-blur, 24px)) saturate(185%);
+  }
+
+  /* Quiet financial currency suffix next to aligned tabular numerals */
+  .apex-currency-unit {
+    font-family: var(--font-sans);
+    font-size: 0.74em;
+    font-weight: 500;
+    opacity: 0.68;
+    margin-inline-start: 0.25rem;
+  }
+
+  /* =========================================================================
+     OPTION 2: HIGH-CONTRAST NUMERALS TYPOGRAPHY MODE
+     ========================================================================= */
+  html[data-numerals-focus="on"] .tabular-nums {
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    font-feature-settings: "tnum" 1, "ss01" 1;
+  }
+  html[data-numerals-focus="on"] td.tabular-nums {
+    color: #020617;
+  }
+  html.dark[data-numerals-focus="on"] td.tabular-nums {
+    color: #f8fafc;
+  }
+  html[data-numerals-focus="on"] .text-emerald-700.tabular-nums,
+  html[data-numerals-focus="on"] .text-emerald-600.tabular-nums {
+    color: #047857 !important;
+  }
+  html.dark[data-numerals-focus="on"] .dark\:text-emerald-400.tabular-nums {
+    color: #34d399 !important;
+  }
+  html[data-numerals-focus="on"] .text-rose-700.tabular-nums,
+  html[data-numerals-focus="on"] .text-rose-600.tabular-nums {
+    color: #be123c !important;
+  }
+  html.dark[data-numerals-focus="on"] .dark\:text-rose-400.tabular-nums {
+    color: #fb7185 !important;
+  }
+
+  /* =========================================================================
+     OPTION 6: CORNER STYLE (SHARP EXECUTIVE ACCOUNTING VS ROUNDED MODERN)
+     ========================================================================= */
+  html[data-corner-style="sharp"] .rounded-2xl {
+    border-radius: 0.375rem !important;
+  }
+  html[data-corner-style="sharp"] .rounded-xl {
+    border-radius: 0.25rem !important;
+  }
+  html[data-corner-style="sharp"] .rounded-lg {
+    border-radius: 0.2rem !important;
+  }
+
+  /* =========================================================================
+     OPTION 7: REDUCE MOTION / INSTANT DATA-ENTRY MODE
+     ========================================================================= */
+  html[data-reduce-motion="on"] *,
+  html[data-reduce-motion="on"] *::before,
+  html[data-reduce-motion="on"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* =========================================================================
+     OPTION 5: RESIZABLE SPLIT PANE & SIDEBAR DRAG HANDLE
+     ========================================================================= */
+  .apex-pane-resizer {
+    position: relative;
+    cursor: col-resize;
+    user-select: none;
+    touch-action: none;
+  }
+  .apex-pane-resizer::after {
+    content: '';
+    position: absolute;
+    inset-block: 16%;
+    inset-inline: 50%;
+    width: 3px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background-color: rgba(148, 163, 184, 0.35);
+    transition: background-color 140ms ease, inset-block 140ms ease;
+  }
+  .apex-pane-resizer:hover::after,
+  .apex-pane-resizer.is-resizing::after {
+    inset-block: 4%;
+    background-color: #4f46e5;
+  }
+
+  /* =========================================================================
+     OPTION 8: CURRENCY-UNIT AWARE VISUAL CUE (IRR vs IRT)
+     ========================================================================= */
+  html[data-currency-unit="IRR"] [data-currency-cue="badge"] {
+    background-color: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.45);
+    color: #92400e;
+  }
+  html.dark[data-currency-unit="IRR"] [data-currency-cue="badge"] {
+    background-color: rgba(245, 158, 11, 0.18);
+    border-color: rgba(251, 191, 36, 0.42);
+    color: #fcd34d;
+  }
+  html[data-currency-unit="IRT"] [data-currency-cue="badge"] {
+    background-color: rgba(13, 148, 136, 0.12);
+    border-color: rgba(20, 184, 166, 0.4);
+    color: #0f766e;
+  }
+  html.dark[data-currency-unit="IRT"] [data-currency-cue="badge"] {
+    background-color: rgba(20, 184, 166, 0.16);
+    border-color: rgba(45, 212, 191, 0.38);
+    color: #5eead4;
+  }
+}
+
+
+/* Glass bar & strip definitions are consolidated inside @layer components above. */
+
+/* Print styles for official invoices, vouchers, and financial reports */
+@media print {
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .print-container {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* Isolated Print Preview Modal mode: hides background app shell & renders only selected sheets */
+  html[data-print-preview-active="true"] #root,
+  html[data-invoice-print-active="true"] #root {
+    display: none !important;
+  }
+  html[data-invoice-print-active="true"] .apex-invoice-print-portal {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+  html[data-print-preview-active="true"] .apex-print-preview-portal {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  html[data-print-preview-active="true"] .apex-print-preview-stage {
+    display: block !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  html[data-print-preview-active="true"] .apex-print-sheets-wrap {
+    transform: none !important;
+    zoom: 1 !important;
+    display: block !important;
+    gap: 0 !important;
+    width: 100% !important;
+  }
+  html[data-print-preview-active="true"] .apex-print-sheet {
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    break-after: page;
+    page-break-after: always;
+  }
+  html[data-print-preview-active="true"] .apex-print-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  html[data-print-preview-active="true"][data-print-paper="invoice-a5"] .apex-print-sheet {
+    font-size: 10px !important;
+  }
+
+  /* POS Thermal Receipt Printers (80mm / 58mm continuous roll) */
+  @page thermal80 {
+    size: 80mm auto;
+    margin: 0;
+  }
+  @page thermal58 {
+    size: 58mm auto;
+    margin: 0;
+  }
+  html[data-print-paper="thermal-80mm"] .print-container,
+  html[data-print-paper="thermal-80mm"] .apex-thermal-receipt {
+    page: thermal80;
+    width: 72mm !important;
+    max-width: 72mm !important;
+    margin: 0 auto !important;
+    padding: 2mm 1.5mm !important;
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  html[data-print-paper="thermal-58mm"] .print-container,
+  html[data-print-paper="thermal-58mm"] .apex-thermal-receipt {
+    page: thermal58;
+    width: 48mm !important;
+    max-width: 48mm !important;
+    margin: 0 auto !important;
+    padding: 1.5mm 1mm !important;
+    font-size: 9px !important;
+    line-height: 1.3 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  html[data-print-paper="thermal-80mm"] table,
+  html[data-print-paper="thermal-58mm"] table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    font-size: inherit !important;
+  }
+  html[data-print-paper="thermal-80mm"] th,
+  html[data-print-paper="thermal-80mm"] td,
+  html[data-print-paper="thermal-58mm"] th,
+  html[data-print-paper="thermal-58mm"] td {
+    padding: 2px 3px !important;
+    word-break: break-word !important;
+  }
+}
+
+
+/* Mobile/WebView viewport guard: keep the app shell and accounting viewport
+   stretched to the available device width instead of shrink-wrapping. */
+@media screen and (max-width: 1023px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #root > .min-h-screen,
+  #root > .h-dvh {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #root > .min-h-screen > .flex-1,
+  #root > .h-dvh > .flex-1 {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 0%;
+  }
+
+  #main-accounting-viewport {
+    width: 100%;
+    min-width: 0;
+    max-width: 1440px;
+    box-sizing: border-box;
+  }
+}
+
+
+/* Lock the mobile floating bottom dock to the screen viewport so modals, share intents,
+   print dialogs, or inner scroll/keyboard events can never displace it to the bottom edge.
+   Note: Horizontal centering is handled by Tailwind's left-1/2 -translate-x-1/2 (CSS translate),
+   so transform must stay at X=0 to avoid double-shifting by -50% in Tailwind v4! */
+.apex-glass-bar[aria-label="دسترسی سریع موبایل"] {
+  position: fixed !important;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.apex-floating-mobile-dock {
+  box-shadow:
+    0 16px 36px -10px rgba(15, 23, 42, 0.28),
+    0 6px 16px -6px rgba(15, 23, 42, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.85) inset;
+}
+
+.dark .apex-floating-mobile-dock {
+  box-shadow:
+    0 20px 44px -10px rgba(0, 0, 0, 0.78),
+    0 6px 18px -6px rgba(59, 102, 245, 0.20),
+    0 1px 0 rgba(255, 255, 255, 0.14) inset;
+}
+
+.theme-paper .apex-floating-mobile-dock {
+  box-shadow:
+    0 16px 34px -10px rgba(120, 88, 38, 0.24),
+    0 6px 14px -6px rgba(120, 88, 38, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.85) inset;
+}
+
+
+/* Individual raised glass buttons inside the mobile navigation dock (no nested backdrop-filter passes). */
+.apex-mobile-dock-item {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  background:
+    linear-gradient(155deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.44) 42%, rgba(226,232,240,0.34) 100%);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.95) inset,
+    0 -1px 0 rgba(148,163,184,0.12) inset,
+    0 3px 9px rgba(15,23,42,0.07);
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.apex-mobile-dock-item::before {
+  content: "";
+  position: absolute;
+  inset: 0 12% auto;
+  height: 48%;
+  border-radius: 0 0 50% 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0));
+  pointer-events: none;
+  z-index: 0;
+}
+.apex-mobile-dock-item:hover {
+  border-color: rgba(129,140,248,0.48);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 5px 13px rgba(79,70,229,0.12);
+}
+.apex-mobile-dock-item--active {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  border: 1px solid transparent;
+  background: transparent;
+}
+.apex-mobile-dock-item__active-glass {
+  z-index: 0;
+  border: 1px solid rgba(129,140,248,0.72);
+  background: linear-gradient(145deg, rgba(224,231,255,0.92), rgba(199,210,254,0.68) 55%, rgba(255,255,255,0.82));
+  box-shadow:
+    0 1.5px 0 rgba(255,255,255,0.98) inset,
+    0 -1px 0 rgba(99,102,241,0.14) inset,
+    0 5px 14px rgba(79,70,229,0.2),
+    0 0 0 1px rgba(255,255,255,0.38);
+  pointer-events: none;
+}
+.dark .apex-mobile-dock-item {
+  border-color: rgba(255,255,255,0.17);
+  background: linear-gradient(155deg, rgba(255,255,255,0.16), rgba(148,163,184,0.08) 55%, rgba(15,23,42,0.30));
+  box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 -1px 0 rgba(0,0,0,0.18) inset, 0 3px 10px rgba(0,0,0,0.2);
+}
+.dark .apex-mobile-dock-item::before {
+  background: linear-gradient(180deg, rgba(255,255,255,0.2), transparent);
+}
+.dark .apex-mobile-dock-item--active {
+  border-color: transparent;
+  background: transparent;
+}
+.dark .apex-mobile-dock-item__active-glass {
+  border-color: rgba(165,180,252,0.58);
+  background: linear-gradient(145deg, rgba(129,140,248,0.44), rgba(99,102,241,0.28) 58%, rgba(255,255,255,0.14));
+  box-shadow: 0 1px 0 rgba(255,255,255,0.26) inset, 0 5px 16px rgba(79,70,229,0.26);
+}
+.theme-paper .apex-mobile-dock-item {
+  border-color: rgba(180,145,90,0.28);
+  background: linear-gradient(155deg, rgba(255,255,255,0.84), rgba(250,244,230,0.58));
+}
+.theme-paper .apex-mobile-dock-item--active {
+  border-color: transparent;
+  background: transparent;
+}
+.theme-paper .apex-mobile-dock-item__active-glass {
+  border-color: rgba(180,145,90,0.52);
+  background: linear-gradient(145deg, rgba(255,255,255,0.94), rgba(240,224,190,0.74));
+}
+
+/* ============================================================================
+   GLISSE 1.0 LIQUID GLASS DESIGN SYSTEM — LAUNCH VIDEO OPTICAL FIDELITY
+   True crystal-clear translucent glass with chromatic rim dispersion,
+   squircle corners, spring press stretch, and 120fps GPU compositing.
+   ============================================================================ */
+html,
+html[data-theme="light"] {
+  --lg-fill: #007aff;
+  --lg-on: #34c759;
+  --lg-destructive: #ff3b30;
+  --lg-corner-shape: squircle;
+  --lg-press-stretch: normal;
+  --lg-glass-bend: 0;
+  --lg-glass-dispersion: 0;
+  --lg-glass: rgb(255 255 255 / 0.78);
+  --lg-glass-active: rgb(244 248 255 / 0.94);
+  --lg-glass-clear: rgb(255 255 255 / 0.62);
+  --lg-glass-clear-active: rgb(238 244 255 / 0.88);
+  --lg-field-glass: rgb(255 255 255 / 0.92);
+  --lg-field-glass-active: rgb(238 242 255 / 0.98);
+  --lg-field-outline: rgb(99 102 241 / 0.22);
+  --lg-field-shade: rgb(15 23 42 / 0.06);
+  --lg-field-inner: rgb(255 255 255 / 0.72);
+  --lg-within: rgb(255 255 255 / 0.90);
+  --lg-within-active: rgb(238 242 255 / 0.98);
+  --lg-dialog-action: rgb(238 242 255 / 0.90);
+  --lg-dialog-action-active: rgb(224 231 255 / 0.98);
+  --lg-edge: rgb(148 163 184 / 0.28);
+  --lg-hover: rgb(99 102 241 / 0.08);
+  --lg-highlight: rgb(99 102 241 / 0.13);
+  --lg-sidebar-glass: rgb(255 255 255 / 0.56);
+  --lg-sidebar-width: 262px;
+  --lg-sidebar-width-icon: 62px;
+  --lg-sidebar-inset: 12px;
+  --lg-surface: rgb(255 255 255 / 0.86);
+  --lg-foreground: rgb(15 23 42 / 0.94);
+  --lg-muted: rgb(51 65 85 / 0.74);
+  --lg-rim-shine: 0.62;
+  --lg-modal-radius: 28px;
+  --lg-sheet-radius: 32px;
+}
+
+html.dark,
+html[data-theme="dark"] {
+  --lg-fill: #0a84ff;
+  --lg-on: #30d158;
+  --lg-destructive: #ff453a;
+  --lg-corner-shape: squircle;
+  --lg-press-stretch: normal;
+  --lg-glass-bend: 0;
+  --lg-glass-dispersion: 0;
+  --lg-glass: rgb(20 29 50 / 0.72);
+  --lg-glass-active: rgb(26 39 68 / 0.86);
+  --lg-glass-clear: rgb(24 36 64 / 0.44);
+  --lg-glass-clear-active: rgb(34 52 92 / 0.64);
+  --lg-field-glass: rgb(26 39 68 / 0.90);
+  --lg-field-glass-active: rgb(40 59 102 / 0.98);
+  --lg-field-outline: rgb(129 140 248 / 0.30);
+  --lg-field-shade: rgb(2 6 23 / 0.32);
+  --lg-field-inner: rgb(255 255 255 / 0.06);
+  --lg-within: rgb(26 39 68 / 0.86);
+  --lg-within-active: rgb(40 59 102 / 0.96);
+  --lg-dialog-action: rgb(30 45 78 / 0.90);
+  --lg-dialog-action-active: rgb(44 65 110 / 0.98);
+  --lg-edge: rgb(148 163 184 / 0.22);
+  --lg-hover: rgb(99 102 241 / 0.16);
+  --lg-highlight: rgb(99 102 241 / 0.22);
+  --lg-sidebar-glass: rgb(14 22 40 / 0.54);
+  --lg-sidebar-width: 262px;
+  --lg-sidebar-width-icon: 62px;
+  --lg-sidebar-inset: 12px;
+  --lg-surface: rgb(16 24 42 / 0.84);
+  --lg-foreground: rgb(248 250 252 / 0.96);
+  --lg-muted: rgb(203 213 225 / 0.72);
+  --lg-rim-shine: 0.34;
+  --lg-modal-radius: 28px;
+  --lg-sheet-radius: 32px;
+}
+
+html.theme-paper {
+  --lg-fill: #0f766e;
+  --lg-on: #15803d;
+  --lg-glass: rgb(253 250 242 / 0.84);
+  --lg-glass-active: rgb(248 242 228 / 0.96);
+  --lg-glass-clear: rgb(253 250 242 / 0.62);
+  --lg-glass-clear-active: rgb(245 237 219 / 0.86);
+  --lg-field-glass: rgb(255 253 247 / 0.94);
+  --lg-field-glass-active: rgb(245 237 219 / 0.98);
+  --lg-field-outline: rgb(180 145 90 / 0.36);
+  --lg-field-shade: rgb(120 96 60 / 0.10);
+  --lg-field-inner: rgb(255 255 255 / 0.62);
+  --lg-within: rgb(255 253 247 / 0.90);
+  --lg-within-active: rgb(245 237 219 / 0.98);
+  --lg-dialog-action: rgb(245 237 219 / 0.90);
+  --lg-dialog-action-active: rgb(238 226 200 / 0.96);
+  --lg-edge: rgb(180 145 90 / 0.28);
+  --lg-hover: rgb(15 118 110 / 0.08);
+  --lg-highlight: rgb(15 118 110 / 0.12);
+  --lg-sidebar-glass: rgb(248 242 228 / 0.64);
+  --lg-surface: rgb(253 250 242 / 0.90);
+  --lg-foreground: rgb(36 30 22 / 0.94);
+  --lg-muted: rgb(108 97 81 / 0.76);
+}
+
+html[data-palette="navy"] {
+  --lg-fill: #2563eb;
+  --lg-hover: rgb(37 99 235 / 0.1);
+  --lg-highlight: rgb(37 99 235 / 0.16);
+  --lg-sidebar-selection: rgb(37 99 235 / 0.16);
+}
+
+html[data-palette="emerald"] {
+  --lg-fill: #10b981;
+  --lg-on: #10b981;
+  --lg-hover: rgb(16 185 129 / 0.1);
+  --lg-highlight: rgb(16 185 129 / 0.16);
+  --lg-sidebar-selection: rgb(16 185 129 / 0.16);
+}
+
+html.dark[data-palette="oled"] {
+  --lg-glass: rgb(12 16 28 / 0.52);
+  --lg-sidebar-glass: rgb(6 10 18 / 0.62);
+  --lg-surface: rgb(8 10 16 / 0.84);
+}
+
+html[data-corner-style="sharp"] {
+  --lg-corner-shape: round;
+  --lg-modal-radius: 10px;
+  --lg-sheet-radius: 12px;
+}
+
+/* Harmonize Glisse controls font with Persian Vazirmatn + tabular numerals */
+[class^="lg-"],
+[class*=" lg-"] {
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" on, "lnum" on;
+}
+
+/* Crisp, vibrant Glisse glass buttons (prevents Glisse default flat gray & [data-within] washout) */
+html .lg-button.lg-glass:not([data-variant="filled"]):not([data-destructive]),
+html .lg-button.lg-glass.lg-glass[data-within]:not([data-variant="filled"]):not([data-destructive]) {
+  --lg-glass: var(--lg-field-glass);
+  --lg-glass-active: var(--lg-field-glass-active);
+  background-color: var(--lg-field-glass);
+  color: var(--lg-foreground);
+  border: 1px solid var(--lg-field-outline);
+  box-shadow:
+    inset 0 1px 0 var(--lg-field-inner),
+    0 2px 8px -3px var(--lg-field-shade);
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+}
+
+html .lg-button.lg-glass:not([data-variant="filled"]):not([data-destructive]):hover,
+html .lg-button.lg-glass.lg-glass[data-within]:not([data-variant="filled"]):not([data-destructive]):hover {
+  background-color: color-mix(in srgb, var(--lg-fill, #007aff) 10%, var(--lg-field-glass-active));
+  border-color: color-mix(in srgb, var(--lg-fill, #007aff) 38%, var(--lg-field-outline));
+  box-shadow:
+    inset 0 1px 0 var(--lg-field-inner),
+    0 4px 12px -4px color-mix(in srgb, var(--lg-fill, #007aff) 24%, transparent);
+}
+
+html .lg-button.lg-glass:not([data-variant="filled"]):not([data-destructive]):is(:active, [data-pressed]),
+html .lg-button.lg-glass.lg-glass[data-within]:not([data-variant="filled"]):not([data-destructive]):is(:active, [data-pressed]) {
+  background-color: color-mix(in srgb, var(--lg-fill, #007aff) 16%, var(--lg-field-glass-active));
+  border-color: color-mix(in srgb, var(--lg-fill, #007aff) 48%, var(--lg-field-outline));
+}
+
+/* Tinted glass buttons receive a crisp translucent brand wash instead of flat gray */
+html .lg-button.lg-glass[data-tint]:not([data-variant="filled"]):not([data-destructive]),
+html .lg-button.lg-glass.lg-glass[data-within][data-tint]:not([data-variant="filled"]):not([data-destructive]) {
+  background-color: color-mix(in srgb, var(--lg-tint) 12%, var(--lg-field-glass));
+  border-color: color-mix(in srgb, var(--lg-tint) 36%, var(--lg-field-outline));
+  color: var(--lg-tint);
+}
+
+html.dark .lg-button.lg-glass[data-tint]:not([data-variant="filled"]):not([data-destructive]),
+html.dark .lg-button.lg-glass.lg-glass[data-within][data-tint]:not([data-variant="filled"]):not([data-destructive]) {
+  background-color: color-mix(in srgb, var(--lg-tint) 18%, var(--lg-field-glass));
+  border-color: color-mix(in srgb, var(--lg-tint) 44%, transparent);
+  color: color-mix(in srgb, var(--lg-tint) 76%, #ffffff);
+}
+
+html .lg-button.lg-glass[data-tint]:not([data-variant="filled"]):not([data-destructive]):hover,
+html .lg-button.lg-glass.lg-glass[data-within][data-tint]:not([data-variant="filled"]):not([data-destructive]):hover,
+html .lg-button.lg-glass[data-tint]:not([data-variant="filled"]):not([data-destructive]):is(:active, [data-pressed]),
+html .lg-button.lg-glass.lg-glass[data-within][data-tint]:not([data-variant="filled"]):not([data-destructive]):is(:active, [data-pressed]) {
+  background-color: color-mix(in srgb, var(--lg-tint) 20%, var(--lg-field-glass-active));
+  border-color: color-mix(in srgb, var(--lg-tint) 52%, transparent);
+}
+
+html .lg-button:disabled {
+  opacity: 0.48;
+}
+
+/* Prevent multi-line Persian labels from bleeding vertically or horizontally outside Glisse buttons */
+html .lg-button:not([data-icon="only"]) {
+  height: auto;
+  min-height: var(--lg-control-size, 40px);
+  max-width: 100%;
+  min-width: 0;
+  padding-block: 5px;
+  line-height: 1.35;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Override Glisse touch-action lock so horizontal touch swipe & wheel scroll always work */
+html .lg-segmented,
+.apex-hscroll-strip .lg-segmented {
+  touch-action: pan-x pan-y !important;
+}
+
+.apex-hscroll-strip {
+  touch-action: pan-x pan-y !important;
+  overscroll-behavior-x: contain;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.apex-hscroll-strip::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Fix Persian ascender/descender clipping caused by Latin cap-alphabetic text-box trimming in Glisse tabs & segmented controls */
+html .lg-tab-text {
+  text-box: normal;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Match Glisse 1.0 launch video floating TabBar optical proportions + Persian readability */
+html .lg-tab-bar[data-icons] {
+  --lg-tab-height: 58px;
+  --lg-tab-inset: 5px;
+  --lg-lens-grow-x: 24px;
+  --lg-lens-grow-y: 16px;
+}
+
+html .lg-tab-bar[data-icons] :is(.lg-tab, .lg-tab-copy) {
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+html .lg-tab-bar[data-icons] .lg-tab-icon > svg {
+  width: 23px;
+  height: 23px;
+}
+
+/* Prevent Persian diacritics/descenders from clipping while enforcing crisp truncation in Glisse ToolbarTitle */
+html .lg-toolbar-slot:has(> .lg-toolbar-title) {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+html .lg-toolbar-title {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+html .lg-toolbar-title-text,
+html .lg-toolbar-subtitle {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.45;
+  padding-block: 1px;
+}
+
+/* Keep Glisse Menu dropdowns above neighboring interactive cards */
+html .lg-menu:has(.lg-menu-card),
+html .lg-menu-card {
+  z-index: 65;
+}
+
+/* Keep Glisse RTL menus/items naturally right-aligned for Persian copy */
+[dir="rtl"] .lg-menu-item,
+[dir="rtl"] .lg-sidebar-menu-button,
+[dir="rtl"] .lg-sidebar-menu-sub-button {
+  text-align: right;
+}
+
+/* Clean floating desktop Glisse sidebar transitions without SidebarProvider border side-effects */
+.glisse-sidebar-aside {
+  transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glisse-sidebar-surface.lg-glass {
+  --lg-blur: 18px;
+  background-color: var(--lg-sidebar-glass);
+}
+
+/* Smooth glass scrim under the sticky top bar on scroll without stacking backdrop-filter */
+.glisse-sticky-chrome {
+  background: linear-gradient(
+    to bottom,
+    rgba(241, 245, 255, 0.42) 0%,
+    rgba(241, 245, 255, 0.16) 72%,
+    transparent 100%
+  );
+}
+
+.dark .glisse-sticky-chrome {
+  background: linear-gradient(
+    to bottom,
+    rgba(7, 13, 28, 0.56) 0%,
+    rgba(7, 13, 28, 0.22) 72%,
+    transparent 100%
+  );
+}
+
+.theme-paper .glisse-sticky-chrome {
+  background: linear-gradient(
+    to bottom,
+    rgba(244, 239, 226, 0.72) 0%,
+    rgba(244, 239, 226, 0.25) 72%,
+    transparent 100%
+  );
+}
+
+/* Crisp Single-Elevation Architectural Panel (Porcelain Light / Obsidian Navy Dark) */
+.glisse-panel {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid rgba(203, 213, 225, 0.78);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.08);
+}
+
+.dark .glisse-panel {
+  background: #10182e;
+  border-color: rgba(148, 163, 184, 0.14);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 32px -18px rgba(0, 0, 0, 0.55);
+}
+
+.theme-paper .glisse-panel {
+  background: #fdfaf2;
+  border-color: rgba(180, 145, 90, 0.32);
+}
+
+/* Transparent floating top toolbar shell (ZERO parent backdrop-filter stacking) */
+.glisse-floating-header {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Pure GPU hover elevation & non-gray selection/press feedback for dashboard cards */
+.glisse-card-elevate {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 160ms ease;
+  background-color: #ffffff;
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.dark .glisse-card-elevate {
+  background: linear-gradient(180deg, rgba(16, 25, 49, 0.96) 0%, rgba(11, 18, 36, 0.98) 100%);
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+.apex-hero-chart-surface {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+}
+
+.dark .apex-hero-chart-surface {
+  background:
+    radial-gradient(85% 60% at 50% 108%, rgba(59, 102, 245, 0.22) 0%, transparent 68%),
+    linear-gradient(180deg, #0b1328 0%, #070d1e 100%);
+  border: 1px solid rgba(99, 134, 245, 0.2);
+}
+
+.theme-paper .apex-hero-chart-surface {
+  background: linear-gradient(180deg, #fdfaf2 0%, #f7f0df 100%);
+  border: 1px solid rgba(180, 145, 90, 0.32);
+}
+
+.theme-paper .glisse-card-elevate {
+  background-color: #fdfaf2;
+  border-color: rgba(180, 145, 90, 0.32);
+}
+
+/* Prevent Glisse interactive press/selection state from washing dashboard cards out to muddy gray */
+html .lg-glass.glisse-card-elevate[data-interactive][data-pressed]:not([data-tint]),
+html .lg-glass.glisse-card-elevate[data-pressed]:not([data-tint]),
+html .lg-glass.glisse-card-elevate[data-interactive]:active:not([data-tint]),
+html .lg-glass.glisse-card-elevate[data-interactive]:focus-visible:not([data-tint]) {
+  background-color: var(--apex-surface);
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--apex-primary, #3b66f5) 50%, transparent),
+    0 10px 24px -12px color-mix(in srgb, var(--apex-primary, #3b66f5) 22%, transparent);
+}
+
+html .lg-glass.glisse-card-elevate[data-interactive][data-pressed]:not([data-tint]) {
+  transform: translate3d(0, 0, 0) scale(0.994);
+}
+
+html .lg-glass.glisse-card-elevate[data-interactive][data-pressed]::after,
+html .lg-glass.glisse-card-elevate[data-pressed]::after {
+  background: radial-gradient(
+    circle 180px at var(--lg-x, 50%) var(--lg-y, 50%),
+    color-mix(in srgb, var(--apex-primary, #3b66f5) 10%, transparent),
+    transparent 65%
+  );
+  opacity: 0.65;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-perf-tier="eco"]):not([data-render-quality="max_performance"]):not([data-reduce-motion="on"]) .glisse-card-elevate:not([data-hover-elevate="off"]):hover,
+  html:not([data-perf-tier="eco"]):not([data-render-quality="max_performance"]):not([data-reduce-motion="on"]) .glisse-card-elevate:not([data-hover-elevate="off"]):focus-visible {
+    transform: translate3d(0, -1.5px, 0);
+    border-color: color-mix(in srgb, var(--apex-primary, #3b66f5) 42%, transparent);
+    box-shadow: 0 12px 28px -16px color-mix(in srgb, var(--apex-primary, #3b66f5) 22%, rgba(15, 23, 42, 0.14));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glisse-card-elevate:hover,
+  .glisse-card-elevate:focus-visible,
+  html .lg-glass.glisse-card-elevate[data-interactive][data-pressed]:not([data-tint]) {
+    transform: none;
+  }
+}
+
+/* Clean single-layer architectural table surface (High-contrast AA legibility) */
+.glisse-table-surface {
+  background: #ffffff;
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.dark .glisse-table-surface {
+  background: #10182e;
+  border-color: rgba(148, 163, 184, 0.14);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.theme-paper .glisse-table-surface {
+  background: #fdfaf2;
+  border-color: rgba(180, 145, 90, 0.32);
+}
+
+/* Bento cards & popovers */
+@media screen {
+  .apex-bento-glass {
+    background: #ffffff;
+    border-color: rgba(203, 213, 225, 0.82);
+  }
+
+  .dark .apex-bento-glass {
+    background: #10182e;
+    border-color: rgba(148, 163, 184, 0.14);
+  }
+
+  .theme-paper .apex-bento-glass {
+    background: #fdfaf2;
+    border-color: rgba(180, 145, 90, 0.3);
+  }
+
+  /* Unified minimalist outer frame for ScrollableSegmentedStrip (houses internal chevrons cleanly) */
+  .apex-strip-shell {
+    background: rgba(234, 240, 250, 0.92);
+    border: 1px solid rgba(203, 213, 225, 0.85);
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .dark .apex-strip-shell {
+    background: #0d1529;
+    border-color: rgba(148, 163, 184, 0.14);
+  }
+
+  .theme-paper .apex-strip-shell {
+    background: rgba(245, 237, 219, 0.9);
+    border-color: rgba(180, 145, 90, 0.32);
+  }
+}
+
+/* ============================================================================
+   DEVICE RENDER QUALITY & ADAPTIVE PERFORMANCE TIERS
+   - `max_performance` / `eco`: Zero backdrop-filter, zero heavy shadows, instant transitions.
+   - `max_quality` / `120`: Tighter 120Hz GPU transitions and full ambient depth.
+   ============================================================================ */
+html[data-perf-tier="60"],
+html[data-perf-tier="120"] {
+  --lg-glass-bend: 0;
+  --lg-glass-dispersion: 0;
+}
+
+/* Remove per-card/table scrolling backdrop-filter storms in 60Hz & 120Hz soft mode */
+html[data-perf-tier="60"]:not([data-glass-depth="deep"]) .apex-bento-glass,
+html[data-perf-tier="60"] .glisse-panel,
+html[data-perf-tier="60"] .glisse-table-surface,
+html[data-perf-tier="120"]:not([data-glass-depth="deep"]) .apex-bento-glass,
+html[data-perf-tier="120"] .glisse-panel,
+html[data-perf-tier="120"] .glisse-table-surface {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  contain: layout style;
+}
+
+/* 120Hz / Max Quality Mode: crisp GPU micro-transitions */
+html[data-perf-tier="120"] .glisse-card-elevate,
+html[data-render-quality="max_quality"] .glisse-card-elevate {
+  transition-duration: 135ms;
+}
+
+/* 60Hz Balanced Mode: trim idle compositor layer memory */
+html[data-perf-tier="60"] .apex-bento-motion-item {
+  will-change: auto;
+}
+
+/* ECO / Max Performance Mode: Zero blur, zero animations, minimal GPU footprint */
+html[data-perf-tier="eco"],
+html[data-render-quality="max_performance"] {
+  --apex-backdrop-blur: 0px;
+  --apex-backdrop-blur-strip: 0px;
+  --apex-backdrop-blur-popover: 0px;
+  --apex-backdrop-blur-card: 0px;
+  --lg-blur: 0px;
+  --lg-rim-shine: 0;
+  --lg-press-stretch: none;
+  --lg-glass-bend: 0;
+  --lg-glass-dispersion: 0;
+  --lg-glass: rgb(255 255 255 / 0.99);
+  --lg-glass-active: rgb(244 248 255 / 1);
+  --lg-field-glass: rgb(255 255 255 / 1);
+  --lg-field-glass-active: rgb(238 243 255 / 1);
+  --lg-within: rgb(255 255 255 / 0.99);
+  --lg-within-active: rgb(238 243 255 / 1);
+  --lg-surface: rgb(255 255 255 / 1);
+  --lg-sidebar-glass: rgb(248 250 254 / 1);
+}
+
+html.dark[data-perf-tier="eco"],
+html.dark[data-render-quality="max_performance"] {
+  --lg-glass: rgb(16 24 46 / 1);
+  --lg-glass-active: rgb(22 33 62 / 1);
+  --lg-field-glass: rgb(22 33 62 / 1);
+  --lg-field-glass-active: rgb(32 48 88 / 1);
+  --lg-within: rgb(22 33 62 / 1);
+  --lg-within-active: rgb(32 48 88 / 1);
+  --lg-surface: rgb(16 24 46 / 1);
+  --lg-sidebar-glass: rgb(12 19 39 / 1);
+}
+
+html.theme-paper[data-perf-tier="eco"],
+html.theme-paper[data-render-quality="max_performance"] {
+  --lg-glass: rgb(253 250 242 / 1);
+  --lg-glass-active: rgb(248 242 228 / 1);
+  --lg-field-glass: rgb(255 253 247 / 1);
+  --lg-field-glass-active: rgb(245 237 219 / 1);
+  --lg-within: rgb(255 253 247 / 1);
+  --lg-within-active: rgb(245 237 219 / 1);
+  --lg-surface: rgb(253 250 242 / 1);
+  --lg-sidebar-glass: rgb(248 242 228 / 1);
+}
+
+html[data-perf-tier="eco"] .apex-bento-glass,
+html[data-perf-tier="eco"] .glisse-panel,
+html[data-perf-tier="eco"] .glisse-table-surface,
+html[data-perf-tier="eco"] .apex-glass-bar,
+html[data-perf-tier="eco"] .apex-glass-popover,
+html[data-render-quality="max_performance"] .apex-bento-glass,
+html[data-render-quality="max_performance"] .glisse-panel,
+html[data-render-quality="max_performance"] .glisse-table-surface,
+html[data-render-quality="max_performance"] .apex-glass-bar,
+html[data-render-quality="max_performance"] .apex-glass-popover {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: none !important;
+}
+
+html.dark[data-perf-tier="eco"] .apex-bento-glass,
+html.dark[data-perf-tier="eco"] .glisse-panel,
+html.dark[data-perf-tier="eco"] .glisse-table-surface,
+html.dark[data-perf-tier="eco"] .apex-glass-bar,
+html.dark[data-perf-tier="eco"] .apex-glass-popover,
+html.dark[data-render-quality="max_performance"] .apex-bento-glass,
+html.dark[data-render-quality="max_performance"] .glisse-panel,
+html.dark[data-render-quality="max_performance"] .glisse-table-surface,
+html.dark[data-render-quality="max_performance"] .apex-glass-bar,
+html.dark[data-render-quality="max_performance"] .apex-glass-popover {
+  background: #10182e !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+  box-shadow: none !important;
+}
+
+html.theme-paper[data-perf-tier="eco"] .apex-bento-glass,
+html.theme-paper[data-perf-tier="eco"] .glisse-panel,
+html.theme-paper[data-perf-tier="eco"] .glisse-table-surface,
+html.theme-paper[data-perf-tier="eco"] .apex-glass-bar,
+html.theme-paper[data-perf-tier="eco"] .apex-glass-popover,
+html.theme-paper[data-render-quality="max_performance"] .apex-bento-glass,
+html.theme-paper[data-render-quality="max_performance"] .glisse-panel,
+html.theme-paper[data-render-quality="max_performance"] .glisse-table-surface,
+html.theme-paper[data-render-quality="max_performance"] .apex-glass-bar,
+html.theme-paper[data-render-quality="max_performance"] .apex-glass-popover {
+  background: #fdfaf2 !important;
+  border-color: rgba(180, 145, 90, 0.36) !important;
+  box-shadow: none !important;
+}
+
+html[data-perf-tier="eco"] .apex-bento-glass::after,
+html[data-render-quality="max_performance"] .apex-bento-glass::after,
+html[data-render-quality="max_performance"] .apex-shimmer::after {
+  display: none !important;
+  animation: none !important;
+}
+
+html[data-perf-tier="eco"] .apex-bento-motion-item,
+html[data-perf-tier="eco"] .glisse-card-elevate,
+html[data-render-quality="max_performance"] .apex-bento-motion-item,
+html[data-render-quality="max_performance"] .glisse-card-elevate {
+  will-change: auto !important;
+  transition: none !important;
+}
+
+html[data-perf-tier="eco"] .apex-module-enter,
+html[data-render-quality="max_performance"] .apex-module-enter {
+  animation: none !important;
+  will-change: auto !important;
+}
+
+/* Solid depth high-contrast surfaces */
+html[data-glass-depth="solid"] {
+  --lg-blur: 0px;
+  --lg-rim-shine: 0;
+  --lg-glass-bend: 0;
+  --lg-glass-dispersion: 0;
+  --lg-glass: rgb(255 255 255 / 0.98);
+  --lg-glass-active: rgb(245 248 255 / 1);
+  --lg-field-glass: rgb(255 255 255 / 1);
+  --lg-field-glass-active: rgb(238 242 255 / 1);
+  --lg-within: rgb(255 255 255 / 1);
+  --lg-within-active: rgb(238 242 255 / 1);
+  --lg-surface: rgb(255 255 255 / 0.98);
+  --lg-sidebar-glass: rgb(255 255 255 / 0.96);
+}
+html.dark[data-glass-depth="solid"] {
+  --lg-glass: rgb(18 24 38 / 0.98);
+  --lg-glass-active: rgb(24 34 56 / 1);
+  --lg-field-glass: rgb(26 39 68 / 1);
+  --lg-field-glass-active: rgb(40 59 102 / 1);
+  --lg-within: rgb(26 39 68 / 1);
+  --lg-within-active: rgb(40 59 102 / 1);
+  --lg-surface: rgb(14 19 32 / 0.98);
+  --lg-sidebar-glass: rgb(12 18 30 / 0.96);
+}
+html[data-glass-depth="solid"] .glisse-panel,
+html[data-glass-depth="solid"] .glisse-table-surface {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: #ffffff !important;
+}
+html.dark[data-glass-depth="solid"] .glisse-panel,
+html.dark[data-glass-depth="solid"] .glisse-table-surface {
+  background: #121722 !important;
+}
+html.theme-paper[data-glass-depth="solid"] .glisse-panel,
+html.theme-paper[data-glass-depth="solid"] .glisse-table-surface {
+  background: #fbf8f0 !important;
+}
+
+html.dark[data-palette="oled"] .glisse-panel,
+html.dark[data-palette="oled"] .glisse-table-surface {
+  background: linear-gradient(152deg, rgba(10, 12, 18, 0.88) 0%, rgba(4, 6, 10, 0.82) 100%);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Native reliable scrolling inside Glisse Modal/Sheet wrappers (prevents fake .lg-scroller JS sync & SVG blur filter glitches in RTL/Chromium) */
+html .lg-scroll {
+  filter: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  min-height: 0;
+}
+
+html .lg-scroll > :first-child {
+  scrollbar-width: thin !important;
+  margin-inline-end: 0 !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+html .lg-scroll > :first-child::-webkit-scrollbar {
+  display: block !important;
+}
+
+html .lg-scroll > .lg-scroller,
+html .lg-scroll > .lg-scroll-edge {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Unified spring-physics entrance animation for all Glisse <Modal> and <Dialog> cards */
+@keyframes apexGlisseDialogSpringIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.91);
+  }
+  44% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.018);
+  }
+  70% {
+    transform: translate3d(0, 1.5px, 0) scale(0.994);
+  }
+  86% {
+    transform: translate3d(0, -0.5px, 0) scale(1.002);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes apexGlisseBackdropFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+dialog.lg-dialog[open]:not([data-ahead]) > .lg-dialog-card,
+dialog.lg-modal[open]:not([data-ahead]) > .lg-modal-card {
+  animation: apexGlisseDialogSpringIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+dialog.lg-dialog[open]::backdrop,
+dialog.lg-modal[open]::backdrop {
+  animation: apexGlisseBackdropFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.lg-dialog[open] > .lg-dialog-card,
+  dialog.lg-modal[open] > .lg-modal-card,
+  dialog.lg-dialog[open]::backdrop,
+  dialog.lg-modal[open]::backdrop {
+    animation: none !important;
+    will-change: auto !important;
+  }
+}
+
+html[data-reduce-motion="on"] dialog.lg-dialog[open] > .lg-dialog-card,
+html[data-reduce-motion="on"] dialog.lg-modal[open] > .lg-modal-card,
+html[data-reduce-motion="on"] dialog.lg-dialog[open]::backdrop,
+html[data-reduce-motion="on"] dialog.lg-modal[open]::backdrop,
+html[data-perf-tier="eco"] dialog.lg-dialog[open] > .lg-dialog-card,
+html[data-perf-tier="eco"] dialog.lg-modal[open] > .lg-modal-card,
+html[data-render-quality="max_performance"] dialog.lg-dialog[open] > .lg-dialog-card,
+html[data-render-quality="max_performance"] dialog.lg-modal[open] > .lg-modal-card {
+  animation: none !important;
+  will-change: auto !important;
+}
+
+/* ============================================================================
+   GLOBAL RESPONSIVE ARCHITECTURE & TOUCH-FIRST PERFORMANCE ENGINE
+   - Eliminates 300ms tap delay on mobile browsers (touch-action: manipulation)
+   - Prevents accidental horizontal rubber-banding & back-swipe conflicts
+   - Hard-clamps Glisse <Glass>, <Modal>, <Dialog>, and segmented strips on 320px+ phones
+   - Improves scroll frame pacing with layout/style containment on wide tables
+   ============================================================================ */
+html,
+body,
+#root {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+button,
+a,
+[role="button"],
+[role="tab"],
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent horizontal swipe inside tab strips & data tables from triggering Chrome back-gesture */
+.apex-hscroll-strip,
+.overflow-x-auto {
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Strict responsive containment for Glisse glass surfaces & lazy module containers */
+.lg-glass,
+#main-accounting-viewport > .apex-module-enter {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Ensure Glisse native <dialog> modals fit gracefully inside 320px–430px viewports with safe margins */
+@media (max-width: 640px) {
+  dialog.lg-dialog > .lg-dialog-card,
+  dialog.lg-modal > .lg-modal-card {
+    max-width: calc(100vw - 1.25rem) !important;
+    max-height: calc(100dvh - 2rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Guarantee tables inside scroll wrappers never force outer flex cards wider than viewport */
+  .overflow-x-auto {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Coarse pointer (mobile/tablet touchscreens): crisp tactile feedback without sticky hover states */
+@media (pointer: coarse) {
+  .apex-bento-glass,
+  .glisse-table-surface {
+    contain: layout style;
+  }
+}
+
+/* ============================================================================
+   GPU-COMPOSITED SLIDE-OVER MOBILE DRAWER & PURE-CSS ACCORDION
+   - Always-mounted overlay eliminates React mount + Framer Motion JS overhead
+   - Transform-only translate3d() + opacity transitions run 100% on compositor
+   - Instant finger-tracking swipe-to-close via [data-dragging="true"]
+   ============================================================================ */
+.apex-mobile-drawer-overlay {
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 240ms;
+}
+
+.apex-mobile-drawer-overlay[data-open="true"] {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.apex-mobile-drawer-backdrop {
+  opacity: 0;
+  touch-action: none;
+  will-change: opacity;
+  transition: opacity 210ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apex-mobile-drawer-overlay[data-open="true"] .apex-mobile-drawer-backdrop {
+  opacity: 1;
+}
+
+.apex-mobile-drawer-panel {
+  transform: translate3d(100%, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+  contain: layout style;
+  overscroll-behavior: contain;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apex-mobile-drawer-overlay[data-open="true"] .apex-mobile-drawer-panel {
+  transform: translate3d(0, 0, 0);
+}
+
+.apex-mobile-drawer-panel[data-dragging="true"] {
+  transition: none !important;
+}
+
+.apex-mobile-drawer-scroll {
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+.apex-mobile-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease-out;
+}
+
+.apex-mobile-accordion[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.apex-mobile-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-mobile-drawer-overlay,
+  .apex-mobile-drawer-backdrop,
+  .apex-mobile-drawer-panel,
+  .apex-mobile-accordion {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+html[data-reduce-motion="on"] .apex-mobile-drawer-overlay,
+html[data-reduce-motion="on"] .apex-mobile-drawer-backdrop,
+html[data-reduce-motion="on"] .apex-mobile-drawer-panel,
+html[data-reduce-motion="on"] .apex-mobile-accordion {
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}
+
+/* ============================================================================
+   DASHBOARD CARD SURFACE TONES (CUSTOMIZABLE CARD ACCENT & WASH)
+   ============================================================================ */
+.apex-card-tone-indigo,
+.glisse-card-elevate.apex-card-tone-indigo,
+.glisse-panel.apex-card-tone-indigo,
+.apex-hero-chart-surface.apex-card-tone-indigo {
+  border-color: rgba(59, 102, 245, 0.36) !important;
+  background: linear-gradient(155deg, rgba(238, 242, 255, 0.94) 0%, rgba(255, 255, 255, 0.96) 55%) !important;
+  box-shadow: inset 0 2px 0 0 rgba(59, 102, 245, 0.45), 0 8px 24px -14px rgba(59, 102, 245, 0.22) !important;
+}
+
+.dark .apex-card-tone-indigo,
+.dark .glisse-card-elevate.apex-card-tone-indigo,
+.dark .glisse-panel.apex-card-tone-indigo,
+.dark .apex-hero-chart-surface.apex-card-tone-indigo {
+  border-color: rgba(99, 102, 241, 0.42) !important;
+  background: linear-gradient(155deg, rgba(30, 41, 82, 0.88) 0%, rgba(15, 23, 42, 0.94) 60%) !important;
+  box-shadow: inset 0 2px 0 0 rgba(129, 140, 248, 0.52), 0 12px 28px -16px rgba(0, 0, 0, 0.65) !important;
+}
+
+.apex-card-tone-emerald,
+.glisse-card-elevate.apex-card-tone-emerald,
+.glisse-panel.apex-card-tone-emerald,
+.apex-hero-chart-surface.apex-card-tone-emerald {
+  border-color: rgba(16, 185, 129, 0.36) !important;
+  background: linear-gradient(155deg, rgba(236, 253, 245, 0.94) 0%, rgba(255, 255, 255, 0.96) 55%) !important;
+  box-shadow: inset 0 2px 0 0 rgba(16, 185, 129, 0.45), 0 8px 24px -14px rgba(16, 185, 129, 0.2) !important;
+}
+
+.dark .apex-card-tone-emerald,
+.dark .glisse-card-elevate.apex-card-tone-emerald,
+.dark .glisse-panel.apex-card-tone-emerald,
+.dark .apex-hero-chart-surface.apex-card-tone-emerald {
+  border-color: rgba(52, 211, 153, 0.38) !important;
+  background: linear-gradient(155deg, rgba(16, 52, 46, 0.86) 0%, rgba(15, 23, 42, 0.94) 60%) !important;
+  box-shadow: inset 0 2px 0 0 rgba(52, 211, 153, 0.5), 0 12px 28px -16px rgba(0, 0, 0, 0.65) !important;
+}
+
+.apex-card-tone-amber,
+.glisse-card-elevate.apex-card-tone-amber,
+.glisse-panel.apex-card-tone-amber,
+.apex-hero-chart-surface.apex-card-tone-amber {
+  border-color: rgba(245, 158, 11, 0.38) !important;
+  background: linear-gradient(155deg, rgba(255, 251, 235, 0.95) 0%, rgba(255, 255, 255, 0.96) 55%) !important;
+  box-shadow: inset 0 2px 0 0 rgba(245, 158, 11, 0.48), 0 8px 24px -14px rgba(217, 119, 6, 0.18) !important;
+}
+
+.dark .apex-card-tone-amber,
+.dark .glisse-card-elevate.apex-card-tone-amber,
+.dark .glisse-panel.apex-card-tone-amber,
+.dark .apex-hero-chart-surface.apex-card-tone-amber {
+  border-color: rgba(251, 191, 36, 0.38) !important;
+  background: linear-gradient(155deg, rgba(58, 42, 18, 0.86) 0%, rgba(15, 23, 42, 0.94) 60%) !important;
+  box-shadow: inset 0 2px 0 0 rgba(251, 191, 36, 0.5), 0 12px 28px -16px rgba(0, 0, 0, 0.65) !important;
+}
+
+.apex-card-tone-rose,
+.glisse-card-elevate.apex-card-tone-rose,
+.glisse-panel.apex-card-tone-rose,
+.apex-hero-chart-surface.apex-card-tone-rose {
+  border-color: rgba(244, 63, 94, 0.36) !important;
+  background: linear-gradient(155deg, rgba(255, 241, 242, 0.94) 0%, rgba(255, 255, 255, 0.96) 55%) !important;
+  box-shadow: inset 0 2px 0 0 rgba(244, 63, 94, 0.45), 0 8px 24px -14px rgba(244, 63, 94, 0.18) !important;
+}
+
+.dark .apex-card-tone-rose,
+.dark .glisse-card-elevate.apex-card-tone-rose,
+.dark .glisse-panel.apex-card-tone-rose,
+.dark .apex-hero-chart-surface.apex-card-tone-rose {
+  border-color: rgba(251, 113, 133, 0.38) !important;
+  background: linear-gradient(155deg, rgba(64, 24, 38, 0.86) 0%, rgba(15, 23, 42, 0.94) 60%) !important;
+  box-shadow: inset 0 2px 0 0 rgba(251, 113, 133, 0.5), 0 12px 28px -16px rgba(0, 0, 0, 0.65) !important;
+}
+
+/* ============================================================================
+   19-PRINCIPLE UX MOTION & INTERACTION PHYSICS SYSTEM
+   ============================================================================ */
+
+/* Principle 5: Origin Awareness — modals & popovers grow from click/tap point */
+dialog.lg-dialog[open],
+dialog.lg-modal[open],
+.apex-glass-popover,
+.apex-origin-aware {
+  transform-origin: var(--apex-origin-x, 50%) var(--apex-origin-y, 50%);
+}
+
+/* Principle 7: Scroll Snap — flicked carousels always lock on a whole card */
+.apex-scroll-snap-x {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.75rem;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.apex-scroll-snap-item {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Principle 8 (Squash & Stretch) & Principle 12 (Anticipation) on press */
+.apex-squash-press {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.apex-squash-press:active:not(:disabled) {
+  transform: scaleX(1.045) scaleY(0.93) translateY(1px);
+}
+
+/* Principle 14 (Fitts's Law) & Principle 15 (Von Restorff Isolation Effect) */
+.apex-von-restorff-cta {
+  position: relative;
+  min-height: 44px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.32) inset,
+    0 8px 20px -4px rgba(59, 102, 245, 0.42),
+    0 0 0 1px rgba(59, 102, 245, 0.28);
+}
+
+/* Principle 16 (Change Blindness) + Principle 3 (Exaggeration): Target badge impact pop */
+@keyframes apexFlyTargetImpact {
+  0% {
+    transform: scale(1);
+  }
+  28% {
+    transform: scaleX(1.22) scaleY(0.84);
+  }
+  58% {
+    transform: scaleX(0.91) scaleY(1.16);
+  }
+  82% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.apex-fly-target-hit {
+  animation: apexFlyTargetImpact 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.28) !important;
+}
+
+/* ============================================================================
+   SPATIAL UI 3D ARCHITECTURE SYSTEM (4 LIVE SPATIAL MODES)
+   1. visionos_optical_glass  — VisionOS Translucent Quartz & Specular Rim
+   2. z_axis_depth_cockpit    — 3D Z-Axis Perspective Stage & Inward Wings
+   3. orbital_command_hub     — Orbital Volumetric Nucleus & Radial Arc
+   4. daylight_ceramic_tactile — Multi-Tiered Daylight Ceramic & Acrylic
+   ============================================================================ */
+
+/* Shared Spatial Stage perspective & smooth 3D card transitions */
+html[data-spatial-concept]:not([data-spatial-concept="classic_2d"]) #main-accounting-viewport {
+  perspective: 1450px;
+}
+
+html[data-spatial-concept]:not([data-spatial-concept="classic_2d"]) [data-bento-slot="true"] > .apex-bento-motion-item,
+html[data-spatial-concept]:not([data-spatial-concept="classic_2d"]) .glisse-card-elevate {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+  will-change: transform;
+}
+
+/* ----------------------------------------------------------------------------
+   MODE 1: VisionOS Optical Glass (شیشه اپتیکال چندلایه)
+   ---------------------------------------------------------------------------- */
+html[data-spatial-concept="visionos_optical_glass"] body {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.14) 0%, transparent 44%),
+    radial-gradient(circle at 82% 20%, rgba(99, 102, 241, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 50% 88%, rgba(20, 184, 166, 0.10) 0%, transparent 50%);
+}
+
+html.dark[data-spatial-concept="visionos_optical_glass"] .glisse-card-elevate,
+html.dark[data-spatial-concept="visionos_optical_glass"] .glisse-panel,
+html.dark[data-spatial-concept="visionos_optical_glass"] .apex-hero-chart-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 68, 0.66) 0%,
+    rgba(15, 23, 42, 0.56) 55%,
+    rgba(18, 28, 52, 0.64) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.12),
+    0 20px 44px -16px rgba(2, 6, 23, 0.62);
+}
+
+html[data-spatial-concept="visionos_optical_glass"]:not(.dark) .glisse-card-elevate,
+html[data-spatial-concept="visionos_optical_glass"]:not(.dark) .glisse-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(241, 245, 255, 0.76) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.95),
+    0 18px 38px -16px rgba(37, 84, 235, 0.16),
+    0 0 0 1px rgba(59, 102, 245, 0.12);
+}
+
+html[data-spatial-concept="visionos_optical_glass"] [data-bento-slot="true"]:not([data-hover-elevate="off"]):hover > .apex-bento-motion-item {
+  transform: translate3d(0, -4px, 14px) scale(1.006);
+}
+
+/* ----------------------------------------------------------------------------
+   MODE 2: Z-Axis Depth Cockpit (کابین چندلایه محور Z با بال‌های کناری زاویه‌دار)
+   ---------------------------------------------------------------------------- */
+html[data-spatial-concept="z_axis_depth_cockpit"] body {
+  background-image:
+    radial-gradient(ellipse at 50% 24%, rgba(99, 102, 241, 0.20) 0%, transparent 56%),
+    radial-gradient(circle at 12% 72%, rgba(16, 185, 129, 0.12) 0%, transparent 45%);
+}
+
+@media (min-width: 1280px) {
+  html[data-spatial-concept="z_axis_depth_cockpit"] .apex-spatial-bento-stage {
+    perspective: 1350px;
+    transform-style: preserve-3d;
+  }
+
+  /* Odd cards (right wing in RTL) cant gently inward toward the viewer */
+  html[data-spatial-concept="z_axis_depth_cockpit"] .apex-spatial-bento-stage > [data-bento-slot="true"]:nth-child(2n + 1):not([data-hover-elevate="off"]) > .apex-bento-motion-item {
+    transform: perspective(1350px) rotateY(-2.4deg) translateZ(4px);
+  }
+
+  /* Even cards (left wing in RTL) cant gently inward from the opposite wing */
+  html[data-spatial-concept="z_axis_depth_cockpit"] .apex-spatial-bento-stage > [data-bento-slot="true"]:nth-child(2n):not([data-hover-elevate="off"]) > .apex-bento-motion-item {
+    transform: perspective(1350px) rotateY(2.4deg) translateZ(4px);
+  }
+
+  /* Full-width 12-col focal cards sit squarely forward at Z = +14px */
+  html[data-spatial-concept="z_axis_depth_cockpit"] .apex-spatial-bento-stage > [data-bento-slot="true"].xl\:col-span-12:not([data-hover-elevate="off"]) > .apex-bento-motion-item {
+    transform: perspective(1350px) rotateY(0deg) translateZ(14px);
+  }
+
+  /* Hovering any wing card brings it squarely to the Z = +22px focal plane */
+  html[data-spatial-concept="z_axis_depth_cockpit"] .apex-spatial-bento-stage > [data-bento-slot="true"]:not([data-hover-elevate="off"]):hover > .apex-bento-motion-item {
+    transform: perspective(1350px) rotateY(0deg) translate3d(0, -4px, 22px) scale(1.01) !important;
+  }
+}
+
+html.dark[data-spatial-concept="z_axis_depth_cockpit"] .glisse-card-elevate,
+html.dark[data-spatial-concept="z_axis_depth_cockpit"] .glisse-panel {
+  border-color: rgba(129, 140, 248, 0.28);
+  box-shadow:
+    inset 0 1px 0 0 rgba(165, 180, 252, 0.35),
+    0 24px 48px -18px rgba(0, 0, 0, 0.78);
+}
+
+/* ----------------------------------------------------------------------------
+   MODE 3: Orbital Command Hub (مرکز فرماندهی مداری با هاله حجمی نقدینگی)
+   ---------------------------------------------------------------------------- */
+html[data-spatial-concept="orbital_command_hub"] body {
+  background-image:
+    radial-gradient(circle at 50% 18%, rgba(245, 158, 11, 0.16) 0%, rgba(20, 184, 166, 0.10) 34%, transparent 64%);
+}
+
+html.dark[data-spatial-concept="orbital_command_hub"] .glisse-card-elevate,
+html.dark[data-spatial-concept="orbital_command_hub"] .glisse-panel,
+html.dark[data-spatial-concept="orbital_command_hub"] .apex-hero-chart-surface {
+  border-color: rgba(251, 191, 36, 0.24);
+  box-shadow:
+    inset 0 1px 0 0 rgba(251, 191, 36, 0.34),
+    inset 0 -1px 0 0 rgba(45, 212, 191, 0.18),
+    0 20px 44px -16px rgba(2, 6, 23, 0.72);
+}
+
+html[data-spatial-concept="orbital_command_hub"] [data-bento-slot="true"]:not([data-hover-elevate="off"]):hover > .apex-bento-motion-item {
+  transform: translate3d(0, -5px, 18px) scale(1.008);
+  box-shadow:
+    inset 0 1px 0 0 rgba(251, 191, 36, 0.55),
+    0 24px 50px -14px rgba(245, 158, 11, 0.22);
+}
+
+/* ----------------------------------------------------------------------------
+   MODE 4: Daylight Tactile Ceramic (سرامیک و اکریلیک روزتاب چندپله‌ای)
+   ---------------------------------------------------------------------------- */
+html[data-spatial-concept="daylight_ceramic_tactile"]:not(.dark) body {
+  background-color: #f3efe6;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.9) 0%, transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(13, 148, 136, 0.07) 0%, transparent 48%);
+}
+
+html[data-spatial-concept="daylight_ceramic_tactile"]:not(.dark) .glisse-card-elevate,
+html[data-spatial-concept="daylight_ceramic_tactile"]:not(.dark) .glisse-panel,
+html[data-spatial-concept="daylight_ceramic_tactile"]:not(.dark) .apex-hero-chart-surface {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(248, 245, 238, 0.93) 100%
+  );
+  border-color: rgba(15, 23, 42, 0.09);
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 255, 255, 1),
+    0 18px 34px -14px rgba(15, 23, 42, 0.11),
+    0 4px 10px -3px rgba(15, 23, 42, 0.05);
+}
+
+/* ============================================================================
+   20 DESIGN LAWS "AFTER" PRECISION MINIMALISM SYSTEM
+   Inspired pixel-by-pixel by the "After" UI cards:
+   - Light Canvas: #F8FAFC, Pure White Cards (#FFFFFF), 1px #E2E8F0 hairline borders
+   - Primary Cobalt Blue Accent (Von Restorff): #2563EB (hover #1D4ED8)
+   - Emerald Completion Accent (Peak-End & Tesler): #16A34A
+   - Quiet Dark Counterpart: #0B1120 canvas, #111827 cards, rgba(255,255,255,0.09) borders
+   - Responsive Ergonomics: Desktop (1440px), Tablet (768px-1279px), Mobile (375px-767px)
+   ============================================================================ */
+
+/* Law 1: Aesthetic-Usability Effect — Crisp single-elevation card surface */
+.apex-law-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 6px 18px -10px rgba(15, 23, 42, 0.06);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.apex-law-card:hover {
+  border-color: #cbd5e1;
+}
+
+html.dark .apex-law-card {
+  background-color: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 1px 2px rgba(2, 6, 23, 0.45),
+    0 10px 26px -14px rgba(2, 6, 23, 0.65);
+}
+
+html.dark .apex-law-card:hover {
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+/* Law 3: Von Restorff Effect — Single standout Cobalt Blue hero CTA / card */
+.apex-law-von-restorff {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: 1px solid #1d4ed8;
+  box-shadow:
+    0 1px 2px rgba(37, 99, 235, 0.25),
+    0 10px 24px -10px rgba(37, 99, 235, 0.48);
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 140ms ease;
+}
+
+.apex-law-von-restorff:hover {
+  background-color: #1d4ed8;
+  box-shadow:
+    0 2px 4px rgba(29, 78, 216, 0.3),
+    0 14px 28px -10px rgba(29, 78, 216, 0.54);
+}
+
+html.dark .apex-law-von-restorff {
+  background-color: #2563eb;
+  border-color: #3b82f6;
+  box-shadow:
+    0 1px 2px rgba(37, 99, 235, 0.35),
+    0 12px 28px -10px rgba(37, 99, 235, 0.55);
+}
+
+html.dark .apex-law-von-restorff:hover {
+  background-color: #3b82f6;
+}
+
+/* Law 11: Law of Similarity — Uniform calm peer action tiles & secondary buttons */
+.apex-law-peer-tile {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 140ms ease;
+}
+
+.apex-law-peer-tile:hover {
+  background-color: #f8fafc;
+  border-color: #93c5fd;
+  box-shadow: 0 4px 12px -6px rgba(37, 99, 235, 0.16);
+}
+
+html.dark .apex-law-peer-tile {
+  background-color: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.4);
+}
+
+html.dark .apex-law-peer-tile:hover {
+  background-color: #1e293b;
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+/* Law 9: Law of Common Region — Distinct bordered container for grouped controls */
+.apex-law-common-region {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.875rem;
+}
+
+html.dark .apex-law-common-region {
+  background-color: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Harmonized Clean Canvas & Existing Card Elevation Surfaces (Light + Dark) */
+html:not(.dark) body {
+  background-color: #f8fafc;
+}
+
+html:not(.dark) .glisse-card-elevate,
+html:not(.dark) .glisse-panel,
+html:not(.dark) .apex-hero-chart-surface {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 6px 18px -10px rgba(15, 23, 42, 0.06);
+}
+
+html.dark body {
+  background-color: #0b1120;
+  background-image: none;
+}
+
+html.dark .glisse-card-elevate,
+html.dark .glisse-panel,
+html.dark .apex-hero-chart-surface {
+  background: #111827;
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 1px 2px rgba(2, 6, 23, 0.45),
+    0 10px 26px -14px rgba(2, 6, 23, 0.65);
+}
+
+html.dark .apex-strip-shell {
+  background: #111827;
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.4);
+}
+
+/* Mobile & Tablet Touch Ergonomics (Fitts's Law: min 44px touch targets) */
+@media (max-width: 1023px) {
+  .apex-law-von-restorff,
+  .apex-law-peer-tile {
+    min-height: 44px;
+  }
+}

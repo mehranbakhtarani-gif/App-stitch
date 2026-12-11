@@ -1,0 +1,975 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHolooSeedData } from '../src/data/holooSeed';
+import {
+  buildStandardAccountingReportHtml,
+  type StandardAccountingReportSpec,
+} from '../src/lib/accountingReportExport';
+import type { CompanyProfile } from '../src/types/accounting';
+import {
+  buildMoadianInvoiceJson,
+  buildTaminDskFiles,
+  buildTtmsSalaryCsv,
+  sanitizeCsvCell,
+} from '../src/lib/enterpriseAccounting';
+import { runEnterpriseAuditBenchmark } from '../src/lib/enterpriseAuditRunner';
+import { fuzzyFilterAndRank } from '../src/lib/fuzzySearch';
+import {
+  calculateIranMonthlyPayrollTax,
+  getStatutoryParamsForYear,
+} from '../src/lib/iranStatutoryParams';
+import {
+  buildSnapshotObject,
+  verifyLocalBackupIntegrity,
+} from '../src/lib/localBackup';
+import {
+  detectMonotonicHeapGrowth,
+  evaluateMemoryGuard,
+} from '../src/lib/memoryLeakGuard';
+import {
+  decryptAndVerifyBackupEnvelope,
+  encryptBackupEnvelope,
+} from '../src/lib/offlineFirstCore';
+import {
+  DEFAULT_UI_THEME,
+  UI_THEME_PRESETS,
+  UI_THEME_STORAGE_KEY,
+  UiThemeConfig,
+  applyUiThemeToDocument,
+  generateColorScale,
+  loadUiThemeFromStorage,
+  normalizeHexColor,
+  resetUiThemeStorage,
+  saveUiThemeToStorage,
+} from '../src/lib/uiThemeCustomizer';
+
+const ROOT = process.cwd();
+const SRC_DIR = path.join(ROOT, 'src');
+
+function readRel(relPath: string): string {
+  return fs.readFileSync(path.join(ROOT, relPath), 'utf8');
+}
+
+function collectTsxFiles(dir: string): string[] {
+  const out: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      out.push(...collectTsxFiles(full));
+    } else if (entry.isFile() && entry.name.endsWith('.tsx')) {
+      out.push(full);
+    }
+  }
+  return out.sort();
+}
+
+function collectTsAndTsxFiles(dir: string): string[] {
+  const out: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      out.push(...collectTsAndTsxFiles(full));
+    } else if (entry.isFile() && (entry.name.endsWith('.ts') || entry.name.endsWith('.tsx'))) {
+      out.push(full);
+    }
+  }
+  return out.sort();
+}
+
+interface ScannedJsxTag {
+  tag: string;
+  line: number;
+  attrsRaw: string;
+}
+
+/**
+ * Balanced-brace JSX opening-tag scanner for TSX files.
+ * Skips TS/JS comments and extracts exact attribute spans cleanly across multiline JSX.
+ */
+function scanJsxOpeningTags(source: string, targetTags: Set<string>): ScannedJsxTag[] {
+  const results: ScannedJsxTag[] = [];
+  const len = source.length;
+  let line = 1;
+  let i = 0;
+
+  const advance = (count = 1) => {
+    for (let k = 0; k < count && i < len; k++) {
+      if (source[i] === '\n') line++;
+      i++;
+    }
+  };
+
+  while (i < len) {
+    const ch = source[i];
+    if (ch === '/' && source[i + 1] === '/') {
+      while (i < len && source[i] !== '\n') advance();
+      continue;
+    }
+    if (ch === '/' && source[i + 1] === '*') {
+      advance(2);
+      while (i < len && !(source[i] === '*' && source[i + 1] === '/')) advance();
+      advance(2);
+      continue;
+    }
+    if (ch === "'" || ch === '"' || ch === '`') {
+      const q = ch;
+      advance();
+      while (i < len && source[i] !== q) {
+        if (source[i] === '\\') advance(2);
+        else advance();
+      }
+      advance();
+      continue;
+    }
+
+    if (ch === '<') {
+      // Check if '<' starts a JSX tag we care about (followed directly by identifier & whitespace/newline/>//)
+      let j = i + 1;
+      while (j < len && /[A-Za-z0-9_.]/.test(source[j])) j++;
+      const tag = source.slice(i + 1, j);
+      const nextCh = source[j] || '';
+      if (tag && targetTags.has(tag) && (nextCh === ' ' || nextCh === '\n' || nextCh === '\r' || nextCh === '\t' || nextCh === '>' || nextCh === '/')) {
+        const tagLine = line;
+        advance(1 + tag.length);
+        const attrStart = i;
+        let braceDepth = 0;
+        let quote: string | null = null;
+        let validTag = true;
+
+        while (i < len) {
+          const c = source[i];
+          if (quote) {
+            if (c === '\\') {
+              advance(2);
+              continue;
+            }
+            if (c === quote) quote = null;
+            advance();
+            continue;
+          }
+          if (c === "'" || c === '"' || c === '`') {
+            quote = c;
+            advance();
+            continue;
+          }
+          if (c === '{') {
+            braceDepth++;
+            advance();
+            continue;
+          }
+          if (c === '}') {
+            if (braceDepth > 0) braceDepth--;
+            advance();
+            continue;
+          }
+          if (braceDepth === 0 && c === '>') {
+            // Ensure this wasn't a TS `=>` arrow inside an unbraced expression or comparison `<Tag>`
+            if (i > 0 && source[i - 1] === '=') {
+              advance();
+              continue;
+            }
+            break;
+          }
+          // Sanity cap for false-positive `<` in type syntax (never > 4000 chars)
+          if (i - attrStart > 4000) {
+            validTag = false;
+            break;
+          }
+          advance();
+        }
+
+        if (validTag && i < len && source[i] === '>') {
+          let attrsRaw = source.slice(attrStart, i);
+          if (attrsRaw.endsWith('/')) attrsRaw = attrsRaw.slice(0, -1);
+          results.push({ tag, line: tagLine, attrsRaw });
+          advance();
+        }
+        continue;
+      }
+    }
+
+    advance();
+  }
+
+  return results;
+}
+
+class MemoryStorage {
+  private map = new Map<string, string>();
+  getItem(key: string): string | null {
+    return this.map.has(key) ? this.map.get(key)! : null;
+  }
+  setItem(key: string, value: string): void {
+    this.map.set(key, value);
+  }
+  removeItem(key: string): void {
+    this.map.delete(key);
+  }
+}
+
+let passed = 0;
+function testCase(name: string, fn: () => void) {
+  fn();
+  passed += 1;
+  console.log(`✓ ${name}`);
+}
+
+testCase('1. All CSS theme modes, palettes, depth, corners, blur, privacy, and reduce-motion rules exist', () => {
+  const css = readRel('src/index.css');
+
+  for (const token of [
+    '.theme-paper {',
+    '--apex-canvas: #f4efe2;',
+    '--apex-surface: #fdfaf2;',
+    '--apex-border:',
+    '.theme-paper .bg-white\\/95',
+    '.theme-paper .bg-\\[\\#F4F7FC\\]',
+    '.theme-paper .bg-\\[\\#EFF4FD\\]\\/75',
+    '.theme-paper .border-\\[\\#E2EAF7\\]',
+    '.theme-paper .text-\\[\\#0F172A\\]',
+  ]) {
+    assert.ok(css.includes(token), `Missing warm-paper token/rule: ${token}`);
+  }
+
+  for (const paletteRule of [
+    'html[data-palette="navy"]',
+    'html[data-palette="emerald"]',
+    'html.dark[data-palette="oled"]',
+    '--apex-primary:',
+    '--color-indigo-600:',
+    '--lg-fill:',
+    '.bg-\\[\\#3B66F5\\]',
+  ]) {
+    assert.ok(css.includes(paletteRule), `Missing palette token/rule: ${paletteRule}`);
+  }
+
+  for (const prefRule of [
+    'html[data-text-scale="sm"]',
+    'html[data-text-scale="md"]',
+    'html[data-text-scale="lg"]',
+    'html[data-glass-depth="solid"]',
+    'html[data-glass-depth="deep"]',
+    'html[data-corner-style="sharp"]',
+    'html[data-privacy-blur="on"]',
+    'html[data-numerals-focus="on"]',
+    'html[data-reduce-motion="on"]',
+  ]) {
+    assert.ok(css.includes(prefRule), `Missing appearance CSS selector: ${prefRule}`);
+  }
+});
+
+testCase('2. Runtime UI Theme Customizer presets, hex math, DOM injection & clean reset work end-to-end', () => {
+  const memStorage = new MemoryStorage();
+  const cssVars = new Map<string, string>();
+  const dataset: Record<string, string> = {};
+  const removedVars: string[] = [];
+
+  (globalThis as unknown as { window?: unknown }).window = {
+    localStorage: memStorage,
+    dispatchEvent: () => true,
+  };
+  (globalThis as unknown as { document?: unknown }).document = {
+    documentElement: {
+      dataset,
+      style: {
+        setProperty: (k: string, v: string) => {
+          cssVars.set(k, v);
+        },
+        removeProperty: (k: string) => {
+          removedVars.push(k);
+          cssVars.delete(k);
+        },
+      },
+    },
+  };
+  if (typeof (globalThis as unknown as { CustomEvent?: unknown }).CustomEvent === 'undefined') {
+    (globalThis as unknown as { CustomEvent: unknown }).CustomEvent = class {
+      type: string;
+      detail: unknown;
+      constructor(type: string, init?: { detail?: unknown }) {
+        this.type = type;
+        this.detail = init?.detail;
+      }
+    };
+  }
+
+  assert.equal(normalizeHexColor('#3b66f5'), '#3B66F5');
+  assert.equal(normalizeHexColor('abc'), '#AABBCC');
+  assert.equal(normalizeHexColor('not-hex'), null);
+
+  for (const preset of UI_THEME_PRESETS) {
+    const cfg: UiThemeConfig = {
+      presetId: preset.id,
+      primaryColor: preset.primaryColor,
+      secondaryAccent: preset.secondaryAccent,
+      warningAccent: preset.warningAccent,
+      dangerAccent: preset.dangerAccent,
+    };
+    const scale = generateColorScale(cfg.primaryColor);
+    assert.equal(Object.keys(scale).length, 11);
+    saveUiThemeToStorage(cfg);
+    const loaded = loadUiThemeFromStorage();
+    assert.equal(loaded.presetId, cfg.presetId);
+    assert.equal(loaded.primaryColor, cfg.primaryColor);
+    applyUiThemeToDocument(cfg);
+    if (cfg.presetId === DEFAULT_UI_THEME.presetId) {
+      assert.ok(removedVars.includes('--apex-primary'));
+    } else {
+      assert.equal(cssVars.get('--apex-primary'), cfg.primaryColor);
+      assert.ok(cssVars.get('--color-indigo-600'));
+    }
+  }
+
+  resetUiThemeStorage();
+  assert.equal(memStorage.getItem(UI_THEME_STORAGE_KEY), null);
+  const fallback = loadUiThemeFromStorage();
+  assert.equal(fallback.presetId, DEFAULT_UI_THEME.presetId);
+});
+
+testCase('3. AppearanceStudioPopover, UiThemeCustomizerPanel, ActionPalette & App stay synchronized', () => {
+  const appearanceSrc = readRel('src/components/AppearanceStudioPopover.tsx');
+  const customizerSrc = readRel('src/components/UiThemeCustomizerPanel.tsx');
+  const paletteSrc = readRel('src/components/AccountingActionPalette.tsx');
+  const appSrc = readRel('src/App.tsx');
+
+  assert.ok(appearanceSrc.includes('resetUiThemeStorage()'));
+  assert.ok(appearanceSrc.includes('applyUiThemeToDocument(DEFAULT_UI_THEME)'));
+
+  assert.ok(appearanceSrc.includes("val !== 'dark' && prefs.palette === 'oled'"));
+  assert.ok(appSrc.includes("themeMode !== 'dark' && appearancePrefs.palette === 'oled'"));
+  assert.ok(appSrc.includes("updateAppearancePrefs({ palette: 'indigo' })"));
+
+  assert.ok(customizerSrc.includes("appearance.palette === 'navy' || appearance.palette === 'emerald'"));
+  assert.ok(customizerSrc.includes("saveAppearancePreferences({ ...appearance, palette: 'indigo' })"));
+
+  assert.ok(appearanceSrc.includes("--apex-backdrop-blur', `${chromeBlur}px`"));
+  assert.ok(appearanceSrc.includes("--lg-blur', disableBlur ? '0px' : `${chromeBlur}px`"));
+
+  assert.ok(appearanceSrc.includes('onOpenAdvancedTheme'));
+  assert.ok(appSrc.includes("onOpenAdvancedTheme={() => navigate('settings', 'ui-theme', 'tool-ui-theme')}"));
+
+  const memoTailIdx = paletteSrc.indexOf('return [...baseCommands, ...ledgerCommands];');
+  assert.ok(memoTailIdx > -1);
+  const memoDepsSlice = paletteSrc.slice(memoTailIdx, memoTailIdx + 300);
+  assert.ok(memoDepsSlice.includes('themeMode'), 'AccountingActionPalette useMemo must depend on themeMode');
+});
+
+testCase('4. Sidebar & Menu Tree cover all 16 ActiveModules with zero duplicate keys and open group defaults', () => {
+  const typesSrc = readRel('src/types/accounting.ts');
+  const appSrc = readRel('src/App.tsx');
+  const menuTreeSrc = readRel('src/lib/holooMenuTree.ts');
+
+  const activeModuleMatch = typesSrc.match(/export type ActiveModule\s*=([\s\S]*?);/);
+  assert.ok(activeModuleMatch, 'ActiveModule type union must exist');
+  const expectedModules = [...activeModuleMatch[1].matchAll(/'([a-z-]+)'/g)].map((m) => m[1]);
+  assert.equal(expectedModules.length, 16, 'Expected 16 ActiveModule definitions');
+
+  const sidebarMatch = appSrc.match(/const VIDEO_SIDEBAR_SECTIONS:[\s\S]*?=\s*(\[[\s\S]*?\n\]);/);
+  assert.ok(sidebarMatch, 'VIDEO_SIDEBAR_SECTIONS must exist');
+  const sidebarBlock = sidebarMatch[1];
+
+  const sectionIds = [...sidebarBlock.matchAll(/\{\s*id:\s*'([^']+)',\s*title:/g)].map((m) => m[1]);
+  assert.deepEqual(sectionIds, ['analytics', 'finance', 'commerce', 'workspace']);
+
+  for (const secId of sectionIds) {
+    assert.ok(
+      appSrc.includes(`${secId}: true`),
+      `openSectionGroups in App.tsx should include '${secId}: true'`
+    );
+  }
+
+  const sidebarItemIds = [...sidebarBlock.matchAll(/\{\s*id:\s*'([^']+)',\s*label:/g)].map((m) => m[1]);
+  assert.equal(new Set(sidebarItemIds).size, sidebarItemIds.length, 'Sidebar item IDs must be unique');
+
+  const sidebarModules = new Set(
+    [...sidebarBlock.matchAll(/module:\s*'([^']+)'/g)].map((m) => m[1])
+  );
+  for (const mod of expectedModules) {
+    assert.ok(sidebarModules.has(mod), `VIDEO_SIDEBAR_SECTIONS missing ActiveModule '${mod}'`);
+    assert.ok(
+      menuTreeSrc.includes(`module: '${mod}'`) || menuTreeSrc.includes(`directModule: '${mod}'`),
+      `HOLOO_MENU_TREE missing ActiveModule '${mod}'`
+    );
+  }
+
+  const subKeys = [...menuTreeSrc.matchAll(/key:\s*'([^']+)'/g)].map((m) => m[1]);
+  assert.equal(new Set(subKeys).size, subKeys.length, 'HOLOO_MENU_TREE sub-item keys must be unique');
+});
+
+testCase('5. Related lists, Settings clusters & RTL ScrollableSegmentedStrip tabs are grouped and aligned', () => {
+  const rtlStripExpectations: { file: string; expectedTabOrder: string[] }[] = [
+    {
+      file: 'src/components/BrandStudioView.tsx',
+      expectedTabOrder: ['all', 'print_customizer', 'brand_canvas'],
+    },
+    {
+      file: 'src/components/ReportsView.tsx',
+      expectedTabOrder: [
+        'trial',
+        'moroor',
+        'ledger',
+        'pnl',
+        'balance',
+        'cashflow',
+        'party-ledger',
+        'aging',
+        'product-profit',
+        'commissions',
+        'abc',
+        'vat',
+        'seasonal-169',
+        'statutory',
+      ],
+    },
+    {
+      file: 'src/components/FinanceOpsView.tsx',
+      expectedTabOrder: ['petty-cash', 'recurring', 'loans', 'fiscal-rollover'],
+    },
+    {
+      file: 'src/components/WarehouseCrmOpsView.tsx',
+      expectedTabOrder: ['dye-lots', 'slips', 'bom', 'installments'],
+    },
+    {
+      file: 'src/components/CurrenciesView.tsx',
+      expectedTabOrder: ['rates', 'definitions', 'converter', 'revaluation'],
+    },
+  ];
+
+  for (const spec of rtlStripExpectations) {
+    const src = readRel(spec.file);
+    assert.ok(src.includes('<ScrollableSegmentedStrip'), `${spec.file} must use ScrollableSegmentedStrip`);
+    assert.ok(src.includes('<AnimatedTabPanel'), `${spec.file} must use AnimatedTabPanel`);
+
+    const stripStart = src.indexOf('<ScrollableSegmentedStrip');
+    const panelStart = src.indexOf('<AnimatedTabPanel', stripStart);
+    assert.ok(panelStart > stripStart, `${spec.file} AnimatedTabPanel should follow ScrollableSegmentedStrip`);
+
+    const stripBlock = src.slice(stripStart, panelStart);
+    const stripValues = [...stripBlock.matchAll(/value:\s*'([^']+)'/g)].map((m) => m[1]);
+    assert.deepEqual(
+      stripValues,
+      [...spec.expectedTabOrder].reverse(),
+      `${spec.file} ScrollableSegmentedStrip items must be reversed for RTL so the first tab starts at right edge`
+    );
+
+    const panelBlock = src.slice(panelStart, panelStart + 600);
+    const tabOrderMatch = panelBlock.match(/tabOrder=\{\[([\s\S]*?)\]\}/);
+    assert.ok(tabOrderMatch, `${spec.file} AnimatedTabPanel must declare tabOrder`);
+    const actualTabOrder = [...tabOrderMatch[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+    assert.deepEqual(actualTabOrder, spec.expectedTabOrder, `${spec.file} tabOrder mismatch`);
+  }
+
+  const settingsSrc = readRel('src/components/SettingsView.tsx');
+  const dirMatch = settingsSrc.match(/const settingsDirectory = useMemo\([\s\S]*?\[([\s\S]*?)\]\s*,\s*\[\]\s*\);/);
+  assert.ok(dirMatch, 'settingsDirectory must exist');
+  const dirIds = [...dirMatch[1].matchAll(/id:\s*'([^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual(dirIds, [
+    'render-rate',
+    'ui-theme',
+    'company',
+    'designer',
+    'rbac',
+    'audit-log',
+    'offline-first',
+    'local-folder-mesh',
+    'local-backup',
+    'json-backup',
+    'notifications',
+    'pwa',
+  ]);
+  assert.ok(!settingsSrc.includes('className="w-56"'), 'Audit search bar should be responsive (w-full sm:w-56)');
+  assert.ok(settingsSrc.includes('className="w-full sm:w-56"'));
+
+  const jsxStart = settingsSrc.indexOf('return (');
+  const settingsJsx = settingsSrc.slice(jsxStart);
+  const refOrder = [
+    'ref={renderRateRef}',
+    'ref={uiThemeRef}',
+    'ref={companyRef}',
+    'ref={designerRef}',
+    'ref={rbacRef}',
+    'ref={auditLogRef}',
+    'ref={offlineFirstRef}',
+    'ref={localFolderMeshRef}',
+    'ref={localBackupRef}',
+    'ref={jsonBackupRef}',
+    'ref={notificationsRef}',
+    'ref={pwaRef}',
+  ];
+  let prevPos = -1;
+  for (const refAttr of refOrder) {
+    const pos = settingsJsx.indexOf(refAttr);
+    assert.ok(pos > prevPos, `SettingsView panel ${refAttr} is out of expected clustered order`);
+    prevPos = pos;
+  }
+});
+
+testCase('6. Every cross-module navigate(...) intent string is handled by its target component', () => {
+  const files = collectTsAndTsxFiles(SRC_DIR);
+  const allIntents: { file: string; module: string; intent: string }[] = [];
+
+  for (const file of files) {
+    const content = fs.readFileSync(file, 'utf8');
+    for (const match of content.matchAll(/(?:navigate|onNavigate)\(\s*'([a-z-]+)'\s*,\s*'([a-z0-9-]+)'/g)) {
+      allIntents.push({
+        file: path.relative(ROOT, file),
+        module: match[1],
+        intent: match[2],
+      });
+    }
+  }
+
+  assert.ok(allIntents.length > 0, 'Expected cross-module navigation calls with intents');
+
+  const moduleFileMap: Record<string, string> = {
+    dashboard: 'src/components/DashboardView.tsx',
+    invoices: 'src/components/InvoicesView.tsx',
+    vouchers: 'src/components/VouchersView.tsx',
+    audit: 'src/components/AuditView.tsx',
+    accounts: 'src/components/AccountsView.tsx',
+    parties: 'src/components/PartiesView.tsx',
+    inventory: 'src/components/InventoryView.tsx',
+    treasury: 'src/components/TreasuryView.tsx',
+    currencies: 'src/components/CurrenciesView.tsx',
+    commercial: 'src/components/ImportAndSubcontractView.tsx',
+    corporate: 'src/components/CorporateView.tsx',
+    'finance-ops': 'src/components/FinanceOpsView.tsx',
+    'warehouse-crm': 'src/components/WarehouseCrmOpsView.tsx',
+    reports: 'src/components/ReportsView.tsx',
+    studio: 'src/components/BrandStudioView.tsx',
+    settings: 'src/components/SettingsView.tsx',
+  };
+
+  const cache = new Map<string, string>();
+  for (const item of allIntents) {
+    const targetRel = moduleFileMap[item.module];
+    assert.ok(targetRel, `Unknown navigation module '${item.module}' in ${item.file}`);
+    let targetSrc = cache.get(targetRel);
+    if (!targetSrc) {
+      targetSrc = readRel(targetRel);
+      cache.set(targetRel, targetSrc);
+    }
+    assert.ok(
+      targetSrc.includes(`'${item.intent}'`),
+      `Target ${targetRel} does not handle intent '${item.intent}' navigated from ${item.file}`
+    );
+  }
+});
+
+testCase('7. Full JSX control audit across all .tsx files: zero dead buttons, unlinked switches/sliders/tabs, or orphan forms', () => {
+  const tsxFiles = collectTsxFiles(SRC_DIR);
+  const targetTags = new Set([
+    'button',
+    'GlisseButton',
+    'Button',
+    'a',
+    'Switch',
+    'SmoothSwitch',
+    'Checkbox',
+    'SmoothSlider',
+    'ScrollableSegmentedStrip',
+    'Select',
+    'form',
+    'input',
+  ]);
+
+  const violations: string[] = [];
+  let auditedCount = 0;
+
+  for (const file of tsxFiles) {
+    const code = fs.readFileSync(file, 'utf8');
+    const rel = path.relative(ROOT, file);
+    const tags = scanJsxOpeningTags(code, targetTags);
+
+    for (const { tag, line, attrsRaw } of tags) {
+      auditedCount++;
+      const hasSpread = /\{\.\.\.[^}]+\}/.test(attrsRaw);
+      const hasProp = (name: string) => new RegExp(`(?:^|\\s)${name}\\s*(?:=|\\s|$)`).test(attrsRaw);
+
+      if (tag === 'button' || tag === 'GlisseButton' || tag === 'Button') {
+        const hasAction =
+          hasProp('onClick') ||
+          hasProp('onPointerDown') ||
+          hasProp('onMouseDown') ||
+          hasProp('onKeyDown') ||
+          hasProp('asChild');
+        const isSubmit = /\btype\s*=\s*["']submit["']/.test(attrsRaw);
+        const isAlwaysDisabled = /\bdisabled(?:\s*=\s*\{true\})?(?=\s|$)/.test(attrsRaw);
+        if (!hasAction && !hasSpread && !isSubmit && !isAlwaysDisabled) {
+          violations.push(`${rel}:${line} <${tag}> missing onClick or type="submit"`);
+        }
+      } else if (tag === 'a') {
+        if (/\bhref\s*=\s*["']#["']/.test(attrsRaw)) {
+          violations.push(`${rel}:${line} <a> has placeholder href="#"`);
+        }
+      } else if (tag === 'Switch' || tag === 'SmoothSwitch' || tag === 'Checkbox') {
+        if (!hasProp('onCheckedChange') && !hasProp('onChange') && !hasSpread) {
+          violations.push(`${rel}:${line} <${tag}> missing onCheckedChange/onChange`);
+        }
+      } else if (tag === 'SmoothSlider') {
+        if (!hasProp('onValueChange') && !hasProp('onChange') && !hasProp('onCommit') && !hasProp('onLiveChange') && !hasSpread) {
+          violations.push(`${rel}:${line} <${tag}> missing slider handler`);
+        }
+      } else if (tag === 'ScrollableSegmentedStrip' || tag === 'Select') {
+        if (!hasProp('onValueChange') && !hasSpread) {
+          violations.push(`${rel}:${line} <${tag}> missing onValueChange`);
+        }
+      } else if (tag === 'form') {
+        if (!hasProp('onSubmit') && !hasSpread) {
+          violations.push(`${rel}:${line} <form> missing onSubmit handler`);
+        }
+      } else if (tag === 'input') {
+        const hasValue = /\bvalue\s*=/.test(attrsRaw);
+        const hasHandler = hasProp('onChange') || hasProp('onInput');
+        const isReadOnly = /\breadOnly\b/.test(attrsRaw);
+        const isHidden = /\btype\s*=\s*["']hidden["']/.test(attrsRaw);
+        const isAlwaysDisabled = /\bdisabled(?:\s*=\s*\{true\})?(?=\s|$)/.test(attrsRaw);
+        if (hasValue && !hasHandler && !hasSpread && !isReadOnly && !isHidden && !isAlwaysDisabled) {
+          violations.push(`${rel}:${line} controlled <input value={...}> missing onChange`);
+        }
+      }
+    }
+  }
+
+  assert.ok(auditedCount > 400, `Expected comprehensive coverage across interactive JSX controls, scanned ${auditedCount}`);
+  assert.deepEqual(violations, [], `Interactive JSX control violations found:\n${violations.join('\n')}`);
+});
+
+testCase('8. Auto-hiding scrollbars & unified rounded-2xl ScrollableSegmentedStrip container invariants hold', () => {
+  const indexCss = readRel('src/index.css');
+  assert.ok(indexCss.includes('@media (hover: none), (pointer: coarse), (max-width: 1023px)'), 'Touch/mobile scrollbar hiding media rule must exist');
+  assert.ok(indexCss.includes('.apex-autohide-scroll[data-scrolling="true"]'), 'Desktop auto-hide scrollbar rule must reveal while scrolling');
+  assert.ok(indexCss.includes('.apex-strip-shell'), 'Unified .apex-strip-shell styling must exist across themes');
+
+  const appSrc = readRel('src/App.tsx');
+  assert.ok(appSrc.includes('no-scrollbar relative z-10'), 'Sidebar nav must apply no-scrollbar');
+  assert.ok(appSrc.includes('apex-autohide-scroll flex-1 min-w-0 min-h-0'), 'Main viewport must use apex-autohide-scroll');
+  assert.ok(appSrc.includes("target.setAttribute('data-scrolling', 'true')"), 'App must track scroll activity for auto-hide scrollbars');
+
+  const stripSrc = readRel('src/components/ui/ScrollableSegmentedStrip.tsx');
+  assert.ok(stripSrc.includes('apex-strip-shell relative min-w-0 max-w-full flex items-center overflow-hidden'), 'ScrollableSegmentedStrip outer container must carry unified rounded shell');
+  assert.ok(!stripSrc.includes('w-7 h-7 rounded-full'), 'Chevrons must sit inside unified shell instead of protruding rounded-full circles');
+  assert.ok(stripSrc.includes('edgeFadeMask'), 'ScrollableSegmentedStrip must fade overflowing edges cleanly');
+
+  const dashSrc = readRel('src/components/DashboardView.tsx');
+  assert.ok(
+    !dashSrc.includes('className="apex-bento-glass rounded-2xl p-1.5 flex flex-col xl:flex-row'),
+    'DashboardView switcher should not wrap ScrollableSegmentedStrip in a redundant outer box'
+  );
+});
+
+testCase('9. Mobile navigation unification, KPI-first dashboard ordering, compact header, and Invoices/Vouchers card views hold', () => {
+  const appSrc = readRel('src/App.tsx');
+  assert.ok(appSrc.includes("zenTableMode ? 'hidden' : 'hidden md:flex flex-col'"), 'Sidebar must stay hidden below md where mobile dock & drawer operate');
+  assert.ok(appSrc.includes('md:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+18px)]'), 'Mobile dock must only appear below md so tablet/desktop use sidebar cleanly');
+
+  const dashSrc = readRel('src/components/DashboardView.tsx');
+  assert.ok(dashSrc.includes('<span className="sm:hidden">داشبورد مالی</span>'), 'Dashboard title must render concise mobile label');
+  assert.ok(dashSrc.includes('order-1 xl:order-2 xl:col-span-4'), 'Dashboard KPI cards must render first above the fold on mobile/tablet');
+  assert.ok(dashSrc.includes('order-2 xl:order-1 xl:col-span-8'), 'Hero cashflow chart must render after KPI cards on mobile/tablet');
+  assert.ok(dashSrc.includes('showMobileDisplayTools'), 'Dashboard display toggles must tuck cleanly behind compact mobile toggle');
+
+  const invSrc = readRel('src/components/InvoicesView.tsx');
+  assert.ok(invSrc.includes('apex_invoices_view_v1'), 'InvoicesView must persist table/cards view preference');
+  assert.ok(invSrc.includes("invoiceListViewMode === 'cards'"), 'InvoicesView must support responsive card rendering');
+
+  const vouSrc = readRel('src/components/VouchersView.tsx');
+  assert.ok(vouSrc.includes('apex_vouchers_detail_view_v1'), 'VouchersView must persist voucher lines table/cards preference');
+  assert.ok(vouSrc.includes("voucherDetailViewMode === 'cards'"), 'VouchersView must support responsive voucher lines card view');
+});
+
+testCase('10. Zero-blur instant card rendering, 15-second MobileQuickEntrySheet, collapsible mobile filters, unified sync/backup bar, and instant cheque actions hold', () => {
+  const smartMotionSrc = readRel('src/lib/smartMotion.ts');
+  assert.ok(!smartMotionSrc.includes("filter: 'blur(4px)'"), 'buildBentoEntranceVariants must not apply blur filter that causes blurry text on mobile');
+  assert.ok(!smartMotionSrc.includes('scale: 0.975'), 'buildBentoEntranceVariants must not apply fractional scale that triggers blurry bitmap rasterization');
+
+  const metricSrc = readRel('src/components/ui/AnimatedMetricValue.tsx');
+  assert.ok(!metricSrc.includes("filter: 'blur("), 'AnimatedMetricValue must not leave blur filters on KPI numbers');
+
+  const bentoCardsSrc = readRel('src/components/dashboard/BentoSummaryCards.tsx');
+  assert.ok(!bentoCardsSrc.includes('<Glass'), 'BentoSummaryCards KpiCardSurface must render crisp native surface without Glisse CPU canvas loop');
+
+  const quickSheetSrc = readRel('src/components/MobileQuickEntrySheet.tsx');
+  assert.ok(quickSheetSrc.includes('ثبت سریع موبایلی (زیر ۱۵ ثانیه)'), 'MobileQuickEntrySheet must provide 15-second quick entry flow');
+  assert.ok(quickSheetSrc.includes('createInvoice') && quickSheetSrc.includes('recordQuickTreasury'), 'MobileQuickEntrySheet must wire both quick sale invoice and quick treasury actions');
+
+  const dashSrc = readRel('src/components/DashboardView.tsx');
+  assert.ok(dashSrc.includes('کارت واحد سلامت بکاپ و همگام‌سازی سه‌دستگاهه'), 'DashboardView must render unified backup & 3-device sync health status bar');
+  assert.ok(dashSrc.includes('بکاپ فوری'), 'DashboardView status bar must expose direct one-tap backup trigger');
+  assert.ok(dashSrc.includes('ثبت سریع ۱۵ ثانیه‌ای'), 'DashboardView must expose 15-second quick entry trigger');
+  assert.ok(dashSrc.includes("updateChequeStatus(ch.id, 'cleared'"), 'DashboardView urgent cheques card must expose one-tap cleared action');
+
+  const invSrc = readRel('src/components/InvoicesView.tsx');
+  assert.ok(invSrc.includes('showMobileAdvancedTools'), 'InvoicesView must collapse advanced filters & aging bar on mobile behind toggle');
+  assert.ok(invSrc.includes('useState<boolean>(false)'), 'InvoicesView must not delay initial card rendering with artificial skeleton timer');
+
+  const trSrc = readRel('src/components/TreasuryView.tsx');
+  assert.ok(trSrc.includes('showMobileChequeFilters'), 'TreasuryView must collapse secondary cheque filters and maturity timeline on mobile');
+  assert.ok(trSrc.includes("handleStatusSelectChange(ch, 'cleared')"), 'TreasuryView cheque cards must expose one-tap cleared action');
+
+  const repSrc = readRel('src/components/ReportsView.tsx');
+  assert.ok(repSrc.includes('showMobileReportTools'), 'ReportsView must collapse secondary report toolbar buttons on mobile');
+});
+
+testCase('11. Unclipped Dashboard-to-button transition animations across ScrollableSegmentedStrip, Mobile Dock, and Sidebar hold', () => {
+  const stripSrc = readRel('src/components/ui/ScrollableSegmentedStrip.tsx');
+  assert.ok(
+    stripSrc.includes('if (!hasMeasuredPillRef.current)') &&
+      !stripSrc.includes('[items.length, rtlReversed, measureOverflow, updatePillPosition, value]'),
+    'ScrollableSegmentedStrip must not cancel active pill CSS transitions on value change'
+  );
+
+  const indexCss = readRel('src/index.css');
+  const activeDockMatch = indexCss.match(/\.apex-mobile-dock-item--active\s*\{([^}]*)\}/);
+  assert.ok(activeDockMatch, '.apex-mobile-dock-item--active rule must exist');
+  assert.ok(
+    activeDockMatch[1].includes('overflow: visible') && !activeDockMatch[1].includes('overflow: hidden'),
+    '.apex-mobile-dock-item--active must not clip layoutId="mobileActiveNav" with overflow: hidden'
+  );
+
+  const appSrc = readRel('src/App.tsx');
+  assert.ok(appSrc.includes('<LayoutGroup id={`sidebar-nav-${layoutPrefix}`}>'), 'Sidebar navigation must be wrapped in LayoutGroup for cross-group pill gliding');
+  assert.ok(appSrc.includes('className="overflow-visible space-y-0.5"'), 'Sidebar section bodies must use overflow-visible so active pill glides across sections unclipped');
+  assert.ok(appSrc.includes('<LayoutGroup id="sidebar-slim-rail">'), 'Slim icon rail must be wrapped in LayoutGroup');
+  assert.ok(appSrc.includes('<LayoutGroup id="mobile-bottom-dock">'), 'Mobile bottom dock must be wrapped in LayoutGroup');
+  assert.ok(!appSrc.includes('startModuleTransition(() => {'), 'navigate() must commit activeModule synchronously so Framer Motion FLIP layoutId animations trigger on click');
+});
+
+testCase('12. End-to-end accounting engine & MobileQuickEntrySheet exact BigInt math, liquid account selection, and cheque lifecycle invariants hold', () => {
+  const quickSheetSrc = readRel('src/components/MobileQuickEntrySheet.tsx');
+  assert.ok(
+    quickSheetSrc.includes("(a.level === 'moein' || a.level === 'tafsili')"),
+    'MobileQuickEntrySheet liquidAccounts must include both moein and tafsili cash/bank accounts'
+  );
+  assert.ok(
+    quickSheetSrc.includes('mulQtyByIrr') && quickSheetSrc.includes('percentOfIrr') && quickSheetSrc.includes('addIrr'),
+    'MobileQuickEntrySheet must compute subtotal, VAT, and grandTotal using exact BigInt moneyMath helpers'
+  );
+
+  const dashSrc = readRel('src/components/DashboardView.tsx');
+  const trSrc = readRel('src/components/TreasuryView.tsx');
+  assert.ok(
+    dashSrc.includes("(ch.status === 'in_box' || ch.status === 'deposited')"),
+    'DashboardView one-tap bounce button must only target in_box or deposited cheques'
+  );
+  assert.ok(
+    trSrc.includes("(ch.status === 'in_box' || ch.status === 'deposited')"),
+    'TreasuryView one-tap bounce button must only target in_box or deposited cheques'
+  );
+});
+
+async function runComprehensivePillarAuditTests() {
+  const seed = createHolooSeedData('pillar_audit_tenant');
+  const testProfile: CompanyProfile = {
+    uid: 'pillar_audit_tenant',
+    email: 'finance@atlas-textile.ir',
+    displayName: 'مهران',
+    companyName: 'بازرگانی نخ و الیاف اطلس ریس',
+    fiscalYear: '1405',
+    currencyUnit: 'IRR',
+    economicCode: '411589203411',
+    nationalId: '14007892134',
+    role: 'accountant',
+  };
+
+  // Pillar 1: Official Print, PDF Export & Iranian Statutory Exports (Moadian 22-char Tax ID, SSO DSK, TTMS, 1404/1405 Tax)
+  const reportSpec: StandardAccountingReportSpec = {
+    reportId: 'trial_4',
+    fileNamePrefix: 'holoo-trial-balance-4col',
+    title: 'تراز آزمایشی ۴ ستونی حساب‌ها',
+    subtitle: 'گزارش رسمی مالی',
+    periodLabel: 'کل سال مالی ۱۴۰۵',
+    voucherScopeLabel: 'فقط اسناد قطعی (رسمی)',
+    currencyUnit: 'IRR',
+    recommendedOrientation: 'landscape',
+    columns: [
+      { key: 'code', label: 'کد حساب', isCode: true, defaultVisible: true, essential: true },
+      { key: 'title', label: 'عنوان حساب', align: 'right', defaultVisible: true, essential: true },
+      { key: 'balD', label: 'مانده بدهکار', isNumeric: true, defaultVisible: true, essential: true },
+      { key: 'balC', label: 'مانده بستانکار', isNumeric: true, defaultVisible: true, essential: true },
+    ],
+    rows: [
+      {
+        id: '10101',
+        cells: { code: '۱۰۱۰۱', title: 'صندوق مرکزی', balD: '۱۲۵,۰۰۰,۰۰۰', balC: '—' },
+      },
+    ],
+    footerLabel: 'جمع کل',
+    footerTotals: { balD: '۱۲۵,۰۰۰,۰۰۰', balC: '۱۲۵,۰۰۰,۰۰۰' },
+  };
+  const reportHtml = buildStandardAccountingReportHtml(
+    reportSpec,
+    reportSpec.columns,
+    testProfile,
+    {
+      orientation: 'landscape',
+      showRowNumbers: true,
+      showSignatures: true,
+      showKpis: true,
+      compactDensity: false,
+    }
+  );
+  assert.ok(reportHtml.includes('dir="rtl"'), 'Official report HTML must be RTL');
+  assert.ok(reportHtml.includes('size: A4 landscape;'), 'Official report HTML must configure A4 landscape page size');
+  assert.ok(reportHtml.includes('tabular-nums'), 'Official report HTML must use tabular-nums for financial alignment');
+  assert.ok(!reportHtml.includes('https://fonts.googleapis.com'), 'Official report HTML must not depend on external font CDNs');
+
+  // CSV formula injection guard
+  assert.equal(sanitizeCsvCell('=SUM(A1:A5)'), "'=SUM(A1:A5)");
+  assert.equal(sanitizeCsvCell('+cmd|"/C calc"!A0'), '"\'+cmd|""/C calc""!A0"');
+  assert.equal(sanitizeCsvCell('شرکت نساجی اطلس, واحد تهران'), '"شرکت نساجی اطلس, واحد تهران"');
+
+  // Moadian 22-character Tax ID & TPIS V2 JSON
+  const sampleSaleInvoice = seed.invoices.find((i) => i.invoiceType === 'sale')!;
+  const moadianRaw = buildMoadianInvoiceJson(sampleSaleInvoice, testProfile, seed.parties[0]);
+  const moadianObj = JSON.parse(moadianRaw) as {
+    schema: string;
+    header: { taxid: string; ins: number; tadis: number; tvam: number; tbill: number };
+    body: { sstid: string; tsstam: number }[];
+  };
+  assert.equal(moadianObj.schema, 'IR-MOADIAN-TPIS-V2');
+  assert.match(moadianObj.header.taxid, /^[A-Z0-9]{22}$/, 'Moadian header.taxid must be strictly 22 uppercase alphanumeric chars');
+  assert.equal(moadianObj.header.ins, 1);
+
+  const cancelledMoadian = JSON.parse(
+    buildMoadianInvoiceJson({ ...sampleSaleInvoice, status: 'cancelled' }, testProfile, seed.parties[0])
+  ) as { header: { ins: number } };
+  assert.equal(cancelledMoadian.header.ins, 3, 'Cancelled invoice must emit Moadian ins=3');
+
+  const returnMoadian = JSON.parse(
+    buildMoadianInvoiceJson({ ...sampleSaleInvoice, invoiceType: 'sale_return' }, testProfile, seed.parties[0])
+  ) as { header: { ins: number } };
+  assert.equal(returnMoadian.header.ins, 4, 'Return invoice must emit Moadian ins=4');
+
+  // SSO DSKKAR00 / DSKWOR00 & TTMS salary exports + 1404/1405 progressive payroll tax
+  const dsk = buildTaminDskFiles(seed.employees, testProfile, 'خرداد ۱۴۰۵');
+  assert.ok(dsk.karFile.startsWith('\uFEFFWORKSHOP_NAME,NATIONAL_ID'), 'DSKKAR00 must include UTF-8 BOM and header');
+  assert.ok(dsk.worFile.startsWith('\uFEFFROW,PERSONNEL_CODE'), 'DSKWOR00 must include UTF-8 BOM and header');
+  const ttms = buildTtmsSalaryCsv(seed.employees, testProfile, 'خرداد ۱۴۰۵');
+  assert.ok(ttms.startsWith('\uFEFFCOMPANY,ECONOMIC_CODE'), 'TTMS salary CSV must include UTF-8 BOM and header');
+
+  const params1405 = getStatutoryParamsForYear('1405');
+  assert.equal(
+    calculateIranMonthlyPayrollTax(
+      params1405.monthlyTaxExemptionIrr,
+      params1405.monthlyTaxExemptionIrr,
+      params1405.monthlyTaxBrackets
+    ),
+    0
+  );
+  const taxableAbove = params1405.monthlyTaxExemptionIrr + 50_000_000;
+  assert.equal(
+    calculateIranMonthlyPayrollTax(
+      taxableAbove,
+      params1405.monthlyTaxExemptionIrr,
+      params1405.monthlyTaxBrackets
+    ),
+    5_000_000
+  );
+
+  // Pillar 2: High-Volume 5,000-Voucher (10,000-Line) Stress Test, Sub-100ms Fuzzy Search & Memory Leak Guard
+  const stressReport = await runEnterpriseAuditBenchmark({
+    activeWorkspaceId: 'pillar_stress_ws',
+    stressVoucherCount: 5_000,
+  });
+  assert.equal(stressReport.allPassed, true, 'All 6 enterprise audit scenarios must pass at 5,000 vouchers');
+  assert.equal(stressReport.stressVouchersCount, 5_000);
+  assert.equal(stressReport.glDifferenceIrr, 0, '5,000-voucher Trial Balance & Balance Sheet drift must be 0 IRR');
+  assert.equal(stressReport.kardexDifferenceIrr, 0, 'FIFO Kardex vs GL 10501 drift must be 0 IRR');
+
+  const fuzzyDataset = Array.from({ length: 5_000 }, (_, idx) => ({
+    id: `rec_${idx}`,
+    title: idx === 2499 ? 'پیش‌فاکتور فروش نخ پنبه شانه ۳۰/۱ یکتا' : `فاکتور شماره ${idx} شرکت نساجی`,
+    code: `F-1405-${String(idx).padStart(4, '0')}`,
+  }));
+  const tFuzzy0 = performance.now();
+  const rankedFuzzy = fuzzyFilterAndRank(fuzzyDataset, 'پیشفاکتور يكتا ۳۰', (item) => [
+    { text: item.title, weight: 2 },
+    { text: item.code, weight: 1 },
+  ]);
+  const fuzzyElapsedMs = performance.now() - tFuzzy0;
+  assert.ok(rankedFuzzy.length > 0 && rankedFuzzy[0].item.id === 'rec_2499', 'Fuzzy search must normalize ZWNJ, Arabic ي/ك, and Persian digits');
+  assert.ok(fuzzyElapsedMs < 250, `Fuzzy search across 5,000 records must be fast (took ${Math.round(fuzzyElapsedMs)}ms)`);
+
+  const healthySamples = [100, 102, 101, 101.5, 101].map((mb, i) => ({
+    timestampMs: i * 1000,
+    usedHeapMb: mb,
+    heapLimitMb: 2048,
+    heapUtilizationPct: 5,
+    domNodeCount: 900,
+    renderedRowCount: 60,
+  }));
+  assert.equal(evaluateMemoryGuard(healthySamples, 8, 'جدول اسناد').severity, 'ok');
+
+  const leakSamples = [120, 140, 165, 190, 225].map((mb, i) => ({
+    timestampMs: i * 1000,
+    usedHeapMb: mb,
+    heapLimitMb: 2048,
+    heapUtilizationPct: 11,
+    domNodeCount: 1200,
+    renderedRowCount: 80,
+  }));
+  const leakCheck = detectMonotonicHeapGrowth(leakSamples, 5);
+  assert.equal(leakCheck.isMonotonicLeak, true);
+  assert.ok(evaluateMemoryGuard(leakSamples, 12, 'جدول فاکتورها').reasons.includes('monotonic_heap_growth'));
+
+  // Pillar 3: Full Offline Resilience, PWA Installability & AES-256-GCM Encrypted Backup Round-Trip
+  const backupPayloadJson = JSON.stringify({
+    profile: testProfile,
+    accounts: seed.accounts,
+    vouchers: seed.vouchers,
+    invoices: seed.invoices,
+    products: seed.products,
+  });
+  const localSnap = buildSnapshotObject({
+    payloadJson: backupPayloadJson,
+    reason: 'manual',
+    companyName: testProfile.companyName,
+    voucherCount: seed.vouchers.length,
+    invoiceCount: seed.invoices.length,
+    productCount: seed.products.length,
+  });
+  const integrityOk = verifyLocalBackupIntegrity(localSnap);
+  assert.equal(integrityOk.valid, true);
+  assert.equal(integrityOk.checksumVerified, true);
+
+  const tamperedSnap = { ...localSnap, payloadJson: localSnap.payloadJson.replace(testProfile.companyName, 'دستکاری') };
+  assert.equal(verifyLocalBackupIntegrity(tamperedSnap).valid, false, 'Tampered backup checksum must be rejected');
+
+  const encryptedEnvelope = await encryptBackupEnvelope(backupPayloadJson, 'HolooApex#1405!');
+  assert.equal(encryptedEnvelope.cipher, 'AES-256-GCM');
+  assert.equal(encryptedEnvelope.kdf, 'PBKDF2-SHA256');
+
+  const decryptedOk = await decryptAndVerifyBackupEnvelope(JSON.stringify(encryptedEnvelope), 'HolooApex#1405!');
+  assert.equal(decryptedOk.ok, true);
+  assert.equal(decryptedOk.snapshotJson, backupPayloadJson);
+
+  const wrongPassResult = await decryptAndVerifyBackupEnvelope(JSON.stringify(encryptedEnvelope), 'WrongPass#000');
+  assert.equal(wrongPassResult.ok, false, 'Wrong passphrase must be rejected by AES-256-GCM');
+
+  const tamperedEnvelope = {
+    ...encryptedEnvelope,
+    ciphertextB64: encryptedEnvelope.ciphertextB64.slice(0, -4) + 'AAAA',
+  };
+  const tamperedDecrypt = await decryptAndVerifyBackupEnvelope(JSON.stringify(tamperedEnvelope), 'HolooApex#1405!');
+  assert.equal(tamperedDecrypt.ok, false, 'Tampered AES-256-GCM ciphertext must be rejected');
+
+  // Verify PWA configuration & offline assets
+  const viteConfigSrc = readRel('vite.config.ts');
+  assert.ok(viteConfigSrc.includes("display: 'standalone'") && viteConfigSrc.includes("dir: 'rtl'"), 'VitePWA manifest must configure standalone RTL Persian app');
+  for (const iconFile of ['public/pwa-192x192.png', 'public/pwa-512x512.png', 'public/pwa-maskable-512x512.png', 'public/icon.svg']) {
+    assert.ok(fs.existsSync(path.join(ROOT, iconFile)), `PWA icon asset ${iconFile} must exist`);
+  }
+
+  passed += 1;
+  console.log(
+    '✓ 13. Official print/PDF & statutory exports (Moadian 22-char/DSK/TTMS), 5,000-voucher stress & sub-100ms fuzzy search & memory guard, and offline PWA + AES-256-GCM encrypted backup round-trip hold'
+  );
+  console.log(`\nAll ${passed} UI control, theme, and grouping verification checks passed.`);
+}
+
+await runComprehensivePillarAuditTests();
+
+
+

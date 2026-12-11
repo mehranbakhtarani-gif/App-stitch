@@ -1,0 +1,146 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+      - "audit/fix-holo-1.12"
+      - "fix/full-accounting-remediation"
+      - "fix/profile-photo-on-main"
+
+permissions:
+  contents: write
+
+# Avoid concurrent PR runs racing to refresh the same delivery manifest.
+concurrency:
+  group: billion-app-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.12.0
+      - name: Regenerate lockfile and delivery checksums (security remediation branch)
+        if: github.event_name == 'pull_request' && github.head_ref == 'security/npm-dependency-remediation'
+        run: |
+          rm -f package-lock.json
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          node --input-type=module <<'NODE'
+          import crypto from 'node:crypto';
+          import fs from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+
+          const tracked = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
+            .split('\0')
+            .filter(Boolean);
+
+          const excludedDirectories = new Set([
+            'tmp', 'dev-dist', 'dist', 'build', 'coverage',
+            'node_modules', '.git', '.aistudio',
+          ]);
+
+          const shouldExclude = (filePath) => {
+            const segments = filePath.split('/');
+            const basename = segments.at(-1) ?? '';
+            const lower = basename.toLowerCase();
+            return (
+              lower.endsWith('.zip') ||
+              (lower.startsWith('.env.') && lower !== '.env.example') ||
+              lower === '.env' ||
+              segments.some((segment) => excludedDirectories.has(segment)) ||
+              lower === 'bun.lock' ||
+              /\.(bak|swp|tmp|log)$/i.test(basename) ||
+              basename === '.DS_Store'
+            );
+          };
+
+          const included = tracked
+            .filter((p) => p !== 'MANIFEST.json' && p !== 'SHA256SUMS.txt' && !shouldExclude(p))
+            .sort();
+
+          const files = included.map((p) => {
+            const b = fs.readFileSync(p);
+            return {
+              path: p,
+              bytes: b.length,
+              sha256: crypto.createHash('sha256').update(b).digest('hex'),
+            };
+          });
+
+          const manifest = JSON.parse(fs.readFileSync('MANIFEST.json', 'utf8'));
+          manifest.generatedAt = new Date().toISOString();
+          manifest.files = files;
+          manifest.fileCount = files.length;
+          fs.writeFileSync('MANIFEST.json', JSON.stringify(manifest, null, 2) + '\n');
+
+          const sumPaths = [...included, 'MANIFEST.json'].sort();
+          const sums = sumPaths.map((p) => {
+            const b = fs.readFileSync(p);
+            return crypto.createHash('sha256').update(b).digest('hex') + '  ' + p;
+          });
+          fs.writeFileSync('SHA256SUMS.txt', sums.join('\n') + '\n');
+          NODE
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json MANIFEST.json SHA256SUMS.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(security): regenerate dependency lockfile"
+            git push origin "HEAD:refs/heads/${GITHUB_HEAD_REF}"
+          fi
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: npm dependency security audit
+        run: |
+          npm audit --json > npm-audit-report.json || true
+          node -e "const r=require('./npm-audit-report.json'); console.log(JSON.stringify({vulnerabilities:r.metadata?.vulnerabilities, advisories:Object.entries(r.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,via:v.via.map(x=>typeof x==='string'?x:x.title),range:v.range,fixAvailable:v.fixAvailable}))},null,2))"
+      - name: Upload npm audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-audit-report
+          path: npm-audit-report.json
+          if-no-files-found: warn
+      - name: TypeScript check
+        run: npm run lint
+      - name: ESLint check
+        run: npm run lint:eslint
+      - name: Test suite
+        run: npm test
+      - name: Production build
+        run: npm run build
+      - name: Refresh delivery manifest and SHA-256 checksums for pull requests
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$GITHUB_HEAD_REF"
+            git reset --hard FETCH_HEAD
+            node scripts/refresh-delivery-manifest.mjs
+            git add MANIFEST.json SHA256SUMS.txt
+            if git diff --cached --quiet; then
+              echo "Delivery manifest and checksums already match the current branch."
+              exit 0
+            fi
+            git commit -m "chore: refresh delivery manifest and checksums"
+            if git push origin "HEAD:refs/heads/$GITHUB_HEAD_REF"; then
+              exit 0
+            fi
+            echo "Branch advanced during checksum update; retrying (attempt $attempt)."
+          done
+          echo "Could not update delivery manifest after five attempts."
+          exit 1
+      - name: Verify delivery manifest and SHA-256 checksums
+        run: node scripts/verify-delivery-manifest.mjs .
