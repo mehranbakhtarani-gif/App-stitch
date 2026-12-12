@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Standalone Delivery Manifest & SHA-256 Integrity Verifier
- * Repository: https://github.com/mehranbakhtarani-gif/Billion-app
+ * Repository: https://github.com/mehranbakhtarani-gif/App-stitch
  *
  * Verifies:
  * 1. MANIFEST.json and SHA256SUMS.txt exist and are well-formed.
@@ -61,7 +61,7 @@ try {
   process.exit(1);
 }
 
-if (manifest.repository !== 'https://github.com/mehranbakhtarani-gif/Billion-app') {
+if (manifest.repository !== 'https://github.com/mehranbakhtarani-gif/App-stitch') {
   errors.push(`Unexpected manifest.repository: ${manifest.repository}`);
 }
 if (!Array.isArray(manifest.files) || manifest.files.length === 0) {
