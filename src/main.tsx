@@ -67,7 +67,7 @@ const updateSW = import.meta.env.PROD
           };
 
           checkForUpdates();
-          window.setInterval(checkForUpdates, 2 * 60 * 1000);
+          window.setInterval(checkForUpdates, 60 * 1000);
           window.addEventListener('focus', checkForUpdates);
           window.addEventListener('online', checkForUpdates);
           document.addEventListener('visibilitychange', checkForUpdates);
