@@ -717,7 +717,11 @@ runTest('7. Standalone Android/PWA assets, manifest config, IDB v2 schema & Fire
   assert.ok(viteCfg.includes("display: 'standalone'"));
   // GitHub Pages serves this app from a repository subpath; relative PWA URLs
   // keep the installed app and its navigation scoped to that deployment path.
-  assert.ok(viteCfg.includes("base: '/Billion.co/'"));
+  assert.ok(viteCfg.includes("base: process.env.GITHUB_PAGES === 'true' ? '/App-stitch/' : '/'") );
+  const pagesWorkflow = fs.readFileSync(path.join(root, '.github/workflows/pages.yml'), 'utf8');
+  assert.ok(pagesWorkflow.includes("GITHUB_PAGES: 'true'"));
+  assert.ok(pagesWorkflow.includes('path: ./dist'));
+  assert.ok(!fs.existsSync(path.join(root, '.github/workflows/static.yml')), 'Conflicting raw Pages deployment must be removed');
   assert.ok(viteCfg.includes("start_url: './'"));
   assert.ok(viteCfg.includes("scope: './'"));
   assert.ok(viteCfg.includes('pwa-maskable-512x512.png'));
