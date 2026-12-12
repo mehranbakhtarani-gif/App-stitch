@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-12T23:30:11.285Z",
+  "generatedAt": "2026-12-12T23:53:01.979Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -205,8 +205,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 3552,
-      "sha256": "075b0a1f6853837ef0c8dfe05913a9735108123624ba22d6366b09b8a5dd15c0"
+      "bytes": 3694,
+      "sha256": "f8585aac7ac2cb6b4b6b24746f652edb3c29e0911b95cc985d38b47b03ca42ef"
     },
     {
       "path": "public/_redirects",
@@ -630,8 +630,8 @@
     },
     {
       "path": "src/components/PWAInstallButton.tsx",
-      "bytes": 13105,
-      "sha256": "9a4ef8cf135ecbf4809883fd805eeef0760199e63a0dd61ddc9888b7f62ee4dd"
+      "bytes": 13022,
+      "sha256": "a3110aa8e2f34169e45c68688f45a547d9e3274aafcd0f10c3c36e79a3ab009b"
     },
     {
       "path": "src/components/PartiesView.tsx",
@@ -730,8 +730,8 @@
     },
     {
       "path": "src/components/SettingsView.tsx",
-      "bytes": 93538,
-      "sha256": "490dae7f1adf9326dae39f483e88a311e426206e291873073c198306ac60d497"
+      "bytes": 93482,
+      "sha256": "9d373d21f895d3c9d634102247e46a43672c17fb66607480ecbeef9534ff192f"
     },
     {
       "path": "src/components/ShortcutHelpModal.tsx",
@@ -750,8 +750,8 @@
     },
     {
       "path": "src/components/SmartCopilotDrawer.tsx",
-      "bytes": 52189,
-      "sha256": "784a6e46645d11ae9012025a916ea1747a15f681f061bfd56f905a1977677ccb"
+      "bytes": 52218,
+      "sha256": "6e603eda5caf4da0e7c29083f5063e235ae457eeacb35ee9df09eacf8a4070a3"
     },
     {
       "path": "src/components/SmartGlobalSearch.tsx",
@@ -935,8 +935,8 @@
     },
     {
       "path": "src/components/dashboard/SmartVisionScannerModal.tsx",
-      "bytes": 35611,
-      "sha256": "8a7e6fab6d20d47e22223dce6878c76e08231863cf1b19af633dbe8c236bec20"
+      "bytes": 35595,
+      "sha256": "56ae9acd41920dd945830e98939f3ddf3041e871e68eeff15e927df00a67dc09"
     },
     {
       "path": "src/components/dashboard/SortableDashboardCard.tsx",
@@ -1435,8 +1435,8 @@
     },
     {
       "path": "src/main.tsx",
-      "bytes": 4411,
-      "sha256": "3a570e25309a96296bb9807d8e8778edabd3e7615f331b92bb8691976811387d"
+      "bytes": 4407,
+      "sha256": "1a834d82c674d537156aae6a2fbe6bc11af0bb0e788b65b78088a27ca3bf0de5"
     },
     {
       "path": "src/shared/format.ts",
@@ -1660,8 +1660,8 @@
     },
     {
       "path": "tests/adaptive-motion-and-session-lock.test.ts",
-      "bytes": 9539,
-      "sha256": "188332a7497ba8082d88b95867f52b90959ad5f3441639767e77f4d2642002f8"
+      "bytes": 9711,
+      "sha256": "1c1cd4b3604df4249747fe7a027028244340b69867ee291e2b1d2c6f18c04495"
     },
     {
       "path": "tests/architectural-boundaries-and-sync-integrity.test.ts",
@@ -1850,8 +1850,8 @@
     },
     {
       "path": "tests/twenty-design-laws-ui.test.ts",
-      "bytes": 4269,
-      "sha256": "5f3cf9808b558a6a885cddde056ed018b55fd02f7b5004c931035ff8f6427714"
+      "bytes": 5568,
+      "sha256": "ee32814787ec9423b9768f44d332717e7093dffb4c6145d4fd4a9ef2ea5fdd0f"
     },
     {
       "path": "tests/ui-controls-and-themes-verification.test.ts",
@@ -1890,8 +1890,8 @@
     },
     {
       "path": "vite.config.ts",
-      "bytes": 6886,
-      "sha256": "455e840e8fde932600775a12ea7ffa8a7e6bfab5851447def1e401e6f391f8c8"
+      "bytes": 7386,
+      "sha256": "62eabee7f7be09e590e0d6df7512c61884c30e29664bbcdcfca134b051007665"
     }
   ],
   "totalBytes": 10589489

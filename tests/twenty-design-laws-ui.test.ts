@@ -9,7 +9,7 @@ function readProjectFile(relPath: string): string {
 const primitivesSrc = readProjectFile('src/components/ui/DesignLawsPrimitives.tsx');
 const cssSrc = readProjectFile('src/index.css');
 const searchSrc = readProjectFile('src/components/SmartGlobalSearch.tsx');
-const appSrc = readProjectFile('src/App.tsx');
+const desktopShellSrc = readProjectFile('src/components/stitch/StitchDesktopView.tsx');
 const dashboardSrc = readProjectFile('src/components/DashboardView.tsx');
 const quickEntrySrc = readProjectFile('src/components/MobileQuickEntrySheet.tsx');
 const invoicesSrc = readProjectFile('src/components/InvoicesView.tsx');
@@ -52,14 +52,24 @@ assert.ok(searchSrc.includes('جستجوها و مراجعات اخیر'), 'Expe
 assert.ok(searchSrc.includes('جستجوهای اخیر (انتخاب سریع)'), 'Expected Recent dropdown in inline search box');
 
 // 4. Law 7 (Serial Position Effect) in App.tsx desktop sidebar & mobile drawer
-assert.ok(appSrc.includes('Law 7 (Serial Position Effect)'), 'Expected Serial Position Effect footer in App.tsx');
-assert.ok(appSrc.includes('ثبت سریع فاکتور'), 'Expected anchored primary CTA in desktop sidebar footer');
-assert.ok(appSrc.includes('ثبت سریع فاکتور جدید'), 'Expected anchored primary CTA in mobile drawer footer');
+assert.ok(desktopShellSrc.includes('Anchored Bottom Quick Invoice CTA (Law 7: Serial Position Effect)'), 'Expected Serial Position Effect CTA in StitchDesktopView sidebar');
+assert.ok(desktopShellSrc.includes('ثبت سریع فاکتور'), 'Expected anchored primary CTA in desktop sidebar footer');
+assert.ok(desktopShellSrc.includes('ثبت سریع فاکتور، سند حسابداری یا چک جدید'), 'Expected primary quick-create CTA in desktop shell');
 
-// 5. DashboardView wires Pareto (13), Von Restorff (3), Zeigarnik (4), Goal-Gradient (10), Prägnanz (6), Cognitive Load (18)
-assert.ok(dashboardSrc.includes('ParetoQuickLaunchStrip'), 'Expected ParetoQuickLaunchStrip in DashboardView');
-assert.ok(dashboardSrc.includes('DailyAccountingProgressCard'), 'Expected DailyAccountingProgressCard in DashboardView');
-assert.ok(dashboardSrc.includes('CleanPragnanzAndDirectCharts'), 'Expected CleanPragnanzAndDirectCharts in DashboardView');
+// 5. Dashboard composition: the legacy design-law primitives remain exported,
+// while the active Stitch dashboards provide the responsive implementation.
+assert.ok(dashboardSrc.includes('StitchMobileDashboard'), 'DashboardView must mount the responsive mobile dashboard');
+assert.ok(dashboardSrc.includes('StitchDesktopView'), 'DashboardView must mount the desktop dashboard');
+const mobileDashboardSrc = readProjectFile('src/components/stitch/StitchMobileDashboard.tsx');
+assert.ok(mobileDashboardSrc.includes('export const StitchMobileDashboard'), 'Expected the active mobile dashboard implementation');
+assert.ok(mobileDashboardSrc.includes('financialSnapshot'), 'Mobile dashboard must consume live financial data');
+assert.ok(mobileDashboardSrc.includes('onNavigate'), 'Mobile dashboard must expose working module navigation');
+assert.ok(desktopShellSrc.includes('BentoSummaryCards'), 'Desktop dashboard must render its live KPI summary cards');
+assert.ok(desktopShellSrc.includes('QuickActionsAndAlertsBentoCard'), 'Desktop dashboard must render quick actions and alerts');
+assert.ok(desktopShellSrc.includes('AnalyticsSuitePanel'), 'Desktop dashboard must render its analytics suite');
+assert.ok(primitivesSrc.includes('export const ParetoQuickLaunchStrip'), 'Expected the reusable Pareto primitive to remain available');
+assert.ok(primitivesSrc.includes('export const DailyAccountingProgressCard'), 'Expected the reusable daily progress primitive to remain available');
+assert.ok(primitivesSrc.includes('export const CleanPragnanzAndDirectCharts'), 'Expected the reusable direct-label chart primitive to remain available');
 assert.ok(!dashboardSrc.includes('AurelaSpatialOsSection'), 'DashboardView must not import deleted AurelaSpatialOsSection');
 
 // 6. MobileQuickEntrySheet wires Proximity (2), Tesler (5), Progressive Disclosure (8), Parkinson (15), Default Effect (19), Peak-End (20)

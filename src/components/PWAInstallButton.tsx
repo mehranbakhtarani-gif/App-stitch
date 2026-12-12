@@ -3,6 +3,7 @@ import { Button as GlisseButton, Glass, Modal } from 'glisse';
 import { CheckCircle2, Download, Monitor, Smartphone, WifiOff, X } from 'lucide-react';
 import { useOnlineStatus, usePWAInstall } from '../hooks/usePWAInstall';
 import { Z_LAYER } from '../lib/zIndex';
+import { safeApplySwUpdateWithBackup, subscribeOfflineSwState } from '../lib/offlineStatus';
 
 export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
   const { isInstallable, isInstalled, isIOS, isAndroid, install } = usePWAInstall();
@@ -216,14 +217,12 @@ export const PwaUpdateBanner: React.FC<{
 
   React.useEffect(() => {
     let unsub: (() => void) | undefined;
-    void import('../lib/offlineStatus').then(({ subscribeOfflineSwState }) => {
-      unsub = subscribeOfflineSwState((st) => {
+    unsub = subscribeOfflineSwState((st) => {
         if (st.needRefresh && !prevNeedRefreshRef.current) {
           setDismissed(false);
         }
         prevNeedRefreshRef.current = st.needRefresh;
         setNeedRefresh(st.needRefresh);
-      });
     });
     return () => {
       if (unsub) unsub();
@@ -271,7 +270,6 @@ export const PwaUpdateBanner: React.FC<{
     setUpdateError(null);
     try {
       sessionStorage.setItem('billion:pwa-update-pending', String(Date.now()));
-      const { safeApplySwUpdateWithBackup } = await import('../lib/offlineStatus');
       const result = await safeApplySwUpdateWithBackup(onCreatePreUpdateBackup);
       if (!result.applied) {
         sessionStorage.removeItem('billion:pwa-update-pending');
