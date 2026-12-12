@@ -493,7 +493,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
       lowStockProducts.length > 0);
 
   return (
-    <div dir="rtl" className="md:hidden flex flex-col gap-3.5 min-w-0 overflow-x-hidden pb-4">
+    <div dir="rtl" className="lg:hidden flex flex-col gap-3.5 min-w-0 overflow-x-hidden pb-4">
       {/* 1. Compact Mobile Title & Preserved Tools Drawer Toggle */}
       <div className="flex items-center justify-between gap-2 px-1 min-w-0">
         <div className="flex items-center gap-2 min-w-0">
