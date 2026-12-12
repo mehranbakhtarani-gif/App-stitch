@@ -62,6 +62,7 @@ import {
   setIdleLockMinutes,
 } from '../lib/sessionLock';
 import { ScrollableSegmentedStrip } from './ui/ScrollableSegmentedStrip';
+import { getOfflineSwState, safeApplySwUpdateWithBackup, subscribeOfflineSwState, triggerSwUpdateCheck } from '../lib/offlineStatus';
 import { SmoothSwitch as Switch } from './ui/SmoothSwitch';
 import { type RenderQualityMode, useRenderQualityMode } from '../lib/smartMotion';
 import {
@@ -527,13 +528,6 @@ export const SettingsView: React.FC<{
     if (manualUpdateBusy) return;
     setManualUpdateBusy(true);
     try {
-      const {
-        triggerSwUpdateCheck,
-        getOfflineSwState,
-        subscribeOfflineSwState,
-        safeApplySwUpdateWithBackup,
-      } = await import('../lib/offlineStatus');
-
       if (!navigator.onLine) {
         showToast('برای دریافت بروزرسانی، ابتدا به اینترنت متصل شوید.', 'error');
         return;
