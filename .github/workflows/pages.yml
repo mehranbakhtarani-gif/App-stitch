@@ -33,6 +33,8 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Build PWA
+        env:
+          GITHUB_PAGES: 'true'
         run: npm run build
 
       - name: Setup GitHub Pages
