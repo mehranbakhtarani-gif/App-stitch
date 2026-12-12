@@ -119,14 +119,15 @@ jobs:
         run: npm test
       - name: Production build
         run: npm run build
-      - name: Refresh delivery manifest and SHA-256 checksums for pull requests
-        if: github.event_name == 'pull_request'
+      - name: Refresh delivery manifest and SHA-256 checksums
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
-            git fetch origin "$GITHUB_HEAD_REF"
+            target_branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+            git fetch origin "$target_branch"
             git reset --hard FETCH_HEAD
             node scripts/refresh-delivery-manifest.mjs
             git add MANIFEST.json SHA256SUMS.txt
@@ -135,7 +136,7 @@ jobs:
               exit 0
             fi
             git commit -m "chore: refresh delivery manifest and checksums"
-            if git push origin "HEAD:refs/heads/$GITHUB_HEAD_REF"; then
+            if git push origin "HEAD:refs/heads/$target_branch"; then
               exit 0
             fi
             echo "Branch advanced during checksum update; retrying (attempt $attempt)."
