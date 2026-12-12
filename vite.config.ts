@@ -165,6 +165,7 @@ export default defineConfig(() => {
       },
     },
     server: {
+      allowedHosts: true,
       hmr: process.env.DISABLE_HMR !== 'true',
       watch: {
         ignored: ['**/dist/**', '**/tests/**', '**/.git/**', '**/.aistudio/**'],

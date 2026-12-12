@@ -568,6 +568,7 @@ self.addEventListener('activate', (event) => {
         middlewareMode: true,
         hmr: false,
         ws: false,
+        allowedHosts: true,
       },
       appType: 'spa',
     });
@@ -589,6 +590,7 @@ self.addEventListener('activate', (event) => {
         }
       },
     });
+    app.use('/Billion.co', staticMiddleware);
     app.use('/Billion-app', staticMiddleware);
     app.use('/Holo-11.29-', staticMiddleware);
     app.use(staticMiddleware);
