@@ -1,0 +1,500 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billion.co — فرم‌های ثبت سند حسابداری و فاکتور</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ice-cyan': '#67E8F9',
+        'sky-accent': '#38BDF8',
+        'emerald': '#34D399',
+        'amber-warn': '#F59E0B',
+        'coral-alert': '#FB7185',
+        'obsidian': '#0B131E',
+        'slate-backdrop': '#132030',
+        'glass-surface': '#121C2A',
+        'crisp-white': '#F8FAFC',
+        'cool-gray': '#94A3B8',
+        'light-primary': '#00668A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#38BDF8',
+        'light-on-primary-container': '#004965',
+        'light-secondary': '#42617C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BDDEFD',
+        'light-on-secondary-container': '#43627D',
+        'light-tertiary': '#855300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F1A02B',
+        'light-on-tertiary-container': '#613B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#047857',
+        'light-warning': '#92400E',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#141C27',
+        'light-surface': '#F8F9FF',
+        'light-surface-container-low': '#EFF3FF',
+        'light-surface-container': '#E7EEFE',
+        'light-surface-container-high': '#E1E8F9',
+        'light-surface-container-highest': '#DBE3F3',
+        'light-on-surface': '#141C27',
+        'light-on-surface-variant': '#3E484F',
+        'light-outline': '#6E7980',
+        'light-outline-variant': '#BDC8D1',
+        'dark-primary': '#67E8F9',
+        'dark-on-primary': '#00354A',
+        'dark-primary-container': '#38BDF8',
+        'dark-on-primary-container': '#002B3D',
+        'dark-secondary': '#AACAE9',
+        'dark-on-secondary': '#0F334C',
+        'dark-secondary-container': '#294A64',
+        'dark-on-secondary-container': '#CCE5FF',
+        'dark-tertiary': '#FFC176',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#F1A02B',
+        'dark-on-tertiary-container': '#3B2200',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B131E',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B131E',
+        'dark-surface-container-lowest': '#070F19',
+        'dark-surface-container-low': '#121C2A',
+        'dark-surface-container': '#162233',
+        'dark-surface-container-high': '#1D2C40',
+        'dark-surface-container-highest': '#26374E',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .spatial-canvas-bg {
+      background-color: #F8F9FF;
+      background-image: linear-gradient(rgba(0, 102, 138, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 102, 138, 0.03) 1px, transparent 1px), radial-gradient(circle at 78% 18%, rgba(56, 189, 248, 0.18) 0%, transparent 45%), linear-gradient(135deg, #F8F9FF 0%, #E7EEFE 100%);
+      background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+    }
+    html.dark .spatial-canvas-bg {
+      background-color: #0B131E;
+      background-image: linear-gradient(rgba(103, 232, 249, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(103, 232, 249, 0.025) 1px, transparent 1px), radial-gradient(circle at 78% 18%, rgba(56, 189, 248, 0.15) 0%, transparent 42%), radial-gradient(circle at 50% 50%, rgba(19, 32, 48, 0.95) 0%, #0B131E 100%);
+      background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+    }
+    .glass-panel { background: rgba(255, 255, 255, 0.76); backdrop-filter: blur(28px) saturate(160%); -webkit-backdrop-filter: blur(28px) saturate(160%); border: 1px solid rgba(189, 200, 209, 0.72); box-shadow: 0 22px 52px rgba(0, 102, 138, 0.11), inset 0 1.5px 0 rgba(255, 255, 255, 0.98); }
+    html.dark .glass-panel { background: linear-gradient(155deg, rgba(22, 34, 51, 0.72) 0%, rgba(14, 23, 36, 0.64) 100%); backdrop-filter: blur(28px) saturate(155%); -webkit-backdrop-filter: blur(28px) saturate(155%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+    .glass-subcard { background: rgba(239, 243, 255, 0.76); backdrop-filter: blur(20px) saturate(150%); border: 1px solid rgba(189, 200, 209, 0.65); }
+    html.dark .glass-subcard { background: linear-gradient(160deg, rgba(16, 26, 40, 0.68) 0%, rgba(9, 16, 26, 0.62) 100%); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .cyan-glow { box-shadow: 0 0 20px rgba(2, 132, 199, 0.32), 0 0 0 1px rgba(2, 132, 199, 0.28); }
+    html.dark .cyan-glow { box-shadow: 0 0 26px rgba(103, 232, 249, 0.40), 0 0 0 1px rgba(103, 232, 249, 0.32); }
+    .active-card-glow { border-color: rgba(2, 132, 199, 0.82) !important; box-shadow: 0 18px 42px rgba(2, 132, 199, 0.16), 0 0 22px rgba(2, 132, 199, 0.30) !important; }
+    html.dark .active-card-glow { border-color: rgba(103, 232, 249, 0.78) !important; box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48), 0 0 26px rgba(103, 232, 249, 0.32) !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface dark:bg-obsidian dark:text-crisp-white font-body antialiased">
+  <div id="app-root" class="min-h-[1024px] w-full" data-stitch-vh="min-h-[1024px]===min-h-screen"></div>
+
+  <script>
+    (function () {
+      var React = window.React;
+      var ReactDOM = window.ReactDOM;
+      var h = React.createElement;
+      var useState = React.useState;
+      var useEffect = React.useEffect;
+
+      function toPersianDigits(num) {
+        var digits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return String(num).replace(/\d/g, function (d) { return digits[Number(d)]; });
+      }
+      function fmt(n) { return toPersianDigits(Math.round(n).toLocaleString('en-US')); }
+
+      var ACCOUNT_OPTIONS = [
+        { code: '1101', name: 'موجودی بانک سامان — جاری' },
+        { code: '1301', name: 'حساب‌های دریافتنی تجاری' },
+        { code: '2101', name: 'حساب‌های پرداختنی تجاری' },
+        { code: '4101', name: 'فروش کالا و خدمات' },
+        { code: '5101', name: 'هزینه حقوق و دستمزد' }
+      ];
+
+      function App() {
+        var _theme = useState(true);
+        var isDark = _theme[0], setIsDark = _theme[1];
+        useEffect(function () { document.documentElement.classList.toggle('dark', isDark); }, [isDark]);
+
+        var _tab = useState('voucher');
+        var activeTab = _tab[0], setActiveTab = _tab[1];
+
+        // VOUCHER STATE
+        var _vNo = useState('۴۸۹۳');
+        var vNo = _vNo[0], setVNo = _vNo[1];
+        var _vRef = useState('INV-1042');
+        var vRef = _vRef[0], setVRef = _vRef[1];
+        var _vDate = useState('۱۴۰۵/۰۹/۲۰');
+        var vDate = _vDate[0], setVDate = _vDate[1];
+        var _vDesc = useState('بابت ثبت فروش لایسنس و خدمات پیاده‌سازی شرکت مهندسی آفتاب');
+        var vDesc = _vDesc[0], setVDesc = _vDesc[1];
+        var _vRows = useState([
+          { id: 1, accountQuery: '1301 - حساب‌های دریافتنی تجاری', tafsili: 'شرکت مهندسی آفتاب', desc: 'بدهکار فاکتور #۱۰۴۲', debit: 1280000000, credit: 0, costCenter: 'ستاد مرکزی' },
+          { id: 2, accountQuery: '4101 - فروش کالا و خدمات', tafsili: 'واحد فروش سازمانی', desc: 'درآمد فروش خدمات', debit: 0, credit: 1150000000, costCenter: 'فروش B2B' }
+        ]);
+        var vRows = _vRows[0], setVRows = _vRows[1];
+        var _vNotice = useState('');
+        var vNotice = _vNotice[0], setVNotice = _vNotice[1];
+
+        var totalDebit = vRows.reduce(function (s, r) { return s + Number(r.debit || 0); }, 0);
+        var totalCredit = vRows.reduce(function (s, r) { return s + Number(r.credit || 0); }, 0);
+        var balanceDiff = totalDebit - totalCredit;
+        var isBalanced = balanceDiff === 0 && totalDebit > 0;
+
+        function autoBalance() {
+          if (balanceDiff === 0) return;
+          setVRows(function (prev) {
+            return prev.concat([{
+              id: Date.now(),
+              accountQuery: '2101 - حساب‌های پرداختنی تجاری',
+              tafsili: 'مالیات ارزش افزوده',
+              desc: 'ردیف تراز خودکار سند',
+              debit: balanceDiff < 0 ? Math.abs(balanceDiff) : 0,
+              credit: balanceDiff > 0 ? balanceDiff : 0,
+              costCenter: 'ستاد مرکزی'
+            }]);
+          });
+          setVNotice('سند به صورت خودکار تراز شد.');
+        }
+
+        // INVOICE STATE
+        var _invType = useState('فروش');
+        var invType = _invType[0], setInvType = _invType[1];
+        var _invParty = useState('شرکت مهندسی آفتاب (سقف اعتبار: ۵ میلیارد ریال)');
+        var invParty = _invParty[0], setInvParty = _invParty[1];
+        var _invPay = useState('ترکیبی');
+        var invPay = _invPay[0], setInvPay = _invPay[1];
+        var _invWh = useState('انبار مرکزی تهران');
+        var invWh = _invWh[0], setInvWh = _invWh[1];
+        var _invCurr = useState('ریال');
+        var invCurr = _invCurr[0], setInvCurr = _invCurr[1];
+        var _invRate = useState('۱');
+        var invRate = _invRate[0], setInvRate = _invRate[1];
+        var _invShipping = useState(12000000);
+        var invShipping = _invShipping[0], setInvShipping = _invShipping[1];
+        var _invGlobalDisc = useState(25000000);
+        var invGlobalDisc = _invGlobalDisc[0], setInvGlobalDisc = _invGlobalDisc[1];
+        var _invRows = useState([
+          { id: 1, item: 'سرور رک‌مونت Dell R750', qty: 2, unit: 'دستگاه', price: 450000000, disc: 10000000, vatPct: 10 },
+          { id: 2, item: 'لایسنس هسته مالی Billion.co', qty: 1, unit: 'پکیج', price: 320000000, disc: 0, vatPct: 10 }
+        ]);
+        var invRows = _invRows[0], setInvRows = _invRows[1];
+        var _invNotice = useState('');
+        var invNotice = _invNotice[0], setInvNotice = _invNotice[1];
+
+        var invGrandTotal = invRows.reduce(function (sum, r) {
+          var net = r.qty * r.price - r.disc;
+          return sum + net + Math.round(net * (r.vatPct / 100));
+        }, 0) + Number(invShipping || 0) - Number(invGlobalDisc || 0);
+
+        return h('div', { className: 'spatial-canvas-bg min-h-screen w-full px-xl py-lg flex flex-col gap-lg items-center' },
+          // HEADER
+          h('header', { className: 'w-full max-w-7xl glass-panel rounded-full px-xl py-md flex flex-wrap items-center justify-between gap-md' },
+            h('div', { className: 'flex items-center gap-md' },
+              h('a', {
+                href: activeTab === 'voucher' ? '../vouchers/Vouchers.html' : '../invoices/Invoices.html',
+                className: 'inline-flex items-center gap-xs px-md py-xs rounded-full glass-subcard text-light-on-surface dark:text-crisp-white'
+              },
+                h('span', { className: 'material-symbols-outlined text-title-md', 'aria-hidden': 'true' }, 'arrow_forward'),
+                h('span', { className: 'font-label text-label-sm', 'data-design-text-token': 'label-sm' }, 'بازگشت')
+              ),
+              h('h1', { className: 'font-headline text-headline-md text-light-on-surface dark:text-crisp-white', 'data-design-text-token': 'headline-md' }, 'فرم‌های کامل ثبت سند حسابداری و فاکتور')
+            ),
+            h('div', { className: 'flex items-center gap-sm' },
+              h('div', { className: 'glass-subcard rounded-full p-xs flex items-center gap-xs', role: 'tablist' },
+                [
+                  { id: 'voucher', label: 'ثبت سند حسابداری', icon: 'menu_book' },
+                  { id: 'invoice', label: 'ثبت فاکتور خرید/فروش/برگشت', icon: 'receipt_long' }
+                ].map(function (t) {
+                  var active = activeTab === t.id;
+                  return h('button', {
+                    key: t.id, type: 'button', role: 'tab', 'aria-selected': active,
+                    onClick: function () { setActiveTab(t.id); },
+                    className: 'inline-flex items-center gap-xs px-md py-xs rounded-full font-label text-label-sm ' + (active ? 'bg-sky-accent/25 border border-ice-cyan/60 text-light-primary dark:text-ice-cyan active-card-glow' : 'text-light-on-surface-variant dark:text-cool-gray')
+                  },
+                    h('span', { className: 'material-symbols-outlined text-title-md', 'aria-hidden': 'true' }, t.icon),
+                    h('span', null, t.label)
+                  );
+                })
+              ),
+              h('button', {
+                type: 'button', onClick: function () { setIsDark(function (d) { return !d; }); }, 'aria-label': 'تغییر تم',
+                className: 'w-10 h-10 rounded-full glass-subcard flex items-center justify-center text-light-on-surface dark:text-crisp-white'
+              }, h('span', { className: 'material-symbols-outlined text-title-md', 'aria-hidden': 'true' }, isDark ? 'light_mode' : 'dark_mode'))
+            )
+          ),
+
+          // ACTIVE FORM CONTENT
+          h('main', { className: 'w-full max-w-7xl flex flex-col gap-lg' },
+            activeTab === 'voucher' ? h('section', { className: 'glass-panel active-card-glow rounded-xl p-xl flex flex-col gap-lg' },
+              h('div', { className: 'grid grid-cols-1 md:grid-cols-12 gap-md' },
+                h('div', { className: 'md:col-span-2 flex flex-col gap-xs' },
+                  h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'شماره سند'),
+                  h('input', { type: 'text', value: vNo, onChange: function (e) { setVNo(e.target.value); }, className: 'rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-sm font-mono text-mono-sm tabular-nums' })
+                ),
+                h('div', { className: 'md:col-span-2 flex flex-col gap-xs' },
+                  h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'شماره عطف'),
+                  h('input', { type: 'text', value: vRef, onChange: function (e) { setVRef(e.target.value); }, className: 'rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-sm font-mono text-mono-sm tabular-nums' })
+                ),
+                h('div', { className: 'md:col-span-2 flex flex-col gap-xs' },
+                  h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'تاریخ شمسی'),
+                  h('input', { type: 'text', value: vDate, onChange: function (e) { setVDate(e.target.value); }, className: 'rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-sm font-body text-body-md tabular-nums' })
+                ),
+                h('div', { className: 'md:col-span-6 flex flex-col gap-xs' },
+                  h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'شرح کل سند'),
+                  h('input', { type: 'text', value: vDesc, onChange: function (e) { setVDesc(e.target.value); }, className: 'rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-sm font-body text-body-md' })
+                )
+              ),
+
+              // VOUCHER LINES TABLE
+              h('div', { className: 'overflow-x-auto rounded-lg border border-light-outline-variant/60 dark:border-crisp-white/10' },
+                h('datalist', { id: 'accounts-combobox' },
+                  ACCOUNT_OPTIONS.map(function (a) { return h('option', { key: a.code, value: a.code + ' - ' + a.name }); })
+                ),
+                h('table', { className: 'w-full text-right border-collapse' },
+                  h('thead', { className: 'bg-light-surface-container-low/85 dark:bg-obsidian/65' },
+                    h('tr', null,
+                      ['ردیف', 'کد حساب (جستجوپذیر)', 'عنوان تفصیلی', 'شرح ردیف', 'مبلغ بدهکار (ریال)', 'مبلغ بستانکار (ریال)', 'مرکز هزینه'].map(function (col) {
+                        return h('th', { key: col, className: 'px-sm py-sm font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray border-b border-light-outline-variant/60 dark:border-crisp-white/10' }, col);
+                      })
+                    )
+                  ),
+                  h('tbody', null,
+                    vRows.map(function (row, idx) {
+                      return h('tr', { key: row.id, className: 'border-b border-light-outline-variant/40 dark:border-crisp-white/10' },
+                        h('td', { className: 'px-sm py-xs font-mono text-mono-sm tabular-nums' }, toPersianDigits(idx + 1)),
+                        h('td', { className: 'px-sm py-xs' },
+                          h('input', {
+                            list: 'accounts-combobox',
+                            value: row.accountQuery,
+                            onChange: function (e) {
+                              var val = e.target.value;
+                              setVRows(function (p) { return p.map(function (r) { return r.id === row.id ? Object.assign({}, r, { accountQuery: val }) : r; }); });
+                            },
+                            className: 'w-52 rounded-md bg-light-surface-container-low/75 dark:bg-obsidian/60 border border-light-outline-variant/50 dark:border-crisp-white/10 px-sm py-xs font-body text-body-sm'
+                          })
+                        ),
+                        h('td', { className: 'px-sm py-xs' }, h('input', { type: 'text', value: row.tafsili, onChange: function (e) { var v = e.target.value; setVRows(function (p) { return p.map(function (r) { return r.id === row.id ? Object.assign({}, r, { tafsili: v }) : r; }); }); }, className: 'w-36 rounded-md bg-light-surface-container-low/75 dark:bg-obsidian/60 border border-light-outline-variant/50 dark:border-crisp-white/10 px-sm py-xs font-body text-body-sm' })),
+                        h('td', { className: 'px-sm py-xs' }, h('input', { type: 'text', value: row.desc, onChange: function (e) { var v = e.target.value; setVRows(function (p) { return p.map(function (r) { return r.id === row.id ? Object.assign({}, r, { desc: v }) : r; }); }); }, className: 'w-44 rounded-md bg-light-surface-container-low/75 dark:bg-obsidian/60 border border-light-outline-variant/50 dark:border-crisp-white/10 px-sm py-xs font-body text-body-sm' })),
+                        h('td', { className: 'px-sm py-xs' }, h('input', { type: 'number', value: row.debit, onChange: function (e) { var v = Number(e.target.value); setVRows(function (p) { return p.map(function (r) { return r.id === row.id ? Object.assign({}, r, { debit: v }) : r; }); }); }, className: 'w-32 rounded-md bg-light-surface-container-low/75 dark:bg-obsidian/60 border border-light-outline-variant/50 dark:border-crisp-white/10 px-sm py-xs font-mono text-mono-sm tabular-nums' })),
+                        h('td', { className: 'px-sm py-xs' }, h('input', { type: 'number', value: row.credit, onChange: function (e) { var v = Number(e.target.value); setVRows(function (p) { return p.map(function (r) { return r.id === row.id ? Object.assign({}, r, { credit: v }) : r; }); }); }, className: 'w-32 rounded-md bg-light-surface-container-low/75 dark:bg-obsidian/60 border border-light-outline-variant/50 dark:border-crisp-white/10 px-sm py-xs font-mono text-mono-sm tabular-nums' })),
+                        h('td', { className: 'px-sm py-xs' },
+                          h('select', { value: row.costCenter, onChange: function (e) { var v = e.target.value; setVRows(function (p) { return p.map(function (r) { return r.id === row.id ? Object.assign({}, r, { costCenter: v }) : r; }); }); }, className: 'w-32 rounded-md bg-light-surface-container-low/75 dark:bg-obsidian/60 border border-light-outline-variant/50 dark:border-crisp-white/10 px-sm py-xs font-body text-body-sm' },
+                            ['ستاد مرکزی', 'فروش B2B', 'انبار تهران', 'پروژه ابری'].map(function (cc) { return h('option', { key: cc, value: cc }, cc); })
+                          )
+                        )
+                      );
+                    })
+                  )
+                )
+              ),
+
+              // BOTTOM BALANCE BAR & ACTION BUTTONS
+              h('div', { className: 'glass-subcard rounded-lg p-md flex flex-wrap items-center justify-between gap-md' },
+                h('div', { className: 'flex flex-wrap items-center gap-xl' },
+                  h('div', { className: 'flex flex-col' },
+                    h('span', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'جمع بدهکار'),
+                    h('span', { className: 'font-headline text-headline-md text-light-on-surface dark:text-crisp-white tabular-nums' }, fmt(totalDebit) + ' ریال')
+                  ),
+                  h('div', { className: 'flex flex-col' },
+                    h('span', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'جمع بستانکار'),
+                    h('span', { className: 'font-headline text-headline-md text-light-on-surface dark:text-crisp-white tabular-nums' }, fmt(totalCredit) + ' ریال')
+                  ),
+                  h('div', { className: 'flex flex-col' },
+                    h('span', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'اختلاف تراز'),
+                    h('span', { className: 'font-headline text-headline-md tabular-nums ' + (isBalanced ? 'text-light-success dark:text-emerald' : 'text-light-error dark:text-coral-alert') }, isBalanced ? '۰ (تراز کامل ✓)' : fmt(Math.abs(balanceDiff)) + ' ریال (عدم تراز)')
+                  )
+                ),
+                h('div', { className: 'flex flex-wrap items-center gap-sm' },
+                  h('button', { type: 'button', onClick: autoBalance, className: 'px-md py-sm rounded-md bg-sky-accent/15 border border-ice-cyan/40 text-light-primary dark:text-ice-cyan font-label text-label-sm' }, 'تراز کردن خودکار'),
+                  h('button', { type: 'button', onClick: function () { setVNotice('الگوی استاندارد «فروش با مالیات ۱۰٪» بارگذاری شد.'); }, className: 'px-md py-sm rounded-md glass-subcard font-label text-label-sm text-light-on-surface dark:text-crisp-white' }, 'استفاده از الگو'),
+                  h('button', { type: 'button', onClick: function () { setVNotice('سند #' + vNo + ' به صورت موقت ذخیره شد.'); }, className: 'px-md py-sm rounded-md glass-subcard font-label text-label-sm text-light-warning dark:text-amber-warn border border-amber-warn/30' }, 'ثبت موقت'),
+                  h('button', { type: 'button', disabled: !isBalanced, onClick: function () { setVNotice('سند #' + vNo + ' قطعی و در دفتر کل ثبت شد ✓'); }, className: 'px-lg py-sm rounded-md font-label text-label-lg ' + (isBalanced ? 'bg-light-primary text-light-on-primary dark:bg-sky-accent dark:text-dark-on-primary cyan-glow' : 'bg-light-surface-container-highest dark:bg-dark-surface-container-highest opacity-50 cursor-not-allowed') }, 'قطعی کردن سند')
+                )
+              ),
+              vNotice ? h('div', { className: 'rounded-lg bg-emerald/15 border border-emerald/40 px-md py-sm font-label text-label-sm text-light-success dark:text-emerald' }, vNotice) : null
+            ) : h('section', { className: 'glass-panel active-card-glow rounded-xl p-xl flex flex-col gap-lg' },
+              // INVOICE ENTRY FORM
+              h('div', { className: 'grid grid-cols-1 md:grid-cols-12 gap-md' },
+                h('div', { className: 'md:col-span-2 flex flex-col gap-xs' },
+                  h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'نوع فاکتور'),
+                  h('select', { value: invType, onChange: function (e) { setInvType(e.target.value); }, className: 'rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-sm font-body text-body-md' },
+                    ['فروش', 'خرید', 'برگشت از فروش', 'برگشت از خرید'].map(function (t) { return h('option', { key: t, value: t }, t); })
+                  )
+                ),
+                h('div', { className: 'md:col-span-4 flex flex-col gap-xs' },
+                  h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'انتخاب طرف‌حساب'),
+                  h('select', { value: invParty, onChange: function (e) { setInvParty(e.target.value); }, className: 'rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-sm font-body text-body-md' },
+                    ['شرکت مهندسی آفتاب (سقف اعتبار: ۵ میلیارد ریال)', 'گروه صنعتی سپهر پارس', 'بازرگانی آرمان تجارت'].map(function (p) { return h('option', { key: p, value: p }, p); })
+                  )
+                ),
+                h('div', { className: 'md:col-span-2 flex flex-col gap-xs' },
+                  h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'نوع تسویه'),
+                  h('select', { value: invPay, onChange: function (e) { setInvPay(e.target.value); }, className: 'rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-sm font-body text-body-md' },
+                    ['نقد', 'نسیه', 'چک', 'ترکیبی'].map(function (p) { return h('option', { key: p, value: p }, p); })
+                  )
+                ),
+                h('div', { className: 'md:col-span-2 flex flex-col gap-xs' },
+                  h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'انبار'),
+                  h('select', { value: invWh, onChange: function (e) { setInvWh(e.target.value); }, className: 'rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-sm font-body text-body-md' },
+                    ['انبار مرکزی تهران', 'انبار غرب', 'انبار کالای دیجیتال'].map(function (w) { return h('option', { key: w, value: w }, w); })
+                  )
+                ),
+                h('div', { className: 'md:col-span-2 flex flex-col gap-xs' },
+                  h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'ارز و نرخ تسعیر'),
+                  h('div', { className: 'flex items-center gap-xs' },
+                    h('select', { value: invCurr, onChange: function (e) { setInvCurr(e.target.value); setInvRate(e.target.value === 'ریال' ? '۱' : '۶۹۵,۰۰۰'); }, className: 'w-20 rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-sm py-sm font-body text-body-sm' },
+                      ['ریال', 'دلار', 'درهم'].map(function (c) { return h('option', { key: c, value: c }, c); })
+                    ),
+                    h('input', { type: 'text', value: invRate, onChange: function (e) { setInvRate(e.target.value); }, className: 'w-20 rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-sm py-sm font-mono text-mono-sm tabular-nums' })
+                  )
+                )
+              ),
+
+              // INVOICE LINE ITEMS
+              h('div', { className: 'overflow-x-auto rounded-lg border border-light-outline-variant/60 dark:border-crisp-white/10' },
+                h('table', { className: 'w-full text-right border-collapse' },
+                  h('thead', { className: 'bg-light-surface-container-low/85 dark:bg-obsidian/65' },
+                    h('tr', null,
+                      ['کالا / خدمات', 'تعداد', 'واحد', 'فی (ریال)', 'تخفیف مبلغی', 'ارزش افزوده (٪)', 'جمع ردیف'].map(function (col) {
+                        return h('th', { key: col, className: 'px-sm py-sm font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray border-b border-light-outline-variant/60 dark:border-crisp-white/10' }, col);
+                      })
+                    )
+                  ),
+                  h('tbody', null,
+                    invRows.map(function (r) {
+                      var net = r.qty * r.price - r.disc;
+                      var lineTotal = net + Math.round(net * (r.vatPct / 100));
+                      return h('tr', { key: r.id, className: 'border-b border-light-outline-variant/40 dark:border-crisp-white/10' },
+                        h('td', { className: 'px-sm py-sm font-body text-body-md' }, r.item),
+                        h('td', { className: 'px-sm py-sm font-mono text-mono-sm tabular-nums' }, toPersianDigits(r.qty)),
+                        h('td', { className: 'px-sm py-sm font-body text-body-sm' }, r.unit),
+                        h('td', { className: 'px-sm py-sm font-mono text-mono-sm tabular-nums' }, fmt(r.price)),
+                        h('td', { className: 'px-sm py-sm font-mono text-mono-sm text-light-warning dark:text-amber-warn tabular-nums' }, fmt(r.disc)),
+                        h('td', { className: 'px-sm py-sm font-mono text-mono-sm tabular-nums' }, toPersianDigits(r.vatPct) + '٪'),
+                        h('td', { className: 'px-sm py-sm font-headline text-title-md text-light-primary dark:text-ice-cyan tabular-nums' }, fmt(lineTotal))
+                      );
+                    })
+                  )
+                )
+              ),
+
+              // SHIPPING, GLOBAL DISCOUNT & OPERATIONAL BUTTONS
+              h('div', { className: 'glass-subcard rounded-lg p-md flex flex-wrap items-center justify-between gap-md' },
+                h('div', { className: 'flex flex-wrap items-center gap-md' },
+                  h('div', { className: 'flex flex-col gap-xs' },
+                    h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'هزینه حمل (ریال)'),
+                    h('input', { type: 'number', value: invShipping, onChange: function (e) { setInvShipping(Number(e.target.value)); }, className: 'w-36 rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-sm py-xs font-mono text-mono-sm tabular-nums' })
+                  ),
+                  h('div', { className: 'flex flex-col gap-xs' },
+                    h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'تخفیف کلی فاکتور (ریال)'),
+                    h('input', { type: 'number', value: invGlobalDisc, onChange: function (e) { setInvGlobalDisc(Number(e.target.value)); }, className: 'w-36 rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-sm py-xs font-mono text-mono-sm tabular-nums' })
+                  ),
+                  h('div', { className: 'flex flex-col' },
+                    h('span', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'جمع کل قابل پرداخت'),
+                    h('span', { className: 'font-headline text-headline-md text-light-primary dark:text-ice-cyan tabular-nums' }, fmt(invGrandTotal) + ' ریال')
+                  )
+                ),
+                h('div', { className: 'flex flex-wrap items-center gap-sm' },
+                  h('button', { type: 'button', onClick: function () { setInvNotice('اسکنر بارکد آماده دریافت کد کالا است.'); }, className: 'inline-flex items-center gap-xs px-md py-sm rounded-md glass-subcard font-label text-label-sm text-light-on-surface dark:text-crisp-white' },
+                    h('span', { className: 'material-symbols-outlined text-title-md', 'aria-hidden': 'true' }, 'qr_code_scanner'),
+                    h('span', null, 'اسکن بارکد')
+                  ),
+                  h('a', { href: '../statement-preview/StatementPreview.html', className: 'inline-flex items-center gap-xs px-md py-sm rounded-md glass-subcard font-label text-label-sm text-light-primary dark:text-ice-cyan border border-ice-cyan/40' },
+                    h('span', { className: 'material-symbols-outlined text-title-md', 'aria-hidden': 'true' }, 'print'),
+                    h('span', null, 'پیش‌نمایش چاپ')
+                  ),
+                  h('button', { type: 'button', onClick: function () { setInvNotice('صورتحساب با امضای دیجیتال به سامانه مودیان ارسال شد ✓'); }, className: 'inline-flex items-center gap-xs px-lg py-sm rounded-md bg-light-primary text-light-on-primary dark:bg-sky-accent dark:text-dark-on-primary font-label text-label-lg cyan-glow' },
+                    h('span', { className: 'material-symbols-outlined text-title-md', 'aria-hidden': 'true' }, 'verified_user'),
+                    h('span', null, 'ارسال به مودیان')
+                  )
+                )
+              ),
+              invNotice ? h('div', { className: 'rounded-lg bg-emerald/15 border border-emerald/40 px-md py-sm font-label text-label-sm text-light-success dark:text-emerald' }, invNotice) : null
+            )
+          )
+        );
+      }
+
+      var rootEl = document.getElementById('app-root');
+      if (ReactDOM.createRoot) ReactDOM.createRoot(rootEl).render(h(App));
+      else ReactDOM.render(h(App), rootEl);
+    })();
+  </script>
+
+
+</body></html>
