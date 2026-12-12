@@ -29,7 +29,6 @@ import {
   Network,
   Package,
   Palette,
-  PanelRightClose,
   PanelRightOpen,
   Plus,
   Receipt,
@@ -54,6 +53,7 @@ import {
   useStitchBackdrop,
 } from './components/stitch/StitchAtmosphericBackdropModal';
 import { StitchFloatingAiOrb } from './components/stitch/StitchFloatingAiOrb';
+import { StitchDesktopView } from './components/stitch/StitchDesktopView';
 import { ModuleSkeletonFallback, DrawerSkeletonFallback } from './components/UnifiedSkeletons';
 import { useGlobalTableCrosshairEngine } from './components/TableFocusWrapper';
 import { SmartBreadcrumbBar, VisitedNavEntry } from './components/SmartBreadcrumbBar';
@@ -301,10 +301,6 @@ export default function App() {
   } = useAccounting();
 
   useGlobalTableCrosshairEngine();
-  const [isCompactViewport, setIsCompactViewport] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return window.innerWidth < 480;
-  });
   const [isOverlaySidebarViewport, setIsOverlaySidebarViewport] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return window.innerWidth < 768;
@@ -388,9 +384,7 @@ export default function App() {
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    const mqCompact = window.matchMedia('(max-width: 479px)');
     const mqOverlay = window.matchMedia('(max-width: 767px)');
-    const syncCompact = () => setIsCompactViewport(mqCompact.matches);
     const syncOverlay = () => setIsOverlaySidebarViewport(mqOverlay.matches);
     const onOverlayChange = (ev: MediaQueryListEvent) => {
       setIsOverlaySidebarViewport(ev.matches);
@@ -398,12 +392,9 @@ export default function App() {
         setMobileMenuOpen(false);
       }
     };
-    syncCompact();
     syncOverlay();
-    mqCompact.addEventListener('change', syncCompact);
     mqOverlay.addEventListener('change', onOverlayChange);
     return () => {
-      mqCompact.removeEventListener('change', syncCompact);
       mqOverlay.removeEventListener('change', onOverlayChange);
     };
   }, []);
@@ -563,7 +554,6 @@ export default function App() {
     toggleSidebarCollapsed();
   }, [isOverlaySidebarViewport, toggleSidebarCollapsed]);
   const isSideRailCollapsed = isOverlaySidebarViewport || sidebarCollapsed;
-  const isSidebarMenuExpanded = isOverlaySidebarViewport ? mobileMenuOpen : !sidebarCollapsed;
   const toggleZenTableMode = useCallback(() => {
     const next = !zenTableMode;
     setZenTableMode(next);
@@ -578,15 +568,6 @@ export default function App() {
         : 'نوار کناری و عرض استاندارد صفحه بازیابی شد.'
     );
   }, [zenTableMode, showToast]);
-  const [hoveredSlimTip, setHoveredSlimTip] = useState<{
-    item: SidebarNavItem;
-    badge: number;
-    top: number;
-    right: number;
-  } | null>(null);
-  useEffect(() => {
-    if (!sidebarCollapsed) setHoveredSlimTip(null);
-  }, [sidebarCollapsed]);
 
   const isOnline = useOnlineStatus();
   const localMesh = useLocalFirstMeshSync();
@@ -640,46 +621,7 @@ export default function App() {
     }
   }, [profile.currencyUnit]);
 
-  // Option 5: Persisted Resizable Desktop Sidebar Width (210px - 340px, double-click resets to 256px)
-  const [sidebarWidth, setSidebarWidth] = useState<number>(() => {
-    if (typeof window === 'undefined') return 256;
-    const saved = Number(window.localStorage.getItem('apex_sidebar_width_v1'));
-    return Number.isFinite(saved) && saved >= 210 && saved <= 340 ? saved : 256;
-  });
-  const [isResizingSidebar, setIsResizingSidebar] = useState(false);
-
-  const handleSidebarResizeStart = useCallback(
-    (ev: React.PointerEvent<HTMLDivElement>) => {
-      if (sidebarCollapsed) return;
-      ev.preventDefault();
-      const startX = ev.clientX;
-      const startWidth = sidebarWidth;
-      setIsResizingSidebar(true);
-      document.body.style.cursor = 'col-resize';
-      let latest = startWidth;
-
-      const onMove = (moveEv: PointerEvent) => {
-        // In RTL, sidebar is on the right edge: dragging left widens it
-        const delta = startX - moveEv.clientX;
-        latest = Math.max(210, Math.min(340, Math.round(startWidth + delta)));
-        setSidebarWidth(latest);
-      };
-      const onUp = () => {
-        setIsResizingSidebar(false);
-        document.body.style.cursor = '';
-        try {
-          window.localStorage.setItem('apex_sidebar_width_v1', String(latest));
-        } catch {
-          // ignore
-        }
-        window.removeEventListener('pointermove', onMove);
-        window.removeEventListener('pointerup', onUp);
-      };
-      window.addEventListener('pointermove', onMove);
-      window.addEventListener('pointerup', onUp);
-    },
-    [sidebarCollapsed, sidebarWidth]
-  );
+  // Option 5: Persisted Desktop Rail Expansion Preference is handled via sidebarCollapsed & StitchDesktopView
 
   const runThemeTransition = useCallback((update: () => void) => {
     if (typeof document === 'undefined') {
@@ -904,7 +846,6 @@ export default function App() {
   const navigate = useCallback((mod: ActiveModule, intent?: string, subKey?: string) => {
     prefetchModule(mod);
     setMobileMenuOpen(false);
-    setHoveredSlimTip(null);
     const label = getBreadcrumbLabel(mod, subKey ?? null);
     setNavHistory((prev) => {
       const nextEntry: VisitedNavEntry = { module: mod, intent, subKey: subKey ?? null, label };
@@ -1368,8 +1309,250 @@ export default function App() {
 
   const breadcrumbText = getBreadcrumbLabel(activeModule, activeSubKey);
 
+  const renderActiveModuleViewport = () => (
+    <div
+      key={activeModule === 'dashboard' && activeSubKey === 'dash-analytics' ? 'dashboard:analytics' : activeModule}
+      className="apex-module-enter min-w-0 max-w-full"
+    >
+      <Suspense fallback={<ModuleSkeletonFallback activeModule={activeModule} />}>
+        {activeModule === 'dashboard' && (
+          <DashboardView
+            onNavigate={navigate}
+            onOpenCopilot={() => setShowCopilot(true)}
+            localMesh={localMesh}
+            onOpenQueueMonitor={() => setShowQueueMonitor(true)}
+            onOpenSystemHealth={() => setShowHealthDrawer(true)}
+            initialIntent={moduleIntent}
+            clearIntent={() => setModuleIntent(undefined)}
+          />
+        )}
+        {activeModule === 'invoices' && (
+          <InvoicesView
+            initialIntent={moduleIntent}
+            clearIntent={() => setModuleIntent(undefined)}
+          />
+        )}
+        {activeModule === 'vouchers' && (
+          <VouchersView
+            initialIntent={moduleIntent}
+            clearIntent={() => setModuleIntent(undefined)}
+            onNavigate={navigate}
+          />
+        )}
+        {activeModule === 'audit' && (
+          <AuditView
+            onNavigate={navigate}
+            onOpenSystemHealth={() => setShowHealthDrawer(true)}
+            onOpenQueueMonitor={() => setShowQueueMonitor(true)}
+            localMesh={localMesh}
+            initialIntent={moduleIntent}
+            clearIntent={() => setModuleIntent(undefined)}
+          />
+        )}
+        {activeModule === 'accounts' && (
+          <AccountsView
+            initialIntent={moduleIntent}
+            clearIntent={() => setModuleIntent(undefined)}
+          />
+        )}
+        {activeModule === 'parties' && (
+          <PartiesView
+            initialIntent={moduleIntent}
+            clearIntent={() => setModuleIntent(undefined)}
+          />
+        )}
+        {activeModule === 'inventory' && (
+          <InventoryView
+            initialIntent={moduleIntent}
+            clearIntent={() => setModuleIntent(undefined)}
+          />
+        )}
+        {activeModule === 'treasury' && (
+          <TreasuryView
+            initialIntent={moduleIntent}
+            clearIntent={() => setModuleIntent(undefined)}
+          />
+        )}
+        {activeModule === 'currencies' && (
+          <CurrenciesView
+            initialIntent={moduleIntent}
+            clearIntent={() => setModuleIntent(undefined)}
+            onNavigate={navigate}
+          />
+        )}
+        {activeModule === 'commercial' && (
+          <ImportAndSubcontractView
+            initialIntent={moduleIntent}
+            clearIntent={() => setModuleIntent(undefined)}
+          />
+        )}
+        {activeModule === 'corporate' && (
+          <CorporateView
+            initialIntent={moduleIntent}
+            clearIntent={() => setModuleIntent(undefined)}
+          />
+        )}
+        {activeModule === 'finance-ops' && (
+          <FinanceOpsView
+            initialIntent={moduleIntent}
+            clearIntent={() => setModuleIntent(undefined)}
+          />
+        )}
+        {activeModule === 'warehouse-crm' && (
+          <WarehouseCrmOpsView
+            initialIntent={moduleIntent}
+            clearIntent={() => setModuleIntent(undefined)}
+          />
+        )}
+        {activeModule === 'reports' && (
+          <ReportsView
+            initialIntent={moduleIntent}
+            clearIntent={() => setModuleIntent(undefined)}
+            onNavigate={navigate}
+          />
+        )}
+        {activeModule === 'studio' && <BrandStudioView />}
+        {activeModule === 'settings' && (
+          <SettingsView
+            initialIntent={moduleIntent}
+            clearIntent={() => setModuleIntent(undefined)}
+            localMesh={localMesh}
+            nativeNotifications={nativeNotifications}
+            urgentChequeCount={chequeAlertSummary.urgentAlerts.length}
+            onNavigate={navigate}
+            onOpenQueueMonitor={() => setShowQueueMonitor(true)}
+          />
+        )}
+      </Suspense>
+    </div>
+  );
+
   return (
     <MotionConfig reducedMotion={appearancePrefs.reducedMotion ? 'always' : 'user'}>
+    <>
+      <input
+        ref={avatarInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        aria-label="انتخاب عکس پروفایل"
+        onChange={handleAvatarFileChange}
+      />
+      {!isOverlaySidebarViewport ? (
+        <LayoutGroup id="sidebar-slim-rail">
+          <StitchDesktopView
+            showShell={true}
+            activeModule={activeModule}
+            activeSubKey={activeSubKey}
+            moduleIntent={moduleIntent}
+            onNavigate={navigate}
+            localMesh={localMesh}
+            onOpenCopilot={() => setShowCopilot(true)}
+            onOpenQueueMonitor={() => setShowQueueMonitor(true)}
+            onOpenSystemHealth={() => setShowHealthDrawer(true)}
+            initialIntent={moduleIntent}
+            clearIntent={() => setModuleIntent(undefined)}
+            backdropStyle={stitchBackdrop.backdropStyle}
+            themeMode={themeMode}
+            onCycleThemeMode={cycleThemeMode}
+            onOpenBackdropModal={() => setShowBackdropModal(true)}
+            onOpenCommandPalette={() => setShowCommandPalette(true)}
+            onOpenActionPalette={() => setShowActionPalette(true)}
+            onToggleCalculator={() => setShowCalculator((p) => !p)}
+            showCalculator={showCalculator}
+            onOpenAlertsDrawer={() => setShowAlertsDrawer(true)}
+            onOpenOfflineGuide={() => setShowOfflineGuide(true)}
+            onOpenExcelImport={() => setShowUniversalExcelImport(true)}
+            onTriggerAvatarUpload={() => avatarInputRef.current?.click()}
+            zenTableMode={zenTableMode}
+            onToggleZenTableMode={toggleZenTableMode}
+            railExpanded={!isSideRailCollapsed}
+            onToggleRailExpanded={handleToggleSidebarMode}
+            privacyBlur={privacyBlur}
+            onTogglePrivacyBlur={togglePrivacyBlur}
+            headerMeshSlot={
+              topBarPrefs.showCloudSync ? (
+                <HeaderMeshStatusWidget
+                  localMesh={localMesh}
+                  isOnline={isOnline}
+                  deviceLabel={deviceLabel}
+                  combinedPendingQueueCount={combinedPendingQueueCount}
+                  conflictDefaultMode={conflictDefaultMode}
+                  onUpdateConflictMode={updateConflictDefaultMode}
+                  lastLocalBackupAt={lastLocalBackupAt}
+                  localSnapshotCount={localSnapshots.length}
+                  onTriggerLocalBackup={() => void triggerLocalBackupNow(false)}
+                  open={showCloudPopover}
+                  onToggle={() => {
+                    window.dispatchEvent(new Event('apex:close-topbar-popovers'));
+                    setShowQuickCreateMenu(false);
+                    setShowToolsMenu(false);
+                    setShowAccountMenu(false);
+                    setShowCloudPopover((p) => !p);
+                  }}
+                  onClose={() => setShowCloudPopover(false)}
+                  onOpenP2PSettings={() => navigate('settings', 'local-folder-mesh', 'tool-settings')}
+                  onOpenLocalBackupSettings={() => navigate('settings', 'local-backup', 'tool-local-backup')}
+                  onOpenQueueMonitor={() => setShowQueueMonitor(true)}
+                  onOpenAuditLog={() => navigate('audit', 'p2p_mesh_log', 'audit-center')}
+                />
+              ) : undefined
+            }
+            appearanceSlot={
+              topBarPrefs.showAppearance ? (
+                <AppearanceStudioPopover
+                  themeMode={themeMode}
+                  onSelectThemeMode={(mode) => applyThemeMode(mode)}
+                  onSwitchToDark={() => applyThemeMode('dark')}
+                  onOpenAdvancedTheme={() => navigate('settings', 'ui-theme', 'tool-ui-theme')}
+                />
+              ) : undefined
+            }
+            tabsBarSlot={
+              topBarPrefs.showTabsBar || topBarPrefs.showBreadcrumbBar ? (
+                <div
+                  data-bar-glass={topBarPrefs.glassStyle}
+                  className="glass-panel stitch-floating-chrome rounded-2xl overflow-hidden shrink-0 no-print"
+                >
+                  {topBarPrefs.showTabsBar && (
+                    <WorkspaceTabsBar
+                      activeModule={activeModule}
+                      activeSubKey={activeSubKey}
+                      moduleIntent={moduleIntent}
+                      barGlassStyle={topBarPrefs.glassStyle}
+                      hasBelowBar={topBarPrefs.showBreadcrumbBar}
+                      onNavigate={navigate}
+                    />
+                  )}
+                  {topBarPrefs.showBreadcrumbBar && (
+                    <SmartBreadcrumbBar
+                      activeModule={activeModule}
+                      activeSubKey={activeSubKey}
+                      moduleIntent={moduleIntent}
+                      history={navHistory}
+                      barGlassStyle={topBarPrefs.glassStyle}
+                      onNavigate={navigate}
+                      onGoBack={handleGoBack}
+                      canGoBack={navHistory.length > 1}
+                      zenTableMode={zenTableMode}
+                      onToggleZenTableMode={toggleZenTableMode}
+                    />
+                  )}
+                </div>
+              ) : undefined
+            }
+            renderExpandedNav={() => (
+              <div className={zenTableMode ? 'hidden' : 'hidden md:flex flex-col'}>
+                {renderFlatSidebarNav('desktop')}
+              </div>
+            )}
+            urgentChequeBadgeCount={chequeAlertSummary.urgentAlerts.length}
+            auditBadgeCount={auditReport.errorCount + auditReport.warningCount}
+          >
+            {activeModule !== 'dashboard' ? renderActiveModuleViewport() : undefined}
+          </StitchDesktopView>
+        </LayoutGroup>
+      ) : (
     <div
       style={stitchBackdrop.backdropStyle}
       className="h-dvh min-h-0 overflow-hidden flex flex-col gap-3 md:gap-4 px-2.5 pt-2.5 md:px-5 md:pt-4 md:pb-4 spatial-canvas-bg text-[#141C27] dark:text-[#F8FAFC] transition-colors"
@@ -2248,16 +2431,6 @@ export default function App() {
             </AnimatePresence>
           </div>
 
-          {/* Hidden Avatar File Input */}
-          <input
-            ref={avatarInputRef}
-            type="file"
-            accept="image/*"
-            className="hidden"
-            aria-label="انتخاب عکس پروفایل"
-            onChange={handleAvatarFileChange}
-          />
-
           {/* Stitch Profile & Fiscal Year Pill Dropdown */}
           <div className="relative min-w-0 shrink-0">
             <button
@@ -2425,246 +2598,8 @@ export default function App() {
         </div>
       )}
 
-      {/* MAIN SPATIAL WORKSPACE ROW: Far-Right Detached Floating Glass Navigation Rail + Main Viewport */}
+      {/* MAIN MOBILE WORKSPACE ROW: Slide-Over Menu Drawer + Main Viewport */}
       <div className="flex-1 flex min-w-0 min-h-0 gap-4 overflow-hidden relative">
-        {/* Detached Floating Rounded Glass Navigation Rail (Desktop >= md, docked on far right in RTL) */}
-        <aside
-          data-sidebar-mode={isSideRailCollapsed ? 'rail' : 'menu'}
-          style={{
-            width: isSideRailCollapsed
-              ? isCompactViewport
-                ? '64px'
-                : '78px'
-              : `${sidebarWidth}px`,
-            minWidth: isSideRailCollapsed
-              ? isCompactViewport
-                ? '64px'
-                : '78px'
-              : undefined,
-          }}
-          className={`relative ${Z_LAYER.sidebar} ${
-            zenTableMode ? 'hidden' : 'hidden md:flex flex-col'
-          } shrink-0 flex-shrink-0 h-full glass-panel stitch-floating-chrome ${
-            isSideRailCollapsed ? 'rounded-[36px]' : 'rounded-[28px]'
-          } ${
-            isResizingSidebar || isOverlaySidebarViewport
-              ? ''
-              : 'transition-[width,min-width,border-radius] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
-          } no-print overflow-visible`}
-        >
-          {!isSideRailCollapsed && !isOverlaySidebarViewport && (
-            <div
-              role="separator"
-              aria-orientation="vertical"
-              aria-label="تغییر عرض نوار ناوبری"
-              title="کشیدن برای تغییر عرض نوار ناوبری (دوبار کلیک برای بازنشانی)"
-              onPointerDown={handleSidebarResizeStart}
-              onDoubleClick={() => {
-                setSidebarWidth(244);
-                try {
-                  window.localStorage.setItem('apex_sidebar_width_v1', '244');
-                } catch {
-                  // ignore
-                }
-              }}
-              className={`apex-pane-resizer absolute top-4 bottom-4 left-0 w-1.5 z-[30] ${
-                isResizingSidebar ? 'is-resizing' : ''
-              }`}
-            />
-          )}
-
-          {/* Rail Expand / Collapse Header */}
-          <div
-            className={`relative z-10 flex items-center shrink-0 pt-3 pb-2 border-b border-slate-200/60 dark:border-white/[0.08] ${
-              isSideRailCollapsed ? 'px-2 justify-center' : 'px-3.5 justify-between gap-2'
-            }`}
-          >
-            {!isSideRailCollapsed && (
-              <span className="text-[11px] font-bold text-[#00668A] dark:text-[#67E8F9] tracking-wide truncate">
-                ماژول‌های مالی
-              </span>
-            )}
-            <button
-              type="button"
-              data-testid="sidebar-mode-toggle"
-              onClick={handleToggleSidebarMode}
-              title={isSideRailCollapsed ? 'گسترش نوار ناوبری (Alt+B)' : 'جمع‌کردن نوار ناوبری به کپسول (Alt+B)'}
-              aria-label={isSideRailCollapsed ? 'گسترش نوار ناوبری' : 'جمع‌کردن نوار ناوبری'}
-              aria-pressed={isSidebarMenuExpanded}
-              className={`h-9 ${
-                isSideRailCollapsed ? 'w-11' : 'w-8'
-              } rounded-full glass-pill border border-[#00668A]/30 dark:border-cyan-300/35 flex items-center justify-center text-[#00668A] dark:text-[#67E8F9] hover:border-cyan-300 hover:bg-sky-400/15 transition-all cursor-pointer shrink-0`}
-            >
-              {isSideRailCollapsed ? (
-                <PanelRightOpen className="w-4 h-4" />
-              ) : (
-                <PanelRightClose className="w-4 h-4" />
-              )}
-            </button>
-          </div>
-
-          {/* Scrollable Capsule Rail / Expanded Menu Tree */}
-          <nav
-            data-tour="sidebar-nav"
-            onScroll={() => {
-              if (hoveredSlimTip) setHoveredSlimTip(null);
-            }}
-            className={`no-scrollbar relative z-10 flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-y-contain ${
-              isSideRailCollapsed ? 'px-1.5 py-2.5' : 'px-2.5 py-2.5'
-            }`}
-            aria-label="منوی اصلی Billion"
-          >
-            {isSideRailCollapsed ? (
-              <LayoutGroup id="sidebar-slim-rail">
-                <div className="flex flex-col items-center gap-1">
-                  {VIDEO_SIDEBAR_SECTIONS.map((section, sIdx) => (
-                    <React.Fragment key={section.id}>
-                      {sIdx > 0 && (
-                        <div
-                          aria-hidden="true"
-                          className="w-7 h-px bg-slate-200/80 dark:bg-white/[0.10] my-1"
-                        />
-                      )}
-                      {section.items.map((item) => {
-                        const Icon = item.icon;
-                        const active = isSidebarItemActive(item);
-                        const badge = getSidebarItemBadge(item.id);
-
-                        return (
-                          <div
-                            key={item.id}
-                            className="relative w-full flex justify-center"
-                            onPointerEnter={(e) => {
-                              if (e.pointerType !== 'mouse') return;
-                              if (
-                                typeof window !== 'undefined' &&
-                                window.matchMedia &&
-                                !window.matchMedia('(hover: hover) and (pointer: fine)').matches
-                              ) {
-                                return;
-                              }
-                              const rect = e.currentTarget.getBoundingClientRect();
-                              const vw = document.documentElement.clientWidth || window.innerWidth;
-                              setHoveredSlimTip({
-                                item,
-                                badge,
-                                top: rect.top + rect.height / 2,
-                                right: Math.max(84, vw - rect.left + 12),
-                              });
-                              prefetchModule(item.module);
-                            }}
-                            onPointerLeave={() =>
-                              setHoveredSlimTip((cur) => (cur?.item.id === item.id ? null : cur))
-                            }
-                          >
-                            <button
-                              type="button"
-                              onFocus={() => prefetchModule(item.module)}
-                              onClick={() => {
-                                setHoveredSlimTip(null);
-                                navigate(item.module, item.intent, item.subKey);
-                              }}
-                              aria-label={item.label}
-                              className={`relative w-12 py-2 rounded-2xl flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
-                                active
-                                  ? 'text-[#00668A] dark:text-[#67E8F9]'
-                                  : 'text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
-                              }`}
-                            >
-                              {active && (
-                                <motion.div
-                                  layoutId="slimRailActiveNav"
-                                  transition={{ type: 'spring', stiffness: 360, damping: 30, mass: 0.75 }}
-                                  className="absolute inset-0 rounded-2xl bg-sky-100/90 dark:bg-sky-400/20 border border-[#00668A]/40 dark:border-cyan-300/60 active-card-glow"
-                                />
-                              )}
-                              <Icon className="w-[18px] h-[18px] relative z-10" />
-                              <span className="relative z-10 text-[9px] font-bold leading-none max-w-[54px] truncate">
-                                {item.label.split(' ')[0]}
-                              </span>
-                              {badge > 0 && (
-                                <span className="absolute -top-0.5 -left-0.5 z-20 min-w-[16px] h-[16px] px-1 rounded-full bg-rose-500 text-white font-code text-[9px] font-bold flex items-center justify-center leading-none shadow-sm">
-                                  {toPersianDigits(badge)}
-                                </span>
-                              )}
-                              {badge === 0 && item.dotAccent && (
-                                <span
-                                  aria-hidden="true"
-                                  className="absolute top-1.5 left-1.5 z-20 w-1.5 h-1.5 rounded-full bg-[#38BDF8] shadow-[0_0_8px_rgba(56,189,248,0.9)]"
-                                />
-                              )}
-                            </button>
-                          </div>
-                        );
-                      })}
-                    </React.Fragment>
-                  ))}
-                </div>
-              </LayoutGroup>
-            ) : (
-              renderFlatSidebarNav('desktop')
-            )}
-          </nav>
-
-          {/* Viewport-Anchored Floating Spatial Glass Pill Tooltip */}
-          <AnimatePresence>
-            {isSideRailCollapsed && hoveredSlimTip && (
-              <motion.div
-                key={`rail-tip-${hoveredSlimTip.item.id}`}
-                initial={{ opacity: 0, x: 10, scale: 0.92 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: 6, scale: 0.94 }}
-                transition={{ type: 'spring', stiffness: 480, damping: 32, mass: 0.65 }}
-                style={{ top: hoveredSlimTip.top, right: hoveredSlimTip.right }}
-                className="pointer-events-none fixed -translate-y-1/2 z-[65]"
-              >
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0B131E]/95 stitch-floating-chrome text-[#F8FAFC] border border-cyan-300/35 shadow-2xl text-xs font-semibold whitespace-nowrap cyan-glow">
-                  <span>{hoveredSlimTip.item.label}</span>
-                  {hoveredSlimTip.badge > 0 && (
-                    <span className="font-code text-[10px] px-1.5 py-0.5 rounded-full bg-sky-400 text-[#00354A] leading-none font-bold">
-                      {toPersianDigits(hoveredSlimTip.badge)}
-                    </span>
-                  )}
-                  {hoveredSlimTip.item.shortcut && (
-                    <span className="font-code text-[10px] text-[#94A3B8]">
-                      {hoveredSlimTip.item.shortcut}
-                    </span>
-                  )}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Bottom Luminous Quick Invoice CTA */}
-          <div className="relative z-10 border-t border-slate-200/60 dark:border-white/[0.08] shrink-0 p-2.5 flex flex-col items-center gap-2">
-            {isSideRailCollapsed ? (
-              <button
-                type="button"
-                onClick={() => navigate('invoices', 'new-sale', 'inv-sale')}
-                title="ثبت سریع فاکتور فروش (F2)"
-                aria-label="ثبت سریع فاکتور فروش"
-                className="w-11 h-11 rounded-full bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] border border-cyan-300/75 cyan-glow inline-flex items-center justify-center cursor-pointer shrink-0 hover:scale-105 active:scale-95 transition-transform"
-              >
-                <Plus className="w-5 h-5 stroke-[2.5]" />
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => navigate('invoices', 'new-sale', 'inv-sale')}
-                className="apex-law-von-restorff w-full min-h-[42px] px-3 py-2 rounded-full flex items-center justify-between gap-2 text-xs font-extrabold cursor-pointer active:scale-[0.985]"
-              >
-                <span className="inline-flex items-center gap-2 truncate">
-                  <Plus className="w-4 h-4 shrink-0" />
-                  <span className="truncate">ثبت سریع فاکتور</span>
-                </span>
-                <span className="font-code text-[10px] px-1.5 py-0.5 rounded-full bg-black/15 shrink-0">
-                  F2
-                </span>
-              </button>
-            )}
-          </div>
-        </aside>
-
         {/* Slide-Over Full Menu Drawer for Viewports < 768px */}
         <div
           role="dialog"
@@ -2707,7 +2642,7 @@ export default function App() {
                 <span>بستن</span>
               </button>
             </div>
-            <nav className="apex-mobile-drawer-scroll flex-1 min-h-0 overflow-y-auto p-2.5">
+            <nav className="no-scrollbar relative z-10 apex-mobile-drawer-scroll flex-1 min-h-0 overflow-y-auto p-2.5">
               {renderMobileDrawerNav()}
             </nav>
             <div className="p-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] border-t border-slate-200/80 dark:border-white/[0.10] bg-white/45 dark:bg-[#0B131E]/65 space-y-2 shrink-0">
@@ -2807,133 +2742,16 @@ export default function App() {
           />
         </div>
 
-        {/* Active Module Viewport */}
+        {/* Active Module Viewport (Mobile) */}
         <main
           id="main-accounting-viewport"
           data-tour="main-viewport"
           tabIndex={-1}
-          onScroll={() => {
-            if (hoveredSlimTip) setHoveredSlimTip(null);
-          }}
           className={`apex-autohide-scroll flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-clip overscroll-y-contain px-0.5 sm:px-1 pt-0.5 scroll-pt-4 pb-[calc(7.5rem+env(safe-area-inset-bottom,0px))] md:pb-4 ${
             zenTableMode ? 'max-w-none' : 'max-w-[1600px]'
           } w-full mx-auto focus:outline-none`}
         >
-          <div
-            key={activeModule === 'dashboard' && activeSubKey === 'dash-analytics' ? 'dashboard:analytics' : activeModule}
-            className="apex-module-enter min-w-0 max-w-full"
-          >
-            <Suspense fallback={<ModuleSkeletonFallback activeModule={activeModule} />}>
-                {activeModule === 'dashboard' && (
-                  <DashboardView
-                    onNavigate={navigate}
-                    onOpenCopilot={() => setShowCopilot(true)}
-                    localMesh={localMesh}
-                    onOpenQueueMonitor={() => setShowQueueMonitor(true)}
-                    onOpenSystemHealth={() => setShowHealthDrawer(true)}
-                    initialIntent={moduleIntent}
-                    clearIntent={() => setModuleIntent(undefined)}
-                  />
-                )}
-                {activeModule === 'invoices' && (
-                  <InvoicesView
-                    initialIntent={moduleIntent}
-                    clearIntent={() => setModuleIntent(undefined)}
-                  />
-                )}
-                {activeModule === 'vouchers' && (
-                  <VouchersView
-                    initialIntent={moduleIntent}
-                    clearIntent={() => setModuleIntent(undefined)}
-                    onNavigate={navigate}
-                  />
-                )}
-                {activeModule === 'audit' && (
-                  <AuditView
-                    onNavigate={navigate}
-                    onOpenSystemHealth={() => setShowHealthDrawer(true)}
-                    onOpenQueueMonitor={() => setShowQueueMonitor(true)}
-                    localMesh={localMesh}
-                    initialIntent={moduleIntent}
-                    clearIntent={() => setModuleIntent(undefined)}
-                  />
-                )}
-                {activeModule === 'accounts' && (
-                  <AccountsView
-                    initialIntent={moduleIntent}
-                    clearIntent={() => setModuleIntent(undefined)}
-                  />
-                )}
-                {activeModule === 'parties' && (
-                  <PartiesView
-                    initialIntent={moduleIntent}
-                    clearIntent={() => setModuleIntent(undefined)}
-                  />
-                )}
-                {activeModule === 'inventory' && (
-                  <InventoryView
-                    initialIntent={moduleIntent}
-                    clearIntent={() => setModuleIntent(undefined)}
-                  />
-                )}
-                {activeModule === 'treasury' && (
-                  <TreasuryView
-                    initialIntent={moduleIntent}
-                    clearIntent={() => setModuleIntent(undefined)}
-                  />
-                )}
-                {activeModule === 'currencies' && (
-                  <CurrenciesView
-                    initialIntent={moduleIntent}
-                    clearIntent={() => setModuleIntent(undefined)}
-                    onNavigate={navigate}
-                  />
-                )}
-                {activeModule === 'commercial' && (
-                  <ImportAndSubcontractView
-                    initialIntent={moduleIntent}
-                    clearIntent={() => setModuleIntent(undefined)}
-                  />
-                )}
-                {activeModule === 'corporate' && (
-                  <CorporateView
-                    initialIntent={moduleIntent}
-                    clearIntent={() => setModuleIntent(undefined)}
-                  />
-                )}
-                {activeModule === 'finance-ops' && (
-                  <FinanceOpsView
-                    initialIntent={moduleIntent}
-                    clearIntent={() => setModuleIntent(undefined)}
-                  />
-                )}
-                {activeModule === 'warehouse-crm' && (
-                  <WarehouseCrmOpsView
-                    initialIntent={moduleIntent}
-                    clearIntent={() => setModuleIntent(undefined)}
-                  />
-                )}
-                {activeModule === 'reports' && (
-                  <ReportsView
-                    initialIntent={moduleIntent}
-                    clearIntent={() => setModuleIntent(undefined)}
-                    onNavigate={navigate}
-                  />
-                )}
-                {activeModule === 'studio' && <BrandStudioView />}
-                {activeModule === 'settings' && (
-                  <SettingsView
-                    initialIntent={moduleIntent}
-                    clearIntent={() => setModuleIntent(undefined)}
-                    localMesh={localMesh}
-                    nativeNotifications={nativeNotifications}
-                    urgentChequeCount={chequeAlertSummary.urgentAlerts.length}
-                    onNavigate={navigate}
-                    onOpenQueueMonitor={() => setShowQueueMonitor(true)}
-                  />
-                )}
-            </Suspense>
-          </div>
+          {renderActiveModuleViewport()}
         </main>
 
         {/* Stitch Spatial Floating Glassmorphic Mobile Bottom Tab Dock (< md only) */}
@@ -3045,6 +2863,8 @@ export default function App() {
           </LayoutGroup>
         </nav>
       </div>
+    </div>
+      )}
 
       {/* Global Mobile Dock 15-Second Quick Entry Frosted Sheet */}
       <MobileQuickEntrySheet
@@ -3224,7 +3044,7 @@ export default function App() {
         onReset={stitchBackdrop.resetConfig}
       />
       <FlyToTargetOverlay />
-    </div>
+    </>
     </MotionConfig>
   );
 }
