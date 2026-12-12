@@ -68,7 +68,7 @@ import {
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { useWorkspaceExtensions } from '../context/WorkspaceExtensionsContext';
-import { formatCompactMoney, formatMoney, toPersianDigits } from '../lib/format';
+import { formatCompactMoney, formatMoney, toPersianDigits } from '../shared/format';
 import { computeChequeAlerts, useChequeAlertPreferences } from '../lib/chequeAlerts';
 import {
   computeCashFlowLiquidityRadar,

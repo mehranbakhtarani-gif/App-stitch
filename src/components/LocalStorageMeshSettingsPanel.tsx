@@ -22,7 +22,7 @@ import type { LocalFirstMeshController } from '../hooks/useLocalFirstMeshSync';
 import { PeerMeshSyncButton } from './PeerMeshSyncButton';
 import { LIVE_DB_FILENAME, MESH_DEVICES } from '../lib/localFolderDexieDb';
 import { generateSecureMeshPassphrase, isWeakMeshPassphrase, MIN_MESH_PASSPHRASE_LENGTH } from '../lib/p2pMeshSync';
-import { formatShamsiFromIso, toPersianDigits } from '../lib/format';
+import { formatShamsiFromIso, toPersianDigits } from '../shared/format';
 import {
   loadMeshTransportConfig,
   saveMeshTransportConfig,

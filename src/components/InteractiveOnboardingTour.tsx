@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Button as GlisseButton, Glass } from 'glisse';
 import { ChevronLeft, ChevronRight, Compass, Sparkles, X } from 'lucide-react';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 import { Z_LAYER } from '../lib/zIndex';
 
 interface TourStep {

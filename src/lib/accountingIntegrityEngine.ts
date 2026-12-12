@@ -33,7 +33,7 @@ import {
   extractFiscalYearFromDate,
   isValidShamsiDate,
 } from './accountingEngine';
-import { addIrr, isExactIrrBalanced, subIrr, sumIrr, toExactIrr } from './moneyMath';
+import { addIrr, isExactIrrBalanced, subIrr, sumIrr, toExactIrr } from '../shared/moneyMath';
 
 // ==================== 1. FINANCIAL LINEAGE DRILL-DOWN ====================
 

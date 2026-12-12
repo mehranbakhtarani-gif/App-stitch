@@ -44,6 +44,8 @@ export interface StoredFolderHandleRecord {
   lastDailySnapshotFile: string | null;
 }
 
+export type LocalDeviceWriteOrigin = 'local' | 'sync' | 'relay' | 'restore' | 'system';
+
 export interface TaggedLiveRecord {
   uuid: string;
   collection: string;
@@ -51,7 +53,38 @@ export interface TaggedLiveRecord {
   deviceId: string;
   updatedAt: string;
   isDeleted: boolean;
+  /** Origin tag preventing incoming P2P sync writes from triggering outbound echo loops */
+  origin?: LocalDeviceWriteOrigin;
   payload: Record<string, unknown>;
+}
+
+export interface LocalDeviceLiveWriteEvent {
+  count: number;
+  deviceId: string;
+  origin: LocalDeviceWriteOrigin;
+  updatedAt: string;
+}
+
+type LocalDeviceLiveWriteListener = (event: LocalDeviceLiveWriteEvent) => void;
+const liveWriteListeners = new Set<LocalDeviceLiveWriteListener>();
+
+/**
+ * Subscribe to LocalDeviceDB (`liveRecords`) commits.
+ * Listeners MUST check `event.origin === 'sync'` and skip re-enqueueing synced writes.
+ */
+export function subscribeLocalDeviceLiveWrite(listener: LocalDeviceLiveWriteListener): () => void {
+  liveWriteListeners.add(listener);
+  return () => {
+    liveWriteListeners.delete(listener);
+  };
+}
+
+/**
+ * Pure anti-echo predicate for LocalDeviceDB outbox enqueueing.
+ * Incoming P2P/folder sync writes (`origin === 'sync'`) MUST NEVER be re-enqueued into `syncOutbox`.
+ */
+export function shouldEnqueueOutboxForOrigin(origin?: LocalDeviceWriteOrigin): boolean {
+  return origin !== 'sync';
 }
 
 export type SyncQueueTarget = 'p2p_mesh' | 'local_folder';
@@ -67,6 +100,8 @@ export interface MeshSyncOutboxItem {
   operationId: string;
   target: SyncQueueTarget;
   originDeviceId: string;
+  /** Explicit mutation origin; items tagged 'sync' are rejected by enqueueDexieOutboxItem */
+  origin?: LocalDeviceWriteOrigin;
   summary: string;
   payloadHash: string;
   snapshotJson?: string;
@@ -173,6 +208,13 @@ class HolooApexMeshDB extends Dexie {
     this.version(2).stores({
       folderHandles: 'key, folderName, lastMirroredAt',
       liveRecords: 'uuid, collection, recordId, deviceId, updatedAt, isDeleted',
+      syncOutbox: '++id, &operationId, target, status, originDeviceId, createdAt, updatedAt',
+      meshMeta: 'key, updatedAt',
+      meshSyncLogs: '++id, &eventId, timestamp, peerId, status, eventType',
+    });
+    this.version(3).stores({
+      folderHandles: 'key, folderName, lastMirroredAt',
+      liveRecords: 'uuid, collection, recordId, deviceId, updatedAt, isDeleted, origin',
       syncOutbox: '++id, &operationId, target, status, originDeviceId, createdAt, updatedAt',
       meshMeta: 'key, updatedAt',
       meshSyncLogs: '++id, &eventId, timestamp, peerId, status, eventType',
@@ -683,9 +725,18 @@ export async function enqueueDexieOutboxItem(
   const nowIso = new Date().toISOString();
   const record: MeshSyncOutboxItem = {
     ...item,
+    origin: item.origin ?? 'local',
     createdAt: nowIso,
     updatedAt: nowIso,
   };
+  // Defense-in-depth anti-loop guard: never re-enqueue incoming P2P sync writes into the outbound queue
+  if (!shouldEnqueueOutboxForOrigin(item.origin)) {
+    return {
+      ...record,
+      status: 'synced',
+      errorMessage: 'suppressed_sync_origin_echo',
+    };
+  }
   const db = getMeshDexieDb();
   if (!db) return record;
 
@@ -1091,16 +1142,18 @@ export function tagSnapshotWithSyncMetadata(
   return JSON.stringify(obj);
 }
 
-/** Mirror tagged live records into Dexie `liveRecords` store for instant local inspection */
+/** Mirror tagged live records into Dexie `liveRecords` store with explicit write origin metadata */
 export async function persistTaggedSnapshotToDexie(
   taggedSnapshotJson: string,
-  deviceId: string
+  deviceId: string,
+  options?: { origin?: LocalDeviceWriteOrigin }
 ): Promise<number> {
   const db = getMeshDexieDb();
   if (!db) return 0;
   const obj = safeParseJsonObject(taggedSnapshotJson);
   if (!obj) return 0;
 
+  const writeOrigin: LocalDeviceWriteOrigin = options?.origin ?? 'local';
   const nowIso = new Date().toISOString();
   const batch: TaggedLiveRecord[] = [];
   for (const col of SYNCABLE_WORKSPACE_COLLECTIONS) {
@@ -1119,6 +1172,7 @@ export async function persistTaggedSnapshotToDexie(
         deviceId: String(item.deviceId || deviceId),
         updatedAt: String(item.updatedAt || nowIso),
         isDeleted: Boolean(item.isDeleted),
+        origin: writeOrigin,
         payload: item,
       });
     }
@@ -1132,10 +1186,23 @@ export async function persistTaggedSnapshotToDexie(
       }
       await db.meshMeta.put({
         key: 'last_live_snapshot_meta',
-        value: { count: batch.length, deviceId, updatedAt: nowIso },
+        value: { count: batch.length, deviceId, origin: writeOrigin, updatedAt: nowIso },
         updatedAt: nowIso,
       });
     });
+    const event: LocalDeviceLiveWriteEvent = {
+      count: batch.length,
+      deviceId,
+      origin: writeOrigin,
+      updatedAt: nowIso,
+    };
+    for (const listener of liveWriteListeners) {
+      try {
+        listener(event);
+      } catch {
+        // isolate subscriber errors from IndexedDB commit path
+      }
+    }
     return batch.length;
   } catch {
     return 0;
@@ -1158,7 +1225,36 @@ export interface LwwMergeStats {
   protectedFinancialConflicts: ProtectedFinancialConflict[];
 }
 
-const ATOMIC_FINANCIAL_COLLECTIONS = new Set<string>(['vouchers', 'invoices', 'products', 'cheques']);
+const ATOMIC_FINANCIAL_COLLECTIONS = new Set<string>([
+  'accounts',
+  'vouchers',
+  'invoices',
+  'products',
+  'cheques',
+]);
+
+/**
+ * Exact BigInt double-entry integrity validator for incoming P2P vouchers.
+ * Prevents a peer with corrupt/unbalanced voucher lines from poisoning the local general ledger.
+ */
+function isIncomingRemoteVoucherBalanced(item: Record<string, unknown>): boolean {
+  const rawLines = item.lines;
+  if (!Array.isArray(rawLines) || rawLines.length < 2) return false;
+  let sumDebit = 0n;
+  let sumCredit = 0n;
+  for (const rawLine of rawLines) {
+    if (!rawLine || typeof rawLine !== 'object') return false;
+    const line = rawLine as Record<string, unknown>;
+    if (typeof line.accountCode !== 'string' || !line.accountCode.trim()) return false;
+    const d = Number(line.debit ?? 0);
+    const c = Number(line.credit ?? 0);
+    if (!Number.isSafeInteger(d) || !Number.isSafeInteger(c) || d < 0 || c < 0) return false;
+    if (d > 0 && c > 0) return false;
+    sumDebit += BigInt(d);
+    sumCredit += BigInt(c);
+  }
+  return sumDebit > 0n && sumDebit === sumCredit;
+}
 
 function stableLwwValueString(value: unknown): string {
   if (Array.isArray(value)) {
@@ -1322,6 +1418,23 @@ export function mergeWorkspacesDeterministicLWW(
           deviceId: String(rItem.deviceId || 'remote'),
         });
       }
+      // Ledger integrity guard: reject corrupt or unbalanced remote vouchers before inserting or replacing!
+      if (
+        col === 'vouchers' &&
+        !rItem.isDeleted &&
+        rItem.lines !== undefined &&
+        !isIncomingRemoteVoucherBalanced(rItem)
+      ) {
+        protectedFinancialConflicts.push({
+          collection: 'vouchers',
+          recordId: key,
+          reason:
+            'سند حسابداری دریافتی از دستگاه دیگر نامتوازن یا معیوب است و برای حفظ سلامت دفتر کل رد شد.',
+        });
+        conflictsResolved += 1;
+        continue;
+      }
+
       const lItem = byKey.get(key);
 
       if (!lItem) {

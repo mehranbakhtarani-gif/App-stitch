@@ -1,4 +1,4 @@
-import { normalizeDigitsToAscii } from './format';
+import { normalizeDigitsToAscii } from '../shared/format';
 
 /**
  * Checks whether a raw input string contains an arithmetic formula operator

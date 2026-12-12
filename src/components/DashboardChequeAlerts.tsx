@@ -35,7 +35,7 @@ import {
   formatCompactMoney,
   formatMoney,
   toPersianDigits,
-} from '../lib/format';
+} from '../shared/format';
 import { ActiveModule, ChequeDirection } from '../types/accounting';
 import { MessengerShareActions } from './MessengerShareActions';
 

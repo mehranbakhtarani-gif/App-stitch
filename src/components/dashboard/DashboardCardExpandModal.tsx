@@ -47,7 +47,7 @@ import type {
 import type { DashboardKpiCardId, DashboardWidgetCardId } from '../../lib/dashboardLayout';
 import type { computeChequeAlerts } from '../../lib/chequeAlerts';
 import type { computeCashFlowLiquidityRadar } from '../../lib/smartIntelligence';
-import { exportToCsv, formatCompactMoney, formatMoney, toPersianDigits } from '../../lib/format';
+import { exportToCsv, formatCompactMoney, formatMoney, toPersianDigits } from '../../shared/format';
 import { fuzzyFilterAndRank } from '../../lib/fuzzySearch';
 
 import {

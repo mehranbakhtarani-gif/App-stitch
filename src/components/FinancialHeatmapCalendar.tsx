@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { CalendarDays, Flame, Landmark } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
-import { formatCompactMoney, formatMoney, toPersianDigits } from '../lib/format';
+import { formatCompactMoney, formatMoney, toPersianDigits } from '../shared/format';
 
 type HeatmapMode = 'sales' | 'cheques';
 

@@ -14,7 +14,7 @@ import {
 import { MESH_DEVICES, type MeshDeviceProfile } from '../lib/localFolderDexieDb';
 import type { LocalFirstMeshController } from '../hooks/useLocalFirstMeshSync';
 import type { SyncConflictDefaultMode } from '../lib/syncConflictResolver';
-import { formatShamsiFromIso, toPersianDigits } from '../lib/format';
+import { formatShamsiFromIso, toPersianDigits } from '../shared/format';
 import { Z_LAYER } from '../lib/zIndex';
 
 interface HeaderMeshStatusWidgetProps {

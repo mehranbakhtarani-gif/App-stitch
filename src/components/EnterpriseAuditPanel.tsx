@@ -11,7 +11,7 @@ import {
   runEnterpriseAuditBenchmark,
   type EnterpriseAuditSuiteReport,
 } from '../lib/enterpriseAuditRunner';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 
 interface EnterpriseAuditPanelProps {
   activeWorkspaceId?: string | null;

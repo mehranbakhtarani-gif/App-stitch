@@ -16,7 +16,7 @@ import {
 import { useAccounting } from '../context/AccountingContext';
 import { useWorkspaceExtensions } from '../context/WorkspaceExtensionsContext';
 import { useOnlineStatus, usePWAInstall } from '../hooks/usePWAInstall';
-import { exportToCsv, toPersianDigits } from '../lib/format';
+import { exportToCsv, toPersianDigits } from '../shared/format';
 import {
   applyPendingSwRefresh,
   subscribeOfflineSwState,

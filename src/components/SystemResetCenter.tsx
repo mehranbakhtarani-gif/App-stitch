@@ -15,8 +15,7 @@ import {
 import { Button as GlisseButton, Checkbox, Dialog, Input } from 'glisse';
 import { useAccounting } from '../context/AccountingContext';
 import type { LocalFirstMeshController } from '../hooks/useLocalFirstMeshSync';
-import { ALL_HOLOO_INDEXED_DBS, clearHolooLocalStorageKeys, wipeAllLocalIndexedDbs } from '../lib/operationalDb';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 
 const snappySpring = {
   type: 'spring' as const,
@@ -44,7 +43,8 @@ export const SystemResetCenter: React.FC<SystemResetCenterProps> = ({
     cheques,
     triggerLocalBackupNow,
     resetWorkspaceTables,
-    suspendAutoPersistenceForWipe,
+    knownLocalDbCount,
+    purgeLocalStorageAndIndexedDb,
     showToast,
   } = useAccounting();
 
@@ -224,37 +224,53 @@ export const SystemResetCenter: React.FC<SystemResetCenterProps> = ({
         succeeded.push(res.summary);
       }
 
-      // Suspend background persistence only after authorization/reset succeeded.
+      // 3 & 4. RBAC-gated Local IndexedDB & LocalStorage Purge via AccountingContext facade
       if (willWipeLocalStorageOrDb) {
-        suspendAutoPersistenceForWipe();
-      }
-
-      // 3. Local IndexedDB Databases Wipe
-      if (wipeLocalIndexedDb) {
-        const dbRes = await wipeAllLocalIndexedDbs();
-        succeeded.push(
-          `بانک‌های اطلاعاتی محلی IndexedDB پاکسازی شدند (${toPersianDigits(dbRes.deletedDbs.length)} از ${toPersianDigits(ALL_HOLOO_INDEXED_DBS.length)} دیتابیس حذف شد).`
-        );
-        if (dbRes.blockedDbs.length > 0) {
-          warnings.push(
-            `${toPersianDigits(dbRes.blockedDbs.length)} دیتابیس محلی توسط تب دیگر باز است؛ همه رکوردهای آن خالی شد و با بارگذاری مجدد کاملاً حذف می‌شود.`
-          );
+        const purgeRes = await purgeLocalStorageAndIndexedDb({
+          wipeIndexedDb: wipeLocalIndexedDb,
+          wipeLocalStorage,
+          preserveTheme: true,
+        });
+        if (!purgeRes.ok) {
+          const denialMsg = purgeRes.error || 'مجوز پاک‌سازی پایگاه داده محلی وجود ندارد.';
+          warnings.push(denialMsg);
+          setExecutionReport({
+            completedAt: new Date().toLocaleTimeString('fa-IR', {
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+            }),
+            succeeded,
+            warnings,
+            shouldReload: false,
+          });
+          setConfirmPhrase('');
+          setConfirmStepOpen(false);
+          showToast(denialMsg, 'error');
+          return;
         }
-        if (dbRes.failedDbs.length > 0) {
-          warnings.push(
-            `حذف ${toPersianDigits(dbRes.failedDbs.length)} دیتابیس محلی با خطا مواجه شد.`
+        if (wipeLocalIndexedDb) {
+          succeeded.push(
+            `بانک‌های اطلاعاتی محلی IndexedDB پاکسازی شدند (${toPersianDigits(purgeRes.deletedDbs.length)} از ${toPersianDigits(purgeRes.totalKnownDbs)} دیتابیس حذف شد).`
           );
+          if (purgeRes.blockedDbs.length > 0) {
+            warnings.push(
+              `${toPersianDigits(purgeRes.blockedDbs.length)} دیتابیس محلی توسط تب دیگر باز است؛ همه رکوردهای آن خالی شد و با بارگذاری مجدد کاملاً حذف می‌شود.`
+            );
+          }
+          if (purgeRes.failedDbs.length > 0) {
+            warnings.push(
+              `حذف ${toPersianDigits(purgeRes.failedDbs.length)} دیتابیس محلی با خطا مواجه شد.`
+            );
+          }
+          shouldReload = true;
         }
-        shouldReload = true;
-      }
-
-      // 4. LocalStorage & Sync Preferences Wipe
-      if (wipeLocalStorage) {
-        const removedCount = clearHolooLocalStorageKeys({ preserveTheme: true });
-        succeeded.push(
-          `حافظه محلی مرورگر (LocalStorage، صف آفلاین و کش‌ها) پاکسازی شد (${toPersianDigits(removedCount)} کلید حذف شد).`
-        );
-        shouldReload = true;
+        if (wipeLocalStorage) {
+          succeeded.push(
+            `حافظه محلی مرورگر (LocalStorage، صف آفلاین و کش‌ها) پاکسازی شد (${toPersianDigits(purgeRes.removedStorageKeys)} کلید حذف شد).`
+          );
+          shouldReload = true;
+        }
       }
 
       setExecutionReport({
@@ -346,7 +362,7 @@ export const SystemResetCenter: React.FC<SystemResetCenterProps> = ({
           <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
             <div className="text-[11px] text-slate-500 dark:text-slate-400">دیتابیس‌های محلی دستگاه</div>
             <div className="mt-1 font-code tabular-nums text-sm font-bold text-slate-900 dark:text-white">
-              {toPersianDigits(ALL_HOLOO_INDEXED_DBS.length)} پایگاه IndexedDB
+              {toPersianDigits(knownLocalDbCount)} پایگاه IndexedDB
             </div>
             <div className="text-[11px] text-slate-500 mt-0.5">
               عملیاتی + بکاپ محلی + خزانه اسناد + صف همگام‌سازی + LocalStorage

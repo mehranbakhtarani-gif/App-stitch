@@ -11,7 +11,7 @@ import {
 import { useAccounting } from '../context/AccountingContext';
 import { useWorkspaceExtensions } from '../context/WorkspaceExtensionsContext';
 import { diffShamsiDays } from '../lib/chequeAlerts';
-import { getTodayShamsi, toPersianDigits } from '../lib/format';
+import { getTodayShamsi, toPersianDigits } from '../shared/format';
 import { ActiveModule } from '../types/accounting';
 import { PrintPreviewModal } from './PrintPreviewModal';
 import { Button as GlisseButton, Modal, Progress } from 'glisse';

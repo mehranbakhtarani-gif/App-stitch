@@ -33,7 +33,7 @@ import {
   type DashboardWorkspaceConfig,
   type KpiCardOverride,
 } from '../../lib/dashboardLayout';
-import { toPersianDigits } from '../../lib/format';
+import { toPersianDigits } from '../../shared/format';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   MODAL_BACKDROP_TRANSITION,

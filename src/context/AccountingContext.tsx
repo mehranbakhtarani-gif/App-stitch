@@ -3,7 +3,7 @@ import {
   LOCAL_EXT_STORAGE_KEY,
   WORKSPACE_EXT_IMPORTED_EVENT,
   loadSavedWorkspaceExtensions,
-} from './WorkspaceExtensionsContext';
+} from '../lib/workspaceExtensionsStore';
 import {
   Account,
   AuditActivityLog,
@@ -31,7 +31,15 @@ import {
   VoucherType,
 } from '../types/accounting';
 import { createHolooSeedData } from '../data/holooSeed';
-import { checkOperatorPermission, FxRevaluationRow } from '../lib/enterpriseAccounting';
+import {
+  type BulkProductImportInput,
+  type BulkStocktakingPreviewSummary,
+  checkOperatorPermission,
+  deduplicateBulkProductImportRows,
+  estimateInventoryStockAdjustmentIrr,
+  FxRevaluationRow,
+  planBulkStocktakingSummary,
+} from '../lib/enterpriseAccounting';
 import {
   AuditReport,
   calculateEmployeePayroll,
@@ -64,8 +72,8 @@ import {
   normalizeProductCostState,
 } from '../lib/inventoryCostingEngine';
 import { safeParseJsonObject } from '../lib/localFolderDexieDb';
-import { generateSafeId, getTodayShamsi } from '../lib/format';
-import { isValidJalaliDate } from '../lib/jalaliCalendar';
+import { generateSafeId, getTodayShamsi } from '../shared/format';
+import { isValidJalaliDate } from '../shared/jalaliCalendar';
 import {
   annotateVoucherLinesWithCurrency,
   BASE_CURRENCY_CODE,
@@ -83,11 +91,16 @@ import {
   setAudioFeedbackEnabled,
 } from '../lib/audioFeedback';
 import {
+  ALL_HOLOO_INDEXED_DBS,
+  clearHolooLocalStorageKeys,
   commitInvoiceOperationalTx,
   commitStockAdjustmentOperationalTx,
+  getOperationalDbDetailedReport,
   getOperationalDbStats,
   listPreUpdateSafetyBackups,
+  type MutationOrigin,
   OP_DB_VERSION,
+  type OperationalDbDetailedReport,
   type PreUpdateSafetyBackupRecord,
   savePreUpdateSafetyBackup,
   loadOperationalWorkspace,
@@ -96,6 +109,7 @@ import {
   resetOperationalDiffCache,
   saveOperationalWorkspaceTx,
   subscribeOperationalRevisionChanges,
+  wipeAllLocalIndexedDbs,
 } from '../lib/operationalDb';
 import {
   deleteLocalSnapshot,
@@ -189,8 +203,19 @@ interface AccountingContextValue {
   deleteParty: (partyId: string) => Promise<boolean>;
   // Products & Warehouse CRUD
   addProduct: (product: Omit<Product, 'id' | 'ownerId'>) => Promise<void>;
+  bulkImportProducts: (
+    rows: BulkProductImportInput[]
+  ) => Promise<{
+    imported: number;
+    skipped: number;
+    importedItems: Array<{ sku: string; barcode?: string }>;
+  }>;
   updateProduct: (productId: string, patch: Partial<Omit<Product, 'id' | 'ownerId' | 'sku'>>) => Promise<void>;
   deleteProduct: (productId: string) => Promise<boolean>;
+  estimateStockAdjustmentValue: (productId: string, countedStock: number) => number;
+  planBulkStocktakingPreview: (
+    bulkCounts: Record<string, number>
+  ) => BulkStocktakingPreviewSummary;
   adjustProductStockWithVoucher: (productId: string, countedStock: number, reason: string) => Promise<void>;
   bulkStocktakingWithVoucher: (
     items: { productId: string; countedStock: number }[],
@@ -357,9 +382,31 @@ interface AccountingContextValue {
       >
     >
   ) => void;
-  // Backup, Restore & Comprehensive Data Reset
+  // Backup, Restore & Comprehensive Data Reset (strict UI-to-DB boundary facades)
   exportBackupJson: () => string;
-  importBackupJson: (jsonText: string, options?: { isInternalSync?: boolean }) => boolean;
+  importBackupJson: (
+    jsonText: string,
+    options?: { isInternalSync?: boolean; origin?: MutationOrigin }
+  ) => boolean;
+  getLastMutationOrigin: () => MutationOrigin;
+  operationalDbSchemaVersion: number;
+  knownLocalDbCount: number;
+  createPreUpdateSafetyBackup: (reason?: PreUpdateSafetyBackupRecord['reason']) => Promise<boolean>;
+  listPreUpdateSafetyBackups: () => Promise<PreUpdateSafetyBackupRecord[]>;
+  getOperationalDbHealthReport: () => Promise<OperationalDbDetailedReport>;
+  purgeLocalStorageAndIndexedDb: (options: {
+    wipeIndexedDb: boolean;
+    wipeLocalStorage: boolean;
+    preserveTheme?: boolean;
+  }) => Promise<{
+    ok: boolean;
+    deletedDbs: string[];
+    blockedDbs: string[];
+    failedDbs: string[];
+    totalKnownDbs: number;
+    removedStorageKeys: number;
+    error?: string;
+  }>;
   restoreBackupJsonSafely: (jsonText: string, expectedWorkspaceId?: string) => Promise<boolean>;
   resetWorkspaceTables: (options: {
     mode: 'blank' | 'demo';
@@ -1681,6 +1728,77 @@ export const AccountingProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       showToast(`نخ/کالای «${product.name}» با موفقیت در انبار ثبت شد.`);
     },
     [ownerId, deviceId, showToast, assertPermission]
+  );
+
+  const bulkImportProducts = useCallback(
+    async (
+      rows: BulkProductImportInput[]
+    ): Promise<{
+      imported: number;
+      skipped: number;
+      importedItems: Array<{ sku: string; barcode?: string }>;
+    }> => {
+      if (!assertPermission('canEditInventory')) {
+        return { imported: 0, skipped: rows.length, importedItems: [] };
+      }
+      const { uniqueRows, skippedCount } = deduplicateBulkProductImportRows(rows, products);
+      if (uniqueRows.length === 0) {
+        return { imported: 0, skipped: skippedCount, importedItems: [] };
+      }
+      const nowIso = new Date().toISOString();
+      const created: Product[] = uniqueRows.map(({ product }) => ({
+        ...product,
+        id: generateSafeId('prd'),
+        ownerId,
+        _version: 1,
+        updatedAt: nowIso,
+        deviceId: deviceId.slice(0, 64),
+        updatedByDevice: deviceId.slice(0, 64),
+      }));
+      setProducts((prev) => [...created.reverse(), ...prev]);
+      logActivity(
+        'انبار و کالا',
+        'ورود گروهی کالا',
+        `${created.length} قلم کالا به‌صورت یکپارچه وارد انبار شد (${skippedCount} ردیف تکراری/نامعتبر رد شد).`
+      );
+      return {
+        imported: created.length,
+        skipped: skippedCount,
+        importedItems: uniqueRows.map(({ product, barcode }) => ({
+          sku: product.sku,
+          barcode,
+        })),
+      };
+    },
+    [products, ownerId, deviceId, logActivity, assertPermission]
+  );
+
+  const estimateStockAdjustmentValue = useCallback(
+    (productId: string, countedStock: number): number => {
+      const target = products.find((p) => p.id === productId);
+      if (!target) return 0;
+      return estimateInventoryStockAdjustmentIrr({
+        product: target,
+        countedStock,
+        fiscalYear: profile.fiscalYear || '1405',
+        defaultCostingMethod: profile.defaultCostingMethod,
+        accounts,
+      });
+    },
+    [products, profile.fiscalYear, profile.defaultCostingMethod, accounts]
+  );
+
+  const planBulkStocktakingPreview = useCallback(
+    (bulkCounts: Record<string, number>): BulkStocktakingPreviewSummary => {
+      return planBulkStocktakingSummary({
+        products,
+        bulkCounts,
+        fiscalYear: profile.fiscalYear || '1405',
+        defaultCostingMethod: profile.defaultCostingMethod,
+        accounts,
+      });
+    },
+    [products, profile.fiscalYear, profile.defaultCostingMethod, accounts]
   );
 
   const updateProduct = useCallback(
@@ -4996,9 +5114,14 @@ export const AccountingProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     ]
   );
 
+  const lastMutationOriginRef = useRef<MutationOrigin>('local');
+  const getLastMutationOrigin = useCallback((): MutationOrigin => lastMutationOriginRef.current, []);
+
   const importBackupJson = useCallback(
-    (jsonText: string, options?: { isInternalSync?: boolean }): boolean => {
+    (jsonText: string, options?: { isInternalSync?: boolean; origin?: MutationOrigin }): boolean => {
       if (!assertPermission('canManageSettings', Boolean(options?.isInternalSync))) return false;
+      const incomingOrigin: MutationOrigin =
+        options?.origin ?? (options?.isInternalSync ? 'sync' : 'restore');
       try {
         if (typeof jsonText !== 'string' || jsonText.length === 0 || jsonText.length > 18_000_000) {
           showToast('حجم یا قالب فایل پشتیبان مجاز نیست.');
@@ -5172,8 +5295,11 @@ export const AccountingProvider: React.FC<{ children: React.ReactNode }> = ({ ch
             // ignore storage quota
           }
         }
+        lastMutationOriginRef.current = incomingOrigin;
         applyRestoredMeshTombstones(parsed._meshTombstones);
-        showToast('فایل پشتیبان حسابداری با اعتبارسنجی کامل بازیابی و بارگذاری شد.');
+        if (incomingOrigin !== 'sync') {
+          showToast('فایل پشتیبان حسابداری با اعتبارسنجی کامل بازیابی و بارگذاری شد.');
+        }
         return true;
       } catch {
         showToast('خطا در خواندن فایل پشتیبان JSON.');
@@ -5591,6 +5717,93 @@ export const AccountingProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     [profile, rbacOperators, showToast, assertPermission, clearScheduledPersistenceTimers]
   );
 
+  const createPreUpdateSafetyBackup = useCallback(
+    async (reason: PreUpdateSafetyBackupRecord['reason'] = 'pwa_update'): Promise<boolean> => {
+      try {
+        const snapshotJson = exportBackupJson();
+        const sha256 = await computeSnapshotSha256Hex(snapshotJson);
+        const nowIso = new Date().toISOString();
+        const saved = await savePreUpdateSafetyBackup({
+          id: `pre_update_${Date.now()}`,
+          createdAt: nowIso,
+          schemaVersion: OP_DB_VERSION,
+          reason,
+          sha256,
+          snapshotJson,
+          metadata: {
+            appVersion: '9.6-enterprise-v2',
+            companyName: profile.companyName,
+            voucherCount: vouchers.length,
+            invoiceCount: invoices.length,
+            productCount: products.length,
+          },
+        });
+        return saved;
+      } catch {
+        return false;
+      }
+    },
+    [exportBackupJson, profile.companyName, vouchers.length, invoices.length, products.length]
+  );
+
+  const listPreUpdateSafetyBackupsFacade = useCallback(
+    async (): Promise<PreUpdateSafetyBackupRecord[]> => {
+      return listPreUpdateSafetyBackups();
+    },
+    []
+  );
+
+  const getOperationalDbHealthReport = useCallback(async (): Promise<OperationalDbDetailedReport> => {
+    return getOperationalDbDetailedReport();
+  }, []);
+
+  const purgeLocalStorageAndIndexedDb = useCallback(
+    async (options: {
+      wipeIndexedDb: boolean;
+      wipeLocalStorage: boolean;
+      preserveTheme?: boolean;
+    }) => {
+      if (!assertPermission('canManageSettings')) {
+        return {
+          ok: false,
+          deletedDbs: [] as string[],
+          blockedDbs: [] as string[],
+          failedDbs: [] as string[],
+          totalKnownDbs: ALL_HOLOO_INDEXED_DBS.length,
+          removedStorageKeys: 0,
+          error: 'مجوز مدیر سیستم برای پاک‌سازی پایگاه داده محلی وجود ندارد.',
+        };
+      }
+      suspendAutoPersistenceForWipe();
+      let deletedDbs: string[] = [];
+      let blockedDbs: string[] = [];
+      let failedDbs: string[] = [];
+      const totalKnownDbs = ALL_HOLOO_INDEXED_DBS.length;
+      let removedStorageKeys = 0;
+
+      if (options.wipeIndexedDb) {
+        const res = await wipeAllLocalIndexedDbs();
+        deletedDbs = res.deletedDbs;
+        blockedDbs = res.blockedDbs;
+        failedDbs = res.failedDbs;
+      }
+      if (options.wipeLocalStorage) {
+        removedStorageKeys = clearHolooLocalStorageKeys({
+          preserveTheme: options.preserveTheme ?? true,
+        });
+      }
+      return {
+        ok: true,
+        deletedDbs,
+        blockedDbs,
+        failedDbs,
+        totalKnownDbs,
+        removedStorageKeys,
+      };
+    },
+    [assertPermission, suspendAutoPersistenceForWipe]
+  );
+
   // Keep latest state snapshot in a ref so synchronous beforeunload/pagehide never reads stale closure
   const latestBackupRef = useRef<{
     exportFn: () => string;
@@ -5716,6 +5929,7 @@ export const AccountingProvider: React.FC<{ children: React.ReactNode }> = ({ ch
           externalTabUpdatedRef.current && lastOperationalRevisionRef.current > 0
             ? lastOperationalRevisionRef.current
             : undefined;
+        const commitOrigin: MutationOrigin = lastMutationOriginRef.current;
         const saved = await saveOperationalWorkspaceTx(
           {
             profile,
@@ -5739,11 +5953,15 @@ export const AccountingProvider: React.FC<{ children: React.ReactNode }> = ({ ch
           {
             expectedLocalRevision,
             tabId: tabInstanceIdRef.current,
+            origin: commitOrigin,
           }
         );
         if (saved && !suspendPersistenceRef.current) {
           lastOperationalRevisionRef.current = saved.localRevision;
           externalTabUpdatedRef.current = false;
+          if (commitOrigin !== 'local') {
+            lastMutationOriginRef.current = 'local';
+          }
         }
         if (!suspendPersistenceRef.current) {
           const stats = await getOperationalDbStats();
@@ -6080,8 +6298,11 @@ export const AccountingProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       updateParty,
       deleteParty,
       addProduct,
+      bulkImportProducts,
       updateProduct,
       deleteProduct,
+      estimateStockAdjustmentValue,
+      planBulkStocktakingPreview,
       adjustProductStockWithVoucher,
       bulkStocktakingWithVoucher,
       bulkUpdateProductPrices,
@@ -6137,6 +6358,13 @@ export const AccountingProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       logActivity,
       exportBackupJson,
       importBackupJson,
+      getLastMutationOrigin,
+      operationalDbSchemaVersion: OP_DB_VERSION,
+      knownLocalDbCount: ALL_HOLOO_INDEXED_DBS.length,
+      createPreUpdateSafetyBackup,
+      listPreUpdateSafetyBackups: listPreUpdateSafetyBackupsFacade,
+      getOperationalDbHealthReport,
+      purgeLocalStorageAndIndexedDb,
       restoreBackupJsonSafely,
       resetWorkspaceTables,
       suspendAutoPersistenceForWipe,
@@ -6199,8 +6427,11 @@ export const AccountingProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       updateParty,
       deleteParty,
       addProduct,
+      bulkImportProducts,
       updateProduct,
       deleteProduct,
+      estimateStockAdjustmentValue,
+      planBulkStocktakingPreview,
       adjustProductStockWithVoucher,
       bulkStocktakingWithVoucher,
       bulkUpdateProductPrices,
@@ -6256,6 +6487,11 @@ export const AccountingProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       logActivity,
       exportBackupJson,
       importBackupJson,
+      getLastMutationOrigin,
+      createPreUpdateSafetyBackup,
+      listPreUpdateSafetyBackupsFacade,
+      getOperationalDbHealthReport,
+      purgeLocalStorageAndIndexedDb,
       restoreBackupJsonSafely,
       resetWorkspaceTables,
       suspendAutoPersistenceForWipe,

@@ -25,8 +25,8 @@ import {
   getTodayShamsi,
   normalizeDigitsToAscii,
   toPersianDigits,
-} from '../lib/format';
-import { mulQtyByIrr } from '../lib/moneyMath';
+} from '../shared/format';
+import { mulQtyByIrr } from '../shared/moneyMath';
 import { computeInventoryIntelligence, ProductSmartForecast } from '../lib/smartIntelligence';
 import { AnimatePresence, motion } from 'framer-motion';
 import {

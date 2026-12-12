@@ -15,7 +15,7 @@ import {
   getTodayShamsi,
   shamsiToDayIndex,
   toPersianDigits,
-} from '../lib/format';
+} from '../shared/format';
 import { MoneyInput } from './ui/MoneyInput';
 
 export type RecurrenceFrequency = 'weekly' | 'monthly' | 'quarterly';

@@ -30,7 +30,7 @@ import {
   MODAL_DIALOG_INITIAL,
   MODAL_SPRING_TRANSITION,
 } from '../../lib/modalMotion';
-import { toPersianDigits } from '../../lib/format';
+import { toPersianDigits } from '../../shared/format';
 import { AnimatedMetricValue } from './AnimatedMetricValue';
 
 /* ============================================================================

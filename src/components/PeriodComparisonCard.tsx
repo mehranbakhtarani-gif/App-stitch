@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { parseShamsiDate } from '../lib/chequeAlerts';
-import { formatCompactMoney, formatMoney, getTodayShamsi, toPersianDigits } from '../lib/format';
+import { formatCompactMoney, formatMoney, getTodayShamsi, toPersianDigits } from '../shared/format';
 
 interface PeriodComparisonCardProps {
   fiscalYear?: string;

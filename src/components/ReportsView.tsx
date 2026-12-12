@@ -35,7 +35,7 @@ import {
   computeReceivablesAging,
 } from '../lib/enterpriseAccounting';
 import { computeAbcIntelligence } from '../lib/apexExtensions';
-import { exportToCsv, formatAccountingMoney, formatMoney, formatWeight, getTodayShamsi, toPersianDigits } from '../lib/format';
+import { exportToCsv, formatAccountingMoney, formatMoney, formatWeight, getTodayShamsi, toPersianDigits } from '../shared/format';
 import { buildStandardReportSpec } from '../lib/accountingReportBuilders';
 import {
   loadSavedReportColumnState,

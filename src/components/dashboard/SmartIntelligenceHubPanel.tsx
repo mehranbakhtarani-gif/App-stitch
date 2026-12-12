@@ -23,7 +23,7 @@ import {
   Zap,
 } from 'lucide-react';
 import type { CurrencyUnit } from '../../types/accounting';
-import { formatCompactMoney, formatMoney, toPersianDigits } from '../../lib/format';
+import { formatCompactMoney, formatMoney, toPersianDigits } from '../../shared/format';
 import {
   type DebtorReminderItem,
   runWhatIfSimulation,

@@ -35,7 +35,7 @@ import {
   type PendingApprovalDocumentItem,
   type PendingApprovalsSummary,
 } from '../../lib/pendingApprovalsSummary';
-import { formatCompactMoney, formatMoney, toPersianDigits } from '../../lib/format';
+import { formatCompactMoney, formatMoney, toPersianDigits } from '../../shared/format';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import type { PreApprovalRiskAudit } from '../../lib/smartAutomationEngine';
 import { triggerFlyToTarget } from '../../lib/uxMotionPrinciples';

@@ -17,7 +17,7 @@ import type {
   Voucher,
 } from '../types/accounting';
 import { fuzzyFilterAndRank, normalizeFuzzyText } from './fuzzySearch';
-import { formatCompactMoney, formatMoney, toPersianDigits } from './format';
+import { formatCompactMoney, formatMoney, toPersianDigits } from '../shared/format';
 import { getIndexedHolooMenus } from './holooMenuTree';
 
 export type FinancialVoiceDomain =

@@ -1,5 +1,5 @@
 import { CompanyProfile, CurrencyUnit } from '../types/accounting';
-import { exportToCsv, getTodayShamsi, toPersianDigits } from './format';
+import { exportToCsv, getTodayShamsi, toPersianDigits } from '../shared/format';
 
 export type ReportOrientation = 'portrait' | 'landscape';
 

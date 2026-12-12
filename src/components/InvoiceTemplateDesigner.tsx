@@ -36,7 +36,7 @@ import {
   reorderListItem,
   sanitizeBrandingImageDataUrl,
 } from '../lib/invoiceSettings';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 import {
   Select,
   Stepper,

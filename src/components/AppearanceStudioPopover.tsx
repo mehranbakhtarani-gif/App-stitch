@@ -19,7 +19,7 @@ import {
   Type,
   Zap,
 } from 'lucide-react';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 import { Z_LAYER } from '../lib/zIndex';
 import {
   type PerformancePreferenceMode,

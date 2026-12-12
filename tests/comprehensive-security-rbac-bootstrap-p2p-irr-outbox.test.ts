@@ -33,7 +33,7 @@ import {
 import {
   IrrBoundaryError,
   toExactIrr,
-} from '../src/lib/moneyMath';
+} from '../src/shared/moneyMath';
 import {
   calculateEmployeePayroll,
   computeAccountLedger,

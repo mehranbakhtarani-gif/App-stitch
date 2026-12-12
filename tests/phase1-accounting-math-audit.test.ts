@@ -5,7 +5,7 @@ import {
   mulDivRoundIrr,
   mulQtyByIrr,
   percentOfIrr,
-} from '../src/lib/moneyMath';
+} from '../src/shared/moneyMath';
 import {
   convertForeignLinesToBalancedIrr,
   convertForeignToIrr,

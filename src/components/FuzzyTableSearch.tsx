@@ -7,7 +7,7 @@ import {
   getHighlightSegments,
   normalizeFuzzyText,
 } from '../lib/fuzzySearch';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { usePersianSpeechRecognition } from '../hooks/usePersianSpeechRecognition';
 import { normalizeSpokenPersianNumbers } from '../lib/financialVoiceSearch';

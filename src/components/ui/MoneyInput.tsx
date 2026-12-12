@@ -4,7 +4,7 @@ import {
   normalizeDigitsToAscii,
   parseGroupedNumberInput,
   toPersianDigits,
-} from '../../lib/format';
+} from '../../shared/format';
 import { evaluateMoneyFormula, hasFormulaOperator } from '../../lib/formulaEval';
 
 export interface MoneyInputProps {

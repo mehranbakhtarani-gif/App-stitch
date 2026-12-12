@@ -20,7 +20,7 @@ import {
 } from '../types/accounting';
 import { calculateLandedCostAllocation } from '../lib/enterpriseAccounting';
 import { getEffectiveExchangeRate } from '../lib/currency';
-import { formatMoney, formatWeight, getTodayShamsi, toPersianDigits } from '../lib/format';
+import { formatMoney, formatWeight, getTodayShamsi, toPersianDigits } from '../shared/format';
 import { MoneyInput } from './ui/MoneyInput';
 import { AnimatedTabPanel } from './ui/AnimatedTabPanel';
 import {

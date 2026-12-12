@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import type { LocalFirstMeshController } from '../hooks/useLocalFirstMeshSync';
 import { MESH_DEVICES, type SyncQueueStatus, type SyncQueueTarget } from '../lib/localFolderDexieDb';
-import { formatShamsiFromIso, toPersianDigits } from '../lib/format';
+import { formatShamsiFromIso, toPersianDigits } from '../shared/format';
 import { Button as GlisseButton, Progress } from 'glisse';
 import { ScrollableSegmentedStrip } from './ui/ScrollableSegmentedStrip';
 import { AnimatePresence, motion } from 'framer-motion';

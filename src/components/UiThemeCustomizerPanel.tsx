@@ -8,7 +8,7 @@ import {
   Save,
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 import {
   applyUiThemeToDocument,
   computeContrastRatio,

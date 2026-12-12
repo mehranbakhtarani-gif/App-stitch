@@ -20,7 +20,7 @@ import type {
 import { fuzzyScoreFields, normalizeFuzzyText } from './fuzzySearch';
 import { normalizeSpokenPersianNumbers } from './financialVoiceSearch';
 import { getIndexedHolooMenus } from './holooMenuTree';
-import { formatCompactMoney, formatMoney, formatWeight, toPersianDigits } from './format';
+import { formatCompactMoney, formatMoney, formatWeight, toPersianDigits } from '../shared/format';
 
 export type SmartSearchCategory =
   | 'all'

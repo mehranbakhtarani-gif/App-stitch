@@ -12,8 +12,8 @@
  */
 
 import { Voucher } from '../types/accounting';
-import { addIrr, subIrr, sumIrr, toExactIrr } from './moneyMath';
-import { shamsiToDayIndex } from './format';
+import { addIrr, subIrr, sumIrr, toExactIrr } from '../shared/moneyMath';
+import { shamsiToDayIndex } from '../shared/format';
 
 export type BankMatchConfidence =
   | 'exact_ref_amount'

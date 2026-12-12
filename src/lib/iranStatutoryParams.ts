@@ -10,7 +10,7 @@
  */
 
 import { IranFiscalYearStatutoryParams, IranTaxBracket } from '../types/accounting';
-import { addIrr, mulQtyByIrr, subIrr, toExactIrr } from './moneyMath';
+import { addIrr, mulQtyByIrr, subIrr, toExactIrr } from '../shared/moneyMath';
 
 export const IRAN_STATUTORY_PRESETS: Record<string, IranFiscalYearStatutoryParams> = {
   '1404': {

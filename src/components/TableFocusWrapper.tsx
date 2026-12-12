@@ -13,7 +13,7 @@ import {
   Rows3,
   X,
 } from 'lucide-react';
-import { normalizeDigitsToAscii, toPersianDigits } from '../lib/format';
+import { normalizeDigitsToAscii, toPersianDigits } from '../shared/format';
 import { Z_LAYER } from '../lib/zIndex';
 
 export interface TableVisualPreferences {

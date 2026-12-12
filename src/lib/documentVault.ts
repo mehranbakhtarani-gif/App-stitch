@@ -13,7 +13,7 @@
  */
 
 import { RbacRoleKey } from '../types/accounting';
-import { computeSha256Hex } from './moneyMath';
+import { computeSha256Hex } from '../shared/moneyMath';
 
 export type AttachmentEntityType =
   | 'invoice'

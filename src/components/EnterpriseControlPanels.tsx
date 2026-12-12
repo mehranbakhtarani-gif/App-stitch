@@ -47,7 +47,7 @@ import {
   saveDocumentAttachment,
 } from '../lib/documentVault';
 import { computeFinancialForecast } from '../lib/financialForecastEngine';
-import { formatMoney, formatNumber, toPersianDigits } from '../lib/format';
+import { formatMoney, formatNumber, toPersianDigits } from '../shared/format';
 import { computeMultiWarehouseMatrix, loadTrackedWarehouseTransfers } from '../lib/multiWarehouseEngine';
 import { useWorkspaceExtensions } from '../context/WorkspaceExtensionsContext';
 

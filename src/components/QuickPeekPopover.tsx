@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BookOpen, CheckCircle2, Clock, ExternalLink, Wallet } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
-import { formatMoney, toPersianDigits } from '../lib/format';
+import { formatMoney, toPersianDigits } from '../shared/format';
 
 interface AccountQuickPeekProps {
   accountCode: string;

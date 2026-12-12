@@ -40,7 +40,7 @@ import {
   UNIT_MODE_LABELS,
   useInvoiceSettings,
 } from '../lib/invoiceSettings';
-import { formatMoney, formatWeight, numberToPersianWords, toPersianDigits } from '../lib/format';
+import { formatMoney, formatWeight, numberToPersianWords, toPersianDigits } from '../shared/format';
 import corporateHqBanner from '../assets/images/corporate_hq_banner_1795265734976.jpg';
 
 type StudioTabMode = 'all' | 'print_customizer' | 'brand_canvas';

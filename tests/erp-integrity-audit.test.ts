@@ -47,7 +47,7 @@ import {
   subIrr,
   sumIrr,
   toExactIrr,
-} from '../src/lib/moneyMath';
+} from '../src/shared/moneyMath';
 import {
   computeMultiWarehouseMatrix,
   computeWarehouseProductKardex,

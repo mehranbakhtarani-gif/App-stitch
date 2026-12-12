@@ -20,7 +20,7 @@ import {
   type MeshSyncEventLog,
   type MeshSyncEventType,
 } from '../lib/localFolderDexieDb';
-import { formatShamsiFromIso, toPersianDigits } from '../lib/format';
+import { formatShamsiFromIso, toPersianDigits } from '../shared/format';
 
 type StatusFilter = 'all' | 'success' | 'failed' | 'info';
 

@@ -7,7 +7,7 @@ import {
   useTableDensity,
   useTableVolumeAdaptive,
 } from '../lib/accountingUx';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 import { ScrollableSegmentedStrip } from './ui/ScrollableSegmentedStrip';
 
 interface TableDensityToggleProps {

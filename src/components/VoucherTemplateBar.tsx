@@ -40,7 +40,7 @@ import {
   templateRequiresParty,
   templateUsesCostCenter,
 } from '../lib/voucherTemplates';
-import { formatMoney, toPersianDigits } from '../lib/format';
+import { formatMoney, toPersianDigits } from '../shared/format';
 import { MoneyInput } from './ui/MoneyInput';
 import { SmartSearchCombobox, SmartSearchOption } from './SmartSearchCombobox';
 

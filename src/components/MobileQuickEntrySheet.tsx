@@ -16,7 +16,7 @@ import {
   getTodayShamsi,
   normalizeDigitsToAscii,
   toPersianDigits,
-} from '../lib/format';
+} from '../shared/format';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_BOTTOM_SHEET_ANIMATE,
@@ -24,7 +24,7 @@ import {
   MODAL_BOTTOM_SHEET_INITIAL,
   MODAL_SHEET_SPRING_TRANSITION,
 } from '../lib/modalMotion';
-import { addIrr, mulQtyByIrr, percentOfIrr, toExactIrr } from '../lib/moneyMath';
+import { addIrr, mulQtyByIrr, percentOfIrr, toExactIrr } from '../shared/moneyMath';
 import {
   ACCOUNTING_LABOUR_STEPS,
   shouldDismissOnFling,

@@ -1,5 +1,5 @@
 import { Cheque, CurrencyUnit, Invoice, Party, Product } from '../types/accounting';
-import { formatMoney, getTodayShamsi, toPersianDigits } from './format';
+import { formatMoney, getTodayShamsi, toPersianDigits } from '../shared/format';
 
 // ---------------- HOLOO APEX 9.6 EXTENDED OPERATIONAL ENTITIES ----------------
 
@@ -199,26 +199,9 @@ export interface DevicePresenceRecord {
 }
 
 // ---------------- MOADIAN 22-CHAR TAX ID GENERATOR ----------------
-
-export function generateMoadianTaxId22(invoiceNumber: string, dateStr: string, economicCode?: string): string {
-  // Authentic 22-character structure: 6-char MemoryID + 5-char HexDate + 10-char HexSerial + 1 check char
-  const memRaw = (economicCode || 'A1B2C3').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
-  const memoryId = `A${memRaw}HOLOO`.slice(0, 6);
-  const dateDigits = dateStr.replace(/[^0-9]/g, '') || '14050101';
-  const dateHex = (parseInt(dateDigits, 10) % 0xfffff).toString(16).toUpperCase().padStart(5, '0');
-  let hash = 0;
-  const seed = `${invoiceNumber}-${dateStr}`;
-  for (let i = 0; i < seed.length; i++) {
-    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
-  }
-  const serialHex = hash.toString(16).toUpperCase().padStart(10, '0').slice(0, 10);
-  const body = `${memoryId}${dateHex}${serialHex}`;
-  let sum = 0;
-  for (let i = 0; i < body.length; i++) {
-    sum = (sum + body.charCodeAt(i) * (i + 1)) % 10;
-  }
-  return `${body}${sum}`;
-}
+// Canonical implementation lives in Core Accounting (`enterpriseAccounting.ts`)
+// so dependency direction stays strictly one-way: Extensions -> Core Accounting.
+export { generateMoadianTaxId22 } from './enterpriseAccounting';
 
 // ---------------- AMORTIZATION & INSTALLMENT HELPERS ----------------
 

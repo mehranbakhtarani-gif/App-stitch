@@ -1,6 +1,6 @@
 import React from 'react';
 import { Network, RefreshCw } from 'lucide-react';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 
 export interface PeerMeshSyncButtonProps {
   variant?: 'header' | 'action';

@@ -48,7 +48,7 @@ import {
   type MeshPeerRuntimeState,
 } from '../lib/p2pMeshSync';
 import { playErrorTone, playSuccessChime, playWarningTone } from '../lib/audioFeedback';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 import {
   analyzeAccountingSnapshotConflict,
   executeSafeRemoteRestore,
@@ -62,6 +62,7 @@ import {
 import { computeSnapshotDigest256Sync } from '../lib/offlineFirstCore';
 import {
   isInboxOperationProcessed,
+  type MutationOrigin,
   OP_DB_VERSION,
   recordInboxOperation,
   savePreUpdateSafetyBackup,
@@ -69,6 +70,30 @@ import {
 
 const ONBOARDING_DISMISSED_KEY = 'holoo_apex_mesh_onboarding_dismissed_v1';
 const REMOTE_IMPORT_SYNC_EVENT = 'holoo:remote-import-applied';
+const MAX_SUPPRESSED_SYNC_FINGERPRINTS = 32;
+
+export interface SyncEchoGuardParams {
+  activeRemoteImportDepth: number;
+  lastMutationOrigin: MutationOrigin;
+  payloadHash: string;
+  lastObservedFingerprint: string;
+  suppressedSyncFingerprints: ReadonlySet<string>;
+}
+
+/**
+ * Pure deterministic anti-echo decision guard for Local-First & P2P Mesh sync.
+ * Prevents infinite ping-pong loops without relying on fragile wall-clock setTimeout windows:
+ * 1. Suppresses while any remote import is actively committing (`activeRemoteImportDepth > 0`).
+ * 2. Suppresses when the latest state transition came from sync (`lastMutationOrigin === 'sync'`).
+ * 3. Suppresses when `payloadHash` matches either `lastObservedFingerprint` or any recently applied sync snapshot hash.
+ */
+export function shouldSuppressLocalOutboxEnqueue(params: SyncEchoGuardParams): boolean {
+  if (params.activeRemoteImportDepth > 0) return true;
+  if (params.lastMutationOrigin === 'sync') return true;
+  if (params.payloadHash === params.lastObservedFingerprint) return true;
+  if (params.suppressedSyncFingerprints.has(params.payloadHash)) return true;
+  return false;
+}
 
 /** Collision-resistant 256-bit workspace snapshot digest (ignores volatile exportedAt timestamp) */
 function computePayloadFingerprint(rawJson: string): string {
@@ -126,6 +151,7 @@ export function useLocalFirstMeshSync() {
     setDeviceLabel,
     exportBackupJson,
     importBackupJson,
+    getLastMutationOrigin,
     logActivity,
     showToast,
   } = useAccounting();
@@ -194,30 +220,44 @@ export function useLocalFirstMeshSync() {
   const [pendingMeshConflict, setPendingMeshConflict] = useState<PendingSyncConflict | null>(null);
   const [isResolvingMeshConflict, setIsResolvingMeshConflict] = useState(false);
 
-  // Refs to prevent stale closures & echo loops
+  // Refs to prevent stale closures & deterministic echo loops (origin + depth + fingerprint)
   const connectorRef = useRef<PeerMeshConnector | null>(null);
-  const isRemoteUpdateRef = useRef(false);
+  const activeRemoteImportDepthRef = useRef(0);
+  const suppressedSyncFingerprintsRef = useRef<Set<string>>(new Set());
   const lastObservedFingerprintRef = useRef<string>('');
   const didBootMirrorRef = useRef(false);
   const vectorClockRef = useRef<Record<string, number>>(vectorClock);
   vectorClockRef.current = vectorClock;
 
-  // Cross-layer anti-echo listener: ignore remote/backup imports so they don't re-broadcast as local P2P mutations
+  const registerSuppressedSyncFingerprint = useCallback((fp: string) => {
+    if (!fp) return;
+    const set = suppressedSyncFingerprintsRef.current;
+    set.add(fp);
+    if (set.size > MAX_SUPPRESSED_SYNC_FINGERPRINTS) {
+      const oldest = set.values().next().value;
+      if (oldest) set.delete(oldest);
+    }
+    lastObservedFingerprintRef.current = fp;
+  }, []);
+
+  // Cross-layer anti-echo listener: ignore remote/backup imports tagged with origin 'sync' so they never re-broadcast as local P2P mutations
   useEffect(() => {
     const handleRemoteImport = (evt: Event) => {
-      const detail = (evt as CustomEvent<{ source?: string; fingerprint?: string }>).detail;
+      const detail = (
+        evt as CustomEvent<{ source?: string; fingerprint?: string; origin?: MutationOrigin }>
+      ).detail;
       if (!detail || detail.source === 'p2p_mesh') return;
-      isRemoteUpdateRef.current = true;
       if (detail.fingerprint) {
-        lastObservedFingerprintRef.current = detail.fingerprint;
+        registerSuppressedSyncFingerprint(detail.fingerprint);
       }
+      activeRemoteImportDepthRef.current += 1;
       window.setTimeout(() => {
-        isRemoteUpdateRef.current = false;
-      }, 1800);
+        activeRemoteImportDepthRef.current = Math.max(0, activeRemoteImportDepthRef.current - 1);
+      }, 0);
     };
     window.addEventListener(REMOTE_IMPORT_SYNC_EVENT, handleRemoteImport);
     return () => window.removeEventListener(REMOTE_IMPORT_SYNC_EVENT, handleRemoteImport);
-  }, []);
+  }, [registerSuppressedSyncFingerprint]);
 
   const latestExportRef = useRef(exportBackupJson);
   latestExportRef.current = exportBackupJson;
@@ -328,6 +368,7 @@ export function useLocalFirstMeshSync() {
             operationId: `folder_${payloadHash}`,
             target: 'local_folder',
             originDeviceId: activeDeviceIdentity,
+            origin: 'local',
             summary: 'در انتظار تایید مجدد مجوز برای نوشتن holoo_live_db.json در پوشه محلی',
             payloadHash,
             snapshotJson: taggedJson,
@@ -457,6 +498,7 @@ export function useLocalFirstMeshSync() {
                 operationId: env.operationId,
                 target: 'p2p_mesh',
                 originDeviceId: env.originDeviceId || fromPeerId,
+                origin: 'relay',
                 summary: `رله سه‌دستگاهی از ${MESH_DEVICES.find((d) => d.peerId === fromPeerId)?.shortLabel || fromPeerId}: ${env.summary}`,
                 payloadHash: env.payloadHash,
                 snapshotJson: env.snapshotJson || currentMergedJson,
@@ -579,20 +621,29 @@ export function useLocalFirstMeshSync() {
               !hasFinancialDocConflict &&
               decision.choice === 'restore_remote'
             ) {
-              isRemoteUpdateRef.current = true;
-              const safeRestore = await executeSafeRemoteRestore({
-                source: 'p2p_mesh',
-                localSnapshotJson: localBuilt.snapshotJson,
-                remoteSnapshotJson: snapshotJson,
-                pendingOutboxCount: pendingDexieCount,
-                isAutoResolved: true,
-                schemaVersion: OP_DB_VERSION,
-                savePreBackup: savePreUpdateSafetyBackup,
-                archivePendingOutbox: archivePendingDexieOutboxBeforeRestore,
-                applyRemoteImport: (json) => latestImportRef.current(json, { isInternalSync: true }),
-              });
+              activeRemoteImportDepthRef.current += 1;
+              let safeRestore: Awaited<ReturnType<typeof executeSafeRemoteRestore>>;
+              try {
+                registerSuppressedSyncFingerprint(computePayloadFingerprint(snapshotJson));
+                safeRestore = await executeSafeRemoteRestore({
+                  source: 'p2p_mesh',
+                  localSnapshotJson: localBuilt.snapshotJson,
+                  remoteSnapshotJson: snapshotJson,
+                  pendingOutboxCount: pendingDexieCount,
+                  isAutoResolved: true,
+                  schemaVersion: OP_DB_VERSION,
+                  savePreBackup: savePreUpdateSafetyBackup,
+                  archivePendingOutbox: archivePendingDexieOutboxBeforeRestore,
+                  applyRemoteImport: (json) =>
+                    latestImportRef.current(json, { isInternalSync: true, origin: 'sync' }),
+                });
+              } finally {
+                activeRemoteImportDepthRef.current = Math.max(
+                  0,
+                  activeRemoteImportDepthRef.current - 1
+                );
+              }
               if (!safeRestore.ok) {
-                isRemoteUpdateRef.current = false;
                 setPendingMeshConflict({
                   id: `mesh_conflict_guard_${Date.now()}`,
                   source: 'p2p_mesh',
@@ -620,38 +671,36 @@ export function useLocalFirstMeshSync() {
           }
 
           if (anyChanged) {
-            // Anti-loop guard: suppress local mutation echo during remote import
-            isRemoteUpdateRef.current = true;
+            // Deterministic anti-loop guard: re-entrant depth counter + origin:'sync' + suppressed fingerprint
+            const mergedFp = computePayloadFingerprint(currentMergedJson);
+            registerSuppressedSyncFingerprint(mergedFp);
+            activeRemoteImportDepthRef.current += 1;
             try {
               const ok = alreadyImportedBySafeRestore
                 ? true
-                : latestImportRef.current(currentMergedJson, { isInternalSync: true });
+                : latestImportRef.current(currentMergedJson, { isInternalSync: true, origin: 'sync' });
               if (!ok) {
                 // Never ACK a remote operation unless the merged workspace was actually applied.
                 // Keep the sender's outbox item pending so it can be retried safely.
                 return [];
               }
               if (ok) {
-                const mergedFp = computePayloadFingerprint(currentMergedJson);
-                lastObservedFingerprintRef.current = mergedFp;
+                registerSuppressedSyncFingerprint(mergedFp);
                 if (typeof window !== 'undefined') {
                   window.dispatchEvent(
                     new CustomEvent(REMOTE_IMPORT_SYNC_EVENT, {
-                      detail: { source: 'p2p_mesh', fingerprint: mergedFp },
+                      detail: { source: 'p2p_mesh', origin: 'sync', fingerprint: mergedFp },
                     })
                   );
                 }
                 const savedCount = await persistTaggedSnapshotToDexie(
                   currentMergedJson,
-                  selectedPeerId
+                  selectedPeerId,
+                  { origin: 'sync' }
                 );
                 setDexieRecordCount(savedCount);
                 // Real-time mirror newly pulled P2P state into user's selected local folder too!
-                await writeSnapshotToLocalFolder(
-                  currentMergedJson,
-                  computePayloadFingerprint(currentMergedJson),
-                  false
-                );
+                await writeSnapshotToLocalFolder(currentMergedJson, mergedFp, false);
 
                 playSuccessChime();
                 const mergedTotal = totalAdded + totalUpdated + totalDeleted;
@@ -667,9 +716,10 @@ export function useLocalFirstMeshSync() {
                 );
               }
             } finally {
-              window.setTimeout(() => {
-                isRemoteUpdateRef.current = false;
-              }, 1600);
+              activeRemoteImportDepthRef.current = Math.max(
+                0,
+                activeRemoteImportDepthRef.current - 1
+              );
             }
           }
 
@@ -882,17 +932,33 @@ export function useLocalFirstMeshSync() {
         if (!didBootMirrorRef.current) {
           didBootMirrorRef.current = true;
           lastObservedFingerprintRef.current = built.payloadHash;
-          const count = await persistTaggedSnapshotToDexie(built.snapshotJson, activeDeviceIdentity);
+          const count = await persistTaggedSnapshotToDexie(
+            built.snapshotJson,
+            activeDeviceIdentity,
+            { origin: 'system' }
+          );
           setDexieRecordCount(count);
           return;
         }
 
-        if (isRemoteUpdateRef.current) return;
-        if (built.payloadHash === lastObservedFingerprintRef.current) return;
+        if (
+          shouldSuppressLocalOutboxEnqueue({
+            activeRemoteImportDepth: activeRemoteImportDepthRef.current,
+            lastMutationOrigin: getLastMutationOrigin(),
+            payloadHash: built.payloadHash,
+            lastObservedFingerprint: lastObservedFingerprintRef.current,
+            suppressedSyncFingerprints: suppressedSyncFingerprintsRef.current,
+          })
+        ) {
+          lastObservedFingerprintRef.current = built.payloadHash;
+          return;
+        }
         lastObservedFingerprintRef.current = built.payloadHash;
 
-        // 1) Persist tagged entities in Dexie IndexedDB
-        const count = await persistTaggedSnapshotToDexie(built.snapshotJson, activeDeviceIdentity);
+        // 1) Persist tagged entities in Dexie IndexedDB with explicit local mutation origin
+        const count = await persistTaggedSnapshotToDexie(built.snapshotJson, activeDeviceIdentity, {
+          origin: 'local',
+        });
         setDexieRecordCount(count);
 
         // 2) Increment local vector clock
@@ -917,6 +983,7 @@ export function useLocalFirstMeshSync() {
             operationId: opId,
             target: 'p2p_mesh',
             originDeviceId: selectedPeerId,
+            origin: 'local',
             summary: `تغییر حسابداری (${toPersianDigits(vouchers.length)} سند، ${toPersianDigits(invoices.length)} فاکتور، ${toPersianDigits(products.length)} کالا)`,
             payloadHash: built.payloadHash,
             snapshotJson: built.snapshotJson,
@@ -1155,18 +1222,24 @@ export function useLocalFirstMeshSync() {
         return false;
       }
 
-      isRemoteUpdateRef.current = true;
+      const mergedFp = computePayloadFingerprint(merged.mergedSnapshotJson);
+      registerSuppressedSyncFingerprint(mergedFp);
+      activeRemoteImportDepthRef.current += 1;
       try {
-        const imported = latestImportRef.current(merged.mergedSnapshotJson, { isInternalSync: true });
+        const imported = latestImportRef.current(merged.mergedSnapshotJson, {
+          isInternalSync: true,
+          origin: 'sync',
+        });
         if (!imported) {
           playErrorTone();
           showToast('ساختار فایل داخل پوشه انتخابی برای بازیابی معتبر نیست.');
           return false;
         }
-        lastObservedFingerprintRef.current = computePayloadFingerprint(merged.mergedSnapshotJson);
+        registerSuppressedSyncFingerprint(mergedFp);
         const count = await persistTaggedSnapshotToDexie(
           merged.mergedSnapshotJson,
-          activeDeviceIdentity
+          activeDeviceIdentity,
+          { origin: 'sync' }
         );
         setDexieRecordCount(count);
         playSuccessChime();
@@ -1180,9 +1253,7 @@ export function useLocalFirstMeshSync() {
         );
         return true;
       } finally {
-        window.setTimeout(() => {
-          isRemoteUpdateRef.current = false;
-        }, 1600);
+        activeRemoteImportDepthRef.current = Math.max(0, activeRemoteImportDepthRef.current - 1);
       }
     } finally {
       setIsFolderBusy(false);
@@ -1431,7 +1502,9 @@ export function useLocalFirstMeshSync() {
             (i) => i.status !== 'synced' && i.status !== 'archived_before_remote_restore'
           ).length;
 
-          isRemoteUpdateRef.current = true;
+          const remoteFp = computePayloadFingerprint(pendingMeshConflict.remoteSnapshotJson);
+          registerSuppressedSyncFingerprint(remoteFp);
+          activeRemoteImportDepthRef.current += 1;
           try {
             const restoreRes = await executeSafeRemoteRestore({
               source: 'p2p_mesh',
@@ -1447,22 +1520,25 @@ export function useLocalFirstMeshSync() {
               savePreBackup: savePreUpdateSafetyBackup,
               archivePendingOutbox: archivePendingDexieOutboxBeforeRestore,
               applyRemoteImport: (remoteJson) =>
-                latestImportRef.current(remoteJson, { isInternalSync: true }),
+                latestImportRef.current(remoteJson, { isInternalSync: true, origin: 'sync' }),
             });
             if (!restoreRes.ok) {
-              isRemoteUpdateRef.current = false;
               playErrorTone();
               showToast(restoreRes.error || 'بازگردانی نسخه همتا ناموفق بود.');
               return false;
             }
-            const fp = computePayloadFingerprint(pendingMeshConflict.remoteSnapshotJson);
-            lastObservedFingerprintRef.current = fp;
+            registerSuppressedSyncFingerprint(remoteFp);
             const savedCount = await persistTaggedSnapshotToDexie(
               pendingMeshConflict.remoteSnapshotJson,
-              activeDeviceIdentity
+              activeDeviceIdentity,
+              { origin: 'sync' }
             );
             setDexieRecordCount(savedCount);
-            await writeSnapshotToLocalFolder(pendingMeshConflict.remoteSnapshotJson, fp, false);
+            await writeSnapshotToLocalFolder(
+              pendingMeshConflict.remoteSnapshotJson,
+              remoteFp,
+              false
+            );
             await refreshOutboxAndLogs();
             if (effectiveRemember) {
               saveSyncConflictDefaultMode('restore_remote');
@@ -1474,9 +1550,10 @@ export function useLocalFirstMeshSync() {
             showToast(note);
             return true;
           } finally {
-            window.setTimeout(() => {
-              isRemoteUpdateRef.current = false;
-            }, 1600);
+            activeRemoteImportDepthRef.current = Math.max(
+              0,
+              activeRemoteImportDepthRef.current - 1
+            );
           }
         }
 
@@ -1487,24 +1564,32 @@ export function useLocalFirstMeshSync() {
             showToast('اسنپ‌شات ادغام امن آماده نشده است.');
             return false;
           }
-          isRemoteUpdateRef.current = true;
+          const fp = computePayloadFingerprint(mergedJson);
+          registerSuppressedSyncFingerprint(fp);
+          activeRemoteImportDepthRef.current += 1;
           try {
-            const ok = latestImportRef.current(mergedJson, { isInternalSync: true });
+            const ok = latestImportRef.current(mergedJson, {
+              isInternalSync: true,
+              origin: 'sync',
+            });
             if (!ok) {
-              isRemoteUpdateRef.current = false;
               playErrorTone();
               showToast('اعمال اسنپ‌شات ادغام‌شده روی پایگاه داده محلی ناموفق بود.');
               return false;
             }
-            const fp = computePayloadFingerprint(mergedJson);
-            lastObservedFingerprintRef.current = fp;
-            const savedCount = await persistTaggedSnapshotToDexie(mergedJson, activeDeviceIdentity);
+            registerSuppressedSyncFingerprint(fp);
+            const savedCount = await persistTaggedSnapshotToDexie(
+              mergedJson,
+              activeDeviceIdentity,
+              { origin: 'sync' }
+            );
             setDexieRecordCount(savedCount);
             await writeSnapshotToLocalFolder(mergedJson, fp, false);
           } finally {
-            window.setTimeout(() => {
-              isRemoteUpdateRef.current = false;
-            }, 1600);
+            activeRemoteImportDepthRef.current = Math.max(
+              0,
+              activeRemoteImportDepthRef.current - 1
+            );
           }
 
           const nextClock = {
@@ -1522,6 +1607,7 @@ export function useLocalFirstMeshSync() {
               operationId: opId,
               target: 'p2p_mesh',
               originDeviceId: selectedPeerId,
+              origin: 'local',
               summary: 'ارسال نتیجه ادغام امن دستی پس از حل تداخل اسناد',
               payloadHash: computePayloadFingerprint(builtMerged),
               snapshotJson: builtMerged,
@@ -1565,6 +1651,7 @@ export function useLocalFirstMeshSync() {
             operationId: opId,
             target: 'p2p_mesh',
             originDeviceId: selectedPeerId,
+            origin: 'local',
             summary: 'ارسال نسخه محلی تاییدشده پس از حل تداخل اسناد',
             payloadHash: built.payloadHash,
             snapshotJson: built.snapshotJson,

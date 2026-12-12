@@ -11,7 +11,7 @@ import {
   jalaliToGregorian,
   jalaliToJdn,
   jdnToJalali,
-} from '../src/lib/jalaliCalendar';
+} from '../src/shared/jalaliCalendar';
 import {
   calculateEidiAndSeverance,
   computeAuditReport,
@@ -33,7 +33,7 @@ import {
   calculateChequeRasGiri,
   dayIndexToShamsi,
   shamsiToDayIndex,
-} from '../src/lib/format';
+} from '../src/shared/format';
 import { getStatutoryParamsForYear } from '../src/lib/iranStatutoryParams';
 import {
   allocateDeviceInventoryQuotas,

@@ -16,7 +16,7 @@ import {
   SubcontractJob,
   Voucher,
 } from '../types/accounting';
-import { getTodayShamsi } from '../lib/format';
+import { getTodayShamsi } from '../shared/format';
 import { addDaysToShamsi } from '../lib/chequeAlerts';
 import { calculateLandedCostAllocation, RBAC_ROLE_PRESETS } from '../lib/enterpriseAccounting';
 

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Bookmark, ExternalLink, Plus, Search, X } from 'lucide-react';
 import { useAccounting } from '../../context/AccountingContext';
-import { formatCompactMoney, toPersianDigits } from '../../lib/format';
+import { formatCompactMoney, toPersianDigits } from '../../shared/format';
 import { ActiveModule } from '../../types/accounting';
 
 const WATCHLIST_STORAGE_KEY = 'holoo_dashboard_account_watchlist_v1';

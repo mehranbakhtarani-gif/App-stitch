@@ -5,6 +5,7 @@ import {
   Employee,
   Party,
   TrialBalanceRow,
+  Voucher,
 } from '../types/accounting';
 import {
   AccountReviewRow,
@@ -13,13 +14,30 @@ import {
   IncomeStatementSummary,
   InvoiceProfitabilityRow,
   LedgerEntry,
+  LedgerFilterOptions,
   ProductProfitabilityRow,
   Seasonal169Row,
+  filterVouchersForReport,
 } from './accountingEngine';
 import { AbcIntelligenceReport } from './apexExtensions';
 import { AgingBucketRow, BrokerCommissionRow } from './enterpriseAccounting';
-import { formatMoney, formatWeight, getTodayShamsi, toPersianDigits } from './format';
+import { formatMoney, formatWeight, getTodayShamsi, toPersianDigits } from '../shared/format';
 import { ReportDataRow, StandardAccountingReportSpec } from './accountingReportExport';
+
+/**
+ * Pure Read-Only Reporting Selector:
+ * Guarantees reporting queries only operate on structurally valid, double-entry balanced vouchers
+ * (and excludes draft/unconfirmed vouchers unless explicitly requested).
+ */
+export function selectConfirmedBalancedVouchers(
+  vouchers: readonly Voucher[],
+  options?: Omit<LedgerFilterOptions, 'excludeUnbalanced'>
+): Voucher[] {
+  return filterVouchersForReport([...vouchers], {
+    ...options,
+    excludeUnbalanced: true,
+  });
+}
 
 export type ReportTabKey =
   | 'trial'

@@ -24,7 +24,7 @@ import {
   formatMoney,
   formatWeight,
   toPersianDigits,
-} from '../lib/format';
+} from '../shared/format';
 import { Party } from '../types/accounting';
 import { useIsMobileViewport } from '../hooks/useIsMobileViewport';
 import { Checkbox, Progress, Sheet } from 'glisse';

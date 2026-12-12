@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Calculator, CheckCircle2, Printer, Wallet } from 'lucide-react';
 import { Button as GlisseButton, Checkbox, Input, Modal } from 'glisse';
 import { useAccounting } from '../context/AccountingContext';
-import { formatMoney, getTodayShamsi, normalizeDigitsToAscii, toPersianDigits } from '../lib/format';
+import { formatMoney, getTodayShamsi, normalizeDigitsToAscii, toPersianDigits } from '../shared/format';
 import { MoneyInput } from './ui/MoneyInput';
 
 interface CashShiftCloseModalProps {

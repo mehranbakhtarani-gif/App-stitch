@@ -14,7 +14,7 @@ import {
 import { Button as GlisseButton, Glass } from 'glisse';
 import { useAccounting } from '../context/AccountingContext';
 import { ActiveModule } from '../types/accounting';
-import { formatMoney, toPersianDigits } from '../lib/format';
+import { formatMoney, toPersianDigits } from '../shared/format';
 import { FILTER_PILL_SPRING } from '../lib/tableMotion';
 import { AnimatedTabPanel } from './ui/AnimatedTabPanel';
 import {

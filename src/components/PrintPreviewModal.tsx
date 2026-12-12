@@ -31,7 +31,7 @@ import {
   getTodayShamsi,
   numberToPersianWords,
   toPersianDigits,
-} from '../lib/format';
+} from '../shared/format';
 import { sanitizeBrandingImageDataUrl } from '../lib/invoiceSettings';
 import { Invoice, Voucher } from '../types/accounting';
 

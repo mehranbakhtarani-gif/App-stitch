@@ -15,7 +15,7 @@ import {
   formatCompactMoney,
   getTodayShamsi,
   toPersianDigits,
-} from '../../lib/format';
+} from '../../shared/format';
 
 export type BalanceGlowLevel = 'neutral' | 'warning' | 'danger';
 

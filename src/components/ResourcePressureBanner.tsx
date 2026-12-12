@@ -1,7 +1,7 @@
 import React from 'react';
 import { AlertTriangle, RefreshCw, Sparkles, X } from 'lucide-react';
 import type { MemoryGuardAssessment } from '../lib/memoryLeakGuard';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 
 interface ResourcePressureBannerProps {
   assessment: MemoryGuardAssessment;

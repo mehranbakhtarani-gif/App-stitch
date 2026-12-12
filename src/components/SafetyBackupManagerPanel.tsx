@@ -1,10 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { History, RefreshCw, ShieldCheck } from 'lucide-react';
-import {
-  listPreUpdateSafetyBackups,
-  type PreUpdateSafetyBackupRecord,
-} from '../lib/operationalDb';
-import { toPersianDigits } from '../lib/format';
+import { useAccounting } from '../context/AccountingContext';
+import type { PreUpdateSafetyBackupRecord } from '../lib/operationalDb';
+import { toPersianDigits } from '../shared/format';
 
 function getReasonLabel(reason: PreUpdateSafetyBackupRecord['reason']): string {
   switch (reason) {
@@ -26,6 +24,7 @@ function getReasonLabel(reason: PreUpdateSafetyBackupRecord['reason']): string {
  * Deliberately exposes no restore or delete action in this inspection panel.
  */
 export const SafetyBackupManagerPanel: React.FC = () => {
+  const { listPreUpdateSafetyBackups } = useAccounting();
   const [backups, setBackups] = useState<PreUpdateSafetyBackupRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -36,7 +35,7 @@ export const SafetyBackupManagerPanel: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [listPreUpdateSafetyBackups]);
 
   useEffect(() => {
     void refresh();

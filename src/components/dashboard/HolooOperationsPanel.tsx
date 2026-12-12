@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { FolderKanban, LayoutGrid, Star, Zap } from 'lucide-react';
 import type { ActiveModule } from '../../types/accounting';
 import type { DashboardViewMode } from '../../lib/smartIntelligence';
-import { toPersianDigits } from '../../lib/format';
+import { toPersianDigits } from '../../shared/format';
 import { DashboardActionSearch } from '../DashboardActionSearch';
 import { DashboardChequeAlerts } from '../DashboardChequeAlerts';
 

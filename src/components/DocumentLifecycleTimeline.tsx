@@ -12,7 +12,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { Invoice, Voucher } from '../types/accounting';
-import { formatMoney, toPersianDigits } from '../lib/format';
+import { formatMoney, toPersianDigits } from '../shared/format';
 
 interface TimelineNode {
   id: string;

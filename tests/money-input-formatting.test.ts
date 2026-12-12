@@ -3,7 +3,7 @@ import {
   formatGroupedNumberInput,
   normalizeDigitsToAscii,
   parseGroupedNumberInput,
-} from '../src/lib/format';
+} from '../src/shared/format';
 
 let passed = 0;
 function test(name: string, fn: () => void) {

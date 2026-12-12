@@ -5,7 +5,7 @@ import {
   buildRubikaShareUrl,
   buildTelegramShareUrl,
   buildWhatsAppShareUrl,
-} from '../lib/format';
+} from '../shared/format';
 
 interface MessengerShareActionsProps {
   text: string;

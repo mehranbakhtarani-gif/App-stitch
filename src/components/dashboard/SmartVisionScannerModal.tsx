@@ -13,7 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAccounting } from '../../context/AccountingContext';
-import { formatMoney, getTodayShamsi, toPersianDigits } from '../../lib/format';
+import { formatMoney, getTodayShamsi, toPersianDigits } from '../../shared/format';
 import type { ChequeDirection, VoucherType } from '../../types/accounting';
 import { AnimatePresence, motion } from 'framer-motion';
 import {

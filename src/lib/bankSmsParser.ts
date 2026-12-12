@@ -1,4 +1,4 @@
-import { getTodayShamsi } from './format';
+import { getTodayShamsi } from '../shared/format';
 
 export interface ParsedBankSms {
   bankName: string;

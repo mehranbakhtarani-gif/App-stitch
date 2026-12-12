@@ -16,7 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
-import { formatMoney, formatWeight, toPersianDigits } from '../lib/format';
+import { formatMoney, formatWeight, toPersianDigits } from '../shared/format';
 
 interface SplitCompareModalProps {
   open: boolean;

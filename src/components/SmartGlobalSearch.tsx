@@ -36,7 +36,7 @@ import {
 } from '../lib/smartGlobalSearch';
 import { getIndexedHolooMenus } from '../lib/holooMenuTree';
 import { normalizeSpokenPersianNumbers } from '../lib/financialVoiceSearch';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 
 const springCurve = {
   type: 'spring' as const,

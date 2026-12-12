@@ -35,7 +35,7 @@ import {
   generateSafeId,
   getTodayShamsi,
   toPersianDigits,
-} from '../lib/format';
+} from '../shared/format';
 import { VoucherLine } from '../types/accounting';
 import {
   applyInventoryMovementStep,

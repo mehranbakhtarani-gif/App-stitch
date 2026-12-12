@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { CalendarClock, RotateCcw } from 'lucide-react';
 import { diffShamsiDays } from '../lib/chequeAlerts';
-import { formatCompactMoney, toPersianDigits } from '../lib/format';
+import { formatCompactMoney, toPersianDigits } from '../shared/format';
 import { Cheque, CurrencyUnit } from '../types/accounting';
 
 export type ChequeMaturityBucketKey =

@@ -10,7 +10,7 @@ import {
   computeTrialBalance,
   planYearEndClosing,
 } from '../src/lib/accountingEngine';
-import { buildCsvContent, sanitizeCsvOutputCell } from '../src/lib/format';
+import { buildCsvContent, sanitizeCsvOutputCell } from '../src/shared/format';
 import { evaluateMoneyFormula } from '../src/lib/formulaEval';
 import {
   planWarehouseTransfer,

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Check, Columns3, Pin, RotateCcw } from 'lucide-react';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 import {
   FILTER_CHIP_ANIMATE,
   FILTER_CHIP_EXIT,

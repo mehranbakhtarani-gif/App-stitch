@@ -17,7 +17,7 @@ import {
   parseShamsiDate,
   shamsiToExactDayNumber,
 } from '../lib/chequeAlerts';
-import { formatCompactMoney, formatMoney, getTodayShamsi, toPersianDigits } from '../lib/format';
+import { formatCompactMoney, formatMoney, getTodayShamsi, toPersianDigits } from '../shared/format';
 import { Cheque } from '../types/accounting';
 
 interface ChequeCashflowCalendarProps {

@@ -28,7 +28,7 @@ import {
   type PendingSyncConflict,
   type SyncConflictResolutionChoice,
 } from '../lib/syncConflictResolver';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 
 export interface SyncConflictResolveOptions {
   mergedSnapshotJson?: string;

@@ -1,5 +1,5 @@
 import { Account, CostCenter, Party, Voucher, VoucherLine, VoucherType } from '../types/accounting';
-import { sumIrr, toExactIrr } from './moneyMath';
+import { sumIrr, toExactIrr } from '../shared/moneyMath';
 import { fuzzyFilterAndRank } from './fuzzySearch';
 
 export type VoucherTemplateCategory =

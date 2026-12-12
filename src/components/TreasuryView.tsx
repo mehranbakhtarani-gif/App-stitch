@@ -35,7 +35,7 @@ import {
   getTodayShamsi,
   toPersianDigits,
   normalizeDigitsToAscii,
-} from '../lib/format';
+} from '../shared/format';
 import { diffShamsiDays, useChequeAlertPreferences } from '../lib/chequeAlerts';
 import { fuzzyFilterAndRank } from '../lib/fuzzySearch';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
@@ -76,7 +76,7 @@ import {
 } from '../lib/bankReconciliationEngine';
 import { MoneyInput } from './ui/MoneyInput';
 import { EmptyState } from './ui/EmptyState';
-import { isValidJalaliDate } from '../lib/jalaliCalendar';
+import { isValidJalaliDate } from '../shared/jalaliCalendar';
 import { ChequeCashflowCalendar } from './ChequeCashflowCalendar';
 import { PartyLedgerDrawer } from './PartyLedgerDrawer';
 import { TableDensityToggle } from './TableDensityToggle';

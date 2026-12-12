@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search, ChevronDown } from 'lucide-react';
-import { toPersianDigits } from '../../lib/format';
+import { toPersianDigits } from '../../shared/format';
 
 export interface SelectOption {
   value: string;

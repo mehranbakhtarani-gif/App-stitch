@@ -27,7 +27,7 @@ import {
   VoucherLine,
 } from '../types/accounting';
 import { computeVoucherIntegrityHash, isValidShamsiDate } from './accountingEngine';
-import { addIrr, isExactIrrBalanced, mulQtyByIrr, roundQtyFixed, sumIrr, toExactIrr } from './moneyMath';
+import { addIrr, isExactIrrBalanced, mulQtyByIrr, roundQtyFixed, sumIrr, toExactIrr } from '../shared/moneyMath';
 
 export interface Holo203SourcePayload {
   sourceVersion?: string; // e.g. '2.0.3'

@@ -17,7 +17,7 @@ import {
 import { AlertTriangle, Maximize2, ShieldCheck, Sparkles } from 'lucide-react';
 import type { ActiveModule, CurrencyUnit, Voucher } from '../../types/accounting';
 import { computeCashFlowLiquidityRadar } from '../../lib/smartIntelligence';
-import { formatCompactMoney, formatMoney, toPersianDigits } from '../../lib/format';
+import { formatCompactMoney, formatMoney, toPersianDigits } from '../../shared/format';
 import { DashboardWidget } from '../DashboardWidget';
 import type { AnalyticsExpandCardId } from './DashboardCardExpandModal';
 

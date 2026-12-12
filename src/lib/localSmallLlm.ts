@@ -8,7 +8,7 @@
  */
 
 import { ActiveModule, CurrencyUnit, VoucherType } from '../types/accounting';
-import { formatCompactMoney, formatMoney, formatWeight, toPersianDigits } from './format';
+import { formatCompactMoney, formatMoney, formatWeight, toPersianDigits } from '../shared/format';
 import { buildCopilotFinancialSnapshot, SmartCopilotSuggestedAction } from './smartIntelligence';
 
 export type CopilotFinancialSnapshot = ReturnType<typeof buildCopilotFinancialSnapshot>;

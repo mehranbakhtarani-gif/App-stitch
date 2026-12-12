@@ -8,7 +8,7 @@ import {
   subscribeUndoHistory,
   UndoHistoryEntry,
 } from '../lib/undoHistory';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 import { isEditableElement } from '../lib/accountingUx';
 import { Z_LAYER } from '../lib/zIndex';
 

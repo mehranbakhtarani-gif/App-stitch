@@ -25,7 +25,7 @@ import {
   calculateIranMonthlyPayrollTax,
   getStatutoryParamsForYear,
 } from './iranStatutoryParams';
-import { getFiscalYearEndShamsiDate, isValidJalaliDate } from './jalaliCalendar';
+import { getFiscalYearEndShamsiDate, isValidJalaliDate } from '../shared/jalaliCalendar';
 import { checkOfflineQuotaAvailability } from './offlineInventoryQuota';
 import {
   addIrr,
@@ -40,7 +40,7 @@ import {
   sumIrrBigInt,
   toExactIrr,
   toExactIrrBigInt,
-} from './moneyMath';
+} from '../shared/moneyMath';
 
 export interface LedgerFilterOptions {
   /** Official reports default to false (excludes draft vouchers). Pass true to preview drafts. */
@@ -49,6 +49,29 @@ export interface LedgerFilterOptions {
   fiscalYear?: string;
   /** Exclude year-end closing vouchers (used for Income Statement calculation). */
   excludeClosing?: boolean;
+  /** Exclude corrupt or unbalanced vouchers (double-entry BigInt debit === credit > 0n, >= 2 lines). */
+  excludeUnbalanced?: boolean;
+}
+
+/**
+ * Pure read-only structural validator for double-entry voucher integrity using exact BigInt sums.
+ * Returns false for malformed, empty, negative, non-integer, or unbalanced vouchers.
+ */
+export function isVoucherStructurallyBalanced(voucher: Voucher | null | undefined): boolean {
+  if (!voucher || !Array.isArray(voucher.lines) || voucher.lines.length < 2) return false;
+  let debit = 0n;
+  let credit = 0n;
+  for (const line of voucher.lines) {
+    if (!line || typeof line.accountCode !== 'string' || !line.accountCode.trim()) return false;
+    if (!isStrictSafeIntegerIrr(line.debit) || !isStrictSafeIntegerIrr(line.credit)) return false;
+    const d = toExactIrrBigInt(line.debit);
+    const c = toExactIrrBigInt(line.credit);
+    if (d < 0n || c < 0n) return false;
+    if (d > 0n && c > 0n) return false;
+    debit += d;
+    credit += c;
+  }
+  return debit > 0n && debit === credit;
 }
 
 /**
@@ -56,6 +79,7 @@ export interface LedgerFilterOptions {
  * 1. Excludes draft (`status === 'draft'`) vouchers by default so official reports only reflect permanent postings.
  * 2. Isolates a specific fiscal period (`YYYY/`) when `fiscalYear` is provided.
  * 3. Optionally excludes year-end closing vouchers.
+ * 4. Optionally excludes structurally corrupt or unbalanced vouchers (`excludeUnbalanced: true`).
  */
 export function filterVouchersForReport(
   vouchers: Voucher[],
@@ -63,11 +87,14 @@ export function filterVouchersForReport(
 ): Voucher[] {
   const includeDrafts = options?.includeDrafts === true;
   const excludeClosing = options?.excludeClosing === true;
+  const excludeUnbalanced = options?.excludeUnbalanced === true;
   const fyPrefix = options?.fiscalYear ? `${String(options.fiscalYear).trim()}/` : '';
 
   return vouchers.filter((v) => {
+    if (!v || !Array.isArray(v.lines)) return false;
     if (!includeDrafts && v.status === 'draft') return false;
     if (excludeClosing && v.voucherType === 'closing') return false;
+    if (excludeUnbalanced && !isVoucherStructurallyBalanced(v)) return false;
     if (fyPrefix && typeof v.date === 'string' && v.date.length >= 5) {
       if (!v.date.startsWith(fyPrefix)) return false;
     }

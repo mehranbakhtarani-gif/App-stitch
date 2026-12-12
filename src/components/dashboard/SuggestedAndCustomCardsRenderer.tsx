@@ -12,7 +12,7 @@ import {
   getCardToneSurfaceClass,
   type DashboardCardTone,
 } from '../../lib/dashboardLayout';
-import { formatCompactMoney, toPersianDigits } from '../../lib/format';
+import { formatCompactMoney, toPersianDigits } from '../../shared/format';
 import type { CashFlowRadarReport } from '../../lib/smartIntelligence';
 import type { ActiveModule, CurrencyUnit, Party, Product } from '../../types/accounting';
 import { LiveFxTickerCard } from '../LiveFxTickerCard';

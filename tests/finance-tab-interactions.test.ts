@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildBankLoanSchedule } from '../src/lib/apexExtensions';
-import { isValidJalaliDate } from '../src/lib/jalaliCalendar';
-import { normalizeDigitsToAscii } from '../src/lib/format';
+import { isValidJalaliDate } from '../src/shared/jalaliCalendar';
+import { normalizeDigitsToAscii } from '../src/shared/format';
 
 const root = process.cwd();
 const read = (file: string) => fs.readFileSync(path.join(root, file), 'utf8');

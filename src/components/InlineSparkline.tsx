@@ -1,5 +1,5 @@
 import React, { useId, useState } from 'react';
-import { formatMoney, toPersianDigits } from '../lib/format';
+import { formatMoney, toPersianDigits } from '../shared/format';
 import { CurrencyUnit } from '../types/accounting';
 
 interface InlineSparklineProps {

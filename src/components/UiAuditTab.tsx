@@ -18,7 +18,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 import {
   FILTER_CHIP_ANIMATE,
   FILTER_CHIP_EXIT,

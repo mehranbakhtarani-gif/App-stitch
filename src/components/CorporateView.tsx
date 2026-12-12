@@ -21,7 +21,7 @@ import {
 } from '../lib/accountingEngine';
 import { getStatutoryParamsForYear, validateStatutoryParams } from '../lib/iranStatutoryParams';
 import { CostCenter, Employee, FixedAsset, IranFiscalYearStatutoryParams } from '../types/accounting';
-import { formatMoney, toPersianDigits } from '../lib/format';
+import { formatMoney, toPersianDigits } from '../shared/format';
 import { MoneyInput } from './ui/MoneyInput';
 import { CostCenterBudgetVarianceStrip } from './CostCenterBudgetVarianceStrip';
 import {

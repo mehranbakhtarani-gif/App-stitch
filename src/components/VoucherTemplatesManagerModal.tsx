@@ -35,8 +35,8 @@ import {
   loadCustomVoucherTemplates,
   upsertCustomVoucherTemplate,
 } from '../lib/voucherTemplates';
-import { formatMoney, normalizeDigitsToAscii, toPersianDigits } from '../lib/format';
-import { parseUiIrrDraftOrZero, sumIrr } from '../lib/moneyMath';
+import { formatMoney, normalizeDigitsToAscii, toPersianDigits } from '../shared/format';
+import { parseUiIrrDraftOrZero, sumIrr } from '../shared/moneyMath';
 import { MoneyInput } from './ui/MoneyInput';
 import { SmartSearchCombobox, SmartSearchOption } from './SmartSearchCombobox';
 

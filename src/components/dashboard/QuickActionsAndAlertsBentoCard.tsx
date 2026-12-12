@@ -10,7 +10,7 @@ import {
   Package,
 } from 'lucide-react';
 import type { ActiveModule, Product } from '../../types/accounting';
-import { toPersianDigits } from '../../lib/format';
+import { toPersianDigits } from '../../shared/format';
 
 const snappySpring = {
   type: 'spring' as const,

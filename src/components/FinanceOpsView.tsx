@@ -32,10 +32,10 @@ import {
   getTodayShamsi,
   normalizeDigitsToAscii,
   toPersianDigits,
-} from '../lib/format';
+} from '../shared/format';
 import { VoucherLine } from '../types/accounting';
 import { MoneyInput } from './ui/MoneyInput';
-import { isValidJalaliDate } from '../lib/jalaliCalendar';
+import { isValidJalaliDate } from '../shared/jalaliCalendar';
 
 type FinanceOpsTab = 'petty-cash' | 'recurring' | 'loans' | 'fiscal-rollover';
 

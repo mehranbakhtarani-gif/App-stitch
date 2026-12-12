@@ -12,7 +12,7 @@
  * 8. Strict financial conflict guard (prevents silent LWW overwrite of permanent accounting/inventory records)
  */
 
-import { computeDeterministicHash256 } from './moneyMath';
+import { computeDeterministicHash256 } from '../shared/moneyMath';
 import { safeParseJsonObject } from './localFolderDexieDb';
 
 // ==================== 1. COLLISION-RESISTANT 256-BIT SNAPSHOT DIGESTS ====================

@@ -18,7 +18,7 @@ import {
 import { ActiveModule } from '../types/accounting';
 import { fuzzyScoreFields, normalizeFuzzyText } from '../lib/fuzzySearch';
 import { HighlightedText } from './FuzzyTableSearch';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 
 type ActionCategory = 'all' | 'invoices' | 'accounting' | 'treasury_fx' | 'inventory' | 'reports' | 'corporate';

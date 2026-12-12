@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckSquare, Copy, FileSpreadsheet, Printer, Square, X } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
-import { formatMoney, formatWeight, getTodayShamsi, toPersianDigits } from '../lib/format';
+import { formatMoney, formatWeight, getTodayShamsi, toPersianDigits } from '../shared/format';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DIALOG_ANIMATE,

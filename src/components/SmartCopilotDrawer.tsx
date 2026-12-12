@@ -36,7 +36,7 @@ import { shouldDismissOnFling } from '../lib/uxMotionPrinciples';
 import { useAccounting } from '../context/AccountingContext';
 import { useWorkspaceExtensions } from '../context/WorkspaceExtensionsContext';
 import { ActiveModule } from '../types/accounting';
-import { formatCompactMoney, formatMoney, toPersianDigits } from '../lib/format';
+import { formatCompactMoney, formatMoney, toPersianDigits } from '../shared/format';
 import {
   buildCopilotFinancialSnapshot,
   computeCashFlowLiquidityRadar,

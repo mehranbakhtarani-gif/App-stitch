@@ -29,7 +29,7 @@ import {
   formatMoney,
   getTodayShamsi,
   toPersianDigits,
-} from '../lib/format';
+} from '../shared/format';
 import {
   BASE_CURRENCY_CODE,
   convertForeignToIrr,
@@ -44,7 +44,7 @@ import {
 } from '../lib/currency';
 import { computeFxRevaluationReport } from '../lib/enterpriseAccounting';
 import { MoneyInput } from './ui/MoneyInput';
-import { isValidJalaliDate } from '../lib/jalaliCalendar';
+import { isValidJalaliDate } from '../shared/jalaliCalendar';
 
 type CurrenciesTab = 'rates' | 'definitions' | 'converter' | 'revaluation';
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Clock, RotateCcw } from 'lucide-react';
 import { CurrencyUnit } from '../types/accounting';
-import { formatCompactMoney, toPersianDigits } from '../lib/format';
+import { formatCompactMoney, toPersianDigits } from '../shared/format';
 import {
   FILTER_CHIP_ANIMATE,
   FILTER_CHIP_EXIT,

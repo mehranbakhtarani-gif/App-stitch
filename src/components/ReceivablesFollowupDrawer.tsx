@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { CalendarClock, CheckCircle2, Copy, PhoneCall, Plus, Trash2, X } from 'lucide-react';
 import { Button as GlisseButton, Input } from 'glisse';
 import { useAccounting } from '../context/AccountingContext';
-import { formatMoney, getTodayShamsi, toPersianDigits } from '../lib/format';
+import { formatMoney, getTodayShamsi, toPersianDigits } from '../shared/format';
 import { MoneyInput } from './ui/MoneyInput';
 import { AnimatePresence, motion } from 'framer-motion';
 import {

@@ -42,11 +42,17 @@ export class OperationalRevisionConflictError extends Error {
   }
 }
 
-export function broadcastOperationalRevision(localRevision: number, tabId: string): void {
+export type MutationOrigin = 'local' | 'sync' | 'restore' | 'system';
+
+export function broadcastOperationalRevision(
+  localRevision: number,
+  tabId: string,
+  origin: MutationOrigin = 'local'
+): void {
   try {
     if (typeof BroadcastChannel === 'undefined') return;
     const ch = new BroadcastChannel(OP_DB_REVISION_CHANNEL);
-    ch.postMessage({ type: 'opdb_revision', localRevision, tabId, at: Date.now() });
+    ch.postMessage({ type: 'opdb_revision', localRevision, tabId, origin, at: Date.now() });
     ch.close();
   } catch {
     // Ignore in environments without BroadcastChannel
@@ -55,13 +61,18 @@ export function broadcastOperationalRevision(localRevision: number, tabId: strin
 
 export function subscribeOperationalRevisionChanges(
   tabId: string,
-  onExternalRevision: (localRevision: number, fromTabId: string) => void
+  onExternalRevision: (localRevision: number, fromTabId: string, origin: MutationOrigin) => void
 ): () => void {
   try {
     if (typeof BroadcastChannel === 'undefined') return () => {};
     const ch = new BroadcastChannel(OP_DB_REVISION_CHANNEL);
     ch.onmessage = (evt: MessageEvent) => {
-      const msg = evt.data as { type?: string; localRevision?: number; tabId?: string } | null;
+      const msg = evt.data as {
+        type?: string;
+        localRevision?: number;
+        tabId?: string;
+        origin?: MutationOrigin;
+      } | null;
       if (
         msg &&
         msg.type === 'opdb_revision' &&
@@ -69,7 +80,7 @@ export function subscribeOperationalRevisionChanges(
         msg.tabId &&
         msg.tabId !== tabId
       ) {
-        onExternalRevision(msg.localRevision, msg.tabId);
+        onExternalRevision(msg.localRevision, msg.tabId, msg.origin ?? 'local');
       }
     };
     return () => {
@@ -364,12 +375,18 @@ export async function saveOperationalWorkspaceTx(
     expectedLocalRevision?: number;
     dbOverride?: IDBDatabase;
     tabId?: string;
+    origin?: MutationOrigin;
   }
-): Promise<{ localRevision: number; committedAt: string } | null> {
+): Promise<{ localRevision: number; committedAt: string; origin: MutationOrigin } | null> {
   const usingOverride = Boolean(options?.dbOverride);
   if (!usingOverride && !isIndexedDbAvailable()) return null;
 
-  const runCommit = async (): Promise<{ localRevision: number; committedAt: string }> => {
+  const mutationOrigin: MutationOrigin = options?.origin ?? 'local';
+  const runCommit = async (): Promise<{
+    localRevision: number;
+    committedAt: string;
+    origin: MutationOrigin;
+  }> => {
     const db = options?.dbOverride ?? (await openOperationalDb());
     const committedAt = new Date().toISOString();
     const closeIfOwned = () => {
@@ -446,6 +463,7 @@ export async function saveOperationalWorkspaceTx(
             localRevision: nextRevision,
             updatedAt: committedAt,
             schemaVersion: OP_DB_VERSION,
+            lastMutationOrigin: mutationOrigin,
           });
 
           syncStoreContentsIncremental(tx, 'accounts', data.accounts);
@@ -471,9 +489,9 @@ export async function saveOperationalWorkspaceTx(
           settled = true;
           closeIfOwned();
           if (options?.tabId) {
-            broadcastOperationalRevision(nextRevision, options.tabId);
+            broadcastOperationalRevision(nextRevision, options.tabId, mutationOrigin);
           }
-          resolve({ localRevision: nextRevision, committedAt });
+          resolve({ localRevision: nextRevision, committedAt, origin: mutationOrigin });
         };
         tx.onerror = () => {
           if (settled) return;

@@ -4,7 +4,7 @@ import {
   ExchangeRateType,
   VoucherLine,
 } from '../types/accounting';
-import { toPersianDigits } from './format';
+import { toPersianDigits } from '../shared/format';
 import {
   addIrr,
   assertSafeIrrNumber,
@@ -13,7 +13,7 @@ import {
   subIrr,
   sumIrr,
   toExactIrr,
-} from './moneyMath';
+} from '../shared/moneyMath';
 
 export const BASE_CURRENCY_CODE = 'IRR';
 

@@ -30,7 +30,7 @@ import type { LocalFirstMeshController } from '../hooks/useLocalFirstMeshSync';
 import type { NativeNotificationsController } from '../hooks/useNativeNotifications';
 import { ActiveModule, RbacPermissions, RbacRoleKey } from '../types/accounting';
 import { RBAC_ROLE_LABELS, RBAC_ROLE_PRESETS } from '../lib/enterpriseAccounting';
-import { exportToCsv, toPersianDigits } from '../lib/format';
+import { exportToCsv, toPersianDigits } from '../shared/format';
 import { playErrorTone, playSuccessChime } from '../lib/audioFeedback';
 import { PWAInstallButton } from './PWAInstallButton';
 import { NativeNotificationsPanel } from './NativeNotificationsPanel';
@@ -126,6 +126,7 @@ export const SettingsView: React.FC<{
     updateCompanyProfile,
     updateProfilePhoto,
     exportBackupJson,
+    createPreUpdateSafetyBackup,
     restoreBackupJsonSafely,
     audioEnabled,
     setAudioEnabled,
@@ -566,23 +567,9 @@ export const SettingsView: React.FC<{
         return;
       }
 
-      const result = await safeApplySwUpdateWithBackup(async () => {
-        const [{ computeSnapshotSha256Hex }, { OP_DB_VERSION, savePreUpdateSafetyBackup }] =
-          await Promise.all([
-            import('../lib/offlineFirstCore'),
-            import('../lib/operationalDb'),
-          ]);
-        const snapshotJson = exportBackupJson();
-        const sha256 = await computeSnapshotSha256Hex(snapshotJson);
-        return savePreUpdateSafetyBackup({
-          id: `pre_update_${Date.now()}`,
-          reason: 'pwa_update',
-          schemaVersion: OP_DB_VERSION,
-          sha256,
-          snapshotJson,
-          createdAt: new Date().toISOString(),
-        });
-      });
+      const result = await safeApplySwUpdateWithBackup(() =>
+        createPreUpdateSafetyBackup('pwa_update')
+      );
 
       if (!result.applied) {
         showToast(result.error || 'اعمال بروزرسانی ناموفق بود.', 'error');

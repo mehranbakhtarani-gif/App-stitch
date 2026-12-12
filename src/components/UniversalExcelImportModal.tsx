@@ -24,9 +24,9 @@ import {
   UniversalImportEntity,
   validateAndTransformImportRows,
 } from '../lib/universalExcelImport';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 import { fuzzyFilterAndRank, normalizeFuzzyText } from '../lib/fuzzySearch';
-import { mulQtyByIrr, percentOfIrr, sumIrr, toExactIrr } from '../lib/moneyMath';
+import { mulQtyByIrr, percentOfIrr, sumIrr, toExactIrr } from '../shared/moneyMath';
 import {
   Account,
   ChequeDirection,

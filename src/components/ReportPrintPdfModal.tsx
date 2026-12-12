@@ -37,7 +37,7 @@ import {
   saveReportColumnState,
   toggleReportColumnSelection,
 } from '../lib/accountingReportExport';
-import { getTodayShamsi, toPersianDigits } from '../lib/format';
+import { getTodayShamsi, toPersianDigits } from '../shared/format';
 
 interface ReportPrintPdfModalProps {
   open: boolean;

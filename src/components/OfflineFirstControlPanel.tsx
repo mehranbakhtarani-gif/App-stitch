@@ -18,7 +18,6 @@ import { useAccounting } from '../context/AccountingContext';
 import { useOnlineStatus } from '../hooks/usePWAInstall';
 import {
   buildIsolatedWorkspaceStorageKey,
-  computeSnapshotSha256Hex,
   createLocalOfflinePasscodeRecord,
   decryptAndVerifyBackupEnvelope,
   encryptBackupEnvelope,
@@ -34,16 +33,12 @@ import {
   type OperatingMode,
 } from '../lib/offlineFirstCore';
 import {
-  OP_DB_VERSION,
-  savePreUpdateSafetyBackup,
-} from '../lib/operationalDb';
-import {
   safeApplySwUpdateWithBackup,
   subscribeOfflineSwState,
   triggerSwUpdateCheck,
   type OfflineSwSnapshot,
 } from '../lib/offlineStatus';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 
 const LOCAL_CRED_STORAGE_PREFIX = 'local_offline_credential_v1';
 
@@ -86,6 +81,8 @@ export const OfflineFirstControlPanel: React.FC<{
     deviceId,
     exportBackupJson,
     importBackupJson,
+    operationalDbSchemaVersion,
+    createPreUpdateSafetyBackup,
     logActivity,
     showToast,
   } = useAccounting();
@@ -284,18 +281,9 @@ export const OfflineFirstControlPanel: React.FC<{
         showToast('بررسی نسخه جدید PWA انجام شد. اگر نسخه جدید آماده باشد، دکمه اعمال فعال می‌شود.');
         return;
       }
-      const res = await safeApplySwUpdateWithBackup(async () => {
-        const snap = exportBackupJson();
-        const sha256 = await computeSnapshotSha256Hex(snap);
-        return savePreUpdateSafetyBackup({
-          id: `pre_update_${Date.now()}`,
-          reason: 'pwa_update',
-          schemaVersion: OP_DB_VERSION,
-          sha256,
-          snapshotJson: snap,
-          createdAt: new Date().toISOString(),
-        });
-      });
+      const res = await safeApplySwUpdateWithBackup(() =>
+        createPreUpdateSafetyBackup('pwa_update')
+      );
       if (!res.applied && res.error) {
         showToast(`اعمال بروزرسانی متوقف شد (نسخه فعلی حفظ شد): ${res.error}`, 'error');
       } else if (res.applied) {
@@ -538,7 +526,7 @@ export const OfflineFirstControlPanel: React.FC<{
               )}
               <span>·</span>
               <span>
-                نسخه IndexedDB: v{toPersianDigits(OP_DB_VERSION)}
+                نسخه IndexedDB: v{toPersianDigits(operationalDbSchemaVersion)}
               </span>
             </div>
           </div>

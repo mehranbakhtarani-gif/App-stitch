@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { AlertTriangle, Building2, CheckCircle2, TrendingUp } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { computeCostCenterPnL } from '../lib/accountingEngine';
-import { formatCompactMoney, toPersianDigits } from '../lib/format';
+import { formatCompactMoney, toPersianDigits } from '../shared/format';
 
 interface CostCenterBudgetVarianceStripProps {
   compact?: boolean;

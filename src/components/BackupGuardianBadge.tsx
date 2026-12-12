@@ -10,11 +10,8 @@ import {
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { requestFinancialConfirm } from '../context/FinancialConfirmContext';
-import { toPersianDigits } from '../lib/format';
-import {
-  listPreUpdateSafetyBackups,
-  type PreUpdateSafetyBackupRecord,
-} from '../lib/operationalDb';
+import { toPersianDigits } from '../shared/format';
+import type { PreUpdateSafetyBackupRecord } from '../lib/operationalDb';
 
 const GUARDIAN_DAYS_KEY = 'apex_backup_guardian_days_v1';
 const LAST_VERIFIED_TS_KEY = 'apex_backup_guardian_last_ts_v1';
@@ -48,6 +45,7 @@ export const BackupGuardianBadge: React.FC = () => {
     localSnapshots,
     lastLocalBackupAt,
     triggerLocalBackupNow,
+    listPreUpdateSafetyBackups,
     restorePreUpdateSafetyBackup,
     showToast,
   } = useAccounting();

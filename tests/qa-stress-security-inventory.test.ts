@@ -18,7 +18,7 @@ import {
   checkOperatorPermission,
   RBAC_ROLE_PRESETS,
 } from '../src/lib/enterpriseAccounting';
-import { allocateProportionalIrr, mulQtyByIrr, percentOfIrr } from '../src/lib/moneyMath';
+import { allocateProportionalIrr, mulQtyByIrr, percentOfIrr } from '../src/shared/moneyMath';
 import { auditPendingApprovalItems } from '../src/lib/smartAutomationEngine';
 import { fuzzyFilterAndRank } from '../src/lib/fuzzySearch';
 import {

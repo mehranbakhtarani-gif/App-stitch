@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { ActiveModule } from '../types/accounting';
-import { formatMoney, toPersianDigits } from '../lib/format';
+import { formatMoney, toPersianDigits } from '../shared/format';
 import { computeChequeAlerts } from '../lib/chequeAlerts';
 import { ScrollableSegmentedStrip } from './ui/ScrollableSegmentedStrip';
 import { AnimatedTabPanel } from './ui/AnimatedTabPanel';

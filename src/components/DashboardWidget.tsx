@@ -32,7 +32,7 @@ import {
   formatMoney,
   shamsiToDayIndex,
   toPersianDigits,
-} from '../lib/format';
+} from '../shared/format';
 import { ActiveModule } from '../types/accounting';
 
 type TrendRange = '7d' | '14d' | '30d' | 'all';

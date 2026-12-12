@@ -1,5 +1,5 @@
-import { getTodayShamsi } from './format';
-import { computeDeterministicHash256 } from './moneyMath';
+import { getTodayShamsi } from '../shared/format';
+import { computeDeterministicHash256 } from '../shared/moneyMath';
 
 export type LocalBackupReason = 'auto_change' | 'before_close' | 'manual' | 'pre_migration';
 

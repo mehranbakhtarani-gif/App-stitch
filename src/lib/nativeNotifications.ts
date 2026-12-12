@@ -1,6 +1,6 @@
 import { ActiveModule, CurrencyUnit, Voucher } from '../types/accounting';
 import { ChequeAlertItem, ChequeAlertSummary } from './chequeAlerts';
-import { formatMoney, toPersianDigits } from './format';
+import { formatMoney, toPersianDigits } from '../shared/format';
 
 export type NativeNotificationPermissionState =
   | 'granted'

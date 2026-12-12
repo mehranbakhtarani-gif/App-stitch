@@ -13,7 +13,7 @@ import type {
   PendingApprovalDocumentItem,
   PendingApprovalsSummary,
 } from './pendingApprovalsSummary';
-import { formatCompactMoney, formatMoney, toPersianDigits } from './format';
+import { formatCompactMoney, formatMoney, toPersianDigits } from '../shared/format';
 import { computeCashFlowLiquidityRadar, type CashFlowRadarReport } from './smartIntelligence';
 
 /* ============================================================================

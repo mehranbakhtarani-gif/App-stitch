@@ -14,7 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
-import { formatMoney, toPersianDigits, getTodayShamsi } from '../lib/format';
+import { formatMoney, toPersianDigits, getTodayShamsi } from '../shared/format';
 import {
   buildLocalFxResponseFromRates,
   detectOptionalBackendServer,

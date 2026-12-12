@@ -16,13 +16,13 @@ import {
   percentOfIrr,
   sumIrr,
   toExactIrr,
-} from '../src/lib/moneyMath';
+} from '../src/shared/moneyMath';
 import {
   formatCompactMoney,
   formatMoney,
   formatNumber,
   normalizeIranianPhoneForWhatsApp,
-} from '../src/lib/format';
+} from '../src/shared/format';
 import {
   createDefaultDashboardLayout,
   isDefaultDashboardLayout,

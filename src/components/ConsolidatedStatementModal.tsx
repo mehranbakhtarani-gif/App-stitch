@@ -26,7 +26,7 @@ import {
   normalizeDigitsToAscii,
   numberToPersianWords,
   toPersianDigits,
-} from '../lib/format';
+} from '../shared/format';
 import { MessengerShareActions } from './MessengerShareActions';
 
 interface ConsolidatedStatementModalProps {

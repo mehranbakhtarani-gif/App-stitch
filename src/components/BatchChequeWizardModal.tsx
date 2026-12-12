@@ -22,7 +22,7 @@ import {
   getTodayShamsi,
   numberToPersianWords,
   toPersianDigits,
-} from '../lib/format';
+} from '../shared/format';
 import { Cheque, ChequeStatus } from '../types/accounting';
 
 interface BatchChequeWizardModalProps {

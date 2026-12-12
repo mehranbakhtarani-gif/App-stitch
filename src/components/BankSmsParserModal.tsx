@@ -6,7 +6,7 @@ import {
   parseIranianBankSms,
   SAMPLE_BANK_SMS_PRESETS,
 } from '../lib/bankSmsParser';
-import { formatMoney, toPersianDigits } from '../lib/format';
+import { formatMoney, toPersianDigits } from '../shared/format';
 import { MoneyInput } from './ui/MoneyInput';
 
 interface BankSmsParserModalProps {

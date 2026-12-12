@@ -32,10 +32,10 @@ import {
   formatNumber,
   formatWeight,
   toPersianDigits,
-} from '../lib/format';
+} from '../shared/format';
 import { fuzzyFilterAndRank } from '../lib/fuzzySearch';
-import { mulQtyByIrr } from '../lib/moneyMath';
-import { planStockAdjustmentWithCostLayers } from '../lib/accountingEngine';
+import { mulQtyByIrr, roundQtyFixed } from '../shared/moneyMath';
+import { normalizeInventoryProductPayload } from '../lib/enterpriseAccounting';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { useVirtualList } from '../hooks/useVirtualList';
 import { useTableDensity } from '../lib/accountingUx';
@@ -123,15 +123,17 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
 }) => {
   const {
     products,
-    accounts,
     invoices,
     importDossiers,
     subcontractJobs,
     vouchers,
     profile,
     addProduct,
+    bulkImportProducts,
     updateProduct,
     deleteProduct,
+    estimateStockAdjustmentValue,
+    planBulkStocktakingPreview,
     adjustProductStockWithVoucher,
     bulkStocktakingWithVoucher,
     bulkUpdateProductPrices,
@@ -716,28 +718,37 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) {
-      showToast('نام نخ یا کالا را وارد کنید.');
+    const normalized = normalizeInventoryProductPayload(
+      {
+        sku,
+        name,
+        category,
+        warehouse,
+        unit: itemUnit,
+        secondaryUnit,
+        kgPerCarton,
+        bobbinUnit,
+        bobbinsPerCarton,
+        yarnCount,
+        lotNumber,
+        originCountry,
+        buyPrice,
+        sellPrice,
+        stock,
+        reorderPoint,
+        vatExempt,
+      },
+      {
+        category: YARN_CATEGORIES[0],
+        warehouse: YARN_WAREHOUSES[0],
+        unit: 'کیلوگرم',
+      }
+    );
+
+    if (!normalized.ok) {
+      showToast(normalized.error);
       return;
     }
-
-    const payload = {
-      name: name.trim(),
-      category: category.trim() || YARN_CATEGORIES[0],
-      warehouse: warehouse.trim() || YARN_WAREHOUSES[0],
-      unit: itemUnit.trim() || 'کیلوگرم',
-      secondaryUnit: secondaryUnit.trim() || undefined,
-      kgPerCarton: kgPerCarton > 0 ? kgPerCarton : undefined,
-      bobbinUnit: bobbinUnit.trim() || undefined,
-      bobbinsPerCarton: bobbinsPerCarton > 0 ? bobbinsPerCarton : undefined,
-      yarnCount: yarnCount.trim() || undefined,
-      lotNumber: lotNumber.trim() || undefined,
-      originCountry: originCountry.trim() || undefined,
-      buyPrice,
-      sellPrice,
-      reorderPoint: Math.max(0, reorderPoint),
-      vatExempt,
-    };
 
     const extraMeta: ProductApexMeta = {
       barcode: barcode.trim() || generateSmartBarcode(sku.trim() || name.trim()),
@@ -749,7 +760,13 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
     };
 
     if (editingProduct) {
-      await updateProduct(editingProduct.id, payload);
+      const updatePatch: Partial<Omit<Product, 'id' | 'ownerId' | 'sku'>> = {
+        ...normalized.patch,
+      };
+      if (editingProduct.buyPrice === normalized.patch.buyPrice) {
+        delete updatePatch.buyPrice;
+      }
+      await updateProduct(editingProduct.id, updatePatch);
       upsertProductMetaSynced(editingProduct.id, extraMeta);
       upsertProductMetaSynced(editingProduct.sku, extraMeta);
       setEditingProduct(null);
@@ -757,17 +774,16 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
       return;
     }
 
-    if (!sku.trim()) {
+    if (!normalized.normalizedSku) {
       showToast('کد کالا / SKU نخ را وارد کنید.');
       return;
     }
-    const upperSku = sku.trim().toUpperCase();
     await addProduct({
-      sku: upperSku,
-      ...payload,
-      stock: Math.round(Math.max(0, stock) * 100) / 100,
+      sku: normalized.normalizedSku,
+      ...normalized.patch,
+      stock: normalized.stock,
     });
-    upsertProductMetaSynced(upperSku, extraMeta);
+    upsertProductMetaSynced(normalized.normalizedSku, extraMeta);
     setShowForm(false);
   };
 
@@ -775,40 +791,16 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
     if (parsedImportRows.length === 0 || importingBulk) return;
     setImportingBulk(true);
     try {
-      let imported = 0;
-      const existingSkus = new Set(products.map((product) => product.sku.trim().toUpperCase()));
-      const seenSkus = new Set<string>();
-      const uniqueRows = parsedImportRows.filter((row) => {
-        const normalizedSku = row.sku.trim().toUpperCase();
-        if (!normalizedSku || existingSkus.has(normalizedSku) || seenSkus.has(normalizedSku)) return false;
-        seenSkus.add(normalizedSku);
-        return true;
-      });
-      const skipped = parsedImportRows.length - uniqueRows.length;
-      for (const row of uniqueRows) {
-        await addProduct({
-          sku: row.sku,
-          name: row.name,
-          category: row.category,
-          warehouse: row.warehouse,
-          unit: 'کیلوگرم',
-          secondaryUnit: 'کارتن',
-          kgPerCarton: row.kgPerCarton,
-          bobbinUnit: 'بوبین',
-          bobbinsPerCarton: 6,
-          yarnCount: row.yarnCount,
-          buyPrice: row.buyPrice,
-          sellPrice: row.sellPrice,
-          stock: row.stock,
-          reorderPoint: row.reorderPoint,
-          vatExempt: false,
-        });
-        if (row.barcode) {
-          upsertProductMetaSynced(row.sku, { barcode: row.barcode });
+      const result = await bulkImportProducts(parsedImportRows);
+      for (const item of result.importedItems) {
+        if (item.barcode) {
+          upsertProductMetaSynced(item.sku, { barcode: item.barcode });
         }
-        imported++;
       }
-      showToast(`${toPersianDigits(imported)} قلم کالا وارد شد؛ ${toPersianDigits(skipped)} ردیف تکراری یا فاقد کد یکتا رد شد.`, skipped > 0 ? 'error' : 'success');
+      showToast(
+        `${toPersianDigits(result.imported)} قلم کالا وارد شد؛ ${toPersianDigits(result.skipped)} ردیف تکراری یا فاقد کد یکتا رد شد.`,
+        result.skipped > 0 ? 'error' : 'success'
+      );
       setCsvInput('');
       setShowImportModal(false);
     } finally {
@@ -822,58 +814,21 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
     if (stockEditValue === '') return selectedProduct.stock;
     const raw = Math.max(0, Number(stockEditValue) || 0);
     if (stockInputMode === 'carton' && selectedProduct.kgPerCarton && selectedProduct.kgPerCarton > 0) {
-      return Math.round(raw * selectedProduct.kgPerCarton * 100) / 100;
+      return roundQtyFixed(raw * selectedProduct.kgPerCarton, 2);
     }
-    return Math.round(raw * 100) / 100;
+    return roundQtyFixed(raw, 2);
   }, [selectedProduct, stockEditValue, stockInputMode]);
 
-  const diffQty = selectedProduct
-    ? Math.round((countedQtyKg - selectedProduct.stock) * 100) / 100
+  const diffQty = selectedProduct ? roundQtyFixed(countedQtyKg - selectedProduct.stock, 2) : 0;
+  const diffValue = selectedProduct
+    ? estimateStockAdjustmentValue(selectedProduct.id, countedQtyKg)
     : 0;
-  // Use the same cost-layer planner as the posting workflow so FIFO/moving-average previews value the exact planned adjustment.
-  const estimateStockAdjustmentValue = (product: Product, countedStock: number): number => {
-    try {
-      const previewDate = `${profile.fiscalYear || '1405'}/01/01`;
-      const plan = planStockAdjustmentWithCostLayers({
-        product,
-        newStock: countedStock,
-        date: previewDate,
-        reason: 'پیش‌نمایش انبارگردانی',
-        costingMethod: product.costingMethod ?? profile.defaultCostingMethod ?? 'fifo',
-        allowNegativeStock: false,
-        closedFiscalYears: [],
-        accounts,
-        ownerId: product.ownerId,
-        referenceId: 'inventory_stocktake_preview',
-        voucherId: 'inventory_stocktake_preview',
-        nextVoucherNumber: 0,
-      });
-      return Math.max(0, Math.round(plan.adjustmentCostIrr));
-    } catch {
-      return 0;
-    }
-  };
-  const diffValue = selectedProduct ? estimateStockAdjustmentValue(selectedProduct, countedQtyKg) : 0;
 
-  // Bulk stocktaking summary
-  const bulkSummary = useMemo(() => {
-    let changedItems = 0;
-    let shortageValue = 0;
-    let surplusValue = 0;
-    const payload: { productId: string; countedStock: number }[] = [];
-    for (const p of products) {
-      const counted = bulkCounts[p.id] ?? p.stock;
-      const diff = Math.round((counted - p.stock) * 100) / 100;
-      if (Math.abs(diff) >= 0.01) {
-        changedItems += 1;
-        payload.push({ productId: p.id, countedStock: counted });
-        const adjustmentValue = estimateStockAdjustmentValue(p, counted);
-        if (diff < 0) shortageValue += adjustmentValue;
-        else surplusValue += adjustmentValue;
-      }
-    }
-    return { changedItems, shortageValue, surplusValue, payload };
-  }, [products, bulkCounts, accounts, profile.fiscalYear, profile.defaultCostingMethod]);
+  // Bulk stocktaking summary delegated strictly to AccountingContext / EnterpriseAccounting
+  const bulkSummary = useMemo(
+    () => planBulkStocktakingPreview(bulkCounts),
+    [planBulkStocktakingPreview, bulkCounts]
+  );
 
   const handleCommitBulkStocktaking = async () => {
     await bulkStocktakingWithVoucher(bulkSummary.payload, bulkReason);

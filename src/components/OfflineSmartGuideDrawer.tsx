@@ -28,7 +28,7 @@ import {
   SYNC_ARCHITECTURE_GUIDES,
   type SyncGuideActionId,
 } from '../lib/offlineSmartGuideData';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 import { SearchField } from 'glisse';
 import { ScrollableSegmentedStrip } from './ui/ScrollableSegmentedStrip';
 import { AnimatedTabPanel } from './ui/AnimatedTabPanel';

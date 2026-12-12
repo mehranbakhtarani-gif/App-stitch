@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { AlertTriangle, Eye } from 'lucide-react';
 import { CurrencyUnit } from '../types/accounting';
 import { DuplicateMatchItem } from '../lib/duplicateDetector';
-import { formatMoney, toPersianDigits } from '../lib/format';
+import { formatMoney, toPersianDigits } from '../shared/format';
 
 interface DuplicateWarningBannerProps {
   matches: DuplicateMatchItem[];

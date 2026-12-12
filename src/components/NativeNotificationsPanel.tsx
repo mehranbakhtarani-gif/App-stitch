@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { NativeNotificationsController } from '../hooks/useNativeNotifications';
 import { ActiveModule } from '../types/accounting';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 
 interface NativeNotificationsPanelProps {
   controller: NativeNotificationsController;

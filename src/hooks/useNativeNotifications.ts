@@ -24,7 +24,7 @@ import {
   subscribeNotificationNavigation,
   subscribeVoucherNotificationEvents,
 } from '../lib/nativeNotifications';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 
 export interface NativeNotificationsController {
   isSupported: boolean;

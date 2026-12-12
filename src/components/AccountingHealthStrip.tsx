@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { diffShamsiDays } from '../lib/chequeAlerts';
-import { getTodayShamsi, toPersianDigits } from '../lib/format';
+import { getTodayShamsi, toPersianDigits } from '../shared/format';
 
 export type HealthIssueKey = 'unbalanced' | 'drafts' | 'negative-stock' | 'due-cheques';
 

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Invoice, InvoiceType } from '../types/accounting';
 import { diffShamsiDays } from './chequeAlerts';
-import { toPersianDigits } from './format';
+import { toPersianDigits } from '../shared/format';
 
 export type TableDensity = 'comfortable' | 'compact';
 

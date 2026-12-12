@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Pin, Plus, Search, X } from 'lucide-react';
 import { Account } from '../types/accounting';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 
 const STORAGE_KEY = 'holoo_pinned_voucher_accounts_v1';
 const DEFAULT_PINNED_CODES = ['10101', '10201', '10401', '30101', '80201'];

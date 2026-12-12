@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { diffShamsiDays } from '../lib/chequeAlerts';
-import { formatCompactMoney, formatMoney, getTodayShamsi, toPersianDigits } from '../lib/format';
+import { formatCompactMoney, formatMoney, getTodayShamsi, toPersianDigits } from '../shared/format';
 import { SmoothSlider } from './ui/SmoothSlider';
 
 export const CashflowSimulatorCard: React.FC = () => {

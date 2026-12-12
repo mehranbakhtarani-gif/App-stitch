@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Account, Cheque, CurrencyUnit, Party, TrialBalanceRow } from '../types/accounting';
-import { formatMoney, getTodayShamsi, toPersianDigits } from './format';
+import { formatMoney, getTodayShamsi, toPersianDigits } from '../shared/format';
 
 export type ChequeAlertSeverity = 'bounced' | 'overdue' | 'today' | 'urgent' | 'upcoming';
 

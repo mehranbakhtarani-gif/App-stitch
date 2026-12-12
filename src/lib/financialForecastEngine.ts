@@ -8,9 +8,9 @@
  */
 
 import { Cheque, Invoice, Product, TrialBalanceRow, Voucher } from '../types/accounting';
-import { addIrr, mulQtyByIrr, roundQtyFixed, subIrr, sumIrr, toExactIrr } from './moneyMath';
+import { addIrr, mulQtyByIrr, roundQtyFixed, subIrr, sumIrr, toExactIrr } from '../shared/moneyMath';
 import { diffShamsiDays } from './chequeAlerts';
-import { getTodayShamsi } from './format';
+import { getTodayShamsi } from '../shared/format';
 
 export interface HorizonForecastBucket {
   horizonDays: 30 | 60 | 90;

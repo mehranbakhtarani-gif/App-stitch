@@ -35,7 +35,7 @@ import {
   normalizeDigitsToAscii,
   shamsiToDayIndex,
   toPersianDigits,
-} from './format';
+} from '../shared/format';
 
 // ============================================================================
 // 1. PERSIAN TEXT NORMALIZATION UTILITIES (100% OFFLINE)

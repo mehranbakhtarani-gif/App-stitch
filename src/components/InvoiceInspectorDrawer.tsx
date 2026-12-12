@@ -25,7 +25,7 @@ import {
   Product,
   Voucher,
 } from '../types/accounting';
-import { formatMoney, formatWeight, getTodayShamsi, toPersianDigits } from '../lib/format';
+import { formatMoney, formatWeight, getTodayShamsi, toPersianDigits } from '../shared/format';
 import { formatForeignMoney, isForeignCurrency } from '../lib/currency';
 import { getInvoiceAttentionInfo } from '../lib/accountingUx';
 import { MoneyInput } from './ui/MoneyInput';

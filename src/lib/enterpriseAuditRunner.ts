@@ -23,7 +23,7 @@ import {
   roundQtyFixed,
   subIrr,
   toExactIrr,
-} from './moneyMath';
+} from '../shared/moneyMath';
 import { mergeWorkspacesDeterministicLWW } from './localFolderDexieDb';
 import {
   OfflineFirstSyncEngine,

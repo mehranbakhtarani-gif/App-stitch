@@ -21,10 +21,7 @@ import {
 import { useAccounting } from '../context/AccountingContext';
 import { useOnlineStatus } from '../hooks/usePWAInstall';
 import type { LocalFirstMeshController } from '../hooks/useLocalFirstMeshSync';
-import {
-  getOperationalDbDetailedReport,
-  type OperationalDbDetailedReport,
-} from '../lib/operationalDb';
+import type { OperationalDbDetailedReport } from '../lib/operationalDb';
 import {
   requestPersistentDeviceStorage,
   type StoragePersistenceInfo,
@@ -38,7 +35,7 @@ import {
   syncConflictModeToCloudPolicy,
   type SyncConflictDefaultMode,
 } from '../lib/syncConflictResolver';
-import { formatShamsiFromIso, toPersianDigits } from '../lib/format';
+import { formatShamsiFromIso, toPersianDigits } from '../shared/format';
 
 const snappySpring = {
   type: 'spring' as const,
@@ -112,6 +109,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
     localSnapshots,
     deviceId,
     deviceLabel,
+    getOperationalDbHealthReport,
     showToast,
   } = useAccounting();
 
@@ -137,7 +135,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
     setProbingIdb(true);
     try {
       const [detailed, storage] = await Promise.all([
-        getOperationalDbDetailedReport(),
+        getOperationalDbHealthReport(),
         (async (): Promise<StoragePersistenceInfo> => {
           if (localMesh?.storagePersistence) {
             return localMesh.storagePersistence;
@@ -173,7 +171,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
     } finally {
       setProbingIdb(false);
     }
-  }, [localMesh?.storagePersistence]);
+  }, [getOperationalDbHealthReport, localMesh?.storagePersistence]);
 
   useEffect(() => {
     void probeIndexedDb();

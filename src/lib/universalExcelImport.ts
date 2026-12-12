@@ -10,7 +10,7 @@ import {
   PartyType,
   VoucherType,
 } from '../types/accounting';
-import { getTodayShamsi } from './format';
+import { getTodayShamsi } from '../shared/format';
 
 export type UniversalImportEntity =
   | 'parties'

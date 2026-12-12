@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Columns2, GitCompareArrows, Users, CalendarRange, X } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { computePartyLedger } from '../lib/accountingEngine';
-import { formatMoney, toPersianDigits } from '../lib/format';
+import { formatMoney, toPersianDigits } from '../shared/format';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DIALOG_ANIMATE,

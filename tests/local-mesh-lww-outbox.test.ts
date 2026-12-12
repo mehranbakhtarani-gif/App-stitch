@@ -582,7 +582,7 @@ runTest('4c. remote mesh operations are not ACKed before durable import and inbo
   const ackGuard = source.indexOf('Never ACK a remote operation unless the merged workspace was actually applied.');
   const inboxWrite = source.indexOf('await recordInboxOperation({');
   const vectorAdvance = source.indexOf('Advance and persist the remote vector clock only after a successful import');
-  const importCall = source.indexOf('latestImportRef.current(currentMergedJson, { isInternalSync: true })');
+  const importCall = source.indexOf("latestImportRef.current(currentMergedJson, { isInternalSync: true, origin: 'sync' })");
   assert.ok(importCall >= 0 && failedImportGuard > importCall, 'failed imports must be rejected before ACK');
   assert.ok(ackGuard > importCall && ackGuard < inboxWrite, 'ACK guard must precede inbox persistence');
   assert.ok(inboxWrite >= 0, 'inbox deduplication record must be awaited');

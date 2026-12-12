@@ -20,7 +20,7 @@ import {
 import { useAccounting } from '../context/AccountingContext';
 import { usePrivacyBlurMode } from './AppearanceStudioPopover';
 import { useTableDensity } from '../lib/accountingUx';
-import { toPersianDigits } from '../lib/format';
+import { toPersianDigits } from '../shared/format';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DIALOG_ANIMATE,

@@ -20,7 +20,7 @@ import {
   formatMoney,
   getTodayShamsi,
   toPersianDigits,
-} from '../lib/format';
+} from '../shared/format';
 import { MoneyInput } from './ui/MoneyInput';
 import { AnimatePresence, motion } from 'framer-motion';
 import {

@@ -26,7 +26,7 @@ import {
   planAtomicInvoiceCommit,
   validateVoucherPayload,
 } from '../src/lib/accountingEngine';
-import { calculateChequeRasGiri } from '../src/lib/format';
+import { calculateChequeRasGiri } from '../src/shared/format';
 import { generateMoadianTaxId22 } from '../src/lib/apexExtensions';
 import {
   addIrr,
@@ -36,7 +36,7 @@ import {
   roundQtyFixed,
   subIrr,
   toExactIrr,
-} from '../src/lib/moneyMath';
+} from '../src/shared/moneyMath';
 import { MESH_DEVICES } from '../src/lib/localFolderDexieDb';
 import type { Product } from '../src/types/accounting';
 

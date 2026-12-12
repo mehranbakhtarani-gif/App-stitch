@@ -14,7 +14,7 @@ import {
   sumIrrBigInt,
   toExactIrr,
   toExactIrrBigInt,
-} from '../src/lib/moneyMath';
+} from '../src/shared/moneyMath';
 import {
   buildInvoiceVoucherLines,
   computeAuditReport,
@@ -35,7 +35,7 @@ import {
   getFiscalYearEndShamsiDate,
   isJalaliLeapYear,
   isValidJalaliDate,
-} from '../src/lib/jalaliCalendar';
+} from '../src/shared/jalaliCalendar';
 import {
   assertOperationalVoucherBalanced,
   OperationalRevisionConflictError,

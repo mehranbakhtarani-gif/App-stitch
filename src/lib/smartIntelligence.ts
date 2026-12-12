@@ -27,7 +27,7 @@ import type {
   WarehouseSlip,
   YarnDyeLot,
 } from './apexExtensions';
-import { getTodayShamsi } from './format';
+import { getTodayShamsi } from '../shared/format';
 
 // ---------------- HOLOO APEX 9.6 LOCAL EXTENSION TYPES ----------------
 

@@ -33,7 +33,7 @@ import {
   mulQtyByIrr,
   subIrr,
   toExactIrr,
-} from './moneyMath';
+} from '../shared/moneyMath';
 
 export type InventoryMovementKind =
   | 'opening'

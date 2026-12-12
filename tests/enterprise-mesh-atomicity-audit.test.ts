@@ -36,7 +36,7 @@ import {
   resolveEffectiveOperatingMode,
   verifyLocalOfflinePasscode,
 } from '../src/lib/offlineFirstCore';
-import { percentOfIrr } from '../src/lib/moneyMath';
+import { percentOfIrr } from '../src/shared/moneyMath';
 import type { Cheque, Invoice, Product, Voucher } from '../src/types/accounting';
 
 const SEED = createHolooSeedData('u_audit');

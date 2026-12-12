@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Calculator, Check, Copy } from 'lucide-react';
-import { formatMoney, toPersianDigits } from '../lib/format';
+import { formatMoney, toPersianDigits } from '../shared/format';
 import { CurrencyUnit } from '../types/accounting';
 
 interface SelectionStatusBarProps {

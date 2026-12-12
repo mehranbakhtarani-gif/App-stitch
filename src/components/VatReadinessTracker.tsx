@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { useWorkspaceExtensions } from '../context/WorkspaceExtensionsContext';
-import { formatMoney, toPersianDigits } from '../lib/format';
+import { formatMoney, toPersianDigits } from '../shared/format';
 import { ActiveModule } from '../types/accounting';
 
 type SeasonKey = 'all' | 'q1' | 'q2' | 'q3' | 'q4';

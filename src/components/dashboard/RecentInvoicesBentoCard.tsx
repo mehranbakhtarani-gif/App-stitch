@@ -2,7 +2,7 @@ import React from 'react';
 import { Button as GlisseButton } from 'glisse';
 import { AlertTriangle, CheckCircle2, ChevronLeft, Clock, FileText, Plus } from 'lucide-react';
 import type { ActiveModule, CurrencyUnit, Invoice } from '../../types/accounting';
-import { formatMoney, toPersianDigits } from '../../lib/format';
+import { formatMoney, toPersianDigits } from '../../shared/format';
 import { HighlightedText } from '../FuzzyTableSearch';
 
 interface RecentInvoicesBentoCardProps {

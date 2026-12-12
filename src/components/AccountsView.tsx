@@ -3,7 +3,7 @@ import { Edit3, Plus, Trash2, X } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { requestFinancialConfirm } from '../context/FinancialConfirmContext';
 import { Account, AccountCategory, AccountLevel, AccountNature } from '../types/accounting';
-import { formatMoney, toPersianDigits, normalizeDigitsToAscii } from '../lib/format';
+import { formatMoney, toPersianDigits, normalizeDigitsToAscii } from '../shared/format';
 import { computeAccountLedger } from '../lib/accountingEngine';
 import { fuzzyFilterAndRank } from '../lib/fuzzySearch';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';

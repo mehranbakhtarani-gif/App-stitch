@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CurrencyUnit, Invoice, Voucher } from '../types/accounting';
-import { formatMoney, formatWeight, toPersianDigits } from '../lib/format';
+import { formatMoney, formatWeight, toPersianDigits } from '../shared/format';
 
 interface RowHoverPreviewProps {
   content: React.ReactNode;

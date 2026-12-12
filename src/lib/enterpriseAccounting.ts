@@ -1,4 +1,5 @@
 import {
+  Account,
   Cheque,
   CompanyProfile,
   CurrencyDefinition,
@@ -7,15 +8,19 @@ import {
   ImportCostAllocationMethod,
   ImportDossierItem,
   ImportLandedCost,
+  InventoryCostingMethod,
   Invoice,
   Party,
   PartyPricingTier,
+  Product,
   RbacPermissions,
   RbacRoleKey,
   Voucher,
 } from '../types/accounting';
-import { calculateEmployeePayroll } from './accountingEngine';
-import { generateMoadianTaxId22 } from './apexExtensions';
+import {
+  calculateEmployeePayroll,
+  planStockAdjustmentWithCostLayers,
+} from './accountingEngine';
 import {
   BASE_CURRENCY_CODE,
   convertForeignToIrr,
@@ -24,7 +29,7 @@ import {
   normalizeCurrencyCode,
   roundCurrency,
 } from './currency';
-import { getTodayShamsi } from './format';
+import { getTodayShamsi } from '../shared/format';
 import { diffShamsiDays } from './chequeAlerts';
 import {
   addIrr,
@@ -34,10 +39,38 @@ import {
   mulDivRoundIrr,
   mulQtyByIrr,
   percentOfIrr,
+  roundQtyFixed,
   subIrr,
   sumIrrBigInt,
   toExactIrr,
-} from './moneyMath';
+} from '../shared/moneyMath';
+
+/**
+ * Authentic 22-character Iranian Moadian Tax ID generator owned by Core Accounting.
+ * Structure: 6-char MemoryID + 5-char HexDate + 10-char HexSerial + 1 check digit.
+ */
+export function generateMoadianTaxId22(
+  invoiceNumber: string,
+  dateStr: string,
+  economicCode?: string
+): string {
+  const memRaw = (economicCode || 'A1B2C3').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+  const memoryId = `A${memRaw}HOLOO`.slice(0, 6);
+  const dateDigits = dateStr.replace(/[^0-9]/g, '') || '14050101';
+  const dateHex = (parseInt(dateDigits, 10) % 0xfffff).toString(16).toUpperCase().padStart(5, '0');
+  let hash = 0;
+  const seed = `${invoiceNumber}-${dateStr}`;
+  for (let i = 0; i < seed.length; i++) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  const serialHex = hash.toString(16).toUpperCase().padStart(10, '0').slice(0, 10);
+  const body = `${memoryId}${dateHex}${serialHex}`;
+  let sum = 0;
+  for (let i = 0; i < body.length; i++) {
+    sum = (sum + body.charCodeAt(i) * (i + 1)) % 10;
+  }
+  return `${body}${sum}`;
+}
 
 export const PRICING_TIER_LABELS: Record<PartyPricingTier, { label: string; defaultDiscountPct: number }> = {
   standard: { label: 'تیپ ۱ — نرخ پایه بازار', defaultDiscountPct: 0 },
@@ -1019,3 +1052,229 @@ export function buildMoadianInvoiceJson(
   };
   return JSON.stringify(payload, null, 2);
 }
+
+// ---------------- INVENTORY DOMAIN ORCHESTRATION & STOCKTAKING PLANNERS ----------------
+
+export interface InventoryProductDraftInput {
+  sku?: string;
+  name: string;
+  category?: string;
+  warehouse?: string;
+  unit?: string;
+  secondaryUnit?: string;
+  kgPerCarton?: number;
+  bobbinUnit?: string;
+  bobbinsPerCarton?: number;
+  yarnCount?: string;
+  lotNumber?: string;
+  originCountry?: string;
+  buyPrice: number;
+  sellPrice: number;
+  stock?: number;
+  reorderPoint?: number;
+  vatExempt?: boolean;
+}
+
+export interface BulkProductImportInput {
+  sku: string;
+  name: string;
+  category: string;
+  warehouse: string;
+  kgPerCarton?: number;
+  yarnCount?: string;
+  buyPrice: number;
+  sellPrice: number;
+  stock: number;
+  reorderPoint: number;
+  barcode?: string;
+}
+
+export interface BulkStocktakingPreviewSummary {
+  changedItems: number;
+  shortageValue: number;
+  surplusValue: number;
+  payload: { productId: string; countedStock: number }[];
+}
+
+/**
+ * Pure domain normalizer for inventory product creation/editing.
+ * Enforces trimmed identifiers, exact safe-integer IRR prices, and 2-decimal fixed-point quantities.
+ */
+export function normalizeInventoryProductPayload(
+  input: InventoryProductDraftInput,
+  defaults: { category: string; warehouse: string; unit?: string }
+): {
+  ok: true;
+  normalizedSku?: string;
+  patch: Omit<Product, 'id' | 'ownerId' | 'sku' | 'stock'>;
+  stock: number;
+} | { ok: false; error: string } {
+  const cleanName = String(input.name || '').trim();
+  if (!cleanName) {
+    return { ok: false, error: 'نام نخ یا کالا را وارد کنید.' };
+  }
+  const cleanSku = input.sku !== undefined ? String(input.sku).trim().toUpperCase() : undefined;
+  const safeBuyPrice = toExactIrr(Math.max(0, Math.round(Number(input.buyPrice) || 0)));
+  const safeSellPrice = toExactIrr(Math.max(0, Math.round(Number(input.sellPrice) || 0)));
+  const safeReorder = roundQtyFixed(Math.max(0, Number(input.reorderPoint) || 0), 2);
+  const safeStock = roundQtyFixed(Math.max(0, Number(input.stock) || 0), 2);
+  const safeKgPerCarton =
+    input.kgPerCarton && Number.isFinite(input.kgPerCarton) && input.kgPerCarton > 0
+      ? roundQtyFixed(input.kgPerCarton, 4)
+      : undefined;
+  const safeBobbins =
+    input.bobbinsPerCarton &&
+    Number.isFinite(input.bobbinsPerCarton) &&
+    input.bobbinsPerCarton > 0
+      ? Math.round(input.bobbinsPerCarton)
+      : undefined;
+
+  return {
+    ok: true,
+    normalizedSku: cleanSku,
+    stock: safeStock,
+    patch: {
+      name: cleanName,
+      category: String(input.category || '').trim() || defaults.category,
+      warehouse: String(input.warehouse || '').trim() || defaults.warehouse,
+      unit: String(input.unit || '').trim() || defaults.unit || 'کیلوگرم',
+      secondaryUnit: input.secondaryUnit?.trim() || undefined,
+      kgPerCarton: safeKgPerCarton,
+      bobbinUnit: input.bobbinUnit?.trim() || undefined,
+      bobbinsPerCarton: safeBobbins,
+      yarnCount: input.yarnCount?.trim() || undefined,
+      lotNumber: input.lotNumber?.trim() || undefined,
+      originCountry: input.originCountry?.trim() || undefined,
+      buyPrice: safeBuyPrice,
+      sellPrice: safeSellPrice,
+      reorderPoint: safeReorder,
+      vatExempt: Boolean(input.vatExempt),
+    },
+  };
+}
+
+/**
+ * Pure domain deduplicator & canonicalizer for bulk CSV/Excel inventory imports.
+ */
+export function deduplicateBulkProductImportRows(
+  rows: readonly BulkProductImportInput[],
+  existingProducts: readonly Pick<Product, 'sku'>[]
+): {
+  uniqueRows: Array<{
+    product: Omit<Product, 'id' | 'ownerId'>;
+    barcode?: string;
+  }>;
+  skippedCount: number;
+} {
+  const existingSkus = new Set(existingProducts.map((p) => p.sku.trim().toUpperCase()));
+  const seenSkus = new Set<string>();
+  const uniqueRows: Array<{ product: Omit<Product, 'id' | 'ownerId'>; barcode?: string }> = [];
+
+  for (const row of rows) {
+    const normalizedSku = String(row.sku || '').trim().toUpperCase();
+    const cleanName = String(row.name || '').trim();
+    if (!normalizedSku || !cleanName || existingSkus.has(normalizedSku) || seenSkus.has(normalizedSku)) {
+      continue;
+    }
+    seenSkus.add(normalizedSku);
+    uniqueRows.push({
+      product: {
+        sku: normalizedSku,
+        name: cleanName,
+        category: String(row.category || '').trim() || 'نخ پلی‌استر DTY',
+        warehouse: String(row.warehouse || '').trim() || 'انبار مرکزی نخ شادآباد',
+        unit: 'کیلوگرم',
+        secondaryUnit: 'کارتن',
+        kgPerCarton:
+          row.kgPerCarton && Number.isFinite(row.kgPerCarton) && row.kgPerCarton > 0
+            ? roundQtyFixed(row.kgPerCarton, 4)
+            : undefined,
+        bobbinUnit: 'بوبین',
+        bobbinsPerCarton: 6,
+        yarnCount: row.yarnCount?.trim() || undefined,
+        buyPrice: toExactIrr(Math.max(0, Math.round(Number(row.buyPrice) || 0))),
+        sellPrice: toExactIrr(Math.max(0, Math.round(Number(row.sellPrice) || 0))),
+        stock: roundQtyFixed(Math.max(0, Number(row.stock) || 0), 2),
+        reorderPoint: roundQtyFixed(Math.max(0, Number(row.reorderPoint) || 0), 2),
+        vatExempt: false,
+      },
+      barcode: row.barcode?.trim() || undefined,
+    });
+  }
+
+  return {
+    uniqueRows,
+    skippedCount: Math.max(0, rows.length - uniqueRows.length),
+  };
+}
+
+/**
+ * Pure domain costing preview for a single stocktaking adjustment using the exact
+ * FIFO / Moving-Average cost-layer planner (no UI calls into accountingEngine).
+ */
+export function estimateInventoryStockAdjustmentIrr(params: {
+  product: Product;
+  countedStock: number;
+  fiscalYear: string;
+  defaultCostingMethod?: InventoryCostingMethod;
+  accounts: Account[];
+}): number {
+  try {
+    const previewDate = `${params.fiscalYear || '1405'}/01/01`;
+    const plan = planStockAdjustmentWithCostLayers({
+      product: params.product,
+      newStock: roundQtyFixed(Math.max(0, params.countedStock), 4),
+      date: previewDate,
+      reason: 'پیش‌نمایش انبارگردانی',
+      costingMethod: params.product.costingMethod ?? params.defaultCostingMethod ?? 'fifo',
+      allowNegativeStock: false,
+      closedFiscalYears: [],
+      accounts: params.accounts,
+      ownerId: params.product.ownerId,
+      referenceId: 'inventory_stocktake_preview',
+      voucherId: 'inventory_stocktake_preview',
+      nextVoucherNumber: 0,
+    });
+    return Math.max(0, toExactIrr(Math.round(plan.adjustmentCostIrr)));
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Pure domain planner for bulk stocktaking summary (shortage/surplus exact IRR totals).
+ */
+export function planBulkStocktakingSummary(params: {
+  products: readonly Product[];
+  bulkCounts: Readonly<Record<string, number>>;
+  fiscalYear: string;
+  defaultCostingMethod?: InventoryCostingMethod;
+  accounts: Account[];
+}): BulkStocktakingPreviewSummary {
+  let changedItems = 0;
+  let shortageValue = 0;
+  let surplusValue = 0;
+  const payload: { productId: string; countedStock: number }[] = [];
+
+  for (const p of params.products) {
+    const rawCounted = params.bulkCounts[p.id];
+    const counted = rawCounted !== undefined ? roundQtyFixed(Math.max(0, rawCounted), 4) : p.stock;
+    const diff = roundQtyFixed(counted - p.stock, 2);
+    if (Math.abs(diff) >= 0.01) {
+      changedItems += 1;
+      payload.push({ productId: p.id, countedStock: counted });
+      const adjustmentValue = estimateInventoryStockAdjustmentIrr({
+        product: p,
+        countedStock: counted,
+        fiscalYear: params.fiscalYear,
+        defaultCostingMethod: params.defaultCostingMethod,
+        accounts: params.accounts,
+      });
+      if (diff < 0) shortageValue = addIrr(shortageValue, adjustmentValue);
+      else surplusValue = addIrr(surplusValue, adjustmentValue);
+    }
+  }
+
+  return { changedItems, shortageValue, surplusValue, payload };
+}
+

@@ -36,7 +36,7 @@ import {
   numberToPersianWords,
   shamsiToDayIndex,
   toPersianDigits,
-} from './format';
+} from '../shared/format';
 import { getOfflineSwState } from './offlineStatus';
 import type { ConflictResolutionPolicy } from './syncConflictResolver';
 

@@ -6,7 +6,7 @@ import {
   buildRubikaShareUrl,
   buildTelegramShareUrl,
   buildWhatsAppShareUrl,
-} from '../src/lib/format';
+} from '../src/shared/format';
 import {
   DEFAULT_INVOICE_COLUMNS,
   DEFAULT_INVOICE_SETTINGS,

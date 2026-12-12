@@ -185,7 +185,7 @@ import { UndoHistoryToast } from './components/UndoHistoryToast';
 import {
   getBreadcrumbLabel,
 } from './lib/holooMenuTree';
-import { toPersianDigits } from './lib/format';
+import { toPersianDigits } from './shared/format';
 import { computeChequeAlerts, useChequeAlertPreferences } from './lib/chequeAlerts';
 import { RBAC_ROLE_LABELS } from './lib/enterpriseAccounting';
 
@@ -290,7 +290,7 @@ export default function App() {
     audioEnabled,
     setAudioEnabled,
     setCurrencyUnit,
-    exportBackupJson,
+    createPreUpdateSafetyBackup,
   } = useAccounting();
 
   useGlobalTableCrosshairEngine();
@@ -3270,22 +3270,7 @@ export default function App() {
       <OfflineIndicator onOpenHealth={() => setShowHealthDrawer(true)} />
       <PwaInstallPromptBanner />
       <PwaUpdateBanner
-        onCreatePreUpdateBackup={async () => {
-          const [{ computeSnapshotSha256Hex }, { OP_DB_VERSION, savePreUpdateSafetyBackup }] = await Promise.all([
-            import('./lib/offlineFirstCore'),
-            import('./lib/operationalDb'),
-          ]);
-          const snap = exportBackupJson();
-          const sha256 = await computeSnapshotSha256Hex(snap);
-          return savePreUpdateSafetyBackup({
-            id: `pre_update_${Date.now()}`,
-            reason: 'pwa_update',
-            schemaVersion: OP_DB_VERSION,
-            sha256,
-            snapshotJson: snap,
-            createdAt: new Date().toISOString(),
-          });
-        }}
+        onCreatePreUpdateBackup={() => createPreUpdateSafetyBackup('pwa_update')}
       />
       <InteractiveOnboardingTour
         open={showOnboardingTour}
