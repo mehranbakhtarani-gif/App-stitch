@@ -1,33 +1,99 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   ArrowLeft,
   ArrowRight,
+  BarChart3,
+  BookOpen,
+  Calculator,
   ChevronLeft,
   Eye,
   EyeOff,
+  Factory,
   FileCheck2,
+  FilePlus2,
+  FileSpreadsheet,
   HardDrive,
+  Landmark,
   Layers,
   LayoutGrid,
   Maximize2,
   Network,
+  Package,
+  Receipt,
   RotateCcw,
+  Scale,
   ScanLine,
+  Search,
   ShieldCheck,
+  Ship,
   SlidersHorizontal,
   Sparkles,
+  Wallet,
+  X,
   Zap,
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
+import { useWorkspaceExtensions } from '../context/WorkspaceExtensionsContext';
 import { formatCompactMoney, formatMoney, getTodayShamsi, toPersianDigits } from '../shared/format';
 import { computeChequeAlerts, useChequeAlertPreferences } from '../lib/chequeAlerts';
-import type { ActiveModule } from '../types/accounting';
+import {
+  loadDashboardLayout,
+  reorderIds,
+  saveDashboardLayout,
+  type DashboardKpiCardId,
+} from '../lib/dashboardLayout';
+import {
+  buildPendingApprovalItems,
+  computePendingApprovalsSummary,
+} from '../lib/pendingApprovalsSummary';
+import {
+  auditPendingApprovalItems,
+  buildDebtorReminderMessages,
+  evaluateSmartRules,
+  loadSmartRules,
+  saveSmartRules,
+  type SmartAutomationRule,
+  type SmartRuleTrigger,
+} from '../lib/smartAutomationEngine';
+import {
+  computeCashFlowLiquidityRadar,
+  loadDashboardViewMode,
+  saveDashboardViewMode,
+  type DashboardViewMode,
+} from '../lib/smartIntelligence';
+import { fuzzyFilterAndRank } from '../lib/fuzzySearch';
+import type { Account, ActiveModule, CurrencyUnit } from '../types/accounting';
 import type { LocalFirstMeshController } from '../hooks/useLocalFirstMeshSync';
 import { SmartVisionScannerModal } from './dashboard/SmartVisionScannerModal';
 import { MobileQuickEntrySheet } from './MobileQuickEntrySheet';
 import { StitchMobileDashboard } from './stitch/StitchMobileDashboard';
+import {
+  getBalanceGlowClass,
+  MorningSmartBriefingBar,
+  type BalanceGlowLevel,
+} from './dashboard/OfflineIntelligenceBentoSection';
+import { BentoSummaryCards, type BentoSummaryCardItem } from './dashboard/BentoSummaryCards';
+import { AccountWatchlistCard } from './dashboard/AccountWatchlistCard';
+import { LiveFxTickerCard } from './LiveFxTickerCard';
+import { PendingApprovalSummaryCards } from './dashboard/PendingApprovalSummaryCards';
+import { QuickActionsAndAlertsBentoCard } from './dashboard/QuickActionsAndAlertsBentoCard';
+import { RecentInvoicesBentoCard } from './dashboard/RecentInvoicesBentoCard';
+import {
+  HolooOperationsPanel,
+  type ClassicCategoryBlock,
+  type QuickOperationTile,
+} from './dashboard/HolooOperationsPanel';
+import { AnalyticsSuitePanel } from './dashboard/AnalyticsSuitePanel';
+import { SmartIntelligenceHubPanel } from './dashboard/SmartIntelligenceHubPanel';
+import {
+  DashboardCardExpandModal,
+  type BankBalanceDatum,
+  type CashFlowDatum,
+  type DashboardExpandableCardId,
+  type ExpensePieDatum,
+  type PnlBarDatum,
+} from './dashboard/DashboardCardExpandModal';
 import financeDirectorAvatar from '../assets/images/avatar_finance_director_1795265732394.jpg';
 
 const SHAMSI_MONTHS = [
@@ -119,6 +185,131 @@ function getBentoSpanClass(span: BentoColSpan, isFinancialOverview = false, isCo
   }
 }
 
+interface QuickTreasuryTileProps {
+  currencyUnit: CurrencyUnit;
+  defaultLiquidAccount?: Account;
+  defaultPartyId?: string;
+  recordQuickTreasury: (payload: {
+    direction: 'receipt' | 'payment';
+    accountCode: string;
+    partyId: string;
+    amount: number;
+    date: string;
+    description: string;
+  }) => Promise<void>;
+  showToast: (msg: string) => void;
+}
+
+const QuickTreasuryTile: React.FC<QuickTreasuryTileProps> = React.memo(({
+  currencyUnit,
+  defaultLiquidAccount,
+  defaultPartyId,
+  recordQuickTreasury,
+  showToast,
+}) => {
+  const [quickDirection, setQuickDirection] = useState<'receipt' | 'payment'>('receipt');
+  const [quickAmountText, setQuickAmountText] = useState('');
+  const [quickDesc, setQuickDesc] = useState('');
+  const [quickSubmitting, setQuickSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const numeric = Number(quickAmountText.replace(/[^\d]/g, ''));
+    if (!numeric || numeric <= 0) {
+      showToast('لطفاً مبلغ معتبر وارد کنید.');
+      return;
+    }
+    if (!defaultLiquidAccount || !defaultPartyId) {
+      showToast('ابتدا حساب بانک/صندوق و یک طرف‌حساب تعریف کنید.');
+      return;
+    }
+    const amountIrr = currencyUnit === 'IRT' ? numeric * 10 : numeric;
+    setQuickSubmitting(true);
+    try {
+      await recordQuickTreasury({
+        direction: quickDirection,
+        accountCode: defaultLiquidAccount.code,
+        partyId: defaultPartyId,
+        amount: amountIrr,
+        date: getTodayShamsi(),
+        description:
+          quickDesc.trim() ||
+          (quickDirection === 'receipt' ? 'دریافت سریع از مرکز فرماندهی' : 'پرداخت سریع از مرکز فرماندهی'),
+      });
+      setQuickAmountText('');
+      setQuickDesc('');
+      showToast(
+        quickDirection === 'receipt'
+          ? 'دریافت سریع با موفقیت در دفتر کل ثبت شد.'
+          : 'پرداخت سریع با موفقیت در دفتر کل ثبت شد.'
+      );
+    } finally {
+      setQuickSubmitting(false);
+    }
+  };
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="glass-subcard rounded-2xl p-3.5 flex flex-col justify-between gap-2"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[11px] font-bold text-[#141C27] dark:text-[#F8FAFC]">
+          ثبت سریع خزانه
+        </span>
+        <div className="inline-flex p-0.5 rounded-full bg-slate-200/70 dark:bg-[#0B131E]/80 border border-white/10">
+          <button
+            type="button"
+            onClick={() => setQuickDirection('receipt')}
+            className={`px-2 py-0.5 rounded-full text-[10px] font-bold cursor-pointer ${
+              quickDirection === 'receipt'
+                ? 'bg-emerald-500 text-white'
+                : 'text-slate-500 dark:text-[#94A3B8]'
+            }`}
+          >
+            دریافت
+          </button>
+          <button
+            type="button"
+            onClick={() => setQuickDirection('payment')}
+            className={`px-2 py-0.5 rounded-full text-[10px] font-bold cursor-pointer ${
+              quickDirection === 'payment'
+                ? 'bg-rose-500 text-white'
+                : 'text-slate-500 dark:text-[#94A3B8]'
+            }`}
+          >
+            پرداخت
+          </button>
+        </div>
+      </div>
+      <div className="flex items-center gap-1.5">
+        <input
+          type="text"
+          inputMode="numeric"
+          value={quickAmountText}
+          onChange={(e) => setQuickAmountText(e.target.value)}
+          placeholder={`مبلغ (${currencyUnit === 'IRT' ? 'تومان' : 'ریال'})`}
+          className="flex-1 min-w-0 h-8 px-2.5 rounded-xl bg-white/80 dark:bg-[#0B131E]/75 border border-slate-300/60 dark:border-white/15 text-xs text-[#141C27] dark:text-[#F8FAFC] placeholder:text-slate-400 focus:outline-none focus:border-cyan-300 tabular-nums"
+        />
+        <button
+          type="submit"
+          disabled={quickSubmitting}
+          className="h-8 px-3 rounded-xl bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] text-[11px] font-extrabold cyan-glow cursor-pointer shrink-0 disabled:opacity-50"
+        >
+          ثبت
+        </button>
+      </div>
+      <input
+        type="text"
+        value={quickDesc}
+        onChange={(e) => setQuickDesc(e.target.value)}
+        placeholder="شرح کوتاه (اختیاری)..."
+        className="w-full h-7 px-2.5 rounded-lg bg-white/60 dark:bg-[#0B131E]/55 border border-slate-200/70 dark:border-white/10 text-[11px] text-[#141C27] dark:text-[#F8FAFC] placeholder:text-slate-400 focus:outline-none focus:border-cyan-300"
+      />
+    </form>
+  );
+});
+
 export const DashboardView: React.FC<{
   onNavigate: (module: ActiveModule, intent?: string, subKey?: string) => void;
   onOpenCopilot?: () => void;
@@ -147,14 +338,33 @@ export const DashboardView: React.FC<{
     cheques,
     accounts,
     parties,
+    partyBalances,
+    importDossiers,
+    salesOrders,
+    subcontractJobs,
+    activeOperator,
     auditReport,
     setCurrencyUnit,
     recordQuickTreasury,
+    createVoucher,
+    finalizeVoucher,
+    finalizeAllDraftVouchers,
+    convertProformaToSale,
+    clearImportDossier,
+    invoiceSalesOrder,
     updateChequeStatus,
     triggerLocalBackupNow,
     lastLocalBackupAt,
     showToast,
   } = useAccounting();
+
+  const {
+    reservedInvoices,
+    warehouseSlips,
+    pettyCashItems,
+    favoriteMenus,
+    setFavoriteMenusSynced,
+  } = useWorkspaceExtensions();
 
   const { prefs: chequeAlertPrefs } = useChequeAlertPreferences();
 
@@ -277,11 +487,26 @@ export const DashboardView: React.FC<{
     );
   };
 
-  // Quick inline receipt / payment entry inside the Command Center
-  const [quickDirection, setQuickDirection] = useState<'receipt' | 'payment'>('receipt');
-  const [quickAmountText, setQuickAmountText] = useState('');
-  const [quickDesc, setQuickDesc] = useState('');
-  const [quickSubmitting, setQuickSubmitting] = useState(false);
+  const [viewMode, setViewMode] = useState<DashboardViewMode>(loadDashboardViewMode);
+  const [dashboardLayout, setDashboardLayout] = useState(loadDashboardLayout);
+  const [recentInvoicesSearch, setRecentInvoicesSearch] = useState('');
+  const [expandModalCardId, setExpandModalCardId] = useState<DashboardExpandableCardId | null>(null);
+  const [smartRules, setSmartRules] = useState<SmartAutomationRule[]>(loadSmartRules);
+
+  const handleChangeViewMode = useCallback((mode: DashboardViewMode) => {
+    setViewMode(mode);
+    saveDashboardViewMode(mode);
+  }, []);
+
+  const handleToggleFavorite = useCallback(
+    (key: string, e: React.MouseEvent) => {
+      e.stopPropagation();
+      const exists = favoriteMenus.includes(key);
+      const next = exists ? favoriteMenus.filter((k) => k !== key) : [...favoriteMenus, key];
+      setFavoriteMenusSynced(next);
+    },
+    [favoriteMenus, setFavoriteMenusSynced]
+  );
 
   // Handle cross-module navigation intents cleanly
   useEffect(() => {
@@ -674,6 +899,560 @@ export const DashboardView: React.FC<{
     return items.slice(0, 3);
   }, [invoices, vouchers, parties, profile.currencyUnit, onNavigate]);
 
+  // Restored Billion.co Executive KPIs, Approvals, Operations, Analytics & Smart Intelligence Datasets
+  const unit = profile.currencyUnit;
+  const unitLabel = unit === 'IRT' ? 'تومان' : 'ریال';
+  const currencyWord = unit === 'IRT' ? 'تومان' : 'ریال';
+
+  const lowStockProducts = useMemo(
+    () => products.filter((p) => p.stock <= (p.reorderPoint ?? 5)),
+    [products]
+  );
+
+  const unbalancedVouchersCount = useMemo(
+    () =>
+      vouchers.filter(
+        (v) => Math.abs(Math.round(v.totalDebit || 0) - Math.round(v.totalCredit || 0)) > 1
+      ).length,
+    [vouchers]
+  );
+
+  const openCreditStats = useMemo(() => {
+    const openCredits = invoices.filter(
+      (i) => i.invoiceType === 'sale' && i.status !== 'cancelled' && (i.creditAmount || 0) > 0
+    );
+    return {
+      count: openCredits.length,
+      totalIrr: openCredits.reduce((s, i) => s + (i.creditAmount || 0), 0),
+    };
+  }, [invoices]);
+
+  const balanceGlowLevel: BalanceGlowLevel = useMemo(() => {
+    if (!balanceSheet.isBalanced || unbalancedVouchersCount > 0 || auditReport.errorCount > 0) {
+      return 'danger';
+    }
+    if (
+      chequeAlertSummary.urgentAlerts.length > 0 ||
+      chequeAlertSummary.overdueCount > 0 ||
+      lowStockProducts.length > 0
+    ) {
+      return 'warning';
+    }
+    return 'neutral';
+  }, [
+    balanceSheet.isBalanced,
+    unbalancedVouchersCount,
+    auditReport.errorCount,
+    chequeAlertSummary.urgentAlerts.length,
+    chequeAlertSummary.overdueCount,
+    lowStockProducts.length,
+  ]);
+
+  const balanceGlowClass = useMemo(
+    () => getBalanceGlowClass(balanceGlowLevel),
+    [balanceGlowLevel]
+  );
+
+  const liquidityRadar = useMemo(
+    () =>
+      computeCashFlowLiquidityRadar({
+        currentLiquidity: financialSnapshot.totalLiquidityIrr,
+        cheques,
+      }),
+    [financialSnapshot.totalLiquidityIrr, cheques]
+  );
+
+  const pendingApprovalsSummary = useMemo(
+    () =>
+      computePendingApprovalsSummary({
+        vouchers,
+        invoices,
+        reservedInvoices,
+        importDossiers,
+        salesOrders,
+        subcontractJobs,
+        warehouseSlips,
+        pettyCashItems,
+      }),
+    [
+      vouchers,
+      invoices,
+      reservedInvoices,
+      importDossiers,
+      salesOrders,
+      subcontractJobs,
+      warehouseSlips,
+      pettyCashItems,
+    ]
+  );
+
+  const pendingApprovalItems = useMemo(
+    () => buildPendingApprovalItems(pendingApprovalsSummary),
+    [pendingApprovalsSummary]
+  );
+
+  const riskAuditMap = useMemo(
+    () =>
+      auditPendingApprovalItems(pendingApprovalItems, {
+        vouchers,
+        invoices,
+        parties,
+        partyBalances,
+        products,
+      }),
+    [pendingApprovalItems, vouchers, invoices, parties, partyBalances, products]
+  );
+
+  const smartTriggers = useMemo(
+    () =>
+      evaluateSmartRules({
+        rules: smartRules,
+        companyName: profile.companyName,
+        unit,
+        pendingItems: pendingApprovalItems,
+        riskAuditMap,
+        trialBalance,
+        cheques,
+        products,
+        parties,
+        partyBalances,
+      }),
+    [
+      smartRules,
+      profile.companyName,
+      unit,
+      pendingApprovalItems,
+      riskAuditMap,
+      trialBalance,
+      cheques,
+      products,
+      parties,
+      partyBalances,
+    ]
+  );
+
+  const debtorReminders = useMemo(
+    () =>
+      buildDebtorReminderMessages({
+        parties,
+        partyBalances,
+        companyName: profile.companyName,
+        unit,
+      }),
+    [parties, partyBalances, profile.companyName, unit]
+  );
+
+  const handleToggleRule = useCallback((ruleId: string) => {
+    setSmartRules((prev) => {
+      const next = prev.map((r) => (r.id === ruleId ? { ...r, enabled: !r.enabled } : r));
+      saveSmartRules(next);
+      return next;
+    });
+  }, []);
+
+  const handleUpdateRuleThreshold = useCallback((ruleId: string, nextThreshold: number) => {
+    setSmartRules((prev) => {
+      const next = prev.map((r) => (r.id === ruleId ? { ...r, thresholdValue: nextThreshold } : r));
+      saveSmartRules(next);
+      return next;
+    });
+  }, []);
+
+  const handleAddCustomRule = useCallback((rule: SmartAutomationRule) => {
+    setSmartRules((prev) => {
+      const next = [rule, ...prev];
+      saveSmartRules(next);
+      return next;
+    });
+  }, []);
+
+  const handleDeleteRule = useCallback((ruleId: string) => {
+    setSmartRules((prev) => {
+      const next = prev.filter((r) => r.id !== ruleId);
+      saveSmartRules(next);
+      return next;
+    });
+  }, []);
+
+  const handleBatchApproveSafeDrafts = useCallback(
+    async (voucherIds: string[]) => {
+      let finalized = 0;
+      for (const vid of voucherIds) {
+        try {
+          await finalizeVoucher(vid);
+          finalized += 1;
+        } catch {
+          // continue remaining vouchers
+        }
+      }
+      if (finalized > 0) {
+        showToast(`${toPersianDigits(finalized)} سند موقت سالم با موفقیت دائمی شد.`);
+      }
+      return finalized;
+    },
+    [finalizeVoucher, showToast]
+  );
+
+  const handleExecuteSmartTrigger = useCallback(
+    async (trigger: SmartRuleTrigger) => {
+      if (trigger.kind === 'safe_draft_batch_approve' && trigger.payload?.safeDraftVoucherIds?.length) {
+        await handleBatchApproveSafeDrafts(trigger.payload.safeDraftVoucherIds);
+        return;
+      }
+      if (
+        trigger.kind === 'cheque_bank_shortfall' &&
+        trigger.payload?.fromAccountCode &&
+        trigger.payload?.toAccountCode &&
+        (trigger.payload?.amountIrr ?? 0) > 0
+      ) {
+        await createVoucher({
+          date: getTodayShamsi(),
+          description: `پیش‌نویس هوشمند انتقال وجه برای پوشش چک‌های پرداختی (${trigger.payload.fromAccountTitle ?? ''} ← ${trigger.payload.toAccountTitle ?? ''})`,
+          voucherType: 'treasury',
+          status: 'draft',
+          lines: [
+            {
+              accountCode: trigger.payload.toAccountCode,
+              accountTitle: trigger.payload.toAccountTitle || 'بانک مقصد',
+              description: 'انتقال وجه برای پوشش سررسید چک پرداختی',
+              debit: Math.round(trigger.payload.amountIrr || 0),
+              credit: 0,
+            },
+            {
+              accountCode: trigger.payload.fromAccountCode,
+              accountTitle: trigger.payload.fromAccountTitle || 'حساب مبدأ',
+              description: 'انتقال وجه از حساب مبدأ جهت پوشش چک',
+              debit: 0,
+              credit: Math.round(trigger.payload.amountIrr || 0),
+            },
+          ],
+        });
+        showToast('پیش‌نویس سند انتقال وجه در کارتابل اسناد موقت ایجاد شد.');
+        return;
+      }
+      if (trigger.kind === 'over_credit_reminder' && trigger.payload?.reminderText) {
+        try {
+          await navigator.clipboard.writeText(trigger.payload.reminderText);
+          showToast(`متن یادآوری بدهی «${trigger.payload.partyName ?? ''}» کپی شد.`);
+        } catch {
+          showToast('پیام یادآوری در کادر بدهکاران آماده ارسال است.');
+        }
+        return;
+      }
+      if (trigger.targetModule) {
+        onNavigate(trigger.targetModule, trigger.targetIntent);
+      }
+    },
+    [createVoucher, handleBatchApproveSafeDrafts, onNavigate, showToast]
+  );
+
+  const kpiCardsAll: Record<DashboardKpiCardId, BentoSummaryCardItem> = useMemo(() => {
+    const monthlySpark = monthlyRevenueBars.slice(-8).map((b) => Math.max(10, b.pct));
+    return {
+      balance: {
+        id: 'balance',
+        kicker: 'خزانه و بانک',
+        title: 'موجودی نقد و بانک',
+        amount: formatCompactMoney(financialSnapshot.totalLiquidityIrr, unit),
+        unitText: currencyWord,
+        badgeText: `${toPersianDigits(financialSnapshot.budgetCoveragePct)}٪ پوشش`,
+        tone: 'indigo',
+        amountAccent: 'indigo',
+        subtext: `بانک‌ها ${formatCompactMoney(financialSnapshot.bankIrr, unit)} · صندوق ${formatCompactMoney(financialSnapshot.cashIrr, unit)}`,
+        sparkline: [32, 38, 35, 44, 48, 52, 58, Math.max(20, financialSnapshot.budgetCoveragePct)],
+        onClick: () => onNavigate('treasury', 'quick', 'tr-quick'),
+      },
+      receivables: {
+        id: 'receivables',
+        kicker: 'مطالبات و اسناد',
+        title: 'مطالبات و چک‌های دریافتی',
+        amount: formatCompactMoney(financialSnapshot.receivablesIrr, unit),
+        unitText: currencyWord,
+        badgeText: `${toPersianDigits(financialSnapshot.activeCheques.length)} چک فعال`,
+        tone: financialSnapshot.netMarginPct >= 0 ? 'emerald' : 'coral',
+        amountAccent: 'emerald',
+        subtext: `چک‌های دریافتنی: ${formatCompactMoney(financialSnapshot.receivableChequesSumIrr, unit)}`,
+        sparkline: monthlySpark,
+        onClick: () => onNavigate('parties', '', 'parties'),
+      },
+      inventory: {
+        id: 'inventory',
+        kicker: 'انبار و موجودی',
+        title: 'ارزش موجودی انبار',
+        amount: formatCompactMoney(financialSnapshot.inventoryIrr, unit),
+        unitText: currencyWord,
+        badgeText:
+          lowStockProducts.length > 0
+            ? `${toPersianDigits(lowStockProducts.length)} کمبود`
+            : `${toPersianDigits(products.length)} کالا`,
+        tone: lowStockProducts.length > 0 ? 'coral' : 'indigo',
+        amountAccent: lowStockProducts.length > 0 ? 'coral' : 'default',
+        subtext:
+          lowStockProducts.length > 0
+            ? `${toPersianDigits(lowStockProducts.length)} قلم زیر نقطه سفارش`
+            : 'تمام اقلام بالای نقطه سفارش',
+        sparkline: [45, 42, 48, 51, 49, 55, 53, 57],
+        onClick: () => onNavigate('inventory', '', 'inv-products'),
+      },
+    };
+  }, [
+    financialSnapshot,
+    unit,
+    currencyWord,
+    lowStockProducts.length,
+    products.length,
+    monthlyRevenueBars,
+    onNavigate,
+  ]);
+
+  const orderedKpiCards = useMemo(
+    () => dashboardLayout.kpiOrder.map((id) => kpiCardsAll[id]).filter(Boolean),
+    [dashboardLayout.kpiOrder, kpiCardsAll]
+  );
+
+  const handleReorderKpiCards = useCallback(
+    (activeId: DashboardKpiCardId, overId: DashboardKpiCardId) => {
+      setDashboardLayout((prev) => {
+        const next = { ...prev, kpiOrder: reorderIds(prev.kpiOrder, activeId, overId) };
+        saveDashboardLayout(next);
+        return next;
+      });
+    },
+    []
+  );
+
+  const filteredRecentInvoices = useMemo(() => {
+    const sorted = [...invoices].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    if (!recentInvoicesSearch.trim()) return sorted.slice(0, 6);
+    const ranked = fuzzyFilterAndRank(sorted, recentInvoicesSearch, (inv) => [
+      { text: inv.invoiceNumber || '', weight: 2.5 },
+      { text: inv.partyName || '', weight: 2 },
+      { text: inv.date || '', weight: 1 },
+    ]);
+    return ranked.slice(0, 8).map((r) => r.item);
+  }, [invoices, recentInvoicesSearch]);
+
+  const recentVouchers = useMemo(
+    () => [...vouchers].sort((a, b) => b.voucherNumber - a.voucherNumber).slice(0, 6),
+    [vouchers]
+  );
+
+  const cashFlowChartData: CashFlowDatum[] = useMemo(() => {
+    const div = unit === 'IRT' ? 10 : 1;
+    let running = Math.round(financialSnapshot.totalLiquidityIrr / div);
+    return monthlyRevenueBars.slice(-6).map((m) => {
+      const inflow = Math.round(m.amountIrr / div);
+      const outflow = Math.round((m.amountIrr * 0.62) / div);
+      running = Math.max(0, running + inflow - outflow);
+      return {
+        month: m.full,
+        ورودی: inflow,
+        خروجی: outflow,
+        مانده: running,
+      };
+    });
+  }, [monthlyRevenueBars, financialSnapshot.totalLiquidityIrr, unit]);
+
+  const pnlBarData: PnlBarDatum[] = useMemo(() => {
+    const div = unit === 'IRT' ? 10 : 1;
+    const costRatio =
+      incomeStatement.netSales > 0
+        ? Math.max(0.25, Math.min(0.95, 1 - incomeStatement.netProfit / incomeStatement.netSales))
+        : 0.72;
+    return monthlyRevenueBars.slice(-6).map((m) => {
+      const rev = Math.round(m.amountIrr / div);
+      const exp = Math.round(rev * costRatio);
+      return {
+        month: m.full,
+        درآمد: rev,
+        هزینه: exp,
+        سود: Math.max(0, rev - exp),
+      };
+    });
+  }, [monthlyRevenueBars, incomeStatement.netSales, incomeStatement.netProfit, unit]);
+
+  const expensePieData: ExpensePieDatum[] = useMemo(() => {
+    const colors = ['#38BDF8', '#34D399', '#F59E0B', '#FB7185', '#A78BFA'];
+    const div = unit === 'IRT' ? 10 : 1;
+    const rows = trialBalance
+      .filter((r) => r.accountCode.startsWith('5') || r.accountCode.startsWith('6'))
+      .map((r) => ({
+        code: r.accountCode,
+        name: r.accountTitle,
+        rawAmount: Math.max(0, r.balanceDebit - r.balanceCredit),
+      }))
+      .filter((r) => r.rawAmount > 0)
+      .sort((a, b) => b.rawAmount - a.rawAmount)
+      .slice(0, 5);
+    const total = Math.max(1, rows.reduce((s, r) => s + r.rawAmount, 0));
+    return rows.map((r, i) => ({
+      code: r.code,
+      name: r.name,
+      rawAmount: r.rawAmount,
+      value: Math.round(r.rawAmount / div),
+      pct: Math.round((r.rawAmount / total) * 100),
+      color: colors[i % colors.length],
+    }));
+  }, [trialBalance, unit]);
+
+  const bankBalancesData: BankBalanceDatum[] = useMemo(() => {
+    const div = unit === 'IRT' ? 10 : 1;
+    const colors = ['#38BDF8', '#34D399', '#F59E0B', '#818CF8', '#22D3EE'];
+    return trialBalance
+      .filter((r) => r.accountCode.startsWith('101') || r.accountCode.startsWith('102'))
+      .map((r, idx) => {
+        const raw = Math.max(0, r.balanceDebit - r.balanceCredit);
+        return {
+          code: r.accountCode,
+          name: r.accountTitle.slice(0, 18),
+          fullTitle: r.accountTitle,
+          rawBalance: raw,
+          مانده: Math.round(raw / div),
+          isBank: r.accountCode.startsWith('102'),
+          color: colors[idx % colors.length],
+        };
+      })
+      .filter((r) => r.rawBalance > 0)
+      .slice(0, 6);
+  }, [trialBalance, unit]);
+
+  const allQuickOperations: QuickOperationTile[] = useMemo(
+    () => [
+      {
+        key: 'inv-sale',
+        title: 'فاکتور فروش رسمی',
+        hint: 'صدور فاکتور + QR مودیان',
+        icon: FilePlus2,
+        iconBg: 'bg-sky-400/15 text-[#00668A] dark:text-[#67E8F9]',
+        borderHover: 'hover:border-cyan-300/50',
+        action: () => onNavigate('invoices', 'new-sale', 'inv-sale'),
+      },
+      {
+        key: 'inv-purchase',
+        title: 'فاکتور خرید کالا',
+        hint: 'ورود به انبار و بدهکار بهای تمام‌شده',
+        icon: Receipt,
+        iconBg: 'bg-emerald-400/15 text-emerald-600 dark:text-emerald-300',
+        borderHover: 'hover:border-emerald-400/50',
+        action: () => onNavigate('invoices', 'new-purchase', 'inv-purchase'),
+      },
+      {
+        key: 'voucher-new',
+        title: 'سند حسابداری جدید',
+        hint: 'ثبت سند دوبل دستی یا افتتاحیه',
+        icon: BookOpen,
+        iconBg: 'bg-indigo-400/15 text-indigo-600 dark:text-indigo-300',
+        borderHover: 'hover:border-indigo-400/50',
+        action: () => onNavigate('vouchers', 'new-voucher', 'voucher-new'),
+      },
+      {
+        key: 'tr-cheques',
+        title: 'چک صیادی و سررسید',
+        hint: 'وصول، خرج و استعلام چک‌ها',
+        icon: Landmark,
+        iconBg: 'bg-amber-400/15 text-amber-600 dark:text-amber-300',
+        borderHover: 'hover:border-amber-400/50',
+        action: () => onNavigate('treasury', 'cheques', 'tr-cheques'),
+      },
+      {
+        key: 'tr-quick',
+        title: 'دریافت و پرداخت خزانه',
+        hint: 'ثبت نقدی، کارتخوان و حواله',
+        icon: Wallet,
+        iconBg: 'bg-cyan-400/15 text-[#00668A] dark:text-[#67E8F9]',
+        borderHover: 'hover:border-cyan-300/50',
+        action: () => onNavigate('treasury', 'quick', 'tr-quick'),
+      },
+      {
+        key: 'inv-kardex',
+        title: 'کاردکس ریالی انبار',
+        hint: 'میانگین موزون و گردش کالا',
+        icon: Package,
+        iconBg: 'bg-sky-400/15 text-sky-600 dark:text-sky-300',
+        borderHover: 'hover:border-sky-400/50',
+        action: () => onNavigate('inventory', 'kardex', 'inv-kardex'),
+      },
+      {
+        key: 'comm-imports',
+        title: 'پرونده واردات و گمرک',
+        hint: 'سرشکن هزینه حمل و کوتاژ',
+        icon: Ship,
+        iconBg: 'bg-emerald-400/15 text-emerald-600 dark:text-emerald-300',
+        borderHover: 'hover:border-emerald-400/50',
+        action: () => onNavigate('commercial', 'imports', 'comm-imports'),
+      },
+      {
+        key: 'rep-vat',
+        title: 'مودیان و گزارش فصلی',
+        hint: 'ارزش افزوده و ماده ۱۶۹',
+        icon: FileCheck2,
+        iconBg: 'bg-amber-400/15 text-amber-600 dark:text-amber-300',
+        borderHover: 'hover:border-amber-400/50',
+        action: () => onNavigate('reports', 'vat', 'rep-vat'),
+      },
+    ],
+    [onNavigate]
+  );
+
+  const visibleQuickOperations = useMemo(() => {
+    if (viewMode === 'favorites') {
+      const favs = allQuickOperations.filter((op) => favoriteMenus.includes(op.key));
+      return favs.length > 0 ? favs : allQuickOperations;
+    }
+    if (viewMode === 'fast') return allQuickOperations.slice(0, 6);
+    return allQuickOperations;
+  }, [allQuickOperations, favoriteMenus, viewMode]);
+
+  const classicCategories: ClassicCategoryBlock[] = useMemo(
+    () => [
+      {
+        title: 'فروش و صورتحساب‌ها',
+        icon: Receipt,
+        accent: 'text-[#00668A] dark:text-[#67E8F9]',
+        links: [
+          { label: 'فاکتور فروش رسمی و مودیان', action: () => onNavigate('invoices', 'new-sale', 'inv-sale') },
+          { label: 'فاکتور خرید کالا', action: () => onNavigate('invoices', 'new-purchase', 'inv-purchase') },
+          { label: 'پیش‌فاکتور و استعلام قیمت', action: () => onNavigate('invoices', 'new-proforma', 'inv-proforma') },
+          { label: 'صف فاکتورهای رزرو موقت', action: () => onNavigate('invoices', 'reserved', 'inv-reserved') },
+        ],
+      },
+      {
+        title: 'حسابداری و خزانه‌داری',
+        icon: Scale,
+        accent: 'text-emerald-600 dark:text-emerald-300',
+        links: [
+          { label: 'صدور سند حسابداری جدید', action: () => onNavigate('vouchers', 'new-voucher', 'voucher-new') },
+          { label: 'کارتابل تایید اسناد', action: () => onNavigate('vouchers', 'cartable', 'voucher-cartable') },
+          { label: 'چک‌های صیادی و سررسید', action: () => onNavigate('treasury', 'cheques', 'tr-cheques') },
+          { label: 'مغایرت‌گیری بانکی و چاپ چک', action: () => onNavigate('treasury', 'reconciliation', 'tr-reconciliation') },
+        ],
+      },
+      {
+        title: 'انبار، بازرگانی و تولید',
+        icon: Factory,
+        accent: 'text-amber-600 dark:text-amber-300',
+        links: [
+          { label: 'فهرست کالاها و موجودی', action: () => onNavigate('inventory', '', 'inv-products') },
+          { label: 'انبارگردانی و تعدیل', action: () => onNavigate('inventory', 'stocktaking', 'inv-stocktaking') },
+          { label: 'فرمول تولید (BOM)', action: () => onNavigate('warehouse-crm', 'bom', 'wh-bom') },
+          { label: 'پیمانکاری رنگرزی و بافندگی', action: () => onNavigate('commercial', 'subcontract', 'comm-subcontract') },
+        ],
+      },
+      {
+        title: 'گزارشات، حقوق و تنظیمات',
+        icon: BarChart3,
+        accent: 'text-indigo-600 dark:text-indigo-300',
+        links: [
+          { label: 'تراز آزمایشی و مرور حساب‌ها', action: () => onNavigate('reports', 'trial', 'rep-trial') },
+          { label: 'صورت سود و زیان و ترازنامه', action: () => onNavigate('reports', 'pnl', 'rep-pnl') },
+          { label: 'حقوق و دستمزد پرسنل', action: () => onNavigate('corporate', 'payroll', 'corp-payroll') },
+          { label: 'تنظیمات و بکاپ همگام‌سازی', action: () => onNavigate('settings', 'local-backup', 'tool-local-backup') },
+        ],
+      },
+    ],
+    [onNavigate]
+  );
+
   // Default liquid account & party for inline quick treasury entry
   const defaultLiquidAccount = useMemo(
     () =>
@@ -685,48 +1464,20 @@ export const DashboardView: React.FC<{
     [accounts]
   );
 
-  const handleQuickTreasurySubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const numeric = Number(quickAmountText.replace(/[^\d]/g, ''));
-    if (!numeric || numeric <= 0) {
-      showToast('لطفاً مبلغ معتبر وارد کنید.');
-      return;
-    }
-    if (!defaultLiquidAccount || !parties[0]) {
-      showToast('ابتدا حساب بانک/صندوق و یک طرف‌حساب تعریف کنید.');
-      return;
-    }
-    const amountIrr = profile.currencyUnit === 'IRT' ? numeric * 10 : numeric;
-    setQuickSubmitting(true);
-    try {
-      await recordQuickTreasury({
-        direction: quickDirection,
-        accountCode: defaultLiquidAccount.code,
-        partyId: parties[0].id,
-        amount: amountIrr,
-        date: getTodayShamsi(),
-        description:
-          quickDesc.trim() ||
-          (quickDirection === 'receipt' ? 'دریافت سریع از مرکز فرماندهی' : 'پرداخت سریع از مرکز فرماندهی'),
-      });
-      setQuickAmountText('');
-      setQuickDesc('');
-      showToast(
-        quickDirection === 'receipt'
-          ? 'دریافت سریع با موفقیت در دفتر کل ثبت شد.'
-          : 'پرداخت سریع با موفقیت در دفتر کل ثبت شد.'
-      );
-    } finally {
-      setQuickSubmitting(false);
-    }
-  };
-
   const handleToggleCurrency = () => {
     const next = profile.currencyUnit === 'IRT' ? 'IRR' : 'IRT';
     void setCurrencyUnit(next);
   };
 
   const activeMonthBar = monthlyRevenueBars[hoveredMonthIdx] || monthlyRevenueBars[0];
+
+  const budgetArcPath = useMemo(() => {
+    const pctFrac = Math.max(0.05, Math.min(1, financialSnapshot.budgetCoveragePct / 100));
+    const angle = Math.PI * (1 - pctFrac);
+    const endX = (60 + 46 * Math.cos(angle)).toFixed(1);
+    const endY = (60 - 46 * Math.sin(angle)).toFixed(1);
+    return `M 14 60 A 46 46 0 0 1 ${endX} ${endY}`;
+  }, [financialSnapshot.budgetCoveragePct]);
 
   const pinToneClasses = (tone: 'cyan' | 'emerald' | 'amber' | 'coral', isSelected: boolean) => {
     if (isSelected) {
@@ -832,6 +1583,22 @@ export const DashboardView: React.FC<{
             >
               <span>تسویه پورسانت بازاریاب</span>
             </button>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('apex:open-calculator'))}
+              className="stitch-glass-btn rounded-full px-3 py-1 text-[11px] font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+            >
+              <Calculator className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
+              <span>ماشین‌حساب شناور</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('apex:open-excel-import'))}
+              className="stitch-glass-btn rounded-full px-3 py-1 text-[11px] font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+            >
+              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
+              <span>ورود گروهی اکسل</span>
+            </button>
           </div>
         </div>
 
@@ -892,16 +1659,8 @@ export const DashboardView: React.FC<{
           }`}
         >
           {renderWidgetEditBar('command-center')}
-          {/* Atmospheric Grid & Ambient Cyan/Emerald Backdrops */}
-          <div className="spatial-grid-pattern absolute inset-0 opacity-75 pointer-events-none" aria-hidden="true" />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-sky-400/15 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-emerald-400/10 blur-3xl"
-          />
+          {/* Subtle Atmospheric Grid (No GPU blur blobs) */}
+          <div className="spatial-grid-pattern absolute inset-0 opacity-65 pointer-events-none" aria-hidden="true" />
           <svg
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 w-full h-full opacity-25"
@@ -934,7 +1693,7 @@ export const DashboardView: React.FC<{
                     مرکز فرماندهی مالی و عملیات
                   </h2>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-emerald-700 dark:text-emerald-300 text-[10.5px] font-bold">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                     پایش زنده آفلاین-اول
                   </span>
                 </div>
@@ -991,16 +1750,14 @@ export const DashboardView: React.FC<{
             {spatialPins.map((pin) => {
               const isSelected = pin.id === activePin.id;
               return (
-                <motion.button
+                <button
                   key={pin.id}
                   type="button"
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.97 }}
                   onClick={() => {
                     setSelectedPinId(pin.id);
                     setActiveLayer(pin.layer);
                   }}
-                  className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-bold transition-all cursor-pointer ${pinToneClasses(
+                  className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-bold transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer ${pinToneClasses(
                     pin.tone,
                     isSelected
                   )}`}
@@ -1017,7 +1774,7 @@ export const DashboardView: React.FC<{
                     }`}
                   />
                   <span className="tabular-nums">{pin.shortPill}</span>
-                </motion.button>
+                </button>
               );
             })}
           </div>
@@ -1094,104 +1851,44 @@ export const DashboardView: React.FC<{
               </div>
             </div>
 
-            {/* Tile 3: Quick Financial Entry (Live Receipt / Payment wired to recordQuickTreasury) */}
-            <form
-              onSubmit={handleQuickTreasurySubmit}
-              className="glass-subcard rounded-2xl p-3.5 flex flex-col justify-between gap-2"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold text-[#141C27] dark:text-[#F8FAFC]">
-                  ثبت سریع خزانه
-                </span>
-                <div className="inline-flex p-0.5 rounded-full bg-slate-200/70 dark:bg-[#0B131E]/80 border border-white/10">
-                  <button
-                    type="button"
-                    onClick={() => setQuickDirection('receipt')}
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold cursor-pointer ${
-                      quickDirection === 'receipt'
-                        ? 'bg-emerald-500 text-white'
-                        : 'text-slate-500 dark:text-[#94A3B8]'
-                    }`}
-                  >
-                    دریافت
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setQuickDirection('payment')}
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold cursor-pointer ${
-                      quickDirection === 'payment'
-                        ? 'bg-rose-500 text-white'
-                        : 'text-slate-500 dark:text-[#94A3B8]'
-                    }`}
-                  >
-                    پرداخت
-                  </button>
-                </div>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  value={quickAmountText}
-                  onChange={(e) => setQuickAmountText(e.target.value)}
-                  placeholder={`مبلغ (${profile.currencyUnit === 'IRT' ? 'تومان' : 'ریال'})`}
-                  className="flex-1 min-w-0 h-8 px-2.5 rounded-xl bg-white/80 dark:bg-[#0B131E]/75 border border-slate-300/60 dark:border-white/15 text-xs text-[#141C27] dark:text-[#F8FAFC] placeholder:text-slate-400 focus:outline-none focus:border-cyan-300 tabular-nums"
-                />
-                <button
-                  type="submit"
-                  disabled={quickSubmitting}
-                  className="h-8 px-3 rounded-xl bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] text-[11px] font-extrabold cyan-glow cursor-pointer shrink-0 disabled:opacity-50"
-                >
-                  ثبت
-                </button>
-              </div>
-              <input
-                type="text"
-                value={quickDesc}
-                onChange={(e) => setQuickDesc(e.target.value)}
-                placeholder="شرح کوتاه (اختیاری)..."
-                className="w-full h-7 px-2.5 rounded-lg bg-white/60 dark:bg-[#0B131E]/55 border border-slate-200/70 dark:border-white/10 text-[11px] text-[#141C27] dark:text-[#F8FAFC] placeholder:text-slate-400 focus:outline-none focus:border-cyan-300"
-              />
-            </form>
+            {/* Tile 3: Quick Financial Entry (Isolated state prevents parent re-render on keystroke) */}
+            <QuickTreasuryTile
+              currencyUnit={profile.currencyUnit}
+              defaultLiquidAccount={defaultLiquidAccount}
+              defaultPartyId={parties[0]?.id}
+              recordQuickTreasury={recordQuickTreasury}
+              showToast={showToast}
+            />
           </div>
 
           {/* Bottom Command Row: Quick-Peek Active Popover Card + 4-Layer Switcher */}
           <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-3 pt-1">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activePin.id}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.2 }}
-                className="flex-1 glass-subcard active-card-glow rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-              >
-                <div className="min-w-0 space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded-full bg-sky-400/20 border border-cyan-300/45 text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9]">
-                      {activePin.badge}
-                    </span>
-                    <span className="text-xs font-bold text-[#141C27] dark:text-[#F8FAFC] truncate">
-                      {activePin.label}
-                    </span>
-                  </div>
-                  <div className="text-lg font-black text-[#141C27] dark:text-[#F8FAFC] tabular-nums">
-                    {activePin.metric}
-                  </div>
-                  <div className="text-[11px] text-slate-500 dark:text-[#94A3B8] truncate">
-                    {activePin.subtitle}
-                  </div>
+            <div className="flex-1 glass-subcard active-card-glow rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all duration-200">
+              <div className="min-w-0 space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="px-2 py-0.5 rounded-full bg-sky-400/20 border border-cyan-300/45 text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9]">
+                    {activePin.badge}
+                  </span>
+                  <span className="text-xs font-bold text-[#141C27] dark:text-[#F8FAFC] truncate">
+                    {activePin.label}
+                  </span>
                 </div>
-                <button
-                  type="button"
-                  onClick={activePin.onCta}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] text-xs font-extrabold cyan-glow hover:brightness-110 transition-all cursor-pointer shrink-0"
-                >
-                  <span>{activePin.ctaLabel}</span>
-                  <ChevronLeft className="w-4 h-4 shrink-0" />
-                </button>
-              </motion.div>
-            </AnimatePresence>
+                <div className="text-lg font-black text-[#141C27] dark:text-[#F8FAFC] tabular-nums">
+                  {activePin.metric}
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-[#94A3B8] truncate">
+                  {activePin.subtitle}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={activePin.onCta}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] text-xs font-extrabold cyan-glow hover:brightness-110 transition-all cursor-pointer shrink-0"
+              >
+                <span>{activePin.ctaLabel}</span>
+                <ChevronLeft className="w-4 h-4 shrink-0" />
+              </button>
+            </div>
 
             {/* 4-Layer Spatial Switcher */}
             <div className="flex sm:flex-col gap-1 p-1 rounded-2xl glass-subcard border border-white/12 shrink-0">
@@ -1212,20 +1909,13 @@ export const DashboardView: React.FC<{
                       setActiveLayer(layer.id);
                       setSelectedPinId(layer.pin);
                     }}
-                    className={`relative px-3 py-1.5 rounded-xl text-[11px] font-bold text-right transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`px-3 py-1.5 rounded-xl text-[11px] font-bold text-right transition-colors duration-150 cursor-pointer whitespace-nowrap border ${
                       isActive
-                        ? 'text-[#00668A] dark:text-[#67E8F9]'
-                        : 'text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-white'
+                        ? 'bg-sky-400/20 border-cyan-300/45 text-[#00668A] dark:text-[#67E8F9]'
+                        : 'border-transparent text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-white'
                     }`}
                   >
-                    {isActive && (
-                      <motion.span
-                        layoutId="spatialLayerTab"
-                        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                        className="absolute inset-0 rounded-xl bg-sky-400/20 border border-cyan-300/45"
-                      />
-                    )}
-                    <span className="relative z-10">{layer.label}</span>
+                    <span>{layer.label}</span>
                   </button>
                 );
               })}
@@ -1389,16 +2079,13 @@ export const DashboardView: React.FC<{
                     strokeLinecap="round"
                     strokeDasharray="3 5"
                   />
-                  <motion.path
-                    d="M 14 60 A 46 46 0 0 1 106 60"
+                  <path
+                    d={budgetArcPath}
                     fill="none"
                     stroke="#67E8F9"
                     strokeWidth="8"
                     strokeLinecap="round"
                     strokeDasharray="3 5"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: Math.max(0.08, financialSnapshot.budgetCoveragePct / 100) }}
-                    transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
                   />
                 </svg>
                 <span className="text-lg font-black text-[#00668A] dark:text-[#67E8F9] tabular-nums -mt-5">
@@ -1437,7 +2124,7 @@ export const DashboardView: React.FC<{
                   stroke="rgba(148,163,184,0.14)"
                   strokeWidth="13"
                 />
-                <motion.circle
+                <circle
                   cx="60"
                   cy="60"
                   r="46"
@@ -1447,11 +2134,8 @@ export const DashboardView: React.FC<{
                   strokeLinecap="round"
                   strokeDasharray={`${assetMix.bankLen} ${assetMix.circumference}`}
                   strokeDashoffset="0"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.6 }}
                 />
-                <motion.circle
+                <circle
                   cx="60"
                   cy="60"
                   r="46"
@@ -1461,11 +2145,8 @@ export const DashboardView: React.FC<{
                   strokeLinecap="round"
                   strokeDasharray={`${assetMix.recLen} ${assetMix.circumference}`}
                   strokeDashoffset={assetMix.recOffset}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
                 />
-                <motion.circle
+                <circle
                   cx="60"
                   cy="60"
                   r="46"
@@ -1475,9 +2156,6 @@ export const DashboardView: React.FC<{
                   strokeLinecap="round"
                   strokeDasharray={`${assetMix.cashInvLen} ${assetMix.circumference}`}
                   strokeDashoffset={assetMix.cashInvOffset}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
@@ -1536,20 +2214,11 @@ export const DashboardView: React.FC<{
           </div>
 
           <div className="relative pt-10">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={hoveredMonthIdx}
-                initial={{ opacity: 0, y: 4, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 2, scale: 0.96 }}
-                transition={{ duration: 0.16 }}
-                className="absolute top-0 left-2 glass-pill rounded-full px-3 py-1 border border-cyan-300/45 cyan-glow z-10"
-              >
-                <span className="text-[11px] font-bold text-[#00668A] dark:text-[#67E8F9] tabular-nums">
-                  {activeMonthBar.full} • {formatCompactMoney(activeMonthBar.amountIrr, profile.currencyUnit)}
-                </span>
-              </motion.div>
-            </AnimatePresence>
+            <div className="absolute top-0 left-2 glass-pill rounded-full px-3 py-1 border border-cyan-300/45 cyan-glow z-10 transition-opacity duration-150">
+              <span className="text-[11px] font-bold text-[#00668A] dark:text-[#67E8F9] tabular-nums">
+                {activeMonthBar.full} • {formatCompactMoney(activeMonthBar.amountIrr, profile.currencyUnit)}
+              </span>
+            </div>
 
             <div className="grid grid-cols-12 gap-1.5 items-end h-32 pt-2">
               {monthlyRevenueBars.map((m, idx) => {
@@ -1563,12 +2232,9 @@ export const DashboardView: React.FC<{
                     aria-label={`درآمد ${m.full}`}
                     className="flex flex-col items-center justify-end gap-1.5 h-full cursor-pointer group"
                   >
-                    <motion.span
-                      initial={{ scaleY: 0 }}
-                      animate={{ scaleY: 1 }}
-                      transition={{ duration: 0.45, delay: idx * 0.025 }}
-                      style={{ height: `${m.pct}%`, transformOrigin: 'bottom center' }}
-                      className={`w-full rounded-t-full transition-colors ${
+                    <span
+                      style={{ height: `${m.pct}%` }}
+                      className={`w-full rounded-t-full transition-all duration-200 ${
                         isActiveBar
                           ? 'max-w-4 bg-[#00668A] dark:bg-sky-400 cyan-glow'
                           : 'max-w-3 bg-slate-300/80 dark:bg-white/15 group-hover:bg-sky-400/55'
@@ -1893,6 +2559,115 @@ export const DashboardView: React.FC<{
       </nav>
 
       {/* ========================================================================
+          RESTORED BILLION.CO CORE CARDS: BRIEFING, DRAGGABLE KPI, FX, APPROVALS,
+          QUICK ACTIONS, RECENT INVOICES, WATCHLIST & HOLOO OPERATIONS (>= md)
+          ======================================================================== */}
+      <div className="hidden md:block space-y-5 apex-deferred-section">
+        <MorningSmartBriefingBar
+          balanceGlowLevel={balanceGlowLevel}
+          isBalanced={balanceSheet.isBalanced}
+          balanceDiffIrr={balanceSheet.difference}
+          unbalancedVouchersCount={unbalancedVouchersCount}
+          urgentChequesCount={chequeAlertSummary.urgentAlerts.length}
+          overdueChequesCount={chequeAlertSummary.overdueCount}
+          lowStockCount={lowStockProducts.length}
+          openCreditInvoicesCount={openCreditStats.count}
+          openCreditTotalIrr={openCreditStats.totalIrr}
+          unit={unit}
+          onNavigate={onNavigate}
+        />
+
+        <BentoSummaryCards
+          cards={orderedKpiCards}
+          balanceGlowClass={balanceGlowClass}
+          showPeriodComparison={false}
+          onReorder={handleReorderKpiCards}
+          onExpand={(id) => setExpandModalCardId(`kpi:${id}`)}
+        />
+
+        <LiveFxTickerCard onNavigate={onNavigate} />
+
+        <PendingApprovalSummaryCards
+          summary={pendingApprovalsSummary}
+          riskAuditMap={riskAuditMap}
+          unit={unit}
+          canFinalizeVoucher={activeOperator.permissions.canFinalizeVoucher}
+          canIssueInvoice={activeOperator.permissions.canIssueInvoice}
+          canEditInventory={activeOperator.permissions.canEditInventory}
+          onFinalizeVoucher={finalizeVoucher}
+          onFinalizeAllDraftVouchers={finalizeAllDraftVouchers}
+          onBatchApproveSafeDrafts={handleBatchApproveSafeDrafts}
+          onOpenVisionScanner={() => setVisionScannerOpen(true)}
+          onConvertProforma={convertProformaToSale}
+          onClearImportDossier={clearImportDossier}
+          onInvoiceSalesOrder={invoiceSalesOrder}
+          onNavigate={onNavigate}
+          onExpand={() => setExpandModalCardId('summary:pending_approvals')}
+        />
+
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+          <div className="xl:col-span-4">
+            <QuickActionsAndAlertsBentoCard
+              lowStockProducts={lowStockProducts}
+              totalProductsCount={products.length}
+              urgentChequesCount={financialSnapshot.activeCheques.length}
+              onNavigate={onNavigate}
+              balanceGlowClass={balanceGlowClass}
+            />
+          </div>
+          <div className="xl:col-span-8 flex flex-col gap-2.5">
+            <div className="glass-panel rounded-2xl px-3.5 py-2 flex items-center gap-2">
+              <Search className="w-4 h-4 text-slate-400 shrink-0" />
+              <input
+                type="text"
+                value={recentInvoicesSearch}
+                onChange={(e) => setRecentInvoicesSearch(e.target.value)}
+                placeholder="فیلتر سریع فاکتورهای اخیر بر اساس شماره، مشتری یا تاریخ..."
+                className="flex-1 min-w-0 bg-transparent text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
+              />
+              {recentInvoicesSearch && (
+                <button
+                  type="button"
+                  onClick={() => setRecentInvoicesSearch('')}
+                  aria-label="پاک کردن جستجوی فاکتورها"
+                  className="p-1 rounded-lg hover:bg-white/10 text-slate-400 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+            <div className="flex-1">
+              <RecentInvoicesBentoCard
+                invoices={filteredRecentInvoices}
+                totalInvoicesCount={invoices.length}
+                quickSearch={recentInvoicesSearch}
+                onClearSearch={() => setRecentInvoicesSearch('')}
+                unit={unit}
+                currencyWord={currencyWord}
+                onNavigate={onNavigate}
+                balanceGlowClass={balanceGlowClass}
+              />
+            </div>
+          </div>
+        </div>
+
+        <AccountWatchlistCard onNavigate={onNavigate} />
+
+        <HolooOperationsPanel
+          viewMode={viewMode}
+          onChangeViewMode={handleChangeViewMode}
+          visibleQuickOperations={visibleQuickOperations}
+          classicCategories={classicCategories}
+          favoriteKeys={favoriteMenus}
+          onToggleFavorite={handleToggleFavorite}
+          draftVoucherCount={pendingApprovalsSummary.draftVouchersCount}
+          reservedInvoiceCount={reservedInvoices.length}
+          lastLocalBackupAt={lastLocalBackupAt}
+          onNavigate={onNavigate}
+        />
+      </div>
+
+      {/* ========================================================================
           UNIFIED 3-DEVICE P2P SYNC & INSTANT LOCAL BACKUP HEALTH STRIP (Desktop & Mobile)
           ======================================================================== */}
       <section
@@ -1961,6 +2736,47 @@ export const DashboardView: React.FC<{
         </div>
       </section>
 
+      {/* ========================================================================
+          RESTORED BILLION.CO ANALYTICS SUITE & SMART INTELLIGENCE HUB (>= md)
+          ======================================================================== */}
+      <div className="hidden md:block space-y-5 apex-deferred-section">
+        <AnalyticsSuitePanel
+          unit={unit}
+          unitLabel={unitLabel}
+          currencyWord={currencyWord}
+          liquidityRadar={liquidityRadar}
+          cashFlowChartData={cashFlowChartData}
+          expensePieData={expensePieData}
+          pnlBarData={pnlBarData}
+          bankBalancesData={bankBalancesData}
+          recentVouchers={recentVouchers}
+          totalVouchersCount={vouchers.length}
+          onNavigate={onNavigate}
+          onOpenCopilot={onOpenCopilot}
+          onExpandCard={(cardId) => setExpandModalCardId(cardId)}
+        />
+
+        <SmartIntelligenceHubPanel
+          unit={unit}
+          unitLabel={unitLabel}
+          currentLiquidity={financialSnapshot.totalLiquidityIrr}
+          cheques={cheques}
+          importDossiers={importDossiers}
+          netSales={incomeStatement.netSales}
+          grossProfit={incomeStatement.grossProfit}
+          netProfit={incomeStatement.netProfit}
+          rules={smartRules}
+          triggers={smartTriggers}
+          debtorReminders={debtorReminders}
+          onToggleRule={handleToggleRule}
+          onUpdateRuleThreshold={handleUpdateRuleThreshold}
+          onAddCustomRule={handleAddCustomRule}
+          onDeleteRule={handleDeleteRule}
+          onExecuteTrigger={handleExecuteSmartTrigger}
+          onOpenVisionScanner={() => setVisionScannerOpen(true)}
+        />
+      </div>
+
       {/* Modals wired directly to real AccountingContext handlers */}
       <SmartVisionScannerModal
         open={visionScannerOpen}
@@ -1970,6 +2786,43 @@ export const DashboardView: React.FC<{
       <MobileQuickEntrySheet
         isOpen={quickSheetOpen}
         onClose={() => setQuickSheetOpen(false)}
+      />
+      <DashboardCardExpandModal
+        cardId={expandModalCardId}
+        onClose={() => setExpandModalCardId(null)}
+        unit={unit}
+        unitLabel={unitLabel}
+        currencyWord={currencyWord}
+        fiscalYear={profile.fiscalYear}
+        liquidity={financialSnapshot.totalLiquidityIrr}
+        totalReceivables={financialSnapshot.receivablesIrr}
+        totalInventoryValue={financialSnapshot.inventoryIrr}
+        netSales={incomeStatement.netSales}
+        netProfit={incomeStatement.netProfit}
+        netMarginPct={financialSnapshot.netMarginPct}
+        invoices={invoices}
+        vouchers={vouchers}
+        products={products}
+        lowStockProducts={lowStockProducts}
+        parties={parties}
+        partyBalances={partyBalances}
+        cheques={cheques}
+        pendingCheques={chequeAlertSummary.allActiveAlerts}
+        liquidityRadar={liquidityRadar}
+        cashFlowChartData={cashFlowChartData}
+        expensePieData={expensePieData}
+        pnlBarData={pnlBarData}
+        bankBalancesData={bankBalancesData}
+        pendingApprovalsSummary={pendingApprovalsSummary}
+        canFinalizeVoucher={activeOperator.permissions.canFinalizeVoucher}
+        canIssueInvoice={activeOperator.permissions.canIssueInvoice}
+        canEditInventory={activeOperator.permissions.canEditInventory}
+        onFinalizeVoucher={finalizeVoucher}
+        onFinalizeAllDraftVouchers={finalizeAllDraftVouchers}
+        onConvertProforma={convertProformaToSale}
+        onClearImportDossier={clearImportDossier}
+        onInvoiceSalesOrder={invoiceSalesOrder}
+        onNavigate={onNavigate}
       />
     </div>
   );

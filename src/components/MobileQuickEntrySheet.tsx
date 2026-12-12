@@ -257,7 +257,7 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
           onClick={onClose}
-          className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center bg-[#0B131E]/75 backdrop-blur-md p-0 sm:p-4"
+          className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center bg-[#0B131E]/80 p-0 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-label="کشوی ثبت سریع موبایلی زیر ۱۵ ثانیه"
@@ -277,7 +277,7 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
               }
             }}
             onClick={(e) => e.stopPropagation()}
-            className="apex-origin-aware w-full max-w-lg rounded-t-[28px] sm:rounded-[28px] glass-panel border border-slate-300/70 dark:border-cyan-300/35 shadow-[0_-18px_52px_rgba(0,0,0,0.58)] overflow-hidden max-h-[92dvh] flex flex-col"
+            className="apex-origin-aware stitch-floating-chrome w-full max-w-lg rounded-t-[28px] sm:rounded-[28px] glass-panel border border-slate-300/70 dark:border-cyan-300/35 shadow-[0_-18px_52px_rgba(0,0,0,0.58)] overflow-hidden max-h-[92dvh] flex flex-col"
           >
             {/* Fling & Rubber-banding grab handle */}
             <div

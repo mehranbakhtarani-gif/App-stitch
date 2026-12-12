@@ -282,7 +282,7 @@ const ENGINE_LABELS: Record<FxSourceEngine, string> = {
   local_ledger: 'دفتر نرخ محلی دستگاه',
 };
 
-export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
+export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = React.memo(({
   onNavigate,
   dragControls,
   customTitle,
@@ -767,10 +767,10 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
   return (
     <section
       aria-label="تابلوی زنده قیمت روز ارز"
-      className={`h-full bg-white dark:bg-slate-900 glisse-card-elevate border border-slate-200 dark:border-slate-800 rounded-[26px] p-4 sm:p-5 flex flex-col justify-between gap-3 ${toneClassName}`}
+      className={`h-full glass-panel rounded-[26px] p-4 sm:p-5 flex flex-col justify-between gap-3 ${toneClassName}`}
     >
       {/* Header & Controls */}
-      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-3.5 border-b border-slate-200/75 dark:border-slate-800">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-3.5 border-b border-slate-200/75 dark:border-white/[0.08]">
         <div className="flex items-start gap-2 min-w-0">
           {dragControls}
           <div className="min-w-0">
@@ -856,8 +856,8 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
             aria-expanded={showUnitsManager}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
               showUnitsManager
-                ? 'bg-indigo-600 border-indigo-600 text-white'
-                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+                ? 'bg-[#00668A] dark:bg-sky-400 border-[#00668A] dark:border-sky-400 text-white dark:text-[#00354A]'
+                : 'stitch-glass-btn text-slate-700 dark:text-slate-200'
             }`}
           >
             <Coins className="w-3.5 h-3.5 shrink-0" />
@@ -873,8 +873,8 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
             aria-expanded={showSourcesManager}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
               showSourcesManager
-                ? 'bg-indigo-600 border-indigo-600 text-white'
-                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+                ? 'bg-[#00668A] dark:bg-sky-400 border-[#00668A] dark:border-sky-400 text-white dark:text-[#00354A]'
+                : 'stitch-glass-btn text-slate-700 dark:text-slate-200'
             }`}
           >
             <Globe className="w-3.5 h-3.5 shrink-0" />
@@ -895,7 +895,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
             type="button"
             onClick={() => fetchRates(true, activeSourceDef, unitCodes)}
             disabled={refreshing || !activeSourceDef}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-45 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+            className="stitch-glass-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 disabled:opacity-45 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 shrink-0 ${refreshing ? 'animate-spin' : ''}`} />
             <span>بروزرسانی</span>
@@ -925,7 +925,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
 
       {/* Inline Currency Units Editor (Add / Remove / Reorder / Custom Currency) */}
       {showUnitsManager && (
-        <div className="rounded-2xl border border-indigo-200/80 dark:border-indigo-800/70 bg-slate-50/90 dark:bg-slate-950/60 p-3.5 space-y-3">
+        <div className="glass-subcard rounded-2xl border border-cyan-300/35 p-3.5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="text-xs font-bold text-slate-900 dark:text-white">
@@ -1105,7 +1105,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
 
       {/* Inline FX Sources Editor (Add / Delete Sources) */}
       {showSourcesManager && (
-        <div className="rounded-2xl border border-teal-200/80 dark:border-teal-800/70 bg-slate-50/90 dark:bg-slate-950/60 p-3.5 space-y-3">
+        <div className="glass-subcard rounded-2xl border border-cyan-300/35 p-3.5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="text-xs font-bold text-slate-900 dark:text-white">
@@ -1307,7 +1307,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
             return (
               <div
                 key={item.code}
-                className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/55 dark:bg-slate-950/40 p-3 flex flex-col justify-between"
+                className="glass-subcard rounded-xl border border-slate-200/80 dark:border-white/[0.11] p-3 flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-bold text-slate-800 dark:text-slate-100 truncate">
@@ -1379,4 +1379,4 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
       )}
     </section>
   );
-};
+});

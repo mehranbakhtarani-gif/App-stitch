@@ -1,7 +1,8 @@
 import React from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import {
+  Calculator,
   FileCheck2,
+  FileSpreadsheet,
   HardDrive,
   Plus,
   ScanLine,
@@ -99,17 +100,22 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
   onChequeBounce,
 }) => {
   const activeMonthBar = monthlyRevenueBars[hoveredMonthIdx] || monthlyRevenueBars[0];
+  const pctFrac = Math.max(0.05, Math.min(1, financialSnapshot.budgetCoveragePct / 100));
+  const arcAngle = Math.PI * (1 - pctFrac);
+  const arcEndX = (60 + 46 * Math.cos(arcAngle)).toFixed(1);
+  const arcEndY = (60 - 46 * Math.sin(arcAngle)).toFixed(1);
+  const budgetArcPath = `M 14 60 A 46 46 0 0 1 ${arcEndX} ${arcEndY}`;
 
   return (
-    <div className="md:hidden flex flex-col gap-3.5">
+    <div className="md:hidden flex flex-col gap-3.5 min-w-0 overflow-x-hidden">
       {/* Compact Mobile Title & Preserved Tools Drawer Toggle */}
-      <div className="flex items-center justify-between gap-2 px-1">
+      <div className="flex items-center justify-between gap-2 px-1 min-w-0">
         <div className="flex items-center gap-2 min-w-0">
           <h1 className="text-sm font-extrabold text-light-on-surface dark:text-crisp-white truncate">
             <span className="sm:hidden">داشبورد مالی</span>
             <span className="hidden sm:inline">مرکز فرماندهی مالی Billion.co</span>
           </h1>
-          <span className="px-2 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-[10px] font-bold text-emerald-600 dark:text-emerald-300">
+          <span className="px-2 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 shrink-0">
             {auditErrorCount === 0 ? 'تراز' : `${toPersianDigits(auditErrorCount)} خطا`}
           </span>
         </div>
@@ -117,57 +123,74 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
           type="button"
           onClick={() => setShowMobileDisplayTools((prev) => !prev)}
           aria-expanded={showMobileDisplayTools}
-          className="stitch-glass-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold text-light-primary dark:text-ice-cyan cursor-pointer"
+          className="stitch-glass-btn min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11px] font-bold text-light-primary dark:text-ice-cyan cursor-pointer shrink-0"
         >
           <SlidersHorizontal className="w-3.5 h-3.5" />
           <span>ابزارها</span>
         </button>
       </div>
 
-      <AnimatePresence>
-        {showMobileDisplayTools && (
-          <motion.div
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            className="glass-panel rounded-2xl p-2.5 flex flex-wrap items-center gap-2"
+      {showMobileDisplayTools && (
+        <div className="glass-panel rounded-2xl p-2.5 grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={onOpenVisionScanner}
+            className="stitch-glass-btn min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-light-primary dark:text-ice-cyan cursor-pointer"
           >
+            <ScanLine className="w-3.5 h-3.5 shrink-0" />
+            <span>اسکن سند / OCR</span>
+          </button>
+          <button
+            type="button"
+            onClick={onTriggerBackup}
+            className="stitch-glass-btn min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-emerald-700 dark:text-emerald-300 cursor-pointer"
+          >
+            <HardDrive className="w-3.5 h-3.5 shrink-0" />
+            <span>بکاپ فوری</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('treasury', 'cheques', 'tr-cheques')}
+            className="stitch-glass-btn min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-amber-700 dark:text-amber-300 cursor-pointer"
+          >
+            <span>چک و پیامک بانکی</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('reports', 'vat', 'rep-vat')}
+            className="stitch-glass-btn min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-emerald-700 dark:text-emerald-300 cursor-pointer"
+          >
+            <FileCheck2 className="w-3.5 h-3.5 shrink-0" />
+            <span>مودیان و QR</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('apex:open-calculator'))}
+            className="stitch-glass-btn min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-light-primary dark:text-ice-cyan cursor-pointer"
+          >
+            <Calculator className="w-3.5 h-3.5 shrink-0" />
+            <span>ماشین‌حساب شناور</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('apex:open-excel-import'))}
+            className="stitch-glass-btn min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-sky-700 dark:text-sky-300 cursor-pointer"
+          >
+            <FileSpreadsheet className="w-3.5 h-3.5 shrink-0" />
+            <span>ورود گروهی اکسل</span>
+          </button>
+          {onOpenCopilot && (
             <button
               type="button"
-              onClick={onOpenVisionScanner}
-              className="stitch-glass-btn flex-1 min-w-[118px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-light-primary dark:text-ice-cyan cursor-pointer"
+              onClick={onOpenCopilot}
+              className="stitch-glass-btn col-span-2 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-sky-600 dark:text-ice-cyan cursor-pointer"
             >
-              <ScanLine className="w-3.5 h-3.5" />
-              <span>اسکن سند / OCR</span>
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <span>دستیار محلی هوشمند</span>
             </button>
-            <button
-              type="button"
-              onClick={onTriggerBackup}
-              className="stitch-glass-btn flex-1 min-w-[118px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-emerald-700 dark:text-emerald-300 cursor-pointer"
-            >
-              <HardDrive className="w-3.5 h-3.5" />
-              <span>بکاپ فوری</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('treasury', 'cheques', 'tr-cheques')}
-              className="stitch-glass-btn flex-1 min-w-[118px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-amber-600 dark:text-amber-300 cursor-pointer"
-            >
-              <span>دسته چک و پیامک بانکی</span>
-            </button>
-            {onOpenCopilot && (
-              <button
-                type="button"
-                onClick={onOpenCopilot}
-                className="stitch-glass-btn flex-1 min-w-[118px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-sky-600 dark:text-ice-cyan cursor-pointer"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>دستیار محلی</span>
-              </button>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </div>
+      )}
 
       {/* Mobile Hero Card: Net Liquidity & Quick Command (from billion.co_pwa.html) */}
       <section className="glass-panel active-card-glow rounded-[24px] p-4 relative overflow-hidden flex flex-col gap-3.5">
@@ -259,15 +282,15 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
       </section>
 
       {/* Mobile 2x2 Compact KPI Glass Grid */}
-      <section className="grid grid-cols-2 gap-3">
+      <section className="grid grid-cols-2 gap-3 min-w-0">
         <button
           type="button"
           onClick={() => onNavigate('reports', 'pnl', 'rep-pnl')}
-          className="glass-panel rounded-[20px] p-3.5 flex flex-col justify-between gap-2 text-right cursor-pointer"
+          className="glass-panel rounded-[20px] p-3.5 min-w-0 overflow-hidden flex flex-col justify-between gap-2 text-right cursor-pointer"
         >
           <div className="flex items-center justify-between gap-1">
-            <span className="text-[11px] text-slate-500 dark:text-cool-gray">فروش و درآمد</span>
-            <span className="px-1.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-700 dark:text-emerald-300 text-[9.5px] font-bold">
+            <span className="text-[11px] text-slate-600 dark:text-cool-gray truncate">فروش و درآمد</span>
+            <span className="px-1.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-700 dark:text-emerald-300 text-[9.5px] font-bold shrink-0">
               فعال
             </span>
           </div>
@@ -287,18 +310,18 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('treasury', 'cheques', 'tr-cheques')}
-          className="glass-panel rounded-[20px] p-3.5 flex flex-col justify-between gap-2 text-right cursor-pointer"
+          className="glass-panel rounded-[20px] p-3.5 min-w-0 overflow-hidden flex flex-col justify-between gap-2 text-right cursor-pointer"
         >
           <div className="flex items-center justify-between gap-1">
-            <span className="text-[11px] text-slate-500 dark:text-cool-gray">چک‌های سررسید</span>
-            <span className="px-1.5 py-0.5 rounded-full bg-amber-400/15 text-amber-700 dark:text-amber-300 text-[9.5px] font-bold">
+            <span className="text-[11px] text-slate-600 dark:text-cool-gray truncate">چک‌های سررسید</span>
+            <span className="px-1.5 py-0.5 rounded-full bg-amber-400/15 text-amber-700 dark:text-amber-300 text-[9.5px] font-bold shrink-0">
               در جریان
             </span>
           </div>
-          <div className="text-base font-extrabold text-light-on-surface dark:text-crisp-white tabular-nums">
+          <div className="text-base font-extrabold text-light-on-surface dark:text-crisp-white tabular-nums truncate">
             {toPersianDigits(financialSnapshot.activeCheques.length)} فقره
           </div>
-          <div className="text-[10.5px] font-semibold text-amber-600 dark:text-amber-300 tabular-nums truncate">
+          <div className="text-[10.5px] font-semibold text-amber-700 dark:text-amber-300 tabular-nums truncate">
             {formatCompactMoney(financialSnapshot.activeChequesSumIrr, currencyUnit)}
           </div>
         </button>
@@ -306,9 +329,9 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('reports', 'balance', 'rep-balance')}
-          className="glass-panel rounded-[20px] p-3.5 flex flex-col justify-between gap-1.5 text-right cursor-pointer"
+          className="glass-panel rounded-[20px] p-3.5 min-w-0 overflow-hidden flex flex-col justify-between gap-1.5 text-right cursor-pointer"
         >
-          <span className="text-[11px] text-slate-500 dark:text-cool-gray">پوشش نقدینگی</span>
+          <span className="text-[11px] text-slate-600 dark:text-cool-gray truncate">پوشش نقدینگی</span>
           <div className="flex items-center justify-between gap-2">
             <span className="text-lg font-black text-light-primary dark:text-ice-cyan tabular-nums">
               {toPersianDigits(financialSnapshot.budgetCoveragePct)}٪
@@ -323,7 +346,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
                 strokeDasharray="3 5"
               />
               <path
-                d="M 14 60 A 46 46 0 0 1 97 34"
+                d={budgetArcPath}
                 fill="none"
                 stroke="#67E8F9"
                 strokeWidth="9"
@@ -337,18 +360,18 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('inventory', '', 'inv-products')}
-          className="glass-panel rounded-[20px] p-3.5 flex flex-col justify-between gap-2 text-right cursor-pointer"
+          className="glass-panel rounded-[20px] p-3.5 min-w-0 overflow-hidden flex flex-col justify-between gap-2 text-right cursor-pointer"
         >
           <div className="flex items-center justify-between gap-1">
-            <span className="text-[11px] text-slate-500 dark:text-cool-gray">ارزش انبار</span>
-            <span className="px-1.5 py-0.5 rounded-full bg-sky-accent/15 text-light-primary dark:text-ice-cyan text-[9.5px] font-bold">
+            <span className="text-[11px] text-slate-600 dark:text-cool-gray truncate">ارزش انبار</span>
+            <span className="px-1.5 py-0.5 rounded-full bg-sky-accent/15 text-light-primary dark:text-ice-cyan text-[9.5px] font-bold shrink-0">
               {toPersianDigits(productsCount)} کالا
             </span>
           </div>
           <div className="text-base font-extrabold text-light-on-surface dark:text-crisp-white tabular-nums truncate">
             {formatCompactMoney(financialSnapshot.inventoryIrr, currencyUnit)}
           </div>
-          <div className="text-[10.5px] text-slate-500 dark:text-cool-gray">
+          <div className="text-[10.5px] text-slate-600 dark:text-cool-gray truncate">
             {financialSnapshot.lowStockCount > 0
               ? `${toPersianDigits(financialSnapshot.lowStockCount)} قلم زیر حداقل`
               : 'موجودی انبار کامل'}
@@ -516,12 +539,12 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
                     سررسید {toPersianDigits(ch.dueDate)} · صیاد {toPersianDigits(ch.sayadiId || ch.serial)}
                   </div>
                 </div>
-                <div className="flex items-center gap-1 shrink-0">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => onChequeClear(ch.id)}
                     title="وصول فوری چک"
-                    className="px-2 py-1.5 rounded-xl bg-emerald-400/20 border border-emerald-400/40 text-emerald-700 dark:text-emerald-300 text-[10.5px] font-bold cursor-pointer"
+                    className="min-h-[44px] px-3 py-2 rounded-xl bg-emerald-400/20 border border-emerald-400/40 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold cursor-pointer"
                   >
                     وصول
                   </button>
@@ -530,7 +553,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
                       type="button"
                       onClick={() => onChequeBounce(ch.id)}
                       title="ثبت برگشت چک"
-                      className="px-2 py-1.5 rounded-xl bg-coral-alert/15 border border-coral-alert/35 text-coral-alert text-[10.5px] font-bold cursor-pointer"
+                      className="min-h-[44px] px-3 py-2 rounded-xl bg-coral-alert/15 border border-coral-alert/35 text-coral-alert text-[11px] font-bold cursor-pointer"
                     >
                       برگشت
                     </button>

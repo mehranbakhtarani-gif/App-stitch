@@ -1,18 +1,10 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { FolderKanban, LayoutGrid, Star, Zap } from 'lucide-react';
 import type { ActiveModule } from '../../types/accounting';
 import type { DashboardViewMode } from '../../lib/smartIntelligence';
 import { toPersianDigits } from '../../shared/format';
 import { DashboardActionSearch } from '../DashboardActionSearch';
 import { DashboardChequeAlerts } from '../DashboardChequeAlerts';
-
-const snappySpring = {
-  type: 'spring' as const,
-  stiffness: 420,
-  damping: 32,
-  mass: 0.8,
-};
 
 const VIEW_MODE_TABS: {
   id: DashboardViewMode;
@@ -56,7 +48,7 @@ interface HolooOperationsPanelProps {
   onNavigate: (mod: ActiveModule, intent?: string, subKey?: string) => void;
 }
 
-export const HolooOperationsPanel: React.FC<HolooOperationsPanelProps> = ({
+export const HolooOperationsPanel: React.FC<HolooOperationsPanelProps> = React.memo(({
   viewMode,
   onChangeViewMode,
   visibleQuickOperations,
@@ -71,7 +63,7 @@ export const HolooOperationsPanel: React.FC<HolooOperationsPanelProps> = ({
   return (
     <div className="space-y-5">
       {/* Sub-mode Switcher (Integrated / Fast Mod / Classic 9.6 / Favorites) */}
-      <div className="bg-white dark:bg-[#151A24] border border-slate-200/80 dark:border-white/[0.07] rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2">
+      <div className="glass-panel border border-slate-200/80 dark:border-white/[0.11] rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2">
         <div
           className="flex flex-wrap items-center gap-1"
           role="tablist"
@@ -87,24 +79,17 @@ export const HolooOperationsPanel: React.FC<HolooOperationsPanelProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onChangeViewMode(tab.id)}
-                className={`relative inline-flex items-center gap-2 px-3.5 min-h-[42px] sm:min-h-[38px] rounded-xl text-xs transition-colors whitespace-nowrap cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-3.5 min-h-[42px] sm:min-h-[38px] rounded-xl text-xs transition-colors whitespace-nowrap cursor-pointer ${
                   active
-                    ? 'text-white font-semibold'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium'
+                    ? 'bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] font-semibold'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] font-medium'
                 }`}
               >
-                {active && (
-                  <motion.div
-                    layoutId="holooOpsSubTab"
-                    transition={snappySpring}
-                    className="absolute inset-0 bg-indigo-600 rounded-xl shadow-sm"
-                  />
-                )}
-                <Icon className="w-3.5 h-3.5 shrink-0 relative z-10" />
-                <span className="relative z-10">{tab.label}</span>
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <span>{tab.label}</span>
                 <span
-                  className={`hidden md:inline text-[10.5px] relative z-10 ${
-                    active ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-500'
+                  className={`hidden md:inline text-[10.5px] ${
+                    active ? 'text-white/85 dark:text-[#00354A]/85' : 'text-slate-500 dark:text-slate-400'
                   }`}
                 >
                   · {tab.sublabel}
@@ -161,9 +146,9 @@ export const HolooOperationsPanel: React.FC<HolooOperationsPanelProps> = ({
             return (
               <div
                 key={cat.title}
-                className="bg-white dark:bg-[#151A24] border border-slate-200/80 dark:border-white/[0.07] rounded-2xl p-4 space-y-3"
+                className="glass-panel border border-slate-200/80 dark:border-white/[0.11] rounded-2xl p-4 space-y-3"
               >
-                <div className="flex items-center gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
+                <div className="flex items-center gap-2 pb-2.5 border-b border-slate-200/70 dark:border-white/[0.08]">
                   <Icon className={`w-4 h-4 shrink-0 ${cat.accent}`} />
                   <h2 className="text-xs font-bold text-slate-900 dark:text-white">{cat.title}</h2>
                 </div>
@@ -233,7 +218,7 @@ export const HolooOperationsPanel: React.FC<HolooOperationsPanelProps> = ({
                   }}
                   className={`group relative flex items-center gap-3 ${
                     viewMode === 'fast' ? 'p-4' : 'p-3.5'
-                  } rounded-2xl bg-white dark:bg-[#151A24] border border-slate-200/80 dark:border-white/[0.07] ${item.borderHover} hover:shadow-sm transition-all text-right cursor-pointer`}
+                  } rounded-2xl glass-panel border border-slate-200/80 dark:border-white/[0.11] hover:border-cyan-300/45 transition-colors text-right cursor-pointer`}
                 >
                   <div
                     className={`${
@@ -274,4 +259,4 @@ export const HolooOperationsPanel: React.FC<HolooOperationsPanelProps> = ({
       <DashboardChequeAlerts onNavigate={onNavigate} />
     </div>
   );
-};
+});

@@ -1,6 +1,6 @@
 import React, { useId, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, type Variants } from 'framer-motion';
+import type { Variants } from 'framer-motion';
 import {
   closestCenter,
   defaultDropAnimationSideEffects,
@@ -33,7 +33,6 @@ import {
 import type { DashboardKpiCardId } from '../../lib/dashboardLayout';
 import { BentoKpiCardSkeleton } from './DashboardCardSkeletons';
 import { AnimatedMetricValue } from '../ui/AnimatedMetricValue';
-import { useAdaptivePerformance } from '../../lib/smartMotion';
 
 export type SparklineTone = 'emerald' | 'indigo' | 'coral';
 
@@ -175,13 +174,8 @@ const SparklineSvg: React.FC<{
   showComparison?: boolean;
   compact?: boolean;
   tone: SparklineTone;
-}> = ({ data, previousData, showComparison = false, compact = false, tone }) => {
+}> = React.memo(({ data, previousData, showComparison = false, compact = false, tone }) => {
   const uid = useId().replace(/:/g, '');
-  const { renderQuality, effectiveTier, hardwareHint } = useAdaptivePerformance();
-  const skipMotion =
-    renderQuality === 'max_performance' ||
-    effectiveTier === 'eco' ||
-    hardwareHint.prefersReducedMotion;
   const cfg = TONE_CONFIG[tone];
   const { linePath, areaPath, prevLinePath } = showComparison
     ? buildAlignedSparklinePaths(data, previousData)
@@ -203,19 +197,13 @@ const SparklineSvg: React.FC<{
             <stop offset="0%" stopColor={cfg.stroke} stopOpacity="0.28" />
             <stop offset="100%" stopColor={cfg.stroke} stopOpacity="0.01" />
           </linearGradient>
-          <filter id={`sparkGlow-${uid}`} x="-10%" y="-30%" width="120%" height="160%">
-            <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor={cfg.glow} />
-          </filter>
         </defs>
-        <motion.path
+        <path
           d={areaPath}
           fill={`url(#sparkGrad-${uid})`}
-          initial={false}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
         />
         {showComparison && prevLinePath && (
-          <motion.path
+          <path
             d={prevLinePath}
             fill="none"
             stroke="currentColor"
@@ -223,28 +211,21 @@ const SparklineSvg: React.FC<{
             strokeWidth="1.6"
             strokeDasharray="4 3"
             strokeLinecap="round"
-            initial={false}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.2 }}
             className="text-slate-500 dark:text-slate-300"
           />
         )}
-        <motion.path
+        <path
           d={linePath}
           fill="none"
           stroke={cfg.stroke}
           strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          filter={skipMotion ? undefined : `url(#sparkGlow-${uid})`}
-          initial={false}
-          animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         />
       </svg>
     </div>
   );
-};
+});
 
 interface KpiCardContentProps {
   card: BentoSummaryCardItem;
@@ -587,7 +568,7 @@ export const BentoSummaryCards: React.FC<{
   onExpand?: (id: DashboardKpiCardId) => void;
   onCustomize?: (id: DashboardKpiCardId) => void;
   onRemove?: (id: DashboardKpiCardId) => void;
-}> = ({
+}> = React.memo(({
   cards,
   isLoading = false,
   isCustomizing = false,
@@ -711,4 +692,4 @@ export const BentoSummaryCards: React.FC<{
       {overlayPortal}
     </DndContext>
   );
-};
+});

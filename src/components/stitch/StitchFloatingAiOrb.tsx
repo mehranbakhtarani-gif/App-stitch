@@ -18,10 +18,10 @@ export const StitchFloatingAiOrb: React.FC<{
       whileTap={{ scale: 0.94 }}
       aria-label="باز کردن دستیار هوشمند محلی Billion.co (Ctrl+J)"
       title="دستیار مالی محلی Billion.co (Ctrl+J)"
-      className={`fixed bottom-[94px] left-3.5 md:bottom-5 md:left-5 z-40 group flex items-center gap-2 rounded-full p-1.5 glass-panel border transition-all cursor-pointer no-print ${
+      className={`fixed bottom-[94px] left-3.5 md:bottom-5 md:left-5 z-40 group flex items-center gap-2 rounded-full p-1.5 glass-panel stitch-floating-chrome border transition-all cursor-pointer no-print ${
         isOpen
           ? 'border-ice-cyan cyan-glow bg-sky-accent/20'
-          : 'border-cyan-300/45 hover:border-ice-cyan cyan-glow'
+          : 'border-cyan-300/35 hover:border-ice-cyan hover:cyan-glow'
       }`}
     >
       <span className="relative w-11 h-11 rounded-full bg-gradient-to-br from-[#0F2438] via-[#13324A] to-[#0B131E] border border-ice-cyan/55 flex items-center justify-center shadow-[inset_0_1px_2px_rgba(255,255,255,0.28)] overflow-hidden">

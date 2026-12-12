@@ -1,5 +1,4 @@
 import React from 'react';
-import { Button as GlisseButton } from 'glisse';
 import { AlertTriangle, CheckCircle2, ChevronLeft, Clock, FileText, Plus } from 'lucide-react';
 import type { ActiveModule, CurrencyUnit, Invoice } from '../../types/accounting';
 import { formatMoney, toPersianDigits } from '../../shared/format';
@@ -18,7 +17,7 @@ interface RecentInvoicesBentoCardProps {
   customTitle?: string;
 }
 
-export const RecentInvoicesBentoCard: React.FC<RecentInvoicesBentoCardProps> = ({
+export const RecentInvoicesBentoCard: React.FC<RecentInvoicesBentoCardProps> = React.memo(({
   invoices,
   totalInvoicesCount,
   quickSearch,
@@ -32,9 +31,9 @@ export const RecentInvoicesBentoCard: React.FC<RecentInvoicesBentoCardProps> = (
 }) => {
   return (
     <div
-      className="h-full glisse-panel rounded-[26px] overflow-hidden flex flex-col"
+      className="h-full glass-panel rounded-[26px] overflow-hidden flex flex-col"
     >
-      <div className="p-5 border-b border-white/40 dark:border-white/[0.08] flex items-center justify-between gap-3">
+      <div className="p-5 border-b border-slate-200/70 dark:border-white/[0.10] flex items-center justify-between gap-3">
         <div className="flex items-start gap-2 min-w-0">
           {dragControls}
           <div className="min-w-0">
@@ -48,19 +47,19 @@ export const RecentInvoicesBentoCard: React.FC<RecentInvoicesBentoCardProps> = (
             </p>
           </div>
         </div>
-        <GlisseButton
-          size="sm"
-          variant="glass"
+        <button
+          type="button"
           onClick={() => onNavigate('invoices')}
-          icon={<ChevronLeft />}
+          className="stitch-glass-btn px-3 py-1.5 rounded-full text-xs font-bold text-[#00668A] dark:text-[#67E8F9] inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
         >
-          مشاهده همه
-        </GlisseButton>
+          <span>مشاهده همه</span>
+          <ChevronLeft className="w-3.5 h-3.5" />
+        </button>
       </div>
 
       {invoices.length === 0 ? (
         <div className="p-8 text-center flex-1 flex flex-col items-center justify-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-white/45 dark:bg-white/[0.08] border border-white/55 dark:border-white/[0.12] text-slate-500 dark:text-slate-300 flex items-center justify-center">
+          <div className="w-11 h-11 rounded-2xl glass-subcard text-slate-500 dark:text-slate-300 flex items-center justify-center">
             <FileText className="w-5 h-5" />
           </div>
           <div className="space-y-1">
@@ -74,22 +73,22 @@ export const RecentInvoicesBentoCard: React.FC<RecentInvoicesBentoCardProps> = (
             </p>
           </div>
           {quickSearch.trim() ? (
-            <GlisseButton
-              size="md"
-              variant="glass"
+            <button
+              type="button"
               onClick={onClearSearch}
+              className="stitch-glass-btn px-4 py-2 rounded-full text-xs font-bold cursor-pointer"
             >
               پاک کردن جستجو
-            </GlisseButton>
+            </button>
           ) : (
-            <GlisseButton
-              size="md"
-              variant="filled"
+            <button
+              type="button"
               onClick={() => onNavigate('invoices', 'new-sale', 'inv-sale')}
-              icon={<Plus />}
+              className="px-4 py-2 rounded-full bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
             >
-              صدور اولین فاکتور
-            </GlisseButton>
+              <Plus className="w-3.5 h-3.5" />
+              <span>صدور اولین فاکتور</span>
+            </button>
           )}
         </div>
       ) : (
@@ -252,4 +251,4 @@ export const RecentInvoicesBentoCard: React.FC<RecentInvoicesBentoCardProps> = (
       )}
     </div>
   );
-};
+});

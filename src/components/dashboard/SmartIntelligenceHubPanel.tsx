@@ -65,7 +65,7 @@ const DEFAULT_SCENARIO: WhatIfScenarioInput = {
   marginShiftPct: 0,
 };
 
-export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps> = ({
+export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps> = React.memo(({
   unit,
   unitLabel,
   currentLiquidity,
@@ -187,7 +187,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
   return (
     <div className="space-y-6">
       {/* SECTION 1: REAL-TIME WHAT-IF FINANCIAL SIMULATOR */}
-      <section className="bg-white dark:bg-[#151A24] rounded-2xl border border-slate-200/80 dark:border-white/[0.07] shadow-[0_2px_12px_-4px_rgba(15,23,42,0.05)] p-5 space-y-5">
+      <section className="glass-panel rounded-[24px] border border-slate-200/80 dark:border-white/[0.11] p-5 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -226,7 +226,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* Interactive Sliders Column */}
-          <div className="lg:col-span-5 space-y-4 rounded-xl border border-slate-200/75 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 p-4">
+          <div className="lg:col-span-5 space-y-4 rounded-xl glass-subcard border border-slate-200/75 dark:border-white/[0.11] p-4">
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
                 <label htmlFor="sim-fx-slider" className="font-semibold text-slate-700 dark:text-slate-200">
@@ -372,7 +372,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
             <div className="h-52 w-full rounded-xl border border-slate-200/75 dark:border-slate-800 p-3" dir="ltr">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.16)" vertical={false} />
                   <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#64748b' }} />
                   <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
                   <Tooltip
@@ -402,7 +402,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
       {/* SECTION 2: SMART AUTOMATION RULES ENGINE & LIVE TRIGGERS */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Live Triggered Automations (7 cols) */}
-        <section className="lg:col-span-7 bg-white dark:bg-[#151A24] rounded-2xl border border-slate-200/80 dark:border-white/[0.07] shadow-[0_2px_12px_-4px_rgba(15,23,42,0.05)] p-5 space-y-4">
+        <section className="lg:col-span-7 glass-panel rounded-[24px] border border-slate-200/80 dark:border-white/[0.11] p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -545,7 +545,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
         </section>
 
         {/* Rule Configuration Panel (5 cols) */}
-        <section className="lg:col-span-5 bg-white dark:bg-[#151A24] rounded-2xl border border-slate-200/80 dark:border-white/[0.07] shadow-[0_2px_12px_-4px_rgba(15,23,42,0.05)] p-5 space-y-4">
+        <section className="lg:col-span-5 glass-panel rounded-[24px] border border-slate-200/80 dark:border-white/[0.11] p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
@@ -682,4 +682,4 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
       </div>
     </div>
   );
-};
+});

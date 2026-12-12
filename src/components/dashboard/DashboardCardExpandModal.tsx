@@ -598,26 +598,25 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
           onClick={onClose}
-          className={`fixed inset-0 z-[80] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center ${
+          className={`fixed inset-0 z-[80] bg-slate-950/75 flex items-center justify-center ${
             isFullscreen ? 'p-0' : 'p-3 sm:p-6'
           }`}
         >
           <motion.div
             key={`dashboard-expand-shell-${cardId}`}
-            layout
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
             transition={modalSpring}
             onClick={(e) => e.stopPropagation()}
-            className={`bg-white dark:bg-[#0F141F] border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden transition-[width,height,border-radius] duration-200 ${
+            className={`glass-panel bg-white/95 dark:bg-[#0E1726]/98 border border-slate-200 dark:border-white/15 shadow-2xl flex flex-col overflow-hidden transition-[width,height,border-radius] duration-200 ${
               isFullscreen
                 ? 'w-screen h-screen rounded-none border-0'
                 : 'w-full max-w-6xl max-h-[90vh] rounded-2xl'
             }`}
           >
             {/* Modal Header */}
-            <header className="px-5 py-4 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-[#151A24] shrink-0">
+            <header className="px-5 py-4 border-b border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-3 bg-slate-50/80 dark:bg-[#132030]/90 shrink-0">
               <div className="flex items-start gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800/60 flex items-center justify-center shrink-0">
                   <meta.icon className="w-5 h-5" />

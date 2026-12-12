@@ -834,7 +834,7 @@ export const DashboardActionSearch: React.FC<{
     <section
       ref={containerRef}
       aria-label="جستجوی فازی عملکردهای نرم‌افزار در داشبورد"
-      className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5"
+      className="relative glass-panel border border-slate-200/80 dark:border-white/[0.11] rounded-[24px] p-4 sm:p-5"
     >
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
         <div>
@@ -864,7 +864,7 @@ export const DashboardActionSearch: React.FC<{
           }}
           onKeyDown={handleKeyDown}
           placeholder="جستجوی فازی عملکردها... (مثلاً: فاکتور ارزی، راسگیری چک، نرخ دلار، کاردکس نخ، ماده ۱۶۹، انبارگردانی، F2)"
-          className="w-full h-14 pr-12 pl-24 text-base sm:text-lg font-medium bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 dark:focus:border-teal-500 transition-colors"
+          className="w-full h-14 pr-12 pl-24 text-base sm:text-lg font-medium glass-subcard border border-slate-200 dark:border-white/[0.12] rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/30 focus:border-cyan-300 transition-colors"
         />
         <div className="absolute left-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
           {query && (
@@ -973,8 +973,8 @@ export const DashboardActionSearch: React.FC<{
 
       {/* Live Fuzzy Results Panel */}
       {isOpen && (
-        <div className="mt-3 border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-950 overflow-hidden">
-          <div className="px-3.5 py-2 bg-slate-50/90 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="mt-3 border border-slate-200 dark:border-white/[0.12] rounded-xl apex-glass-popover overflow-hidden">
+          <div className="px-3.5 py-2 bg-white/40 dark:bg-white/[0.03] border-b border-slate-200/70 dark:border-white/[0.08] flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
             <span>
               {normQuery
                 ? `${toPersianDigits(rankedActions.length)} عملکرد مطابق «${query.trim()}»`

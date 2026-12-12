@@ -45,7 +45,7 @@ interface DashboardChequeAlertsProps {
 
 const LEAD_DAY_OPTIONS = [3, 7, 14];
 
-export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ onNavigate }) => {
+export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = React.memo(({ onNavigate }) => {
   const {
     profile,
     cheques,
@@ -200,7 +200,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
     return (
       <section
         aria-label="وضعیت هشدار هوشمند چک‌ها"
-        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4"
+        className="glass-panel rounded-[22px] px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4"
       >
         <div className="flex items-start sm:items-center gap-3 min-w-0">
           <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
@@ -262,10 +262,10 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
   return (
     <section
       aria-label="مرکز هشدار هوشمند چک‌های دریافتی و پرداختی"
-      className={`bg-white dark:bg-slate-900 border rounded-xl overflow-hidden ${
+      className={`glass-panel rounded-[22px] overflow-hidden ${
         hasCritical
-          ? 'border-rose-300 dark:border-rose-900/70'
-          : 'border-amber-300 dark:border-amber-900/70'
+          ? 'border-rose-300/70 dark:border-rose-400/35'
+          : 'border-amber-300/70 dark:border-amber-400/35'
       }`}
     >
       {/* Top Alert Header & Filter Controls */}
@@ -409,7 +409,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
       </div>
 
       {/* Smart Liquidity & Cashflow Impact Strip */}
-      <div className="px-5 py-3 bg-slate-50/70 dark:bg-slate-950/40 border-b border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+      <div className="px-5 py-3 bg-white/40 dark:bg-white/[0.03] border-b border-slate-200/70 dark:border-white/[0.08] grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
         <div className="flex items-center justify-between md:justify-start gap-3">
           <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
             <ArrowDownLeft className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -685,7 +685,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
       )}
 
       {/* Quiet Footer for Snoozed Alerts / Full Treasury Jump */}
-      <div className="px-5 py-2.5 bg-slate-50/50 dark:bg-slate-950/30 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div className="px-5 py-2.5 bg-white/35 dark:bg-white/[0.025] border-t border-slate-200/70 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
         <div className="flex items-center gap-3">
           <span>
             جمع کل چک‌های فعال در جریان: {toPersianDigits(summary.allActiveAlerts.length)} فقره
@@ -716,4 +716,4 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
       </div>
     </section>
   );
-};
+});

@@ -1112,6 +1112,18 @@ export default function App() {
     togglePrivacyBlur,
   ]);
 
+  // Listen for dashboard quick-action triggers (Floating Calculator & Universal Excel Import)
+  useEffect(() => {
+    const handleOpenCalc = () => setShowCalculator(true);
+    const handleOpenExcel = () => setShowUniversalExcelImport(true);
+    window.addEventListener('apex:open-calculator', handleOpenCalc);
+    window.addEventListener('apex:open-excel-import', handleOpenExcel);
+    return () => {
+      window.removeEventListener('apex:open-calculator', handleOpenCalc);
+      window.removeEventListener('apex:open-excel-import', handleOpenExcel);
+    };
+  }, []);
+
   const getSidebarItemBadge = useCallback(
     (itemId: string): number => {
       if (itemId === 'treasury') return chequeAlertSummary.urgentAlerts.length;
@@ -1372,7 +1384,7 @@ export default function App() {
       {/* STITCH FLOATING TOP CAPSULE HEADER (Full-width across Desktop & Mobile PWA) */}
       <header
         data-bar-glass={topBarPrefs.glassStyle}
-        className={`relative ${Z_LAYER.topChrome} glass-panel rounded-full px-3 sm:px-5 ${
+        className={`relative ${Z_LAYER.topChrome} glass-panel stitch-floating-chrome rounded-full px-3 sm:px-5 ${
           topBarPrefs.compactBar ? 'py-2' : 'py-2.5'
         } flex items-center justify-between gap-2 sm:gap-4 shrink-0 no-print`}
       >
@@ -2384,7 +2396,7 @@ export default function App() {
       {(topBarPrefs.showTabsBar || topBarPrefs.showBreadcrumbBar) && (
         <div
           data-bar-glass={topBarPrefs.glassStyle}
-          className="glass-panel rounded-2xl overflow-hidden shrink-0 no-print"
+          className="glass-panel stitch-floating-chrome rounded-2xl overflow-hidden shrink-0 no-print"
         >
           {topBarPrefs.showTabsBar && (
             <WorkspaceTabsBar
@@ -2432,7 +2444,7 @@ export default function App() {
           }}
           className={`relative ${Z_LAYER.sidebar} ${
             zenTableMode ? 'hidden' : 'hidden md:flex flex-col'
-          } shrink-0 flex-shrink-0 h-full glass-panel ${
+          } shrink-0 flex-shrink-0 h-full glass-panel stitch-floating-chrome ${
             isSideRailCollapsed ? 'rounded-[36px]' : 'rounded-[28px]'
           } ${
             isResizingSidebar || isOverlaySidebarViewport
@@ -2606,7 +2618,7 @@ export default function App() {
                 style={{ top: hoveredSlimTip.top, right: hoveredSlimTip.right }}
                 className="pointer-events-none fixed -translate-y-1/2 z-[65]"
               >
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0B131E]/95 backdrop-blur-xl text-[#F8FAFC] border border-cyan-300/40 shadow-2xl text-xs font-semibold whitespace-nowrap cyan-glow">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0B131E]/95 stitch-floating-chrome text-[#F8FAFC] border border-cyan-300/35 shadow-2xl text-xs font-semibold whitespace-nowrap cyan-glow">
                   <span>{hoveredSlimTip.item.label}</span>
                   {hoveredSlimTip.badge > 0 && (
                     <span className="font-code text-[10px] px-1.5 py-0.5 rounded-full bg-sky-400 text-[#00354A] leading-none font-bold">
@@ -2790,7 +2802,7 @@ export default function App() {
           </div>
           <div
             aria-hidden="true"
-            className="apex-mobile-drawer-backdrop flex-1 bg-slate-950/60 backdrop-blur-xs"
+            className="apex-mobile-drawer-backdrop flex-1 bg-slate-950/65"
             onPointerDown={() => setMobileMenuOpen(false)}
           />
         </div>
@@ -3051,7 +3063,7 @@ export default function App() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 420, damping: 30, mass: 0.72 }}
-            className={`fixed bottom-[calc(env(safe-area-inset-bottom,0px)+94px)] md:bottom-5 left-1/2 -translate-x-1/2 ${Z_LAYER.toast} max-w-[92vw] inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#0B131E]/92 backdrop-blur-xl border border-cyan-300/30 text-[#F8FAFC] text-xs font-medium shadow-2xl no-print`}
+            className={`fixed bottom-[calc(env(safe-area-inset-bottom,0px)+94px)] md:bottom-5 left-1/2 -translate-x-1/2 ${Z_LAYER.toast} max-w-[92vw] inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#0B131E]/92 stitch-floating-chrome border border-cyan-300/30 text-[#F8FAFC] text-xs font-medium shadow-2xl no-print`}
           >
             <CheckCircle2 className="w-4 h-4 text-[#34D399] shrink-0" />
             <span className="leading-relaxed">{toast}</span>

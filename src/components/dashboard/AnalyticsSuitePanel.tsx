@@ -72,7 +72,7 @@ interface AnalyticsSuitePanelProps {
   onExpandCard?: (cardId: AnalyticsExpandCardId) => void;
 }
 
-export const AnalyticsSuitePanel: React.FC<AnalyticsSuitePanelProps> = ({
+export const AnalyticsSuitePanel: React.FC<AnalyticsSuitePanelProps> = React.memo(({
   unit,
   unitLabel,
   currencyWord,
@@ -115,7 +115,7 @@ export const AnalyticsSuitePanel: React.FC<AnalyticsSuitePanelProps> = ({
       {/* Smart 30-Day Cash-Flow & Cheque Liquidity Radar */}
       <section
         aria-label="رادار هوشمند نقدینگی ۳۰ روزه"
-        className="bg-white dark:bg-[#151A24] border border-slate-200/80 dark:border-white/[0.07] rounded-2xl p-5 space-y-4 shadow-[0_2px_12px_-4px_rgba(15,23,42,0.05)]"
+        className="glass-panel border border-slate-200/80 dark:border-white/[0.11] rounded-[24px] p-5 space-y-4"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-2.5">
@@ -188,8 +188,8 @@ export const AnalyticsSuitePanel: React.FC<AnalyticsSuitePanelProps> = ({
               key={h.horizonDays}
               className={`rounded-xl border p-4 ${
                 h.hasDeficit
-                  ? 'border-rose-200 dark:border-rose-900 bg-rose-50/50 dark:bg-rose-950/25'
-                  : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40'
+                  ? 'border-rose-300/60 dark:border-rose-400/35 bg-rose-500/10'
+                  : 'glass-subcard border-slate-200/80 dark:border-white/[0.11]'
               }`}
             >
               <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
@@ -246,7 +246,7 @@ export const AnalyticsSuitePanel: React.FC<AnalyticsSuitePanelProps> = ({
       {/* 4 Recharts Financial Widgets Grid (2x2 Bento) */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
         {/* Widget 1: Monthly Cash Flow */}
-        <div className="bg-white dark:bg-[#151A24] border border-slate-200/80 dark:border-white/[0.07] rounded-2xl p-5">
+        <div className="glass-panel border border-slate-200/80 dark:border-white/[0.11] rounded-[24px] p-5">
           <div className="flex items-center justify-between mb-4 gap-2">
             <div>
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -270,7 +270,7 @@ export const AnalyticsSuitePanel: React.FC<AnalyticsSuitePanelProps> = ({
           <div className="h-64 w-full" dir="ltr">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={cashFlowChartData} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.16)" vertical={false} />
                 <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#64748b' }} />
                 <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
                 <Tooltip
@@ -313,7 +313,7 @@ export const AnalyticsSuitePanel: React.FC<AnalyticsSuitePanelProps> = ({
         </div>
 
         {/* Widget 2: Expense Composition */}
-        <div className="bg-white dark:bg-[#151A24] border border-slate-200/80 dark:border-white/[0.07] rounded-2xl p-5">
+        <div className="glass-panel border border-slate-200/80 dark:border-white/[0.11] rounded-[24px] p-5">
           <div className="flex items-center justify-between mb-4 gap-2">
             <div>
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -397,7 +397,7 @@ export const AnalyticsSuitePanel: React.FC<AnalyticsSuitePanelProps> = ({
         </div>
 
         {/* Widget 3: Profit & Loss */}
-        <div className="bg-white dark:bg-[#151A24] border border-slate-200/80 dark:border-white/[0.07] rounded-2xl p-5">
+        <div className="glass-panel border border-slate-200/80 dark:border-white/[0.11] rounded-[24px] p-5">
           <div className="flex items-center justify-between mb-4 gap-2">
             <div>
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -421,7 +421,7 @@ export const AnalyticsSuitePanel: React.FC<AnalyticsSuitePanelProps> = ({
           <div className="h-64 w-full" dir="ltr">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={pnlBarData} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.16)" vertical={false} />
                 <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#64748b' }} />
                 <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
                 <Tooltip
@@ -441,7 +441,7 @@ export const AnalyticsSuitePanel: React.FC<AnalyticsSuitePanelProps> = ({
         </div>
 
         {/* Widget 4: Bank & Cash Accounts Balances */}
-        <div className="bg-white dark:bg-[#151A24] border border-slate-200/80 dark:border-white/[0.07] rounded-2xl p-5 flex flex-col justify-between">
+        <div className="glass-panel border border-slate-200/80 dark:border-white/[0.11] rounded-[24px] p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-4 gap-2">
             <div>
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -470,7 +470,7 @@ export const AnalyticsSuitePanel: React.FC<AnalyticsSuitePanelProps> = ({
                 layout="vertical"
                 margin={{ top: 4, right: 20, left: 10, bottom: 4 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.16)" horizontal={false} />
                 <XAxis type="number" tick={{ fontSize: 11, fill: '#64748b' }} />
                 <YAxis
                   type="category"
@@ -511,8 +511,8 @@ export const AnalyticsSuitePanel: React.FC<AnalyticsSuitePanelProps> = ({
       </div>
 
       {/* Recent Vouchers Bento Table + Mobile Cards */}
-      <div className="bg-white dark:bg-[#151A24] border border-slate-200/80 dark:border-white/[0.07] rounded-2xl overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200/80 dark:border-slate-800">
+      <div className="glass-panel border border-slate-200/80 dark:border-white/[0.11] rounded-[24px] overflow-hidden">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200/80 dark:border-white/[0.08]">
           <h2 className="text-sm font-bold text-slate-900 dark:text-white">
             آخرین اسناد حسابداری ثبت‌شده
           </h2>
@@ -618,4 +618,4 @@ export const AnalyticsSuitePanel: React.FC<AnalyticsSuitePanelProps> = ({
       </div>
     </div>
   );
-};
+});
