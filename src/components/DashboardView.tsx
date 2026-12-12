@@ -514,7 +514,7 @@ export const DashboardView: React.FC<{
 
   return (
     <div className="space-y-4 pb-2" dir="rtl">
-      {/* MOBILE PWA DASHBOARD (< md) — StitchMobileDashboard (billion.co_pwa.html) */}
+      {/* MOBILE PWA DASHBOARD (< lg) — StitchMobileDashboard (billion.co_pwa.html) */}
       <div className="lg:hidden">
         <span className="sr-only">
           <span className="sm:hidden">داشبورد مالی</span>
