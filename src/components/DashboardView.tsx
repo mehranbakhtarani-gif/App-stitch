@@ -545,6 +545,9 @@ export const DashboardView: React.FC<{
           onOpenCopilot={onOpenCopilot}
           onChequeClear={handleMobileChequeClear}
           onChequeBounce={handleMobileChequeBounce}
+          localMesh={localMesh}
+          onOpenQueueMonitor={onOpenQueueMonitor}
+          onOpenSystemHealth={onOpenSystemHealth}
         />
 
         <SmartVisionScannerModal
