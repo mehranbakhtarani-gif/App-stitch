@@ -172,7 +172,8 @@ runCase('5. Core shell and modules use ScrollableSegmentedStrip + MobileQuickEnt
 runCase('6. Glisse 1.0 component & --lg-* token upgrades are active across core views', () => {
   const root = process.cwd();
   const dashboardSrc = fs.readFileSync(path.join(root, 'src/components/DashboardView.tsx'), 'utf8');
-  assert.ok(dashboardSrc.includes('glisse'), 'DashboardView must import from glisse');
+  assert.ok(dashboardSrc.includes('StitchMobileDashboard'), 'DashboardView must mount the responsive mobile dashboard');
+  assert.ok(dashboardSrc.includes('StitchDesktopView'), 'DashboardView must mount the desktop dashboard');
 
   const offlineBentoSrc = fs.readFileSync(
     path.join(root, 'src/components/dashboard/OfflineIntelligenceBentoSection.tsx'),
