@@ -179,7 +179,7 @@ runCase('6. Glisse 1.0 component & --lg-* token upgrades are active across core 
     path.join(root, 'src/components/dashboard/OfflineIntelligenceBentoSection.tsx'),
     'utf8'
   );
-  assert.ok(offlineBentoSrc.includes('<Glass'), 'OfflineIntelligenceBentoSection must use Glisse Glass');
+  assert.ok(offlineBentoSrc.includes('glass-panel'), 'OfflineIntelligenceBentoSection must use the shared glass-panel surface styling');
 
   const resetSrc = fs.readFileSync(path.join(root, 'src/components/SystemResetCenter.tsx'), 'utf8');
   assert.ok(
