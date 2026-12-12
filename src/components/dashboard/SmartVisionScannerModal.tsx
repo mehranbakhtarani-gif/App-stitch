@@ -15,6 +15,7 @@ import {
 import { useAccounting } from '../../context/AccountingContext';
 import { formatMoney, getTodayShamsi, toPersianDigits } from '../../shared/format';
 import type { ChequeDirection, VoucherType } from '../../types/accounting';
+import { detectOptionalBackendServer, isJsonHttpResponse } from '../../lib/staticRuntimeGuard';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   MODAL_BACKDROP_TRANSITION,
@@ -187,7 +188,6 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
       const { base64, mimeType, previewUrl: url } = await compressImageIfNeeded(file);
       setPreviewUrl(url);
 
-      const { detectOptionalBackendServer, isJsonHttpResponse } = await import('../../lib/staticRuntimeGuard');
       const hasBackend = await detectOptionalBackendServer();
       if (!hasBackend) {
         setErrorMsg(
