@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-12T23:14:09.541Z",
+  "generatedAt": "2026-12-12T23:18:01.272Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -340,8 +340,8 @@
     },
     {
       "path": "src/App.tsx",
-      "bytes": 141920,
-      "sha256": "5310104c99f0eb42531ea6c818a919d9554977cef412744cba382a99dac4420b"
+      "bytes": 141922,
+      "sha256": "8b1ac86a5be21c7747518d58db7b884547921986af5338fa6b3fb51c4d2a154d"
     },
     {
       "path": "src/assets/images/avatar_finance_director_1795265732394.jpg",
@@ -461,7 +461,7 @@
     {
       "path": "src/components/DashboardView.tsx",
       "bytes": 23663,
-      "sha256": "d8eecfc4981a73e2f9349d99deb6b1c7a1594373b70f0c0a1dc932bfa8625c55"
+      "sha256": "536b887e983910b46cefde182450bebb5a438d127b2cc9f38a654e315e3e3339"
     },
     {
       "path": "src/components/DashboardWidget.tsx",
