@@ -9,7 +9,7 @@ function readProjectFile(relPath: string): string {
 const primitivesSrc = readProjectFile('src/components/ui/DesignLawsPrimitives.tsx');
 const cssSrc = readProjectFile('src/index.css');
 const searchSrc = readProjectFile('src/components/SmartGlobalSearch.tsx');
-const appSrc = readProjectFile('src/App.tsx');
+const desktopShellSrc = readProjectFile('src/components/stitch/StitchDesktopView.tsx');
 const dashboardSrc = readProjectFile('src/components/DashboardView.tsx');
 const quickEntrySrc = readProjectFile('src/components/MobileQuickEntrySheet.tsx');
 const invoicesSrc = readProjectFile('src/components/InvoicesView.tsx');
@@ -52,9 +52,9 @@ assert.ok(searchSrc.includes('جستجوها و مراجعات اخیر'), 'Expe
 assert.ok(searchSrc.includes('جستجوهای اخیر (انتخاب سریع)'), 'Expected Recent dropdown in inline search box');
 
 // 4. Law 7 (Serial Position Effect) in App.tsx desktop sidebar & mobile drawer
-assert.ok(appSrc.includes('Law 7 (Serial Position Effect)'), 'Expected Serial Position Effect footer in App.tsx');
-assert.ok(appSrc.includes('ثبت سریع فاکتور'), 'Expected anchored primary CTA in desktop sidebar footer');
-assert.ok(appSrc.includes('ثبت سریع فاکتور جدید'), 'Expected anchored primary CTA in mobile drawer footer');
+assert.ok(desktopShellSrc.includes('Anchored Bottom Quick Invoice CTA (Law 7: Serial Position Effect)'), 'Expected Serial Position Effect CTA in StitchDesktopView sidebar');
+assert.ok(desktopShellSrc.includes('ثبت سریع فاکتور'), 'Expected anchored primary CTA in desktop sidebar footer');
+assert.ok(desktopShellSrc.includes('ثبت سریع فاکتور، سند حسابداری یا چک جدید'), 'Expected primary quick-create CTA in desktop shell');
 
 // 5. DashboardView wires Pareto (13), Von Restorff (3), Zeigarnik (4), Goal-Gradient (10), Prägnanz (6), Cognitive Load (18)
 assert.ok(dashboardSrc.includes('ParetoQuickLaunchStrip'), 'Expected ParetoQuickLaunchStrip in DashboardView');
