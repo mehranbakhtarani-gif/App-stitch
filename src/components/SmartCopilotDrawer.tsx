@@ -33,6 +33,7 @@ import {
   MODAL_SHEET_SPRING_TRANSITION,
 } from '../lib/modalMotion';
 import { shouldDismissOnFling } from '../lib/uxMotionPrinciples';
+import { detectOptionalBackendServer } from '../lib/staticRuntimeGuard';
 import { useAccounting } from '../context/AccountingContext';
 import { useWorkspaceExtensions } from '../context/WorkspaceExtensionsContext';
 import { ActiveModule } from '../types/accounting';
@@ -616,7 +617,7 @@ export const SmartCopilotDrawer: React.FC<{
     try {
       const canUseServerAi =
         activeMode === 'online_gemini'
-          ? await (await import('../lib/staticRuntimeGuard')).detectOptionalBackendServer()
+          ? await detectOptionalBackendServer()
           : false;
 
       if (canUseServerAi) {
