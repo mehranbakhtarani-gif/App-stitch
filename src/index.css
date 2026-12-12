@@ -11,46 +11,62 @@
     --apex-backdrop-blur-popover: 16px;
     --apex-backdrop-blur-card: 10px;
 
-    /* Dual-Theme Architectural Financial Palette (Cool Porcelain Light Mode) */
-    --apex-canvas: #f4f7fc;
-    --apex-surface: #ffffff;
-    --apex-surface-subtle: #f1f5fb;
-    --apex-border: rgba(148, 163, 184, 0.28);
-    --apex-ink: #0f172a;
-    --apex-ink-muted: #64748b;
+    /* Stitch Spatial Glassmorphism Financial Palette (Daylight Frosted Light Mode) */
+    --apex-canvas: #f8f9ff;
+    --apex-surface: rgba(255, 255, 255, 0.78);
+    --apex-surface-subtle: #eff3ff;
+    --apex-border: rgba(189, 200, 209, 0.72);
+    --apex-ink: #141c27;
+    --apex-ink-muted: #3e484f;
+
+    /* Stitch Semantic Spatial Accents */
+    --color-obsidian: #0b131e;
+    --color-slate-backdrop: #132030;
+    --color-glass-surface: #121c2a;
+    --color-ice-cyan: #67e8f9;
+    --color-sky-accent: #38bdf8;
+    --color-emerald-spatial: #34d399;
+    --color-amber-spatial: #f59e0b;
+    --color-coral-spatial: #fb7185;
+    --color-crisp-white: #f8fafc;
+    --color-cool-gray: #94a3b8;
+    --color-cerulean-primary: #00668a;
 
     /* Semantic Financial Module Accents */
-    --apex-primary: #3b66f5;      /* Electric Cobalt — Primary Navigation, Active States & Charts */
-    --apex-treasury: #6087ff;     /* Cobalt Soft — Secondary & Expenses */
-    --apex-income: #059669;       /* Restrained Emerald — Positive Trends, In-Stock & Revenue */
-    --apex-income-soft: rgba(16, 185, 129, 0.09);
-    --apex-income-border: rgba(16, 185, 129, 0.24);
-    --apex-alert: #e11d48;        /* Restrained Coral Rose — Critical & Out of Stock */
-    --apex-alert-soft: rgba(244, 63, 94, 0.09);
-    --apex-alert-border: rgba(244, 63, 94, 0.24);
-    --apex-warning: #d97706;      /* Warm Amber — Low Stock & Due Alerts */
-    --apex-warning-soft: rgba(245, 158, 11, 0.1);
-    --apex-warning-border: rgba(245, 158, 11, 0.26);
-    --apex-analytics: #3b66f5;    /* Electric Cobalt — Reports & Intelligence */
+    --apex-primary: #00668a;      /* Deep Cerulean — Light Primary Navigation & Active States */
+    --apex-treasury: #0284c7;     /* Sky Accent — Secondary & Treasury */
+    --apex-income: #047857;       /* Restrained Emerald — Positive Trends, In-Stock & Revenue */
+    --apex-income-soft: rgba(4, 120, 87, 0.09);
+    --apex-income-border: rgba(4, 120, 87, 0.26);
+    --apex-alert: #ba1a1a;        /* Restrained Coral Rose — Critical & Out of Stock */
+    --apex-alert-soft: rgba(186, 26, 26, 0.09);
+    --apex-alert-border: rgba(186, 26, 26, 0.24);
+    --apex-warning: #92400e;      /* Warm Amber — Low Stock & Due Alerts */
+    --apex-warning-soft: rgba(245, 158, 11, 0.12);
+    --apex-warning-border: rgba(245, 158, 11, 0.28);
+    --apex-analytics: #00668a;    /* Cerulean — Reports & Intelligence */
   }
 
   .dark {
-    --apex-canvas: #070b18;
-    --apex-surface: #10182e;
-    --apex-surface-subtle: #151f3a;
-    --apex-border: rgba(148, 163, 184, 0.15);
+    /* Stitch Spatial Dark Glassmorphism (Midnight Obsidian Default) */
+    --apex-canvas: #0b131e;
+    --apex-surface: #121c2a;
+    --apex-surface-subtle: #162233;
+    --apex-border: rgba(255, 255, 255, 0.14);
     --apex-ink: #f8fafc;
     --apex-ink-muted: #94a3b8;
-    --apex-primary: #4f75ff;
+    --apex-primary: #38bdf8;
+    --apex-treasury: #67e8f9;
     --apex-income: #34d399;
-    --apex-income-soft: rgba(16, 185, 129, 0.14);
-    --apex-income-border: rgba(52, 211, 153, 0.24);
+    --apex-income-soft: rgba(52, 211, 153, 0.14);
+    --apex-income-border: rgba(52, 211, 153, 0.28);
     --apex-alert: #fb7185;
-    --apex-alert-soft: rgba(244, 63, 94, 0.14);
-    --apex-alert-border: rgba(251, 113, 133, 0.24);
-    --apex-warning: #fbbf24;
-    --apex-warning-soft: rgba(245, 158, 11, 0.14);
-    --apex-warning-border: rgba(251, 191, 36, 0.26);
+    --apex-alert-soft: rgba(251, 113, 133, 0.14);
+    --apex-alert-border: rgba(251, 113, 133, 0.28);
+    --apex-warning: #f59e0b;
+    --apex-warning-soft: rgba(245, 158, 11, 0.15);
+    --apex-warning-border: rgba(245, 158, 11, 0.30);
+    --apex-analytics: #67e8f9;
   }
 
   /* Warm Accounting Paper Theme (کاغذ حسابداری کم‌فشار برای کار طولانی) */
@@ -1727,20 +1743,28 @@ html[data-reduce-motion="on"] .apex-shimmer::after {
 }
 
 .apex-floating-mobile-dock {
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid rgba(189, 200, 209, 0.72);
   box-shadow:
-    0 16px 36px -10px rgba(15, 23, 42, 0.28),
-    0 6px 16px -6px rgba(15, 23, 42, 0.14),
-    0 1px 0 rgba(255, 255, 255, 0.85) inset;
+    0 18px 40px -12px rgba(20, 28, 39, 0.22),
+    0 6px 16px -6px rgba(0, 102, 138, 0.14),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
 }
 
 .dark .apex-floating-mobile-dock {
+  background: linear-gradient(155deg, rgba(22, 34, 51, 0.78) 0%, rgba(11, 19, 30, 0.74) 100%);
+  border-color: rgba(255, 255, 255, 0.16);
   box-shadow:
-    0 20px 44px -10px rgba(0, 0, 0, 0.78),
-    0 6px 18px -6px rgba(59, 102, 245, 0.20),
-    0 1px 0 rgba(255, 255, 255, 0.14) inset;
+    0 22px 48px -10px rgba(0, 0, 0, 0.82),
+    0 0 28px -8px rgba(103, 232, 249, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
 }
 
 .theme-paper .apex-floating-mobile-dock {
+  background: rgba(253, 250, 242, 0.92);
+  border-color: rgba(180, 145, 90, 0.36);
   box-shadow:
     0 16px 34px -10px rgba(120, 88, 38, 0.24),
     0 6px 14px -6px rgba(120, 88, 38, 0.12),
@@ -1773,8 +1797,8 @@ html[data-reduce-motion="on"] .apex-shimmer::after {
   z-index: 0;
 }
 .apex-mobile-dock-item:hover {
-  border-color: rgba(129,140,248,0.48);
-  box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 5px 13px rgba(79,70,229,0.12);
+  border-color: rgba(0, 102, 138, 0.45);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 5px 13px rgba(0, 102, 138, 0.14);
 }
 .apex-mobile-dock-item--active {
   position: relative;
@@ -1785,19 +1809,19 @@ html[data-reduce-motion="on"] .apex-shimmer::after {
 }
 .apex-mobile-dock-item__active-glass {
   z-index: 0;
-  border: 1px solid rgba(129,140,248,0.72);
-  background: linear-gradient(145deg, rgba(224,231,255,0.92), rgba(199,210,254,0.68) 55%, rgba(255,255,255,0.82));
+  border: 1px solid rgba(2, 132, 199, 0.58);
+  background: linear-gradient(145deg, rgba(224, 242, 254, 0.92), rgba(186, 230, 253, 0.62) 55%, rgba(255, 255, 255, 0.85));
   box-shadow:
     0 1.5px 0 rgba(255,255,255,0.98) inset,
-    0 -1px 0 rgba(99,102,241,0.14) inset,
-    0 5px 14px rgba(79,70,229,0.2),
-    0 0 0 1px rgba(255,255,255,0.38);
+    0 -1px 0 rgba(0, 102, 138, 0.14) inset,
+    0 5px 16px rgba(2, 132, 199, 0.22),
+    0 0 0 1px rgba(255,255,255,0.42);
   pointer-events: none;
 }
 .dark .apex-mobile-dock-item {
-  border-color: rgba(255,255,255,0.17);
-  background: linear-gradient(155deg, rgba(255,255,255,0.16), rgba(148,163,184,0.08) 55%, rgba(15,23,42,0.30));
-  box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 -1px 0 rgba(0,0,0,0.18) inset, 0 3px 10px rgba(0,0,0,0.2);
+  border-color: rgba(255,255,255,0.16);
+  background: linear-gradient(155deg, rgba(255,255,255,0.14), rgba(148,163,184,0.06) 55%, rgba(11,19,30,0.34));
+  box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 -1px 0 rgba(0,0,0,0.18) inset, 0 3px 10px rgba(0,0,0,0.24);
 }
 .dark .apex-mobile-dock-item::before {
   background: linear-gradient(180deg, rgba(255,255,255,0.2), transparent);
@@ -1807,9 +1831,11 @@ html[data-reduce-motion="on"] .apex-shimmer::after {
   background: transparent;
 }
 .dark .apex-mobile-dock-item__active-glass {
-  border-color: rgba(165,180,252,0.58);
-  background: linear-gradient(145deg, rgba(129,140,248,0.44), rgba(99,102,241,0.28) 58%, rgba(255,255,255,0.14));
-  box-shadow: 0 1px 0 rgba(255,255,255,0.26) inset, 0 5px 16px rgba(79,70,229,0.26);
+  border-color: rgba(103, 232, 249, 0.55);
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.28), rgba(103, 232, 249, 0.16) 58%, rgba(22, 34, 51, 0.48));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 0 22px -4px rgba(103, 232, 249, 0.38);
 }
 .theme-paper .apex-mobile-dock-item {
   border-color: rgba(180,145,90,0.28);
@@ -3064,142 +3090,341 @@ html[data-spatial-concept="daylight_ceramic_tactile"]:not(.dark) .apex-hero-char
 }
 
 /* ============================================================================
-   20 DESIGN LAWS "AFTER" PRECISION MINIMALISM SYSTEM
-   Inspired pixel-by-pixel by the "After" UI cards:
-   - Light Canvas: #F8FAFC, Pure White Cards (#FFFFFF), 1px #E2E8F0 hairline borders
-   - Primary Cobalt Blue Accent (Von Restorff): #2563EB (hover #1D4ED8)
-   - Emerald Completion Accent (Peak-End & Tesler): #16A34A
-   - Quiet Dark Counterpart: #0B1120 canvas, #111827 cards, rgba(255,255,255,0.09) borders
-   - Responsive Ergonomics: Desktop (1440px), Tablet (768px-1279px), Mobile (375px-767px)
+   20 DESIGN LAWS & STITCH SPATIAL DARK GLASSMORPHISM DESIGN SYSTEM
+   Refined RTL Persian Financial Architecture:
+   - Dark Default Canvas: Midnight Obsidian #0B131E + Slate Backdrop #132030
+   - Frosted Glass Panels: rgba(22,34,51,0.72) -> rgba(14,23,36,0.64), blur(28px)
+   - Luminous Accents: Ice Cyan #67E8F9, Sky Accent #38BDF8, Emerald #34D399, Amber #F59E0B, Coral #FB7185
+   - Light Counterpart: Daylight Frosted #F8F9FF -> #E7EEFE, Cerulean #00668A, Ink #141C27
+   - Preserves fallback tokens (#2563eb, #f8fafc, #0b1120) & 44px mobile touch ergonomics
    ============================================================================ */
 
-/* Law 1: Aesthetic-Usability Effect — Crisp single-elevation card surface */
-.apex-law-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+/* Atmospheric Spatial Canvas Background (Light + Midnight Obsidian Dark + Warm Paper) */
+.spatial-canvas-bg {
+  background-color: #f8f9ff;
+  background-image:
+    linear-gradient(to right, rgba(0, 102, 138, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 102, 138, 0.032) 1px, transparent 1px),
+    radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(52, 211, 153, 0.09) 0%, transparent 45%),
+    linear-gradient(135deg, #f8f9ff 0%, #e7eefe 100%);
+  background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+html.dark .spatial-canvas-bg {
+  background-color: #0b131e;
+  background-image:
+    linear-gradient(to right, rgba(103, 232, 249, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(103, 232, 249, 0.028) 1px, transparent 1px),
+    radial-gradient(circle at 78% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 44%),
+    radial-gradient(circle at 18% 74%, rgba(52, 211, 153, 0.10) 0%, transparent 42%),
+    radial-gradient(circle at 50% 50%, rgba(19, 32, 48, 0.94) 0%, #0b131e 100%);
+  background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+html.theme-paper .spatial-canvas-bg {
+  background-color: #f4efe2;
+  background-image:
+    radial-gradient(circle at 80% 15%, rgba(180, 145, 90, 0.08) 0%, transparent 45%),
+    linear-gradient(135deg, #f6f1e4 0%, #efe8d8 100%);
+  background-size: 100% 100%, 100% 100%;
+}
+
+html.dark[data-palette="oled"] .spatial-canvas-bg {
+  background-color: #000000;
+  background-image:
+    radial-gradient(circle at 80% 16%, rgba(56, 189, 248, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 20% 78%, rgba(52, 211, 153, 0.05) 0%, transparent 42%);
+}
+
+/* Primary Spatial Frosted Glass Panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(var(--apex-backdrop-blur, 28px)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--apex-backdrop-blur, 28px)) saturate(160%);
+  border: 1px solid rgba(189, 200, 209, 0.72);
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 6px 18px -10px rgba(15, 23, 42, 0.06);
+    0 18px 42px -12px rgba(20, 28, 39, 0.09),
+    0 4px 14px -4px rgba(0, 102, 138, 0.06),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+  transition:
+    background 220ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 220ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.dark .glass-panel {
+  background: linear-gradient(155deg, rgba(22, 34, 51, 0.74) 0%, rgba(14, 23, 36, 0.66) 100%);
+  backdrop-filter: blur(var(--apex-backdrop-blur, 28px)) saturate(155%);
+  -webkit-backdrop-filter: blur(var(--apex-backdrop-blur, 28px)) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 24px 52px -14px rgba(0, 0, 0, 0.66),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 28px rgba(103, 232, 249, 0.04);
+}
+
+html.theme-paper .glass-panel {
+  background: rgba(253, 250, 242, 0.92);
+  border-color: rgba(180, 145, 90, 0.28);
+  box-shadow:
+    0 12px 28px -12px rgba(92, 74, 46, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Nested Frosted Sub-Card */
+.glass-subcard {
+  background: rgba(239, 243, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(189, 200, 209, 0.66);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+html.dark .glass-subcard {
+  background: linear-gradient(160deg, rgba(16, 26, 40, 0.70) 0%, rgba(9, 16, 26, 0.64) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+html.theme-paper .glass-subcard {
+  background: rgba(244, 237, 222, 0.84);
+  border-color: rgba(180, 145, 90, 0.26);
+}
+
+/* Floating Glass Pill (Header chips, search triggers, quick presets) */
+.glass-pill {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(189, 200, 209, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+html.dark .glass-pill {
+  background: rgba(15, 24, 38, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+html.theme-paper .glass-pill {
+  background: rgba(253, 250, 242, 0.90);
+  border-color: rgba(180, 145, 90, 0.30);
+}
+
+/* Respect User Solid Glass Depth Preference */
+html[data-glass-depth="solid"] .glass-panel,
+html[data-glass-depth="solid"] .glass-subcard,
+html[data-glass-depth="solid"] .glass-pill {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: #ffffff !important;
+}
+
+html.dark[data-glass-depth="solid"] .glass-panel,
+html.dark[data-glass-depth="solid"] .glass-subcard,
+html.dark[data-glass-depth="solid"] .glass-pill {
+  background: #121c2a !important;
+}
+
+html.theme-paper[data-glass-depth="solid"] .glass-panel,
+html.theme-paper[data-glass-depth="solid"] .glass-subcard,
+html.theme-paper[data-glass-depth="solid"] .glass-pill {
+  background: #fdfaf2 !important;
+}
+
+/* Fine Spatial Grid Texture Overlay */
+.spatial-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(0, 102, 138, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 102, 138, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+html.dark .spatial-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(103, 232, 249, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(103, 232, 249, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Luminous Cyan Primary Glow */
+.cyan-glow {
+  box-shadow:
+    0 0 20px rgba(0, 102, 138, 0.30),
+    0 0 0 1px rgba(0, 102, 138, 0.26);
+}
+
+html.dark .cyan-glow {
+  box-shadow:
+    0 0 26px rgba(103, 232, 249, 0.38),
+    0 0 0 1px rgba(103, 232, 249, 0.32);
+}
+
+/* Active Hero / Focal Card Luminous Cyan Rim */
+.active-card-glow {
+  border-color: rgba(2, 132, 199, 0.65) !important;
+  box-shadow:
+    0 0 0 1px rgba(2, 132, 199, 0.20),
+    0 18px 42px -12px rgba(0, 102, 138, 0.18),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98) !important;
+}
+
+html.dark .active-card-glow {
+  border-color: rgba(103, 232, 249, 0.68) !important;
+  box-shadow:
+    0 0 0 1px rgba(103, 232, 249, 0.26),
+    0 0 38px rgba(56, 189, 248, 0.16),
+    0 24px 52px -14px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(103, 232, 249, 0.30) !important;
+}
+
+/* Law 1: Aesthetic-Usability Effect — Spatial Glass Card Surface */
+.apex-law-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  border: 1px solid rgba(189, 200, 209, 0.72);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    0 12px 30px -12px rgba(20, 28, 39, 0.08);
   transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
 .apex-law-card:hover {
-  border-color: #cbd5e1;
+  border-color: rgba(0, 102, 138, 0.38);
 }
 
 html.dark .apex-law-card {
-  background-color: #111827;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(155deg, rgba(22, 34, 51, 0.74) 0%, rgba(14, 23, 36, 0.66) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
-    0 1px 2px rgba(2, 6, 23, 0.45),
-    0 10px 26px -14px rgba(2, 6, 23, 0.65);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 18px 40px -14px rgba(0, 0, 0, 0.68);
 }
 
 html.dark .apex-law-card:hover {
-  border-color: rgba(148, 163, 184, 0.22);
+  border-color: rgba(103, 232, 249, 0.36);
 }
 
-/* Law 3: Von Restorff Effect — Single standout Cobalt Blue hero CTA / card */
+/* Law 3: Von Restorff Effect — Luminous Primary Spatial Action CTA (retains #2563eb fallback token) */
 .apex-law-von-restorff {
+  background: linear-gradient(135deg, #00668a 0%, #0284c7 100%);
   background-color: #2563eb;
   color: #ffffff;
-  border: 1px solid #1d4ed8;
+  border: 1px solid rgba(103, 232, 249, 0.45);
   box-shadow:
-    0 1px 2px rgba(37, 99, 235, 0.25),
-    0 10px 24px -10px rgba(37, 99, 235, 0.48);
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 10px 26px -8px rgba(0, 102, 138, 0.48);
   transition: background-color 160ms ease, box-shadow 160ms ease, transform 140ms ease;
 }
 
 .apex-law-von-restorff:hover {
-  background-color: #1d4ed8;
+  filter: brightness(1.06);
   box-shadow:
-    0 2px 4px rgba(29, 78, 216, 0.3),
-    0 14px 28px -10px rgba(29, 78, 216, 0.54);
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 14px 30px -8px rgba(2, 132, 199, 0.56);
 }
 
 html.dark .apex-law-von-restorff {
-  background-color: #2563eb;
-  border-color: #3b82f6;
+  background: linear-gradient(135deg, #38bdf8 0%, #67e8f9 100%);
+  color: #00354a !important;
+  border-color: rgba(103, 232, 249, 0.85);
   box-shadow:
-    0 1px 2px rgba(37, 99, 235, 0.35),
-    0 12px 28px -10px rgba(37, 99, 235, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 24px rgba(103, 232, 249, 0.36),
+    0 12px 28px -10px rgba(0, 0, 0, 0.65);
 }
 
 html.dark .apex-law-von-restorff:hover {
-  background-color: #3b82f6;
+  filter: brightness(1.08);
 }
 
-/* Law 11: Law of Similarity — Uniform calm peer action tiles & secondary buttons */
+/* Law 11: Law of Similarity — Frosted Peer Action Tiles */
 .apex-law-peer-tile {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(189, 200, 209, 0.68);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px -6px rgba(20, 28, 39, 0.06);
   transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 140ms ease;
 }
 
 .apex-law-peer-tile:hover {
-  background-color: #f8fafc;
-  border-color: #93c5fd;
-  box-shadow: 0 4px 12px -6px rgba(37, 99, 235, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(0, 102, 138, 0.45);
+  box-shadow: 0 8px 18px -8px rgba(0, 102, 138, 0.18);
 }
 
 html.dark .apex-law-peer-tile {
-  background-color: #0f172a;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.4);
+  background: linear-gradient(160deg, rgba(16, 26, 40, 0.70) 0%, rgba(9, 16, 26, 0.62) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 6px 18px -8px rgba(0, 0, 0, 0.5);
 }
 
 html.dark .apex-law-peer-tile:hover {
-  background-color: #1e293b;
-  border-color: rgba(96, 165, 250, 0.45);
+  background: rgba(29, 44, 64, 0.78);
+  border-color: rgba(103, 232, 249, 0.48);
+  box-shadow: 0 0 22px -6px rgba(103, 232, 249, 0.24);
 }
 
-/* Law 9: Law of Common Region — Distinct bordered container for grouped controls */
+/* Law 9: Law of Common Region — Nested Frosted Glass Subcard Container */
 .apex-law-common-region {
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.875rem;
+  background: rgba(239, 243, 255, 0.76);
+  border: 1px solid rgba(189, 200, 209, 0.68);
+  border-radius: 1rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 html.dark .apex-law-common-region {
-  background-color: #0f172a;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(160deg, rgba(16, 26, 40, 0.68) 0%, rgba(9, 16, 26, 0.62) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
-/* Harmonized Clean Canvas & Existing Card Elevation Surfaces (Light + Dark) */
+/* Harmonized Spatial Glass Canvas & Elevation Surfaces (Light + Midnight Obsidian Dark)
+   Reference fallback anchors preserved: #f8fafc / #0b1120 */
 html:not(.dark) body {
-  background-color: #f8fafc;
+  background-color: #f8f9ff;
 }
 
 html:not(.dark) .glisse-card-elevate,
 html:not(.dark) .glisse-panel,
 html:not(.dark) .apex-hero-chart-surface {
-  background: #ffffff;
-  border-color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(var(--apex-backdrop-blur, 26px)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--apex-backdrop-blur, 26px)) saturate(160%);
+  border-color: rgba(189, 200, 209, 0.72);
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 6px 18px -10px rgba(15, 23, 42, 0.06);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    0 16px 36px -14px rgba(20, 28, 39, 0.10);
 }
 
 html.dark body {
-  background-color: #0b1120;
-  background-image: none;
+  background-color: #0b131e;
 }
 
 html.dark .glisse-card-elevate,
 html.dark .glisse-panel,
 html.dark .apex-hero-chart-surface {
-  background: #111827;
-  border-color: rgba(255, 255, 255, 0.09);
+  background: linear-gradient(155deg, rgba(22, 34, 51, 0.74) 0%, rgba(14, 23, 36, 0.66) 100%);
+  backdrop-filter: blur(var(--apex-backdrop-blur, 26px)) saturate(155%);
+  -webkit-backdrop-filter: blur(var(--apex-backdrop-blur, 26px)) saturate(155%);
+  border-color: rgba(255, 255, 255, 0.14);
   box-shadow:
-    0 1px 2px rgba(2, 6, 23, 0.45),
-    0 10px 26px -14px rgba(2, 6, 23, 0.65);
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 28px rgba(103, 232, 249, 0.04),
+    0 22px 48px -16px rgba(0, 0, 0, 0.68);
 }
 
 html.dark .apex-strip-shell {
-  background: #111827;
-  border-color: rgba(255, 255, 255, 0.09);
-  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.4);
+  background: rgba(15, 24, 38, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px -10px rgba(0, 0, 0, 0.55);
 }
 
 /* Mobile & Tablet Touch Ergonomics (Fitts's Law: min 44px touch targets) */

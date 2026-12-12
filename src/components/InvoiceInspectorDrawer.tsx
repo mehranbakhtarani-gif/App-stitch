@@ -325,7 +325,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
       <div className="flex items-center gap-1.5 shrink-0">
         {typeof currentIndex === 'number' && typeof totalCount === 'number' && totalCount > 1 && (
           <div
-            className="inline-flex items-center gap-0.5 p-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]"
+            className="inline-flex items-center gap-0.5 p-0.5 rounded-xl glass-subcard text-[11px]"
             title="مرور سریع فاکتورها (کلیدهای K قبلی · J بعدی)"
           >
             <button
@@ -334,11 +334,11 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
               onClick={onPrev}
               aria-label="فاکتور قبلی (K)"
               title="فاکتور قبلی (کلید K)"
-              className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 cursor-pointer"
+              className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-600 dark:text-[#94A3B8] hover:bg-white/70 dark:hover:bg-white/10 disabled:opacity-35 cursor-pointer"
             >
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
-            <span className="px-1.5 font-code tabular-nums text-[10.5px] font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">
+            <span className="px-1.5 font-code tabular-nums text-[10.5px] font-semibold text-[#141C27] dark:text-[#F8FAFC] whitespace-nowrap">
               {toPersianDigits(currentIndex + 1)} / {toPersianDigits(totalCount)}
             </span>
             <button
@@ -347,7 +347,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
               onClick={onNext}
               aria-label="فاکتور بعدی (J)"
               title="فاکتور بعدی (کلید J)"
-              className="p-1 rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 cursor-pointer"
+              className="p-1.5 rounded-lg text-slate-600 dark:text-[#94A3B8] hover:bg-white/70 dark:hover:bg-white/10 disabled:opacity-35 cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
@@ -359,7 +359,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
             onClick={() => onOpenPrintPreview(invoice)}
             title="پیش‌نمایش کاغذی A4/A5 با مهر وضعیت"
             aria-label="پیش‌نمایش کاغذی فاکتور"
-            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            className="p-2 rounded-xl glass-pill text-[#00668A] dark:text-[#67E8F9] cursor-pointer"
           >
             <Printer className="w-4 h-4" />
           </button>
@@ -369,7 +369,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="بستن پنل بازرسی"
-            className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer shrink-0"
+            className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-xl glass-pill text-slate-600 dark:text-[#94A3B8] cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -402,43 +402,43 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
         )}
 
         {/* Financial Breakdown */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
-          <div>
-            <div className="text-[11px] text-slate-500">جمع کل فاکتور</div>
-            <div className="font-code tabular-nums font-bold text-sm text-slate-900 dark:text-white mt-0.5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div className="glass-subcard rounded-2xl p-3">
+            <div className="text-[11px] text-slate-500 dark:text-[#94A3B8]">جمع کل فاکتور</div>
+            <div className="font-code tabular-nums font-bold text-sm text-[#141C27] dark:text-[#F8FAFC] mt-0.5">
               {formatMoney(invoice.grandTotal, unit)}
             </div>
             {isForeignCurrency(invoice.currencyCode) && invoice.foreignGrandTotal !== undefined && (
-              <div className="text-[10.5px] font-code text-teal-700 dark:text-teal-400 mt-0.5">
+              <div className="text-[10.5px] font-code text-[#00668A] dark:text-[#67E8F9] mt-0.5">
                 {formatForeignMoney(invoice.foreignGrandTotal, invoice.currencyCode!, currencies)}
               </div>
             )}
           </div>
-          <div>
-            <div className="text-[11px] text-slate-500">مالیات و تخفیف</div>
-            <div className="font-code tabular-nums font-semibold text-slate-800 dark:text-slate-200 mt-0.5">
+          <div className="glass-subcard rounded-2xl p-3">
+            <div className="text-[11px] text-slate-500 dark:text-[#94A3B8]">مالیات و تخفیف</div>
+            <div className="font-code tabular-nums font-semibold text-[#141C27] dark:text-[#F8FAFC] mt-0.5">
               {formatMoney(invoice.vatAmount, unit, false)}
             </div>
-            <div className="text-[10.5px] text-slate-500">
+            <div className="text-[10.5px] text-slate-500 dark:text-[#94A3B8]">
               تخفیف: {formatMoney(invoice.discount, unit, false)}
             </div>
           </div>
-          <div>
-            <div className="text-[11px] text-slate-500">تسویه‌شده</div>
-            <div className="font-code tabular-nums font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5">
+          <div className="glass-subcard rounded-2xl p-3">
+            <div className="text-[11px] text-slate-500 dark:text-[#94A3B8]">تسویه‌شده</div>
+            <div className="font-code tabular-nums font-semibold text-emerald-700 dark:text-[#34D399] mt-0.5">
               {formatMoney(invoice.paidCash + invoice.paidBank + invoice.paidCheque, unit)}
             </div>
-            <div className="text-[10.5px] text-slate-500">
+            <div className="text-[10.5px] text-slate-500 dark:text-[#94A3B8]">
               نقد {formatMoney(invoice.paidCash, unit, false)} · بانک {formatMoney(invoice.paidBank, unit, false)}
             </div>
           </div>
-          <div>
-            <div className="text-[11px] text-slate-500">مانده نسیه باز</div>
+          <div className="glass-subcard rounded-2xl p-3">
+            <div className="text-[11px] text-slate-500 dark:text-[#94A3B8]">مانده نسیه باز</div>
             <div
               className={`font-code tabular-nums font-bold text-sm mt-0.5 ${
                 invoice.creditAmount > 0
                   ? 'text-amber-700 dark:text-amber-400'
-                  : 'text-emerald-700 dark:text-emerald-400'
+                  : 'text-emerald-700 dark:text-[#34D399]'
               }`}
             >
               {formatMoney(invoice.creditAmount, unit)}
@@ -447,8 +447,8 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
               <div
                 className={`text-[10.5px] mt-0.5 font-medium ${
                   attention.aging.isOverdue
-                    ? 'text-rose-700 dark:text-rose-400'
-                    : 'text-slate-500'
+                    ? 'text-rose-700 dark:text-[#FB7185]'
+                    : 'text-slate-500 dark:text-[#94A3B8]'
                 }`}
               >
                 سن مانده: {attention.aging.label}
@@ -459,10 +459,10 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
 
         {/* Inline One-Click Partial / Full Settlement */}
         {canSettle && (
-          <div className="border border-teal-200 dark:border-teal-900/70 rounded-xl bg-teal-50/45 dark:bg-teal-950/20 p-4 space-y-3">
+          <div className="glass-subcard border border-[#00668A]/35 dark:border-cyan-300/35 rounded-2xl p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 font-bold text-teal-900 dark:text-teal-200">
-                <Wallet className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+              <div className="flex items-center gap-1.5 font-bold text-[#00668A] dark:text-[#67E8F9]">
+                <Wallet className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
                 <span>
                   {isReceiptDirection
                     ? 'ثبت دریافت سریع و تسویه فاکتور'
@@ -472,7 +472,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
               <button
                 type="button"
                 onClick={() => setShowSettleForm((v) => !v)}
-                className="text-[11px] font-semibold text-teal-700 dark:text-teal-300 hover:underline cursor-pointer"
+                className="text-[11px] font-semibold text-[#00668A] dark:text-[#67E8F9] hover:underline cursor-pointer"
               >
                 {showSettleForm ? 'بستن فرم' : 'باز کردن فرم تسویه'}
               </button>
@@ -633,7 +633,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
                     type="submit"
                     size="sm"
                     variant="filled"
-                    tint="#0f766e"
+                    tint="#0284c7"
                     loading={settling}
                     disabled={settling || settleAmount <= 0}
                     icon={<CheckCircle2 className="w-3.5 h-3.5" />}
@@ -653,13 +653,13 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
         {/* Linked Double-Entry Vouchers Drill-down */}
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <FileText className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+            <h3 className="font-bold text-[#141C27] dark:text-[#F8FAFC] flex items-center gap-1.5">
+              <FileText className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
               <span>اسناد حسابداری متصل ({toPersianDigits(linkedVouchers.length)})</span>
             </h3>
           </div>
           {linkedVouchers.length === 0 ? (
-            <div className="text-slate-500 py-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="text-slate-500 dark:text-[#94A3B8] py-3 border-t border-slate-200/70 dark:border-white/[0.08]">
               {invoice.invoiceType === 'proforma'
                 ? 'پیش‌فاکتور تا پیش از تبدیل به فروش قطعی، سند حسابداری ندارد.'
                 : 'سند حسابداری متناظر یافت نشد.'}
@@ -669,43 +669,43 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
               {linkedVouchers.map((v) => (
                 <div
                   key={v.id}
-                  className="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden"
+                  className="glass-subcard rounded-2xl overflow-hidden"
                 >
-                  <div className="px-3 py-2 bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
-                    <div className="font-semibold text-slate-900 dark:text-white">
+                  <div className="px-3.5 py-2.5 bg-white/60 dark:bg-[#0B131E]/60 border-b border-slate-200/70 dark:border-white/[0.08] flex items-center justify-between gap-2">
+                    <div className="font-semibold text-[#141C27] dark:text-[#F8FAFC]">
                       سند #{toPersianDigits(v.voucherNumber)}{' '}
-                      <span className="font-normal text-slate-500">
+                      <span className="font-normal text-slate-500 dark:text-[#94A3B8]">
                         · {toPersianDigits(v.date)}
                       </span>
                     </div>
-                    <span className="font-code tabular-nums text-[11px] font-semibold text-teal-800 dark:text-teal-300">
+                    <span className="font-code tabular-nums text-[11px] font-semibold text-[#00668A] dark:text-[#67E8F9]">
                       {formatMoney(v.totalDebit, unit)}
                     </span>
                   </div>
-                  <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <div className="divide-y divide-slate-200/60 dark:divide-white/[0.08]">
                     {v.lines.map((line, i) => (
                       <div
                         key={i}
-                        className="px-3 py-2 flex items-center justify-between gap-2 text-[11px]"
+                        className="px-3.5 py-2 flex items-center justify-between gap-2 text-[11px]"
                       >
                         <div className="min-w-0">
-                          <span className="font-code font-semibold text-teal-700 dark:text-teal-400 ml-1.5">
+                          <span className="font-code font-semibold text-[#00668A] dark:text-[#67E8F9] ml-1.5">
                             {line.accountCode}
                           </span>
-                          <span className="text-slate-800 dark:text-slate-200 font-medium">
+                          <span className="text-[#141C27] dark:text-[#F8FAFC] font-medium">
                             {line.accountTitle}
                           </span>
                           {line.partyName && (
-                            <span className="text-slate-500"> ({line.partyName})</span>
+                            <span className="text-slate-500 dark:text-[#94A3B8]"> ({line.partyName})</span>
                           )}
                         </div>
                         <div className="font-code tabular-nums shrink-0 text-left">
                           {line.debit > 0 ? (
-                            <span className="text-slate-900 dark:text-white">
+                            <span className="text-[#141C27] dark:text-[#F8FAFC]">
                               بد: {formatMoney(line.debit, unit, false)}
                             </span>
                           ) : (
-                            <span className="text-emerald-700 dark:text-emerald-400">
+                            <span className="text-emerald-700 dark:text-[#34D399]">
                               بس: {formatMoney(line.credit, unit, false)}
                             </span>
                           )}
@@ -721,51 +721,51 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
 
         {/* Line Items + Active FIFO Cost Layers */}
         <div className="space-y-2.5">
-          <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-            <Layers className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+          <h3 className="font-bold text-[#141C27] dark:text-[#F8FAFC] flex items-center gap-1.5">
+            <Layers className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
             <span>اقلام کالا و لایه‌های بهای تمام‌شده FIFO ({toPersianDigits(invoice.items.length)})</span>
           </h3>
-          <div className="border border-slate-200 dark:border-slate-800 rounded-lg divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="glass-subcard rounded-2xl divide-y divide-slate-200/60 dark:divide-white/[0.08]">
             {invoice.items.map((item, idx) => {
               const prod = products.find((p) => p.id === item.productId);
               const activeLayers = (prod?.costLayers || []).filter((l) => l.remainingQty > 0);
               return (
-                <div key={`${item.productId}-${idx}`} className="p-3 space-y-1.5">
+                <div key={`${item.productId}-${idx}`} className="p-3.5 space-y-1.5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="font-semibold text-slate-900 dark:text-white">
+                      <div className="font-semibold text-[#141C27] dark:text-[#F8FAFC]">
                         {item.productName}
                       </div>
-                      <div className="text-[11px] text-slate-500 font-code">
+                      <div className="text-[11px] text-slate-500 dark:text-[#94A3B8] font-code">
                         {item.sku} · {formatWeight(item.quantity)} {item.unit}
                         {item.cartonCount ? ` (${formatWeight(item.cartonCount)} کارتن)` : ''}
                         {item.lotNumber ? ` · لات ${item.lotNumber}` : ''}
                       </div>
                     </div>
                     <div className="text-left font-code tabular-nums shrink-0">
-                      <div className="font-semibold text-slate-900 dark:text-white">
+                      <div className="font-semibold text-[#141C27] dark:text-[#F8FAFC]">
                         {formatMoney(item.lineTotal, unit, false)}
                       </div>
-                      <div className="text-[10.5px] text-slate-500">
+                      <div className="text-[10.5px] text-slate-500 dark:text-[#94A3B8]">
                         فی {formatMoney(item.unitPrice, unit, false)}
                       </div>
                     </div>
                   </div>
                   {prod && (
-                    <div className="text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 dark:border-slate-800/80">
+                    <div className="text-[10.5px] text-slate-500 dark:text-[#94A3B8] flex flex-wrap items-center gap-2 pt-1.5 border-t border-slate-200/60 dark:border-white/[0.08]">
                       <span>
-                        موجودی فعلی: <strong className="font-code text-slate-700 dark:text-slate-300">{formatWeight(prod.stock)} کیلو</strong>
+                        موجودی فعلی: <strong className="font-code text-[#141C27] dark:text-[#F8FAFC]">{formatWeight(prod.stock)} کیلو</strong>
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>
-                        بهای خرید پایه: <strong className="font-code text-slate-700 dark:text-slate-300">{formatMoney(prod.buyPrice, unit, false)}</strong>
+                        بهای خرید پایه: <strong className="font-code text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(prod.buyPrice, unit, false)}</strong>
                       </span>
                       {activeLayers.length > 0 && (
                         <>
                           <span aria-hidden="true">·</span>
                           <span>
                             {toPersianDigits(activeLayers.length)} لایه فعال FIFO (اولین لایه:{' '}
-                            <strong className="font-code text-teal-700 dark:text-teal-400">
+                            <strong className="font-code text-[#00668A] dark:text-[#67E8F9]">
                               {formatMoney(activeLayers[0].unitCostIrr, unit, false)}
                             </strong>
                             )
@@ -783,33 +783,33 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
         {/* Related Party Cheques */}
         {partyCheques.length > 0 && (
           <div className="space-y-2">
-            <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <CreditCard className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+            <h3 className="font-bold text-[#141C27] dark:text-[#F8FAFC] flex items-center gap-1.5">
+              <CreditCard className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
               <span>چک‌های ثبت‌شده این طرف‌حساب ({toPersianDigits(partyCheques.length)})</span>
             </h3>
-            <div className="border border-slate-200 dark:border-slate-800 rounded-lg divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="glass-subcard rounded-2xl divide-y divide-slate-200/60 dark:divide-white/[0.08]">
               {partyCheques.map((ch) => (
-                <div key={ch.id} className="px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
+                <div key={ch.id} className="px-3.5 py-2.5 flex items-center justify-between gap-2 text-[11px]">
                   <div>
-                    <span className="font-code font-semibold text-slate-800 dark:text-slate-200">
+                    <span className="font-code font-semibold text-[#141C27] dark:text-[#F8FAFC]">
                       صیادی {toPersianDigits(ch.sayadiId)}
                     </span>
-                    <span className="text-slate-500 dark:text-slate-400 mx-1.5">·</span>
-                    <span className="text-slate-500">سررسید {toPersianDigits(ch.dueDate)}</span>
-                    <span className="text-slate-500 dark:text-slate-400 mx-1.5">·</span>
+                    <span className="text-slate-400 dark:text-[#94A3B8] mx-1.5">·</span>
+                    <span className="text-slate-500 dark:text-[#94A3B8]">سررسید {toPersianDigits(ch.dueDate)}</span>
+                    <span className="text-slate-400 dark:text-[#94A3B8] mx-1.5">·</span>
                     <span
                       className={
                         ch.status === 'bounced'
-                          ? 'text-rose-600 font-semibold'
+                          ? 'text-rose-600 dark:text-[#FB7185] font-semibold'
                           : ch.status === 'cleared'
-                            ? 'text-emerald-700 dark:text-emerald-400'
+                            ? 'text-emerald-700 dark:text-[#34D399]'
                             : 'text-amber-700 dark:text-amber-400'
                       }
                     >
                       {CHEQUE_STATUS_LABELS[ch.status]}
                     </span>
                   </div>
-                  <span className="font-code tabular-nums font-semibold text-slate-900 dark:text-white">
+                  <span className="font-code tabular-nums font-semibold text-[#141C27] dark:text-[#F8FAFC]">
                     {formatMoney(ch.amount, unit, false)}
                   </span>
                 </div>
@@ -822,13 +822,13 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
 
   const renderFooterBar = () =>
     invoice ? (
-      <div className="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="px-5 py-3.5 border-t border-slate-200/70 dark:border-white/[0.10] bg-white/55 dark:bg-[#0B131E]/65 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-2">
           <GlisseButton
             type="button"
             size="sm"
             variant="filled"
-            tint="#0f766e"
+            tint="#0284c7"
             icon={<Printer className="w-3.5 h-3.5" />}
             onClick={() => {
               onClose();
@@ -900,18 +900,18 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
       >
         {invoice && (
           <div dir="rtl" className="flex flex-col h-full min-h-0 text-right">
-            <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-950/40">
+            <div className="px-4 py-2.5 border-b border-slate-200/70 dark:border-white/[0.10] flex items-center justify-between gap-2 bg-white/50 dark:bg-[#0B131E]/60">
               <div className="min-w-0">
-                <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                <div className="text-xs font-bold text-[#141C27] dark:text-[#F8FAFC] truncate">
                   {invoice.partyName}
                 </div>
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-[#94A3B8]">
                   <span
                     className={
                       invoice.status === 'cancelled'
-                        ? 'text-rose-600 dark:text-rose-400 font-semibold'
+                        ? 'text-rose-600 dark:text-[#FB7185] font-semibold'
                         : invoice.status === 'settled'
-                          ? 'text-emerald-700 dark:text-emerald-400 font-semibold'
+                          ? 'text-emerald-700 dark:text-[#34D399] font-semibold'
                           : 'text-amber-700 dark:text-amber-400 font-semibold'
                     }
                   >
@@ -941,7 +941,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
           onClick={onClose}
-          className="fixed inset-0 z-[80] bg-slate-950/45 backdrop-blur-[1px] flex justify-end no-print"
+          className="fixed inset-0 z-[80] bg-[#0B131E]/70 backdrop-blur-md flex justify-end no-print"
         >
           <motion.aside
             role="dialog"
@@ -954,7 +954,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
             onClick={(e) => e.stopPropagation()}
             aria-label="پنل بازرسی سریع فاکتور"
             style={{ width: `min(100vw, ${drawerWidth}px)` }}
-            className="relative h-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden"
+            className="relative h-full glass-panel rounded-none border-y-0 border-l-0 border-r border-slate-300/70 dark:border-cyan-300/30 shadow-[0_24px_64px_rgba(0,0,0,0.55)] flex flex-col overflow-hidden"
           >
             {/* Drag-to-resize inner edge handle (double-click resets to default 576px) */}
             <div
@@ -968,17 +968,17 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
               className="hidden sm:block apex-pane-resizer absolute top-0 bottom-0 right-0 z-30"
             />
             {/* Header */}
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3 bg-slate-50/80 dark:bg-slate-950/60">
+            <div className="px-5 py-4 border-b border-slate-200/70 dark:border-white/[0.10] flex items-start justify-between gap-3 bg-white/55 dark:bg-[#0B131E]/65">
               <div className="min-w-0">
-                <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-[#94A3B8]">
                   <span>{TYPE_LABELS[invoice.invoiceType]}</span>
                   <span aria-hidden="true">·</span>
                   <span
                     className={
                       invoice.status === 'cancelled'
-                        ? 'text-rose-600 dark:text-rose-400 font-semibold'
+                        ? 'text-rose-600 dark:text-[#FB7185] font-semibold'
                         : invoice.status === 'settled'
-                          ? 'text-emerald-700 dark:text-emerald-400 font-semibold'
+                          ? 'text-emerald-700 dark:text-[#34D399] font-semibold'
                           : 'text-amber-700 dark:text-amber-400 font-semibold'
                     }
                   >
@@ -987,13 +987,13 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
                   <span aria-hidden="true">·</span>
                   <span className="font-code">{toPersianDigits(invoice.date)}</span>
                 </div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white mt-1 flex items-center gap-2">
-                  <span className="font-code">{invoice.invoiceNumber}</span>
-                  <span className="text-slate-500 dark:text-slate-400 font-normal">—</span>
+                <h2 className="text-base font-bold text-[#141C27] dark:text-[#F8FAFC] mt-1 flex items-center gap-2">
+                  <span className="font-code text-[#00668A] dark:text-[#67E8F9]">{invoice.invoiceNumber}</span>
+                  <span className="text-slate-400 dark:text-[#94A3B8] font-normal">—</span>
                   <span className="truncate">{invoice.partyName}</span>
                 </h2>
                 {invoice.taxSerial && (
-                  <div className="text-[11px] font-code text-slate-500 dark:text-slate-400 mt-0.5">
+                  <div className="text-[11px] font-code text-slate-500 dark:text-[#94A3B8] mt-0.5">
                     شناسه مالیاتی مودیان: {invoice.taxSerial}
                   </div>
                 )}

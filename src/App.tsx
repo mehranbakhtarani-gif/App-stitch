@@ -60,6 +60,7 @@ import {
 import { ActiveModule } from './types/accounting';
 import { useAccounting } from './context/AccountingContext';
 import { DashboardView } from './components/DashboardView';
+import { MobileQuickEntrySheet } from './components/MobileQuickEntrySheet';
 import { MeshInitialSetupModal } from './components/MeshInitialSetupModal';
 import { HeaderMeshStatusWidget } from './components/HeaderMeshStatusWidget';
 import { SyncConflictResolutionModal } from './components/SyncConflictResolutionModal';
@@ -303,6 +304,7 @@ export default function App() {
     return window.innerWidth < 768;
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileQuickEntryOpen, setMobileQuickEntryOpen] = useState(false);
   const mobileDrawerPanelRef = useRef<HTMLDivElement | null>(null);
   const mobileDrawerTouchRef = useRef<{
     startX: number;
@@ -1191,19 +1193,19 @@ export default function App() {
                   onClick={() => navigate(item.module, item.intent, item.subKey)}
                   className={`group relative w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-[12.5px] transition-colors cursor-pointer ${
                     active
-                      ? 'text-[#2554EB] dark:text-white font-semibold'
-                      : 'text-slate-600 dark:text-[#96A8CC] hover:bg-slate-200/55 dark:hover:bg-white/[0.045] hover:text-[#0F172A] dark:hover:text-white font-medium'
+                      ? 'text-[#00668A] dark:text-[#67E8F9] font-semibold'
+                      : 'text-slate-600 dark:text-[#94A3B8] hover:bg-slate-200/55 dark:hover:bg-white/[0.06] hover:text-[#141C27] dark:hover:text-[#F8FAFC] font-medium'
                   }`}
                 >
                   {active && (
                     <motion.div
                       layoutId={`${layoutPrefix}ActiveNav`}
                       transition={{ type: 'spring', stiffness: 360, damping: 30, mass: 0.75 }}
-                      className="absolute inset-0 rounded-xl bg-[#E4ECFF] dark:bg-[#3B66F5]/20 border border-[#3B66F5]/25 dark:border-[#4E78FF]/35 shadow-[0_0_24px_-8px_rgba(59,102,245,0.55)]"
+                      className="absolute inset-0 rounded-xl bg-sky-100/85 dark:bg-sky-400/18 border border-[#00668A]/30 dark:border-cyan-300/50 shadow-[0_0_24px_-8px_rgba(103,232,249,0.52)]"
                     >
                       <span
                         aria-hidden="true"
-                        className="absolute right-0 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-l-full bg-[#3B66F5] dark:bg-[#628BFF] shadow-[0_0_10px_rgba(59,102,245,0.85)]"
+                        className="absolute right-0 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-l-full bg-[#00668A] dark:bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,0.9)]"
                       />
                     </motion.div>
                   )}
@@ -1211,8 +1213,8 @@ export default function App() {
                     <Icon
                       className={`w-[17px] h-[17px] shrink-0 transition-transform duration-200 group-hover:scale-105 ${
                         active
-                          ? 'text-[#2554EB] dark:text-[#7FA2FF]'
-                          : 'text-slate-500 dark:text-[#667AA3] group-hover:text-slate-700 dark:group-hover:text-slate-200'
+                          ? 'text-[#00668A] dark:text-[#67E8F9]'
+                          : 'text-slate-500 dark:text-[#64748B] group-hover:text-slate-800 dark:group-hover:text-[#F8FAFC]'
                       }`}
                     />
                     <span className="truncate">{item.label}</span>
@@ -1222,8 +1224,8 @@ export default function App() {
                       <span
                         className={`font-code tabular-nums text-[10.5px] font-bold px-1.5 py-0.5 rounded-md ${
                           active
-                            ? 'bg-[#3B66F5] text-white'
-                            : 'bg-[#3B66F5]/12 dark:bg-[#3B66F5]/20 text-[#2554EB] dark:text-[#8CA8FF]'
+                            ? 'bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A]'
+                            : 'bg-sky-100 dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9]'
                         }`}
                       >
                         {toPersianDigits(badge)}
@@ -1231,7 +1233,7 @@ export default function App() {
                     ) : item.dotAccent ? (
                       <span
                         aria-hidden="true"
-                        className="w-1.5 h-1.5 rounded-full bg-[#3B66F5] dark:bg-[#628BFF] shadow-[0_0_8px_rgba(59,102,245,0.9)]"
+                        className="w-1.5 h-1.5 rounded-full bg-[#00668A] dark:bg-[#67E8F9] shadow-[0_0_8px_rgba(103,232,249,0.95)]"
                       />
                     ) : !isMobile && item.shortcut ? (
                       <span className="font-code text-[10px] text-slate-400/80 dark:text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -1293,24 +1295,24 @@ export default function App() {
                       onMouseEnter={() => prefetchModule(item.module)}
                       onFocus={() => prefetchModule(item.module)}
                       onClick={() => navigate(item.module, item.intent, item.subKey)}
-                      className={`group relative w-full min-h-[34px] flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11.5px] transition-transform duration-100 active:scale-[0.985] cursor-pointer touch-manipulation ${
+                      className={`group relative w-full min-h-[36px] flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-[11.5px] transition-transform duration-100 active:scale-[0.985] cursor-pointer touch-manipulation ${
                         active
-                          ? 'bg-[#E4ECFF] dark:bg-[#3B66F5]/20 border border-[#3B66F5]/25 dark:border-[#4E78FF]/35 text-[#2554EB] dark:text-white font-semibold'
-                          : 'border border-transparent text-slate-600 dark:text-[#96A8CC] active:bg-slate-200/70 dark:active:bg-white/[0.08] hover:bg-slate-200/55 dark:hover:bg-white/[0.045] hover:text-[#0F172A] dark:hover:text-white font-medium'
+                          ? 'bg-sky-100/85 dark:bg-sky-400/20 border border-[#00668A]/30 dark:border-cyan-300/50 text-[#00668A] dark:text-[#67E8F9] font-semibold'
+                          : 'border border-transparent text-slate-600 dark:text-[#94A3B8] active:bg-slate-200/70 dark:active:bg-white/[0.08] hover:bg-slate-200/55 dark:hover:bg-white/[0.06] hover:text-[#141C27] dark:hover:text-[#F8FAFC] font-medium'
                       }`}
                     >
                       {active && (
                         <span
                           aria-hidden="true"
-                          className="absolute right-0 top-1/2 -translate-y-1/2 w-[2.5px] h-3.5 rounded-l-full bg-[#3B66F5] dark:bg-[#628BFF]"
+                          className="absolute right-0 top-1/2 -translate-y-1/2 w-[2.5px] h-3.5 rounded-l-full bg-[#00668A] dark:bg-cyan-300"
                         />
                       )}
                       <span className="flex items-center gap-2 min-w-0">
                         <Icon
                           className={`w-3.5 h-3.5 shrink-0 ${
                             active
-                              ? 'text-[#2554EB] dark:text-[#7FA2FF]'
-                              : 'text-slate-500 dark:text-[#667AA3]'
+                              ? 'text-[#00668A] dark:text-[#67E8F9]'
+                              : 'text-slate-500 dark:text-[#64748B]'
                           }`}
                         />
                         <span className="truncate">{item.label}</span>
@@ -1320,8 +1322,8 @@ export default function App() {
                           <span
                             className={`font-code tabular-nums text-[9.5px] font-bold px-1.5 py-0.5 rounded-md leading-none ${
                               active
-                                ? 'bg-[#3B66F5] text-white'
-                                : 'bg-[#3B66F5]/12 dark:bg-[#3B66F5]/20 text-[#2554EB] dark:text-[#8CA8FF]'
+                                ? 'bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A]'
+                                : 'bg-sky-100 dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9]'
                             }`}
                           >
                             {toPersianDigits(badge)}
@@ -1329,7 +1331,7 @@ export default function App() {
                         ) : item.dotAccent ? (
                           <span
                             aria-hidden="true"
-                            className="w-1.5 h-1.5 rounded-full bg-[#3B66F5] dark:bg-[#628BFF]"
+                            className="w-1.5 h-1.5 rounded-full bg-[#00668A] dark:bg-[#67E8F9]"
                           />
                         ) : null}
                       </span>
@@ -1348,15 +1350,15 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion={appearancePrefs.reducedMotion ? 'always' : 'user'}>
-    <div className="h-dvh min-h-0 overflow-hidden flex bg-[#F4F7FC] dark:bg-[#060B18] text-[#0F172A] dark:text-slate-100 transition-colors">
+    <div className="h-dvh min-h-0 overflow-hidden flex spatial-canvas-bg text-[#141C27] dark:text-[#F8FAFC] transition-colors">
       <a
         href="#main-accounting-viewport"
-        className={`sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-2 ${Z_LAYER.skipLink} focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#3B66F5] focus:text-white focus:text-xs focus:font-semibold`}
+        className={`sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-2 ${Z_LAYER.skipLink} focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#00668A] dark:focus:bg-sky-400 focus:text-white dark:focus:text-[#00354A] focus:text-xs focus:font-semibold`}
       >
         پرش به محتوای اصلی
       </a>
 
-      {/* Video-Inspired Collapsible Architectural Sidebar (Desktop: Side-by-Side 62px↔256px | Mobile <768px: Fixed 52/60px Icon Rail + Slide-Over Full Menu Drawer with Zero Layout Shift) */}
+      {/* Spatial Glassmorphism Collapsible Navigation Rail (Desktop: Side-by-Side 62px↔256px | Mobile <768px: Floating Bottom Dock + Slide-Over Full Menu Drawer) */}
       <aside
         data-sidebar-mode={isSideRailCollapsed ? 'rail' : 'menu'}
         style={{
@@ -1377,16 +1379,16 @@ export default function App() {
         }}
         className={`relative ${Z_LAYER.sidebar} ${
           zenTableMode ? 'hidden' : 'hidden md:flex flex-col'
-        } shrink-0 flex-shrink-0 h-dvh sticky top-0 bg-[#F6F9FF] dark:bg-[#070D1F] border-l border-[#E2EAF7] dark:border-[#1A2748] ${
+        } shrink-0 flex-shrink-0 h-dvh sticky top-0 glass-panel !border-y-0 !border-r-0 border-l border-slate-300/65 dark:border-white/[0.12] ${
           isResizingSidebar || isOverlaySidebarViewport
             ? ''
             : 'transition-[width,min-width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
         } no-print overflow-visible`}
       >
-        {/* Subtle Cobalt Ambient Top Aura in Dark Mode (mirrors video frames 00:00–00:13) */}
+        {/* Subtle Ice-Cyan Ambient Top Aura in Dark Mode */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-48 hidden dark:block bg-[radial-gradient(ellipse_at_top_right,rgba(59,102,245,0.18),transparent_70%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-48 hidden dark:block bg-[radial-gradient(ellipse_at_top_right,rgba(56,189,248,0.16),transparent_70%)]"
         />
 
         {!isSideRailCollapsed && !isOverlaySidebarViewport && (
@@ -1412,7 +1414,7 @@ export default function App() {
 
         {/* Brand Lockup + Built-in Mode Switcher (Full Menu <-> Icon Rail) */}
         <div
-          className={`relative z-10 h-14 flex items-center border-b border-[#E2EAF7] dark:border-[#1A2748]/90 shrink-0 overflow-hidden ${
+          className={`relative z-10 h-14 flex items-center border-b border-slate-200/75 dark:border-white/[0.10] shrink-0 overflow-hidden ${
             isSideRailCollapsed
               ? 'px-1.5 sm:px-2 justify-center'
               : 'px-2.5 sm:px-3.5 justify-between gap-1.5 sm:gap-2'
@@ -1424,15 +1426,15 @@ export default function App() {
             title={isSideRailCollapsed ? 'باز کردن منوی کامل Billion' : 'داشبورد Billion'}
             className="flex items-center gap-2 sm:gap-2.5 min-w-0 text-right cursor-pointer group"
           >
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#4F78FF] via-[#3B66F5] to-[#2348D6] flex items-center justify-center text-white font-black text-sm shadow-md shadow-[#3B66F5]/35 shrink-0 transition-transform duration-200 group-hover:scale-105">
+            <div className="w-8 h-8 rounded-xl bg-sky-400/20 dark:bg-sky-400/20 border border-[#00668A]/35 dark:border-cyan-300/50 flex items-center justify-center text-[#00668A] dark:text-[#67E8F9] font-black text-sm cyan-glow shrink-0 transition-transform duration-200 group-hover:scale-105">
               B
             </div>
             {!isSideRailCollapsed && (
               <div className="min-w-0 overflow-hidden">
-                <div className="text-[13.5px] sm:text-[14px] font-extrabold tracking-tight text-[#0F172A] dark:text-white truncate leading-tight">
+                <div className="text-[13.5px] sm:text-[14px] font-extrabold tracking-tight text-[#141C27] dark:text-[#F8FAFC] truncate leading-tight">
                   Billion
                 </div>
-                <div className="text-[9.5px] sm:text-[10px] font-medium text-slate-500 dark:text-[#667AA3] tabular-nums font-code truncate">
+                <div className="text-[9.5px] sm:text-[10px] font-medium text-slate-500 dark:text-[#94A3B8] tabular-nums font-code truncate">
                   Billion.co · {toPersianDigits(profile.fiscalYear)}
                 </div>
               </div>
@@ -1445,7 +1447,7 @@ export default function App() {
               onClick={handleToggleSidebarMode}
               title="جمع‌کردن سایدبار به حالت فقط آیکون (Alt+B)"
               aria-label="تبدیل سایدبار به حالت فقط آیکون"
-              className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-500 dark:text-[#7E95C7] hover:text-[#2554EB] dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
+              className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-500 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] hover:bg-slate-200/70 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
             >
               <PanelRightClose className="w-4 h-4" />
             </button>
@@ -1476,8 +1478,8 @@ export default function App() {
                   aria-pressed={isSidebarMenuExpanded}
                   className={`w-10 py-1 mb-0.5 rounded-xl border flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${
                     isSidebarMenuExpanded
-                      ? 'bg-[#3B66F5] border-[#3B66F5] text-white shadow-sm'
-                      : 'bg-[#E4ECFF]/90 dark:bg-[#101A36] border-[#3B66F5]/30 dark:border-[#243663] text-[#2554EB] dark:text-[#8CA8FF] hover:border-[#3B66F5]'
+                      ? 'bg-[#00668A] dark:bg-sky-400 border-[#00668A] dark:border-cyan-300 text-white dark:text-[#00354A] shadow-sm'
+                      : 'bg-sky-100/80 dark:bg-sky-400/12 border-[#00668A]/30 dark:border-cyan-300/35 text-[#00668A] dark:text-[#67E8F9] hover:border-cyan-300'
                   }`}
                 >
                   <PanelRightOpen className="w-3.5 h-3.5 shrink-0" />
@@ -1485,14 +1487,14 @@ export default function App() {
                 </button>
                 <div
                   aria-hidden="true"
-                  className="w-6 h-px bg-slate-200/90 dark:bg-[#1E2E54] my-1"
+                  className="w-6 h-px bg-slate-200/90 dark:bg-white/[0.10] my-1"
                 />
                 {VIDEO_SIDEBAR_SECTIONS.map((section, sIdx) => (
                   <React.Fragment key={section.id}>
                     {sIdx > 0 && (
                       <div
                         aria-hidden="true"
-                        className="w-6 h-px bg-slate-200/90 dark:bg-[#1E2E54] my-1"
+                        className="w-6 h-px bg-slate-200/90 dark:bg-white/[0.10] my-1"
                       />
                     )}
                     {section.items.map((item) => {
@@ -1537,32 +1539,32 @@ export default function App() {
                             aria-label={item.label}
                             className={`relative w-9 h-8 rounded-xl flex items-center justify-center transition-colors cursor-pointer ${
                               active
-                                ? 'text-[#2554EB] dark:text-white'
-                                : 'text-slate-500 dark:text-[#7A8FB8] hover:bg-slate-200/60 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white'
+                                ? 'text-[#00668A] dark:text-[#67E8F9]'
+                                : 'text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
                             }`}
                           >
                             {active && (
                               <motion.div
                                 layoutId="slimRailActiveNav"
                                 transition={{ type: 'spring', stiffness: 360, damping: 30, mass: 0.75 }}
-                                className="absolute inset-0 rounded-xl bg-[#E4ECFF] dark:bg-[#3B66F5]/25 border border-[#3B66F5]/30 dark:border-[#5C84FF]/45 shadow-[0_0_18px_-4px_rgba(59,102,245,0.65)]"
+                                className="absolute inset-0 rounded-xl bg-sky-100/85 dark:bg-sky-400/20 border border-[#00668A]/35 dark:border-cyan-300/55 shadow-[0_0_20px_-4px_rgba(103,232,249,0.55)]"
                               >
                                 <span
                                   aria-hidden="true"
-                                  className="absolute right-0 top-1/2 -translate-y-1/2 w-[2.5px] h-3.5 rounded-l-full bg-[#3B66F5] dark:bg-[#628BFF] shadow-[0_0_8px_rgba(59,102,245,0.85)]"
+                                  className="absolute right-0 top-1/2 -translate-y-1/2 w-[2.5px] h-3.5 rounded-l-full bg-[#00668A] dark:bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,0.9)]"
                                 />
                               </motion.div>
                             )}
                             <Icon className="w-[16px] h-[16px] relative z-10" />
                             {badge > 0 && (
-                              <span className="absolute -top-0.5 -left-0.5 z-20 min-w-[15px] h-[15px] px-1 rounded-full bg-[#3B66F5] text-white font-code text-[9px] font-bold flex items-center justify-center leading-none shadow-sm">
+                              <span className="absolute -top-0.5 -left-0.5 z-20 min-w-[15px] h-[15px] px-1 rounded-full bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] font-code text-[9px] font-bold flex items-center justify-center leading-none shadow-sm">
                                 {toPersianDigits(badge)}
                               </span>
                             )}
                             {badge === 0 && item.dotAccent && (
                               <span
                                 aria-hidden="true"
-                                className="absolute top-1.5 left-1.5 z-20 w-1.5 h-1.5 rounded-full bg-[#3B66F5] dark:bg-[#628BFF]"
+                                className="absolute top-1.5 left-1.5 z-20 w-1.5 h-1.5 rounded-full bg-[#00668A] dark:bg-[#67E8F9]"
                               />
                             )}
                           </button>
@@ -1578,7 +1580,7 @@ export default function App() {
           )}
         </nav>
 
-        {/* Viewport-Anchored Video-Style Dark-Navy Floating Pill Tooltip (unclipped on scroll) */}
+        {/* Viewport-Anchored Floating Spatial Glass Pill Tooltip (unclipped on scroll) */}
         <AnimatePresence>
           {isSideRailCollapsed && hoveredSlimTip && (
             <motion.div
@@ -1590,15 +1592,15 @@ export default function App() {
               style={{ top: hoveredSlimTip.top, right: hoveredSlimTip.right }}
               className="pointer-events-none fixed -translate-y-1/2 z-[65]"
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0B1226] dark:bg-[#131F3E] text-white border border-white/15 shadow-2xl text-xs font-semibold whitespace-nowrap">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0B131E]/95 backdrop-blur-xl text-[#F8FAFC] border border-cyan-300/30 shadow-2xl text-xs font-semibold whitespace-nowrap">
                 <span>{hoveredSlimTip.item.label}</span>
                 {hoveredSlimTip.badge > 0 && (
-                  <span className="font-code text-[10px] px-1.5 py-0.5 rounded-md bg-[#3B66F5] text-white leading-none">
+                  <span className="font-code text-[10px] px-1.5 py-0.5 rounded-md bg-sky-400 text-[#00354A] leading-none font-bold">
                     {toPersianDigits(hoveredSlimTip.badge)}
                   </span>
                 )}
                 {hoveredSlimTip.item.shortcut && (
-                  <span className="font-code text-[10px] text-slate-500 dark:text-slate-400">
+                  <span className="font-code text-[10px] text-[#94A3B8]">
                     {hoveredSlimTip.item.shortcut}
                   </span>
                 )}
@@ -1608,7 +1610,7 @@ export default function App() {
         </AnimatePresence>
 
         {/* Law 7 (Serial Position Effect): Anchor primary CTA at the bottom end of navigation */}
-        <div className="relative z-10 border-t border-slate-200/90 dark:border-slate-800/90 bg-slate-50/85 dark:bg-[#0B1120]/95 shrink-0 p-2.5 space-y-2">
+        <div className="relative z-10 border-t border-slate-200/80 dark:border-white/[0.10] bg-white/40 dark:bg-[#0B131E]/55 shrink-0 p-2.5 space-y-2">
           {isSideRailCollapsed ? (
             <div className="flex flex-col items-center gap-2 py-0.5">
               <button
@@ -1719,18 +1721,18 @@ export default function App() {
           onTouchMove={handleMobileDrawerTouchMove}
           onTouchEnd={handleMobileDrawerTouchEnd}
           onTouchCancel={handleMobileDrawerTouchEnd}
-          className="apex-mobile-drawer-panel w-60 sm:w-64 max-w-[72vw] bg-[#F6F9FF] dark:bg-[#080E21] h-full border-l border-[#E2EAF7] dark:border-[#1A2748] flex flex-col shadow-2xl"
+          className="apex-mobile-drawer-panel w-64 sm:w-72 max-w-[78vw] glass-panel !border-y-0 !border-r-0 h-full border-l border-slate-300/65 dark:border-white/[0.14] flex flex-col shadow-2xl"
         >
-          <div className="h-14 px-3 flex items-center justify-between gap-2 border-b border-[#E2EAF7] dark:border-[#1A2748] shrink-0">
+          <div className="h-14 px-3 flex items-center justify-between gap-2 border-b border-slate-200/75 dark:border-white/[0.10] shrink-0">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#4F78FF] via-[#3B66F5] to-[#2348D6] flex items-center justify-center text-white font-black text-sm shadow-md shadow-[#3B66F5]/30 shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-sky-400/20 border border-[#00668A]/35 dark:border-cyan-300/50 flex items-center justify-center text-[#00668A] dark:text-[#67E8F9] font-black text-sm cyan-glow shrink-0">
                 B
               </div>
               <div className="min-w-0">
-                <div className="font-extrabold text-sm text-[#0F172A] dark:text-white leading-tight truncate">
+                <div className="font-extrabold text-sm text-[#141C27] dark:text-[#F8FAFC] leading-tight truncate">
                   Billion
                 </div>
-                <div className="text-[10px] text-slate-500 dark:text-[#667AA3] font-code truncate">
+                <div className="text-[10px] text-slate-500 dark:text-[#94A3B8] font-code truncate">
                   Billion.co · {toPersianDigits(profile.fiscalYear)}
                 </div>
               </div>
@@ -1739,7 +1741,7 @@ export default function App() {
               type="button"
               tabIndex={mobileMenuOpen ? undefined : -1}
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex items-center gap-1 px-2 min-h-[34px] py-1 rounded-xl border border-slate-200 dark:border-[#243663] bg-white/80 dark:bg-[#101A36] text-[11px] font-semibold text-slate-600 dark:text-[#A8BEED] hover:text-[#2554EB] dark:hover:text-white active:scale-95 transition-transform cursor-pointer shrink-0 touch-manipulation"
+              className="inline-flex items-center gap-1 px-2.5 min-h-[34px] py-1 rounded-xl glass-pill text-[11px] font-semibold text-slate-700 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] active:scale-95 transition-transform cursor-pointer shrink-0 touch-manipulation"
               aria-label="بستن منو"
             >
               <X className="w-3.5 h-3.5 shrink-0" />
@@ -1749,7 +1751,7 @@ export default function App() {
           <nav className="apex-mobile-drawer-scroll flex-1 min-h-0 overflow-y-auto p-2.5">
             {renderMobileDrawerNav()}
           </nav>
-          <div className="p-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] border-t border-slate-200 dark:border-slate-800 bg-slate-50/95 dark:bg-[#0B1120]/95 space-y-2 shrink-0">
+          <div className="p-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] border-t border-slate-200/80 dark:border-white/[0.10] bg-white/45 dark:bg-[#0B131E]/65 space-y-2 shrink-0">
             <button
               type="button"
               tabIndex={mobileMenuOpen ? undefined : -1}
@@ -1757,7 +1759,7 @@ export default function App() {
                 setMobileMenuOpen(false);
                 navigate('invoices', 'new-sale', 'inv-sale');
               }}
-              className="apex-law-von-restorff w-full min-h-[44px] px-3 py-2 rounded-xl flex items-center justify-center gap-2 text-xs font-bold text-white active:scale-[0.985] cursor-pointer touch-manipulation"
+              className="apex-law-von-restorff w-full min-h-[44px] px-3 py-2 rounded-xl flex items-center justify-center gap-2 text-xs font-bold active:scale-[0.985] cursor-pointer touch-manipulation"
             >
               <Plus className="w-4 h-4 shrink-0" />
               <span>ثبت سریع فاکتور جدید</span>
@@ -1848,14 +1850,14 @@ export default function App() {
 
       {/* Main Content Shell */}
       <div className="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden relative">
-        {/* Floating Rounded Architectural Top Header Stack */}
+        {/* Floating Spatial Glass Top Header Stack */}
         <div
           data-bar-glass={topBarPrefs.glassStyle}
           className={`${
             topBarPrefs.stickyHeader
               ? `sticky top-2 sm:top-2.5 ${Z_LAYER.topChrome}`
               : `relative ${Z_LAYER.topChrome}`
-          } mx-2.5 sm:mx-4 lg:mx-6 mt-2 sm:mt-2.5 rounded-[26px] sm:rounded-[28px] flex flex-col gap-0 bg-white/90 dark:bg-[#0B1224]/88 backdrop-blur-md border border-slate-200/85 dark:border-white/[0.11] shadow-[0_10px_28px_-14px_rgba(15,23,42,0.18),0_1px_0_rgba(255,255,255,0.75)_inset] dark:shadow-[0_14px_32px_-14px_rgba(0,0,0,0.68),0_1px_0_rgba(255,255,255,0.07)_inset]`}
+          } mx-2.5 sm:mx-4 lg:mx-6 mt-2 sm:mt-2.5 rounded-[24px] sm:rounded-[28px] flex flex-col gap-0 glass-panel`}
         >
         {/* Crisp Floating Top Utility Bar */}
         <header
@@ -1864,7 +1866,7 @@ export default function App() {
             topBarPrefs.compactBar ? 'h-12' : 'h-14'
           } px-2.5 sm:px-5 ${
             topBarPrefs.showTabsBar || topBarPrefs.showBreadcrumbBar
-              ? 'border-b border-slate-200/70 dark:border-slate-800/70'
+              ? 'border-b border-slate-200/70 dark:border-white/[0.10]'
               : ''
           } flex items-center justify-between gap-1.5 sm:gap-4 no-print transition-[height] duration-150`}
         >
@@ -1877,36 +1879,36 @@ export default function App() {
                 onClick={toggleZenTableMode}
                 title="خروج از تمام‌عرض و نمایش سایدبار (Alt+F)"
                 aria-label="نمایش سایدبار"
-                className="inline-flex h-8 px-3 items-center justify-center gap-1 rounded-full border border-[#3B66F5]/40 bg-[#E4ECFF] dark:bg-[#3B66F5]/25 text-[#2554EB] dark:text-[#8CA8FF] text-[11px] font-semibold cursor-pointer shrink-0 whitespace-nowrap"
+                className="inline-flex h-8 px-3 items-center justify-center gap-1 rounded-full border border-[#00668A]/35 dark:border-cyan-300/45 bg-sky-100/80 dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9] text-[11px] font-semibold cursor-pointer shrink-0 whitespace-nowrap"
               >
                 <PanelRightOpen className="w-3.5 h-3.5 shrink-0" />
                 <span>نمایش منو</span>
               </button>
             )}
-            <h1 className="min-w-0 text-[13px] sm:text-[15px] font-bold text-[#0F172A] dark:text-white tracking-tight truncate">
+            <h1 className="min-w-0 text-[13px] sm:text-[15px] font-bold text-[#141C27] dark:text-[#F8FAFC] tracking-tight truncate">
               {breadcrumbText}
             </h1>
           </div>
 
-          {/* Zone 2 (Center): Clean Global Search Trigger (Ctrl+K) */}
+          {/* Zone 2 (Center): Frosted Spatial Global Search Trigger (Ctrl+K) */}
           {topBarPrefs.showSearch && (
             <button
               type="button"
               data-tour="global-search"
               onClick={() => setShowCommandPalette(true)}
-              className="hidden lg:flex flex-1 max-w-[360px] min-w-0 h-9 items-center justify-between gap-3 px-3.5 text-xs text-slate-500 dark:text-slate-400 bg-[#F4F7FC] dark:bg-[#10182E] hover:bg-[#EDF2FA] dark:hover:bg-[#15203C] rounded-full border border-slate-200/90 dark:border-slate-800 transition-colors cursor-pointer"
+              className="hidden lg:flex flex-1 max-w-[360px] min-w-0 h-9 items-center justify-between gap-3 px-3.5 text-xs text-slate-600 dark:text-[#94A3B8] glass-pill hover:border-[#00668A]/45 dark:hover:border-cyan-300/45 rounded-full transition-colors cursor-pointer"
             >
               <span className="flex items-center gap-2 min-w-0 truncate">
-                <Search className="w-3.5 h-3.5 shrink-0 text-[#3B66F5] dark:text-[#6087FF]" />
+                <Search className="w-3.5 h-3.5 shrink-0 text-[#00668A] dark:text-[#67E8F9]" />
                 <span className="truncate">جستجو در منوها، اسناد و حساب‌ها...</span>
               </span>
-              <kbd className="font-code text-[10px] px-2 py-0.5 rounded-full bg-white dark:bg-[#0B1224] border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 shrink-0">
+              <kbd className="font-code text-[10px] px-2 py-0.5 rounded-full bg-white/80 dark:bg-[#0B131E]/80 border border-slate-200 dark:border-white/15 text-slate-500 dark:text-[#94A3B8] shrink-0">
                 Ctrl+K
               </kbd>
             </button>
           )}
 
-          {/* Zone 3 (End): Uniform h-9 Action Cluster + Primary Cobalt CTA + Account Menu */}
+          {/* Zone 3 (End): Uniform h-9 Action Cluster + Luminous Cyan CTA + Account Menu */}
           <div className="flex items-center gap-1 sm:gap-1.5 min-w-0 shrink-0">
             {/* Compact Search Icon for Tablet (< lg, >= 480px) */}
             {topBarPrefs.showSearch && (
@@ -1921,7 +1923,7 @@ export default function App() {
               </button>
             )}
 
-            {/* Primary Cobalt Quick Create (+ جدید) Launcher */}
+            {/* Primary Luminous Sky-Accent Quick Create (+ جدید) Launcher */}
             {topBarPrefs.showQuickCreate && (
               <div className="relative min-w-0 shrink-0">
                 <button
@@ -1936,7 +1938,7 @@ export default function App() {
                   title="ثبت سریع فاکتور، سند حسابداری یا چک جدید"
                   aria-label="ثبت سریع سند یا فاکتور جدید"
                   aria-expanded={showQuickCreateMenu}
-                  className="h-8 w-8 sm:h-9 sm:w-auto sm:px-3.5 min-w-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#3B66F5] hover:bg-[#2554EB] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="h-8 w-8 sm:h-9 sm:w-auto sm:px-3.5 min-w-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] text-xs font-bold cyan-glow transition-all cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <Plus className="w-3.5 h-3.5 shrink-0" />
                   <span className="hidden md:inline truncate">جدید</span>
@@ -3029,14 +3031,14 @@ export default function App() {
           </div>
         </main>
 
-        {/* Floating Elevated Pill-Rounded Glassmorphic Mobile Bottom Tab Dock (< md only) */}
+        {/* Stitch Spatial Floating Glassmorphic Mobile Bottom Tab Dock (< md only) */}
         <nav
           aria-label="دسترسی سریع موبایل"
           data-bar-glass={topBarPrefs.glassStyle}
-          className={`md:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+18px)] sm:bottom-[calc(env(safe-area-inset-bottom,0px)+22px)] left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[412px] ${Z_LAYER.mobileDock} rounded-[32px] apex-glass-bar apex-floating-mobile-dock p-1.5 no-print`}
+          className={`md:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+18px)] sm:bottom-[calc(env(safe-area-inset-bottom,0px)+22px)] left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[420px] ${Z_LAYER.mobileDock} rounded-[28px] apex-glass-bar apex-floating-mobile-dock p-1.5 no-print`}
         >
           <LayoutGroup id="mobile-bottom-dock">
-            <div className="grid grid-cols-5 gap-1 min-w-0">
+            <div className="grid grid-cols-5 items-center gap-1 min-w-0">
               {[
                 {
                   id: 'dashboard' as const,
@@ -3048,23 +3050,24 @@ export default function App() {
                 },
                 {
                   id: 'invoices' as const,
-                  label: 'مالی',
-                  icon: Wallet,
+                  label: 'فاکتورها',
+                  icon: Receipt,
                   prefetchMod: 'invoices' as ActiveModule,
                   isActive: !mobileMenuOpen && (activeModule === 'invoices' || activeModule === 'vouchers'),
                   onClick: () => navigate('invoices', 'new-sale', 'inv-sale'),
                 },
                 {
-                  id: 'inventory' as const,
-                  label: 'انبار',
-                  icon: Package,
-                  prefetchMod: 'inventory' as ActiveModule,
-                  isActive: !mobileMenuOpen && activeModule === 'inventory',
-                  onClick: () => navigate('inventory', undefined, 'inv-products'),
+                  id: 'quick_entry_fab' as const,
+                  label: 'ثبت سریع',
+                  icon: Plus,
+                  prefetchMod: undefined,
+                  isActive: mobileQuickEntryOpen,
+                  isFab: true,
+                  onClick: () => setMobileQuickEntryOpen(true),
                 },
                 {
                   id: 'treasury' as const,
-                  label: 'چک و خزانه',
+                  label: 'خزانه',
                   icon: Landmark,
                   prefetchMod: 'treasury' as ActiveModule,
                   isActive: !mobileMenuOpen && activeModule === 'treasury',
@@ -3080,12 +3083,27 @@ export default function App() {
                     (activeModule !== 'dashboard' &&
                       activeModule !== 'invoices' &&
                       activeModule !== 'vouchers' &&
-                      activeModule !== 'inventory' &&
                       activeModule !== 'treasury'),
                   onClick: handleToggleSidebarMode,
                 },
               ].map((tab) => {
                 const Icon = tab.icon;
+                if ('isFab' in tab && tab.isFab) {
+                  return (
+                    <div key={tab.id} className="flex items-center justify-center">
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.92 }}
+                        onClick={tab.onClick}
+                        aria-label="ثبت سریع ۱۵ ثانیه‌ای"
+                        title="ثبت سریع فاکتور یا دریافت/پرداخت"
+                        className="w-12 h-12 -my-1 rounded-full bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] border border-cyan-300/80 cyan-glow flex items-center justify-center shadow-lg cursor-pointer transition-transform"
+                      >
+                        <Plus className="w-6 h-6 stroke-[2.5]" />
+                      </motion.button>
+                    </div>
+                  );
+                }
                 return (
                   <motion.button
                     key={tab.id}
@@ -3095,21 +3113,21 @@ export default function App() {
                     onFocus={() => tab.prefetchMod && prefetchModule(tab.prefetchMod)}
                     onClick={tab.onClick}
                     aria-current={tab.isActive ? 'page' : undefined}
-                    className={`relative min-w-0 min-h-[46px] flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-[26px] text-[10px] font-semibold transition-colors cursor-pointer ${
+                    className={`relative min-w-0 min-h-[46px] flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-[22px] text-[10px] font-semibold transition-colors cursor-pointer ${
                       tab.isActive
-                        ? 'apex-mobile-dock-item--active text-indigo-700 dark:text-white'
-                        : 'text-slate-700 dark:text-slate-200 hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.07]'
+                        ? 'apex-mobile-dock-item--active text-[#00668A] dark:text-[#67E8F9]'
+                        : 'text-slate-600 dark:text-[#94A3B8] hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.07]'
                     }`}
                   >
                     {tab.isActive && (
                       <motion.div
                         layoutId="mobileActiveNav"
                         transition={{ type: 'spring', stiffness: 360, damping: 30, mass: 0.78 }}
-                        className="apex-mobile-dock-item__active-glass absolute inset-0 rounded-[26px]"
+                        className="apex-mobile-dock-item__active-glass absolute inset-0 rounded-[22px]"
                       >
                         <span
                           aria-hidden="true"
-                          className="absolute top-1 left-1/2 -translate-x-1/2 w-5 h-[2.5px] rounded-full bg-[#3B66F5] dark:bg-[#628BFF] shadow-[0_0_8px_rgba(59,102,245,0.85)]"
+                          className="absolute top-1 left-1/2 -translate-x-1/2 w-5 h-[2.5px] rounded-full bg-[#00668A] dark:bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,0.9)]"
                         />
                       </motion.div>
                     )}
@@ -3123,7 +3141,13 @@ export default function App() {
         </nav>
       </div>
 
-      {/* Global Floating Dark Pill Feedback Toast (Video 00:19 -> 00:21 spring slide-up) */}
+      {/* Global Mobile Dock 15-Second Quick Entry Frosted Sheet */}
+      <MobileQuickEntrySheet
+        isOpen={mobileQuickEntryOpen}
+        onClose={() => setMobileQuickEntryOpen(false)}
+      />
+
+      {/* Global Floating Spatial Glass Feedback Toast */}
       <AnimatePresence>
         {toast && (
           <motion.div
@@ -3134,9 +3158,9 @@ export default function App() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 420, damping: 30, mass: 0.72 }}
-            className={`fixed bottom-[calc(env(safe-area-inset-bottom,0px)+94px)] md:bottom-5 left-1/2 -translate-x-1/2 ${Z_LAYER.toast} max-w-[92vw] inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#0B1224] dark:bg-[#14203D] border border-white/15 text-white text-xs font-medium shadow-2xl no-print`}
+            className={`fixed bottom-[calc(env(safe-area-inset-bottom,0px)+94px)] md:bottom-5 left-1/2 -translate-x-1/2 ${Z_LAYER.toast} max-w-[92vw] inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#0B131E]/92 backdrop-blur-xl border border-cyan-300/30 text-[#F8FAFC] text-xs font-medium shadow-2xl no-print`}
           >
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#34D399] shrink-0" />
             <span className="leading-relaxed">{toast}</span>
           </motion.div>
         )}

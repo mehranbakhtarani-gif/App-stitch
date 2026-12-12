@@ -472,20 +472,22 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
           animate={MODAL_DIALOG_ANIMATE}
           exit={MODAL_DIALOG_EXIT}
           transition={MODAL_SPRING_TRANSITION}
-          className="apex-print-preview-portal fixed inset-0 z-[80] bg-slate-950/75 backdrop-blur-[2px] flex flex-col overflow-hidden"
+          className="apex-print-preview-portal fixed inset-0 z-[80] bg-[#0B131E]/80 backdrop-blur-md flex flex-col overflow-hidden"
         >
           {/* Dynamic @page rule for A4 Portrait / A4 Landscape / A5 Invoice size */}
           <style media="print">{pageCssRule}</style>
 
           {/* Top Toolbar (Screen Only) */}
-          <div className="no-print px-4 sm:px-6 py-3 bg-slate-900 text-white border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div className="no-print px-4 sm:px-6 py-3 bg-[#0B131E]/95 text-[#F8FAFC] border-b border-white/[0.12] flex flex-wrap items-center justify-between gap-3 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
-              <Printer className="w-5 h-5 text-indigo-400 shrink-0" />
+              <div className="w-8 h-8 rounded-xl bg-sky-400/15 border border-cyan-300/35 flex items-center justify-center shrink-0">
+                <Printer className="w-4 h-4 text-[#67E8F9]" />
+              </div>
               <div className="min-w-0">
-                <h2 className="text-sm font-bold truncate">
+                <h2 className="text-sm font-bold text-[#F8FAFC] truncate">
                   پیش‌نمایش چاپ هوشمند و بسته حسابرسی (A4 / اندازه فاکتور)
                 </h2>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                <p className="text-[11px] text-[#94A3B8] truncate">
                   صفحات دلخواه را انتخاب کنید و مستقیماً با صفحه‌بندی بهینه چاپ بگیرید
                 </p>
               </div>
@@ -495,17 +497,17 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
               <button
                 type="button"
                 onClick={() => setShowMobileControls((v) => !v)}
-                className={`sm:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer ${
+                className={`sm:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer ${
                   showMobileControls
-                    ? 'bg-indigo-600 text-white'
-                    : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+                    ? 'bg-sky-400 text-[#00354A] cyan-glow'
+                    : 'bg-white/10 border border-white/15 text-slate-200 hover:bg-white/15'
                 }`}
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 <span>{showMobileControls ? 'بستن تنظیمات' : 'تنظیمات چاپ'}</span>
               </button>
 
-              <div className="flex items-center gap-1 bg-slate-800 rounded-lg p-1 text-[11px]">
+              <div className="flex items-center gap-1 bg-white/10 border border-white/15 rounded-xl p-1 text-[11px]">
                 <button
                   type="button"
                   onClick={() => {
@@ -513,7 +515,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                     setZoomPct((z) => Math.max(35, z - 10));
                   }}
                   title="کوچک‌نمایی"
-                  className="p-1 rounded hover:bg-slate-700 cursor-pointer"
+                  className="p-1 rounded-lg hover:bg-white/15 cursor-pointer"
                 >
                   <ZoomOut className="w-3.5 h-3.5" />
                 </button>
@@ -521,7 +523,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                   type="button"
                   onClick={() => setUserAdjustedZoom(false)}
                   title="تنظیم خودکار متناسب با صفحه"
-                  className="px-1.5 font-code tabular-nums hover:text-indigo-300 cursor-pointer"
+                  className="px-1.5 font-code tabular-nums text-[#67E8F9] hover:text-white cursor-pointer"
                 >
                   {toPersianDigits(zoomPct)}٪
                 </button>
@@ -532,7 +534,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                     setZoomPct((z) => Math.min(125, z + 10));
                   }}
                   title="بزرگ‌نمایی"
-                  className="p-1 rounded hover:bg-slate-700 cursor-pointer"
+                  className="p-1 rounded-lg hover:bg-white/15 cursor-pointer"
                 >
                   <ZoomIn className="w-3.5 h-3.5" />
                 </button>
@@ -542,7 +544,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                 type="button"
                 disabled={orderedPages.length === 0}
                 onClick={handleDirectPrint}
-                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-45 text-white text-xs font-bold cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-sky-400 hover:bg-cyan-300 disabled:opacity-45 text-[#00354A] text-xs font-bold cyan-glow transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Printer className="w-4 h-4" />
                 <span>چاپ / PDF ({toPersianDigits(orderedPages.length)})</span>
@@ -552,7 +554,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="بستن پیش‌نمایش چاپ"
-                className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                className="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -565,11 +567,11 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
             <aside
               className={`no-print ${
                 showMobileControls || orderedPages.length === 0 ? 'block' : 'hidden sm:block'
-              } w-full sm:w-80 max-h-[48dvh] sm:max-h-none shrink-0 bg-white dark:bg-slate-900 border-b sm:border-b-0 sm:border-l border-slate-200 dark:border-slate-800 overflow-y-auto p-4 space-y-5 text-xs`}
+              } w-full sm:w-80 max-h-[48dvh] sm:max-h-none shrink-0 glass-panel rounded-none border-y-0 border-r-0 border-b sm:border-b-0 sm:border-l border-slate-200/70 dark:border-white/[0.12] overflow-y-auto p-4 space-y-5 text-xs`}
             >
               {/* Paper Format & Official/Compact Layout Density */}
               <div className="space-y-2">
-                <div className="font-bold text-slate-900 dark:text-white">قطع کاغذ و چیدمان چاپ</div>
+                <div className="font-bold text-[#141C27] dark:text-[#F8FAFC]">قطع کاغذ و چیدمان چاپ</div>
                 <div className="grid grid-cols-3 gap-1.5">
                   {(
                     [
@@ -582,10 +584,10 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                       key={opt.id}
                       type="button"
                       onClick={() => setPaperSize(opt.id)}
-                      className={`px-2 py-2 rounded-lg border text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`px-2 py-2 rounded-xl border text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
                         paperSize === opt.id
-                          ? 'bg-indigo-600 text-white border-indigo-600'
-                          : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+                          ? 'bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] border-[#00668A] dark:border-sky-400 cyan-glow'
+                          : 'glass-subcard text-slate-700 dark:text-[#F8FAFC] hover:border-cyan-400/50'
                       }`}
                     >
                       {opt.label}
@@ -603,10 +605,10 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                       key={opt.id}
                       type="button"
                       onClick={() => setLayoutStyle(opt.id)}
-                      className={`px-2 py-1.5 rounded-lg border text-[10.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`px-2 py-1.5 rounded-xl border text-[10.5px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
                         layoutStyle === opt.id
-                          ? 'bg-teal-600 text-white border-teal-600'
-                          : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-teal-400'
+                          ? 'bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] border-[#00668A] dark:border-sky-400 cyan-glow'
+                          : 'glass-subcard text-slate-700 dark:text-[#F8FAFC] hover:border-cyan-400/50'
                       }`}
                     >
                       {opt.label}
@@ -617,19 +619,19 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
 
               {/* Quick One-Click Presets */}
               <div className="space-y-2">
-                <div className="font-bold text-slate-900 dark:text-white">پکیج‌های آماده چاپ</div>
+                <div className="font-bold text-[#141C27] dark:text-[#F8FAFC]">پکیج‌های آماده چاپ</div>
                 <div className="grid grid-cols-1 gap-1.5">
                   <button
                     type="button"
                     onClick={applyAuditPackPreset}
-                    className="w-full text-right px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-indigo-400 flex items-center gap-2 cursor-pointer"
+                    className="w-full text-right px-3 py-2.5 rounded-2xl glass-subcard hover:border-cyan-400/50 flex items-center gap-2.5 transition-colors cursor-pointer"
                   >
-                    <ClipboardCheck className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
+                    <ClipboardCheck className="w-4 h-4 text-emerald-600 dark:text-[#34D399] shrink-0" />
                     <div className="min-w-0">
-                      <div className="font-bold text-slate-900 dark:text-white">
+                      <div className="font-bold text-[#141C27] dark:text-[#F8FAFC]">
                         بسته کامل حسابرسی (Audit Pack)
                       </div>
-                      <div className="text-[10.5px] text-slate-500">
+                      <div className="text-[10.5px] text-slate-600 dark:text-[#94A3B8]">
                         تراز + سود و زیان + ترازنامه + چک‌لیست بستن دوره
                       </div>
                     </div>
@@ -637,14 +639,14 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                   <button
                     type="button"
                     onClick={applyRecentInvoicesPreset}
-                    className="w-full text-right px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-indigo-400 flex items-center gap-2 cursor-pointer"
+                    className="w-full text-right px-3 py-2.5 rounded-2xl glass-subcard hover:border-cyan-400/50 flex items-center gap-2.5 transition-colors cursor-pointer"
                   >
-                    <FileText className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                    <FileText className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9] shrink-0" />
                     <div className="min-w-0">
-                      <div className="font-bold text-slate-900 dark:text-white">
+                      <div className="font-bold text-[#141C27] dark:text-[#F8FAFC]">
                         چاپ دسته‌ای فاکتورهای اخیر (A5)
                       </div>
-                      <div className="text-[10.5px] text-slate-500">
+                      <div className="text-[10.5px] text-slate-600 dark:text-[#94A3B8]">
                         انتخاب ۳ فاکتور اخیر با فرمت رسمی فاکتور
                       </div>
                     </div>
@@ -653,25 +655,25 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
               </div>
 
               {/* Digital Stamp, Signature & Custom Watermark Controls */}
-              <div className="space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800">
-                <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                  <Stamp className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+              <div className="space-y-3 pt-3 border-t border-slate-200/70 dark:border-white/[0.10]">
+                <div className="font-bold text-[#141C27] dark:text-[#F8FAFC] flex items-center gap-1.5">
+                  <Stamp className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
                   <span>مهر دیجیتال، امضا و واترمارک</span>
                 </div>
 
                 {/* Watermark Presets & Custom Input */}
                 <div className="space-y-1.5">
-                  <div className="text-[11px] text-slate-500">واترمارک پس‌زمینه برگه:</div>
+                  <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">واترمارک پس‌زمینه برگه:</div>
                   <div className="flex flex-wrap gap-1">
                     {['', 'پیش‌فاکتور', 'تسویه‌شده', 'رونوشت برابر اصل', 'محرمانه'].map((wm) => (
                       <button
                         key={wm || 'none'}
                         type="button"
                         onClick={() => setWatermarkText(wm)}
-                        className={`px-2 py-1 rounded-md border text-[10.5px] font-medium cursor-pointer ${
+                        className={`px-2 py-1 rounded-lg border text-[10.5px] font-medium transition-colors cursor-pointer ${
                           watermarkText === wm
-                            ? 'bg-indigo-600 text-white border-indigo-600'
-                            : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                            ? 'bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] border-[#00668A] dark:border-sky-400'
+                            : 'glass-subcard text-slate-600 dark:text-[#94A3B8] hover:border-cyan-400/50'
                         }`}
                       >
                         {wm || 'بدون واترمارک'}
@@ -682,10 +684,10 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                     value={watermarkText}
                     onChange={(e) => setWatermarkText(e.target.value)}
                     placeholder="یا متن واترمارک دلخواه بنویسید..."
-                    className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-[11px]"
+                    className="w-full px-2.5 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] text-[11px] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                   />
                   {watermarkText.trim() && (
-                    <div className="flex items-center justify-between gap-2 text-[10.5px] text-slate-500">
+                    <div className="flex items-center justify-between gap-2 text-[10.5px] text-slate-600 dark:text-[#94A3B8]">
                       <span>شفافیت واترمارک ({toPersianDigits(watermarkOpacity)}٪)</span>
                       <SmoothSlider
                         min={5}
@@ -703,19 +705,19 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
 
                 {/* Company Stamp & Financial Director Signature */}
                 <div className="space-y-2 pt-1">
-                  <label className="flex items-center gap-2 cursor-pointer text-[11px] text-slate-700 dark:text-slate-300">
+                  <label className="flex items-center gap-2 cursor-pointer text-[11px] text-slate-700 dark:text-[#F8FAFC]">
                     <input
                       type="checkbox"
                       checked={useAutoSvgStamp}
                       onChange={(e) => setUseAutoSvgStamp(e.target.checked)}
-                      className="rounded border-slate-300 text-indigo-600"
+                      className="rounded border-slate-300 dark:border-white/25 accent-[#00668A] dark:accent-sky-400"
                     />
                     <span>درج مهر رسمی خودکار شرکت (با نام و شناسه)</span>
                   </label>
 
                   <div className="grid grid-cols-2 gap-1.5">
-                    <label className="flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-400 text-[10.5px] font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
-                      <Upload className="w-3 h-3" />
+                    <label className="flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl glass-subcard border-dashed hover:border-cyan-400/60 text-[10.5px] font-medium text-slate-700 dark:text-[#F8FAFC] cursor-pointer">
+                      <Upload className="w-3 h-3 text-[#00668A] dark:text-[#67E8F9]" />
                       <span>{stampImageData ? 'تغییر تصویر مهر' : 'آپلود تصویر مهر'}</span>
                       <input
                         type="file"
@@ -724,8 +726,8 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                         onChange={(e) => handleBrandingImageUpload(e, setStampImageData)}
                       />
                     </label>
-                    <label className="flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-400 text-[10.5px] font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
-                      <Upload className="w-3 h-3" />
+                    <label className="flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl glass-subcard border-dashed hover:border-cyan-400/60 text-[10.5px] font-medium text-slate-700 dark:text-[#F8FAFC] cursor-pointer">
+                      <Upload className="w-3 h-3 text-[#00668A] dark:text-[#67E8F9]" />
                       <span>{signatureImageData ? 'تغییر امضا' : 'آپلود تصویر امضا'}</span>
                       <input
                         type="file"
@@ -737,7 +739,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                   </div>
 
                   {(stampImageData || signatureImageData || useAutoSvgStamp) && (
-                    <div className="flex items-center justify-between gap-2 text-[10.5px] text-slate-500">
+                    <div className="flex items-center justify-between gap-2 text-[10.5px] text-slate-600 dark:text-[#94A3B8]">
                       <span>اندازه مهر و امضا ({toPersianDigits(stampScale)}٪)</span>
                       <div className="flex items-center gap-1.5">
                         <SmoothSlider
@@ -758,7 +760,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                               setSignatureImageData('');
                             }}
                             title="حذف تصاویر مهر و امضا"
-                            className="p-1 text-slate-500 dark:text-slate-400 hover:text-rose-600 cursor-pointer"
+                            className="p-1 text-slate-500 dark:text-[#94A3B8] hover:text-rose-500 dark:hover:text-[#FB7185] cursor-pointer"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -772,8 +774,8 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
               {/* Selectable Financial Report Pages */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                    <FileSpreadsheet className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
+                  <span className="font-bold text-[#141C27] dark:text-[#F8FAFC] flex items-center gap-1.5">
+                    <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600 dark:text-[#34D399]" />
                     <span>صفحات گزارش‌های مالی</span>
                   </span>
                   <button
@@ -785,7 +787,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                           : REPORT_PAGES.map((r) => r.id)
                       )
                     }
-                    className="text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline font-semibold cursor-pointer"
+                    className="text-[11px] text-[#00668A] dark:text-[#67E8F9] hover:underline font-semibold cursor-pointer"
                   >
                     {selectedReports.length === REPORT_PAGES.length ? 'لغو همه' : 'انتخاب همه'}
                   </button>
@@ -799,22 +801,22 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                         key={rp.id}
                         type="button"
                         onClick={() => toggleReportPage(rp.id)}
-                        className={`w-full text-right px-2.5 py-2 rounded-lg border flex items-start gap-2 transition-colors cursor-pointer ${
+                        className={`w-full text-right px-2.5 py-2 rounded-xl border flex items-start gap-2 transition-colors cursor-pointer ${
                           checked
-                            ? 'border-indigo-400 dark:border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/30'
-                            : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                            ? 'border-[#00668A]/45 dark:border-cyan-300/45 bg-sky-100/75 dark:bg-sky-400/15'
+                            : 'glass-subcard hover:border-cyan-400/40'
                         }`}
                       >
                         {checked ? (
-                          <CheckSquare className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
+                          <CheckSquare className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9] shrink-0 mt-0.5" />
                         ) : (
                           <Square className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
                         )}
                         <div className="min-w-0">
-                          <div className="font-semibold text-slate-900 dark:text-white leading-snug">
+                          <div className="font-semibold text-[#141C27] dark:text-[#F8FAFC] leading-snug">
                             {rp.title}
                           </div>
-                          <div className="text-[10.5px] text-slate-500 mt-0.5">{rp.subtitle}</div>
+                          <div className="text-[10.5px] text-slate-600 dark:text-[#94A3B8] mt-0.5">{rp.subtitle}</div>
                         </div>
                       </button>
                     );
@@ -825,24 +827,24 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
               {/* Selectable Invoices */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                    <FileText className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                  <span className="font-bold text-[#141C27] dark:text-[#F8FAFC] flex items-center gap-1.5">
+                    <FileText className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
                     <span>صفحات فاکتورها ({toPersianDigits(selectedInvoiceIds.length)})</span>
                   </span>
                   {selectedInvoiceIds.length > 0 && (
                     <button
                       type="button"
                       onClick={() => setSelectedInvoiceIds([])}
-                      className="text-[11px] text-rose-600 dark:text-rose-400 hover:underline font-semibold cursor-pointer"
+                      className="text-[11px] text-rose-600 dark:text-[#FB7185] hover:underline font-semibold cursor-pointer"
                     >
                       پاک کردن
                     </button>
                   )}
                 </div>
 
-                <div className="max-h-52 overflow-y-auto space-y-1 border border-slate-200 dark:border-slate-800 rounded-lg p-1.5">
+                <div className="max-h-52 overflow-y-auto space-y-1 glass-subcard rounded-2xl p-1.5">
                   {recentInvoices.length === 0 ? (
-                    <div className="py-4 text-center text-[11px] text-slate-500 dark:text-slate-400">
+                    <div className="py-4 text-center text-[11px] text-slate-500 dark:text-[#94A3B8]">
                       فاکتور فعالی برای چاپ وجود ندارد.
                     </div>
                   ) : (
@@ -853,15 +855,15 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                           key={inv.id}
                           type="button"
                           onClick={() => toggleInvoicePage(inv.id)}
-                          className={`w-full text-right px-2 py-1.5 rounded-md flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                          className={`w-full text-right px-2 py-1.5 rounded-xl flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                             checked
-                              ? 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-900 dark:text-indigo-200'
-                              : 'hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300'
+                              ? 'bg-sky-100/80 dark:bg-sky-400/15 text-[#00668A] dark:text-[#67E8F9]'
+                              : 'hover:bg-white/60 dark:hover:bg-white/[0.06] text-slate-700 dark:text-[#F8FAFC]'
                           }`}
                         >
                           <div className="flex items-center gap-2 min-w-0">
                             {checked ? (
-                              <CheckSquare className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                              <CheckSquare className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9] shrink-0" />
                             ) : (
                               <Square className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                             )}
@@ -869,7 +871,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                               <div className="font-semibold truncate">
                                 {inv.invoiceNumber} · {inv.partyName}
                               </div>
-                              <div className="text-[10px] text-slate-500 font-code">
+                              <div className="text-[10px] text-slate-500 dark:text-[#94A3B8] font-code">
                                 {toPersianDigits(inv.date)}
                               </div>
                             </div>
@@ -887,24 +889,24 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
               {/* Selectable Accounting Vouchers */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                    <BookOpen className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
+                  <span className="font-bold text-[#141C27] dark:text-[#F8FAFC] flex items-center gap-1.5">
+                    <BookOpen className="w-3.5 h-3.5 text-emerald-600 dark:text-[#34D399]" />
                     <span>صفحات اسناد حسابداری ({toPersianDigits(selectedVoucherIds.length)})</span>
                   </span>
                   {selectedVoucherIds.length > 0 && (
                     <button
                       type="button"
                       onClick={() => setSelectedVoucherIds([])}
-                      className="text-[11px] text-rose-600 dark:text-rose-400 hover:underline font-semibold cursor-pointer"
+                      className="text-[11px] text-rose-600 dark:text-[#FB7185] hover:underline font-semibold cursor-pointer"
                     >
                       پاک کردن
                     </button>
                   )}
                 </div>
 
-                <div className="max-h-44 overflow-y-auto space-y-1 border border-slate-200 dark:border-slate-800 rounded-lg p-1.5">
+                <div className="max-h-44 overflow-y-auto space-y-1 glass-subcard rounded-2xl p-1.5">
                   {recentVouchers.length === 0 ? (
-                    <div className="py-3 text-center text-[11px] text-slate-500 dark:text-slate-400">
+                    <div className="py-3 text-center text-[11px] text-slate-500 dark:text-[#94A3B8]">
                       سند حسابداری ثبت نشده است.
                     </div>
                   ) : (
@@ -915,15 +917,15 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                           key={v.id}
                           type="button"
                           onClick={() => toggleVoucherPage(v.id)}
-                          className={`w-full text-right px-2 py-1.5 rounded-md flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                          className={`w-full text-right px-2 py-1.5 rounded-xl flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                             checked
-                              ? 'bg-teal-50 dark:bg-teal-950/40 text-teal-900 dark:text-teal-200'
-                              : 'hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300'
+                              ? 'bg-emerald-100/80 dark:bg-emerald-400/15 text-emerald-800 dark:text-[#34D399]'
+                              : 'hover:bg-white/60 dark:hover:bg-white/[0.06] text-slate-700 dark:text-[#F8FAFC]'
                           }`}
                         >
                           <div className="flex items-center gap-2 min-w-0">
                             {checked ? (
-                              <CheckSquare className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
+                              <CheckSquare className="w-3.5 h-3.5 text-emerald-600 dark:text-[#34D399] shrink-0" />
                             ) : (
                               <Square className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                             )}
@@ -932,7 +934,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                                 سند #{toPersianDigits(v.voucherNumber)} ·{' '}
                                 {v.status === 'permanent' ? 'دائم' : 'موقت'}
                               </div>
-                              <div className="text-[10px] text-slate-500 truncate">
+                              <div className="text-[10px] text-slate-500 dark:text-[#94A3B8] truncate">
                                 {toPersianDigits(v.date)} — {v.description}
                               </div>
                             </div>
@@ -948,38 +950,38 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
               </div>
 
               {/* Layout Toggles */}
-              <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <div className="space-y-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.10]">
                 <label className="flex items-center justify-between gap-2 cursor-pointer">
-                  <span className="text-slate-700 dark:text-slate-300 font-medium">
+                  <span className="text-slate-700 dark:text-[#F8FAFC] font-medium">
                     مهر گرافیکی خودکار وضعیت سند (تسویه/موقت/باطل)
                   </span>
                   <input
                     type="checkbox"
                     checked={autoStatusStamp}
                     onChange={(e) => setAutoStatusStamp(e.target.checked)}
-                    className="accent-indigo-600"
+                    className="accent-[#00668A] dark:accent-sky-400"
                   />
                 </label>
                 <label className="flex items-center justify-between gap-2 cursor-pointer">
-                  <span className="text-slate-700 dark:text-slate-300 font-medium">
+                  <span className="text-slate-700 dark:text-[#F8FAFC] font-medium">
                     نمایش سربرگ رسمی شرکت
                   </span>
                   <input
                     type="checkbox"
                     checked={showLetterhead}
                     onChange={(e) => setShowLetterhead(e.target.checked)}
-                    className="accent-indigo-600"
+                    className="accent-[#00668A] dark:accent-sky-400"
                   />
                 </label>
                 <label className="flex items-center justify-between gap-2 cursor-pointer">
-                  <span className="text-slate-700 dark:text-slate-300 font-medium">
+                  <span className="text-slate-700 dark:text-[#F8FAFC] font-medium">
                     کادر مهر و امضای تاییدکنندگان
                   </span>
                   <input
                     type="checkbox"
                     checked={showSignatures}
                     onChange={(e) => setShowSignatures(e.target.checked)}
-                    className="accent-indigo-600"
+                    className="accent-[#00668A] dark:accent-sky-400"
                   />
                 </label>
               </div>
@@ -988,15 +990,15 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
             {/* Live Paginated Paper Preview Canvas */}
             <div
               ref={stageRef}
-              className="apex-print-preview-stage flex-1 min-w-0 min-h-0 overflow-auto bg-slate-200/80 dark:bg-slate-950 p-3 sm:p-6"
+              className="apex-print-preview-stage flex-1 min-w-0 min-h-0 overflow-auto spatial-canvas-bg p-3 sm:p-6"
             >
               {orderedPages.length === 0 ? (
-                <div className="no-print my-auto mx-auto max-w-md text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 space-y-3">
-                  <Printer className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto" />
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                <div className="no-print my-auto mx-auto max-w-md text-center glass-panel rounded-[24px] p-8 space-y-3">
+                  <Printer className="w-10 h-10 text-[#00668A]/50 dark:text-[#67E8F9]/60 mx-auto" />
+                  <h3 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                     صفحه‌ای برای چاپ انتخاب نشده است
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-600 dark:text-[#94A3B8]">
                     از بخش تنظیمات، یک یا چند گزارش مالی، سند یا فاکتور را انتخاب کنید تا پیش‌نمایش صفحه‌بندی‌شده اینجا نمایش داده شود.
                   </p>
                 </div>

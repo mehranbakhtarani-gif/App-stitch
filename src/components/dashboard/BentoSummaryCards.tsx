@@ -96,19 +96,19 @@ const TONE_CONFIG: Record<
   }
 > = {
   emerald: {
-    stroke: '#10B981',
-    glow: 'rgba(16, 185, 129, 0.36)',
-    trendText: 'text-emerald-600 dark:text-emerald-400',
+    stroke: '#34D399',
+    glow: 'rgba(52, 211, 153, 0.40)',
+    trendText: 'text-emerald-700 dark:text-[#34D399]',
   },
   indigo: {
-    stroke: '#3B66F5',
-    glow: 'rgba(59, 102, 245, 0.34)',
-    trendText: 'text-[#2554EB] dark:text-[#7C9BFF]',
+    stroke: '#38BDF8',
+    glow: 'rgba(103, 232, 249, 0.42)',
+    trendText: 'text-[#00668A] dark:text-[#67E8F9]',
   },
   coral: {
-    stroke: '#F43F5E',
-    glow: 'rgba(244, 63, 94, 0.32)',
-    trendText: 'text-rose-600 dark:text-rose-400',
+    stroke: '#FB7185',
+    glow: 'rgba(251, 113, 133, 0.38)',
+    trendText: 'text-rose-600 dark:text-[#FB7185]',
   },
 };
 
@@ -284,12 +284,12 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
   const cfg = TONE_CONFIG[card.tone];
   const amountColor =
     card.amountAccent === 'indigo'
-      ? 'text-[#2554EB] dark:text-[#7C9BFF]'
+      ? 'text-[#00668A] dark:text-[#67E8F9]'
       : card.amountAccent === 'emerald'
-        ? 'text-emerald-600 dark:text-emerald-400'
+        ? 'text-emerald-700 dark:text-[#34D399]'
         : card.amountAccent === 'coral'
-          ? 'text-rose-600 dark:text-rose-400'
-          : 'text-[#0F172A] dark:text-white';
+          ? 'text-rose-600 dark:text-[#FB7185]'
+          : 'text-[#141C27] dark:text-[#F8FAFC]';
 
   const stopPointer = (e: React.PointerEvent) => {
     e.stopPropagation();
@@ -299,7 +299,7 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
     <div
       role="button"
       tabIndex={0}
-      style={{ borderRadius: compact ? 18 : 16 }}
+      style={{ borderRadius: compact ? 20 : 24 }}
       onClick={() => {
         if (!isCustomizing && !isDragging) {
           card.onClick();
@@ -312,15 +312,15 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
         }
       }}
       data-hover-elevate={isDragging || isOverlay || isCustomizing ? 'off' : 'on'}
-      className={`group relative h-full glisse-card-elevate ${card.surfaceToneClass || ''} ${
+      className={`group relative h-full glass-panel glisse-card-elevate ${card.surfaceToneClass || ''} ${
         compact ? 'p-3.5 pb-2.5 sm:p-4 sm:pb-3' : 'p-4 pb-3 sm:p-5 sm:pb-3.5'
-      } flex flex-col justify-between text-right overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B66F5]/45 ${
+      } flex flex-col justify-between text-right overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 ${
         isOverlay
-          ? 'ring-2 ring-[#3B66F5]/50 shadow-2xl cursor-grabbing bg-white dark:bg-slate-900'
+          ? 'ring-2 ring-cyan-400/60 shadow-2xl cursor-grabbing bg-white/95 dark:bg-[#121C2A]/95'
           : isDragging
-            ? 'border-dashed border-[#3B66F5] shadow-none'
+            ? 'border-dashed border-sky-400 shadow-none'
             : isCustomizing
-              ? 'ring-1 ring-dashed ring-[#3B66F5]/65 select-none'
+              ? 'ring-1 ring-dashed ring-sky-400/70 select-none'
               : 'cursor-pointer'
       }`}
     >
@@ -349,7 +349,7 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
                 }}
                 title={`انتقال «${card.title}» به بالا`}
                 aria-label={`انتقال کارت ${card.title} به بالا`}
-                className="h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-[#2554EB] disabled:opacity-35 disabled:cursor-not-allowed inline-flex items-center justify-center cursor-pointer"
+                className="h-8 w-8 rounded-lg border border-slate-200/80 dark:border-white/[0.12] bg-white/80 dark:bg-[#0B131E]/75 text-slate-600 dark:text-slate-300 hover:text-[#00668A] dark:hover:text-[#67E8F9] disabled:opacity-35 disabled:cursor-not-allowed inline-flex items-center justify-center cursor-pointer"
               >
                 <ArrowUp className="w-3.5 h-3.5 shrink-0" />
               </button>
@@ -363,7 +363,7 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
                 }}
                 title={`انتقال «${card.title}» به پایین`}
                 aria-label={`انتقال کارت ${card.title} به پایین`}
-                className="h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-[#2554EB] disabled:opacity-35 disabled:cursor-not-allowed inline-flex items-center justify-center cursor-pointer"
+                className="h-8 w-8 rounded-lg border border-slate-200/80 dark:border-white/[0.12] bg-white/80 dark:bg-[#0B131E]/75 text-slate-600 dark:text-slate-300 hover:text-[#00668A] dark:hover:text-[#67E8F9] disabled:opacity-35 disabled:cursor-not-allowed inline-flex items-center justify-center cursor-pointer"
               >
                 <ArrowDown className="w-3.5 h-3.5 shrink-0" />
               </button>
@@ -381,8 +381,8 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
               aria-label={`تنظیمات کارت ${card.title}`}
               className={`h-8 w-8 rounded-lg border inline-flex items-center justify-center transition-colors cursor-pointer ${
                 isCustomizing
-                  ? 'border-[#3B66F5]/40 bg-white dark:bg-slate-900 text-[#2554EB] dark:text-[#8FB0FF]'
-                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-[#2554EB] dark:hover:text-[#8FB0FF] hover:bg-slate-100/80 dark:hover:bg-white/[0.08]'
+                  ? 'border-[#00668A]/35 dark:border-cyan-300/45 bg-white/85 dark:bg-sky-400/15 text-[#00668A] dark:text-[#67E8F9]'
+                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-[#00668A] dark:hover:text-[#67E8F9] hover:bg-slate-100/75 dark:hover:bg-white/[0.08]'
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
@@ -398,7 +398,7 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
               }}
               title={`حذف کارت «${card.title}»`}
               aria-label={`حذف کارت ${card.title}`}
-              className="h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 inline-flex items-center justify-center transition-colors cursor-pointer"
+              className="h-8 w-8 rounded-lg border border-slate-200/80 dark:border-white/[0.12] bg-white/80 dark:bg-[#0B131E]/75 text-slate-500 hover:text-rose-600 dark:hover:text-[#FB7185] inline-flex items-center justify-center transition-colors cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5 shrink-0" />
             </button>
@@ -413,7 +413,7 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
               }}
               title={`نمایش «${card.title}» در ابعاد کامل`}
               aria-label={`نمایش در ابعاد کامل ${card.title}`}
-              className="h-8 w-8 rounded-lg border border-transparent text-slate-500 dark:text-slate-400 hover:text-[#2554EB] dark:hover:text-[#8FB0FF] hover:bg-slate-100/80 dark:hover:bg-white/[0.08] inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B66F5]/40"
+              className="h-8 w-8 rounded-lg border border-transparent text-slate-500 dark:text-slate-400 hover:text-[#00668A] dark:hover:text-[#67E8F9] hover:bg-slate-100/75 dark:hover:bg-white/[0.08] inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50"
             >
               <Maximize2 className="w-3.5 h-3.5 shrink-0" />
             </button>
@@ -426,12 +426,12 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
             title={`کشیدن برای جابه‌جایی کارت «${card.title}»`}
             aria-label={`جابه‌جایی کارت ${card.title}`}
             {...dragHandleProps}
-            className={`h-8 w-8 rounded-lg border inline-flex items-center justify-center touch-none select-none shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B66F5]/40 ${
+            className={`h-8 w-8 rounded-lg border inline-flex items-center justify-center touch-none select-none shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 ${
               isOverlay
-                ? 'cursor-grabbing bg-[#3B66F5] border-[#3B66F5] text-white'
+                ? 'cursor-grabbing bg-[#00668A] dark:bg-sky-400 border-cyan-300 text-white dark:text-[#00354A]'
                 : isCustomizing
-                  ? 'cursor-grab bg-[#3B66F5]/12 border-[#3B66F5]/45 text-[#2554EB] dark:text-[#8FB0FF] hover:bg-[#3B66F5]/20'
-                  : 'cursor-grab border-transparent text-slate-500 dark:text-slate-400 hover:text-[#2554EB] dark:hover:text-[#8FB0FF] hover:bg-slate-100/80 dark:hover:bg-white/[0.08]'
+                  ? 'cursor-grab bg-sky-400/15 border-[#00668A]/35 dark:border-cyan-300/45 text-[#00668A] dark:text-[#67E8F9] hover:bg-sky-400/25'
+                  : 'cursor-grab border-transparent text-slate-500 dark:text-slate-400 hover:text-[#00668A] dark:hover:text-[#67E8F9] hover:bg-slate-100/75 dark:hover:bg-white/[0.08]'
             }`}
           >
             <GripVertical className="w-4 h-4" />

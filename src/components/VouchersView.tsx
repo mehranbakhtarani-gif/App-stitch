@@ -1461,30 +1461,30 @@ export const VouchersView: React.FC<{
       {/* Header & Holoo Apex 9.6 Mode Switcher */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
             اسناد حسابداری، دفتر روزنامه و کارتابل اسناد (F3)
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-1">
             فرم استاندارد ورود سند حسابداری با تراز خودکار (F9)، ثبت هوشمند از متن فارسی و کارتابل اسناد و حواله‌ها
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
           <LayoutGroup id="vouchers-view-mode">
-            <div className="inline-flex items-center p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-xs max-w-full overflow-x-auto apex-hscroll-strip no-scrollbar">
+            <div className="inline-flex items-center p-1 glass-subcard rounded-xl text-xs max-w-full overflow-x-auto apex-hscroll-strip no-scrollbar">
               <button
                 type="button"
                 onClick={() => setViewMode('journal')}
-                className={`relative px-3 py-1.5 rounded-md font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`relative px-3 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   viewMode === 'journal'
-                    ? 'text-slate-900 dark:text-white font-semibold'
-                    : 'text-slate-600 dark:text-slate-400'
+                    ? 'text-[#00668A] dark:text-[#67E8F9] font-semibold'
+                    : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
                 }`}
               >
                 {viewMode === 'journal' && (
                   <motion.span
                     layoutId="vouchers-view-mode-bg"
                     transition={FILTER_PILL_SPRING}
-                    className="absolute inset-0 rounded-md bg-white dark:bg-slate-800 shadow-sm"
+                    className="absolute inset-0 rounded-lg bg-white dark:bg-sky-400/20 border border-[#00668A]/30 dark:border-cyan-300/45 shadow-sm"
                   />
                 )}
                 <span className="relative z-10">دفتر روزنامه ({toPersianDigits(vouchers.length)})</span>
@@ -1492,17 +1492,17 @@ export const VouchersView: React.FC<{
               <button
                 type="button"
                 onClick={() => setViewMode('cartable')}
-                className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   viewMode === 'cartable'
-                    ? 'text-teal-800 dark:text-teal-300 font-semibold'
-                    : 'text-slate-600 dark:text-slate-400'
+                    ? 'text-[#00668A] dark:text-[#67E8F9] font-semibold'
+                    : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
                 }`}
               >
                 {viewMode === 'cartable' && (
                   <motion.span
                     layoutId="vouchers-view-mode-bg"
                     transition={FILTER_PILL_SPRING}
-                    className="absolute inset-0 rounded-md bg-white dark:bg-slate-800 shadow-sm"
+                    className="absolute inset-0 rounded-lg bg-white dark:bg-sky-400/20 border border-[#00668A]/30 dark:border-cyan-300/45 shadow-sm"
                   />
                 )}
                 <Inbox className="w-3.5 h-3.5 relative z-10" />
@@ -1525,9 +1525,9 @@ export const VouchersView: React.FC<{
                   if (ok) void finalizeAllDraftVouchers();
                 });
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl glass-pill text-slate-700 dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer"
             >
-              <Lock className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+              <Lock className="w-3.5 h-3.5 text-emerald-700 dark:text-[#34D399]" />
               <span>دائم‌سازی ({toPersianDigits(draftCount)})</span>
             </button>
           )}
@@ -1542,28 +1542,28 @@ export const VouchersView: React.FC<{
                 if (ok) void renumberVouchersChronologically();
               });
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl glass-pill text-slate-700 dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer"
           >
-            <ListOrdered className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+            <ListOrdered className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
             <span>مرتب‌سازی</span>
           </button>
           <button
             onClick={handleExportJournal}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl glass-pill text-slate-700 dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer"
           >
-            <Download className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+            <Download className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
             <span>اکسل</span>
           </button>
           <button
             type="button"
             onClick={() => setShowRecurringModal(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl glass-pill text-slate-700 dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer transition-colors"
           >
             <Repeat
               className={`w-4 h-4 ${
                 dueRecurringCount > 0
                   ? 'text-amber-600 dark:text-amber-400'
-                  : 'text-slate-500 dark:text-slate-400'
+                  : 'text-[#00668A] dark:text-[#67E8F9]'
               }`}
             />
             <span>
@@ -1577,25 +1577,25 @@ export const VouchersView: React.FC<{
               setManagerInitialTemplateId(null);
               setShowTemplateManager(true);
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl glass-pill text-slate-700 dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer"
           >
-            <LayoutTemplate className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+            <LayoutTemplate className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
             <span>مدیریت قالب‌ها</span>
           </button>
           <button
             type="button"
             onClick={() => setShowSplitCompare(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl glass-pill text-slate-700 dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer"
           >
-            <GitCompareArrows className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+            <GitCompareArrows className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
             <span>مقایسه دو سند</span>
           </button>
           <button
             type="button"
             onClick={() => setShowCloseChecklist(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl glass-pill text-slate-700 dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer"
           >
-            <ClipboardCheck className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+            <ClipboardCheck className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
             <span>بستن دوره</span>
           </button>
           <button
@@ -1604,7 +1604,7 @@ export const VouchersView: React.FC<{
               resetComposer('general');
               setShowForm(true);
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 shadow-xs rounded-lg whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white dark:text-[#00354A] bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 cyan-glow rounded-xl whitespace-nowrap cursor-pointer transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>ثبت سند جدید</span>
@@ -1627,27 +1627,27 @@ export const VouchersView: React.FC<{
           onKeyDown={handleFormKeyDown}
           className={
             zenMode
-              ? 'fixed inset-0 z-[72] overflow-y-auto bg-slate-50 dark:bg-slate-950 p-4 sm:p-6 no-print'
-              : 'bg-white dark:bg-slate-900 border-2 border-teal-700/25 dark:border-teal-800/70 rounded-xl overflow-hidden shadow-sm no-print'
+              ? 'fixed inset-0 z-[72] overflow-y-auto spatial-canvas-bg p-4 sm:p-6 no-print'
+              : 'glass-panel active-card-glow rounded-[24px] overflow-hidden no-print'
           }
         >
           <div
             className={
               zenMode
-                ? 'max-w-6xl mx-auto bg-white dark:bg-slate-900 border-2 border-teal-700/35 dark:border-teal-800/80 rounded-2xl overflow-hidden shadow-2xl'
+                ? 'max-w-6xl mx-auto glass-panel active-card-glow rounded-[24px] overflow-hidden shadow-2xl'
                 : ''
             }
           >
-          {/* Holoo 9.6 Classic Title Bar */}
-          <div className="px-5 py-3 bg-slate-800 dark:bg-slate-950 text-white flex flex-wrap items-center justify-between gap-3">
+          {/* Spatial Title Bar */}
+          <div className="px-5 py-3.5 bg-[#0B131E]/95 dark:bg-[#070F19]/95 border-b border-cyan-300/25 text-[#F8FAFC] flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-xs">
-              <ClipboardList className="w-4 h-4 text-teal-400" />
+              <ClipboardList className="w-4 h-4 text-[#67E8F9]" />
               <span className="font-bold text-sm">
                 {editingVoucherId
                   ? `ویرایش سند حسابداری موقت`
                   : `فرم ورود اطلاعات سند حسابداری`}
               </span>
-              <span className="text-slate-500 dark:text-slate-400 hidden sm:inline">·</span>
+              <span className="text-slate-500 dark:text-[#94A3B8] hidden sm:inline">·</span>
               <span className="text-[11px] text-slate-300 hidden sm:inline font-code">
                 Enter: فیلد بعدی · Insert: آرتیکل جدید · F9 / Alt+B: تراز خودکار · Alt+Z: تمرکز · Alt+S: ثبت
               </span>
@@ -1657,10 +1657,10 @@ export const VouchersView: React.FC<{
                 type="button"
                 onClick={() => setZenMode((prev) => !prev)}
                 title="حالت تمرکز بدون حواس‌پرتی (Alt+Z)"
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   zenMode
-                    ? 'bg-teal-500 text-slate-950'
-                    : 'bg-slate-700 text-slate-200 hover:bg-slate-600'
+                    ? 'bg-sky-400 text-[#00354A] cyan-glow'
+                    : 'bg-white/10 text-slate-200 hover:bg-white/20 border border-white/15'
                 }`}
               >
                 {zenMode ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -1671,7 +1671,7 @@ export const VouchersView: React.FC<{
                 onClick={() => {
                   void requestCloseVoucherComposer();
                 }}
-                className="p-1 rounded-md text-slate-300 hover:bg-slate-700 cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-300 hover:bg-white/15 cursor-pointer"
                 aria-label="بستن فرم سند"
               >
                 <X className="w-4 h-4" />
@@ -1690,33 +1690,33 @@ export const VouchersView: React.FC<{
             return (
               <div
                 aria-label="نوار پیشرفت تراز سند زنده"
-                className={`px-5 py-2 border-b transition-colors ${
+                className={`px-5 py-2.5 border-b transition-colors ${
                   perfectlyBalanced
-                    ? 'bg-emerald-50/85 dark:bg-emerald-950/35 border-emerald-200 dark:border-emerald-800/70'
+                    ? 'bg-emerald-50/85 dark:bg-emerald-500/10 border-emerald-200/80 dark:border-emerald-400/25'
                     : hasValues
-                      ? 'bg-amber-50/70 dark:bg-amber-950/25 border-amber-200/80 dark:border-amber-800/60'
-                      : 'bg-slate-50/80 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800'
+                      ? 'bg-amber-50/75 dark:bg-amber-500/10 border-amber-200/80 dark:border-amber-400/25'
+                      : 'bg-white/40 dark:bg-[#0B131E]/55 border-slate-200/70 dark:border-white/[0.10]'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] mb-1.5">
                   <div className="flex items-center gap-2 font-code tabular-nums">
-                    <span className="text-slate-600 dark:text-slate-300">
+                    <span className="text-slate-600 dark:text-[#94A3B8]">
                       بدهکار:{' '}
-                      <strong className="text-slate-900 dark:text-white">
+                      <strong className="text-[#141C27] dark:text-[#F8FAFC]">
                         {formatMoney(totalDebit, unit)}
                       </strong>
                     </span>
-                    <span className="text-slate-300 dark:text-slate-700">|</span>
-                    <span className="text-slate-600 dark:text-slate-300">
+                    <span className="text-slate-300 dark:text-white/20">|</span>
+                    <span className="text-slate-600 dark:text-[#94A3B8]">
                       بستانکار:{' '}
-                      <strong className="text-slate-900 dark:text-white">
+                      <strong className="text-[#141C27] dark:text-[#F8FAFC]">
                         {formatMoney(totalCredit, unit)}
                       </strong>
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 font-semibold">
                     {perfectlyBalanced ? (
-                      <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
+                      <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-[#34D399]">
                         <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                         <span>تراز کامل آماده ثبت</span>
                       </span>
@@ -1729,20 +1729,20 @@ export const VouchersView: React.FC<{
                         </span>
                       </span>
                     ) : (
-                      <span className="text-slate-500 dark:text-slate-400">
+                      <span className="text-slate-500 dark:text-[#94A3B8]">
                         در انتظار ورود مبالغ بدهکار و بستانکار
                       </span>
                     )}
                   </div>
                 </div>
-                <div className="h-1.5 w-full rounded-full overflow-hidden bg-slate-200/90 dark:bg-slate-800 flex">
+                <div className="h-1.5 w-full rounded-full overflow-hidden bg-slate-200/90 dark:bg-white/10 flex">
                   <div
                     className={`h-full transition-all duration-300 ${
                       perfectlyBalanced
-                        ? 'bg-emerald-500'
+                        ? 'bg-emerald-500 dark:bg-[#34D399]'
                         : hasValues
-                          ? 'bg-indigo-500'
-                          : 'bg-slate-300 dark:bg-slate-700'
+                          ? 'bg-[#00668A] dark:bg-sky-400'
+                          : 'bg-slate-300 dark:bg-white/20'
                     }`}
                     style={{ width: `${debitShare}%` }}
                   />
@@ -1752,7 +1752,7 @@ export const VouchersView: React.FC<{
                         ? 'bg-emerald-400'
                         : hasValues
                           ? 'bg-amber-500'
-                          : 'bg-slate-300/60 dark:bg-slate-700/60'
+                          : 'bg-slate-300/60 dark:bg-white/15'
                     }`}
                     style={{ width: `${creditShare}%` }}
                   />
@@ -1776,10 +1776,10 @@ export const VouchersView: React.FC<{
             )}
 
             {/* Smart AI Natural-Language-to-Voucher Bar (with Persian Voice Input) */}
-            <div className="p-3 rounded-lg bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/80 dark:border-teal-900/70 space-y-2">
+            <div className="p-3.5 rounded-2xl glass-subcard border border-[#00668A]/30 dark:border-cyan-300/35 space-y-2">
               <div className="flex flex-col md:flex-row md:items-center gap-2">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-teal-900 dark:text-teal-200 shrink-0">
-                  <Sparkles className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#00668A] dark:text-[#67E8F9] shrink-0">
+                  <Sparkles className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
                   <span>ثبت هوشمند صوتی/متنی سند:</span>
                 </div>
                 <input
@@ -1793,7 +1793,7 @@ export const VouchersView: React.FC<{
                     }
                   }}
                   placeholder="به فارسی بگویید یا بنویسید؛ مثلاً: پرداخت ۴۵ میلیون تومان اجاره انبار شادآباد از بانک ملت..."
-                  className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-teal-300/80 dark:border-teal-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                  className="flex-1 px-3 py-1.5 text-xs rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
                 <VoiceInputButton
                   compact
@@ -1808,7 +1808,7 @@ export const VouchersView: React.FC<{
                   type="button"
                   onClick={() => void handleAiGenerateVoucher()}
                   disabled={aiLoading}
-                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-60 rounded-lg whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-white dark:text-[#00354A] bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 cyan-glow disabled:opacity-60 rounded-xl whitespace-nowrap shrink-0 cursor-pointer transition-all"
                 >
                   {aiLoading ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1819,7 +1819,7 @@ export const VouchersView: React.FC<{
                 </button>
               </div>
               {aiReasoning && (
-                <div className="text-[11px] text-teal-800 dark:text-teal-300">
+                <div className="text-[11px] text-[#00668A] dark:text-[#67E8F9]">
                   منطق سند پیشنهادی: {aiReasoning}
                 </div>
               )}
@@ -1863,35 +1863,35 @@ export const VouchersView: React.FC<{
             />
 
             {/* Authentic Holoo 9.6 Voucher Header Metadata Box */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-12 gap-3 p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-12 gap-3 p-3.5 rounded-2xl glass-subcard text-xs">
               <div className="lg:col-span-1">
-                <label className="block text-[11px] text-slate-500 mb-1">شماره سند</label>
+                <label className="block text-[11px] text-slate-600 dark:text-[#94A3B8] mb-1">شماره سند</label>
                 <input
                   readOnly
                   value={editingVoucherId ? `#${toPersianDigits(vouchers.find((x) => x.id === editingVoucherId)?.voucherNumber ?? 0)}` : `#${toPersianDigits(nextVoucherNumber)}`}
-                  className="w-full px-2.5 py-1.5 font-code font-bold text-center rounded-md border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 text-teal-800 dark:text-teal-300"
+                  className="w-full px-2.5 py-1.5 font-code font-bold text-center rounded-xl border border-[#00668A]/30 dark:border-cyan-300/35 bg-sky-50/70 dark:bg-sky-400/10 text-[#00668A] dark:text-[#67E8F9]"
                 />
               </div>
               <div className="lg:col-span-1">
-                <label className="block text-[11px] text-slate-500 mb-1">شماره عطف</label>
+                <label className="block text-[11px] text-slate-600 dark:text-[#94A3B8] mb-1">شماره عطف</label>
                 <input
                   value={atfNumber}
                   onChange={(e) => setAtfNumber(e.target.value)}
                   placeholder="شماره عطف"
-                  className="w-full px-2 py-1.5 font-code text-center rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                  className="w-full px-2 py-1.5 font-code text-center rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               </div>
               <div className="lg:col-span-1">
-                <label className="block text-[11px] text-slate-500 mb-1">شماره فرعی</label>
+                <label className="block text-[11px] text-slate-600 dark:text-[#94A3B8] mb-1">شماره فرعی</label>
                 <input
                   value={subNumber}
                   onChange={(e) => setSubNumber(e.target.value)}
                   placeholder="شماره فرعی"
-                  className="w-full px-2 py-1.5 font-code text-center rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                  className="w-full px-2 py-1.5 font-code text-center rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               </div>
               <div className="lg:col-span-2">
-                <label className="block text-[11px] text-slate-500 mb-1">تاریخ سند (شمسی)</label>
+                <label className="block text-[11px] text-slate-600 dark:text-[#94A3B8] mb-1">تاریخ سند (شمسی)</label>
                 <input
                   value={date}
                   onChange={(e) => {
@@ -1902,15 +1902,15 @@ export const VouchersView: React.FC<{
                       if (eff.rateToIrr > 0) handleExchangeRateChange(eff.rateToIrr);
                     }
                   }}
-                  className="w-full px-2.5 py-1.5 font-code rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                  className="w-full px-2.5 py-1.5 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               </div>
               <div className="lg:col-span-2">
-                <label className="block text-[11px] text-slate-500 mb-1">نوع سند</label>
+                <label className="block text-[11px] text-slate-600 dark:text-[#94A3B8] mb-1">نوع سند</label>
                 <select
                   value={voucherType}
                   onChange={(e) => setVoucherType(e.target.value as VoucherType)}
-                  className="w-full px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                  className="w-full px-2.5 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 >
                   {Object.entries(VOUCHER_TYPE_LABELS).map(([k, v]) => (
                     <option key={k} value={k}>
@@ -1920,11 +1920,11 @@ export const VouchersView: React.FC<{
                 </select>
               </div>
               <div className="lg:col-span-2">
-                <label className="block text-[11px] text-slate-500 mb-1">ارز سند</label>
+                <label className="block text-[11px] text-slate-600 dark:text-[#94A3B8] mb-1">ارز سند</label>
                 <select
                   value={currencyCode}
                   onChange={(e) => handleCurrencyChange(e.target.value)}
-                  className="w-full px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-medium"
+                  className="w-full px-2.5 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-medium focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 >
                   {activeCurrencies.map((c) => (
                     <option key={c.id} value={c.code}>
@@ -1936,11 +1936,11 @@ export const VouchersView: React.FC<{
               {isFxMode ? (
                 <div className="lg:col-span-3">
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-[11px] text-slate-500">نرخ برابری (ریال)</label>
+                    <label className="text-[11px] text-slate-600 dark:text-[#94A3B8]">نرخ برابری (ریال)</label>
                     <button
                       type="button"
                       onClick={handleRefreshDailyRate}
-                      className="text-[10.5px] font-semibold text-teal-700 dark:text-teal-400 hover:underline"
+                      className="text-[10.5px] font-semibold text-[#00668A] dark:text-[#67E8F9] hover:underline cursor-pointer"
                     >
                       نرخ روز
                     </button>
@@ -1950,28 +1950,28 @@ export const VouchersView: React.FC<{
                     onValueChange={(num) => handleExchangeRateChange(num)}
                     placeholder="نرخ برابری به ریال"
                     unitLabel="ریال"
-                    className="py-1.5 rounded-md border border-teal-300 dark:border-teal-800 bg-white dark:bg-slate-900"
+                    className="py-1.5 rounded-xl border border-[#00668A]/40 dark:border-cyan-300/40 bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
                   />
                 </div>
               ) : (
                 <div className="lg:col-span-3">
-                  <label className="block text-[11px] text-slate-500 mb-1">توضیح و شرح کلی سند</label>
+                  <label className="block text-[11px] text-slate-600 dark:text-[#94A3B8] mb-1">توضیح و شرح کلی سند</label>
                   <input
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="شرح کلی سند حسابداری..."
-                    className="w-full px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                    className="w-full px-2.5 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                   />
                 </div>
               )}
               {isFxMode && (
                 <div className="col-span-2 sm:col-span-4 lg:col-span-12">
-                  <label className="block text-[11px] text-slate-500 mb-1">شرح کلی سند ارزی</label>
+                  <label className="block text-[11px] text-slate-600 dark:text-[#94A3B8] mb-1">شرح کلی سند ارزی</label>
                   <input
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder={`مثلاً: تسویه حواله ارزی (${currencyCode}) بابت خرید نخ وارداتی`}
-                    className="w-full px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                    className="w-full px-2.5 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                   />
                 </div>
               )}
@@ -1987,8 +1987,8 @@ export const VouchersView: React.FC<{
                 });
                 if (headerSuggestions.length === 0) return null;
                 return (
-                  <div className="col-span-2 sm:col-span-4 lg:col-span-12 flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200/70 dark:border-slate-800">
-                    <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-indigo-700 dark:text-indigo-300 ml-1">
+                  <div className="col-span-2 sm:col-span-4 lg:col-span-12 flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200/70 dark:border-white/[0.08]">
+                    <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-[#00668A] dark:text-[#67E8F9] ml-1">
                       <Sparkles className="w-3 h-3 shrink-0" />
                       <span>پیشنهاد آفلاین حساب معین:</span>
                     </span>
@@ -2028,14 +2028,14 @@ export const VouchersView: React.FC<{
                             ];
                           });
                         }}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50/90 dark:bg-indigo-950/50 border border-indigo-200/80 dark:border-indigo-800/80 text-[11px] font-medium text-indigo-900 dark:text-indigo-200 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl glass-pill text-[11px] font-medium text-[#00668A] dark:text-[#67E8F9] transition-colors cursor-pointer"
                       >
                         <span className="font-code font-bold apex-privacy-unblur">
                           {toPersianDigits(sug.accountCode)}
                         </span>
                         <span>{sug.accountTitle}</span>
                         {sug.partyName && (
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                          <span className="text-[10px] text-slate-500 dark:text-[#94A3B8]">
                             ({sug.partyName})
                           </span>
                         )}
@@ -2047,37 +2047,37 @@ export const VouchersView: React.FC<{
             </div>
 
             {/* Classic Holoo 9.6 Bordered Voucher Data Grid */}
-            <div className="border border-slate-300 dark:border-slate-700 rounded-lg overflow-visible">
-              <div className="hidden lg:grid lg:grid-cols-12 bg-slate-100 dark:bg-slate-950 text-[11px] font-bold text-slate-600 dark:text-slate-300 border-b border-slate-300 dark:border-slate-700 rounded-t-lg">
-                <div className="col-span-1 py-2 px-2 text-center border-l border-slate-200 dark:border-slate-800">
+            <div className="glass-subcard rounded-2xl overflow-visible">
+              <div className="hidden lg:grid lg:grid-cols-12 bg-white/75 dark:bg-[#0B131E]/85 text-[11px] font-bold text-slate-600 dark:text-[#94A3B8] border-b border-slate-200/70 dark:border-white/[0.10] rounded-t-2xl">
+                <div className="col-span-1 py-2.5 px-2 text-center border-l border-slate-200/70 dark:border-white/[0.08]">
                   ردیف
                 </div>
-                <div className="col-span-3 py-2 px-2.5 border-l border-slate-200 dark:border-slate-800">
+                <div className="col-span-3 py-2.5 px-2.5 border-l border-slate-200/70 dark:border-white/[0.08]">
                   کد و عنوان حساب معین
                 </div>
-                <div className="col-span-2 py-2 px-2.5 border-l border-slate-200 dark:border-slate-800">
+                <div className="col-span-2 py-2.5 px-2.5 border-l border-slate-200/70 dark:border-white/[0.08]">
                   تفصیلی / مرکز هزینه
                 </div>
-                <div className="col-span-2 py-2 px-2.5 border-l border-slate-200 dark:border-slate-800">
+                <div className="col-span-2 py-2.5 px-2.5 border-l border-slate-200/70 dark:border-white/[0.08]">
                   شرح آرتیکل
                 </div>
-                <div className="col-span-2 py-2 px-2.5 text-left border-l border-slate-200 dark:border-slate-800">
+                <div className="col-span-2 py-2.5 px-2.5 text-left border-l border-slate-200/70 dark:border-white/[0.08]">
                   {isFxMode ? `بدهکار (${currencyCode})` : 'بدهکار (ریال)'}
                 </div>
-                <div className="col-span-2 py-2 px-2.5 text-left">
+                <div className="col-span-2 py-2.5 px-2.5 text-left">
                   {isFxMode ? `بستانکار (${currencyCode})` : 'بستانکار (ریال)'}
                 </div>
               </div>
 
-              <div className="divide-y divide-slate-200 dark:divide-slate-800">
+              <div className="divide-y divide-slate-200/60 dark:divide-white/[0.08]">
                 {lines.map((line, idx) => (
                   <div
                     key={idx}
-                    className="grid grid-cols-1 lg:grid-cols-12 items-start text-xs bg-white dark:bg-slate-900 hover:bg-slate-50/70 dark:hover:bg-slate-800/30"
+                    className="grid grid-cols-1 lg:grid-cols-12 items-start text-xs bg-white/45 dark:bg-transparent hover:bg-sky-50/55 dark:hover:bg-white/[0.04] transition-colors"
                   >
                     {/* Row Index & Mini Actions */}
-                    <div className="lg:col-span-1 p-2 flex lg:flex-col items-center justify-between lg:justify-center gap-1 lg:border-l border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/30">
-                      <span className="font-code font-bold text-slate-500">
+                    <div className="lg:col-span-1 p-2 flex lg:flex-col items-center justify-between lg:justify-center gap-1 lg:border-l border-slate-200/60 dark:border-white/[0.08] bg-white/40 dark:bg-[#0B131E]/35">
+                      <span className="font-code font-bold text-slate-600 dark:text-[#94A3B8]">
                         {toPersianDigits(idx + 1)}
                       </span>
                       <div className="flex items-center gap-0.5">
@@ -2085,7 +2085,7 @@ export const VouchersView: React.FC<{
                           type="button"
                           onClick={() => autoBalanceRow(idx)}
                           title="تراز خودکار اختلاف روی این ردیف (F9)"
-                          className="p-1 rounded text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-950/50"
+                          className="p-1 rounded-lg text-[#00668A] dark:text-[#67E8F9] hover:bg-sky-100/80 dark:hover:bg-sky-400/15 cursor-pointer"
                         >
                           <Scale className="w-3 h-3" />
                         </button>
@@ -2099,7 +2099,7 @@ export const VouchersView: React.FC<{
                             ])
                           }
                           title="کپی این ردیف"
-                          className="p-1 rounded text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                          className="p-1 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/10 cursor-pointer"
                         >
                           <Copy className="w-3 h-3" />
                         </button>
@@ -2108,7 +2108,7 @@ export const VouchersView: React.FC<{
                             type="button"
                             onClick={() => setLines((prev) => prev.filter((_, i) => i !== idx))}
                             title="حذف ردیف"
-                            className="p-1 rounded text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                            className="p-1 rounded-lg text-rose-600 dark:text-[#FB7185] hover:bg-rose-50 dark:hover:bg-rose-500/15 cursor-pointer"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -2393,13 +2393,13 @@ export const VouchersView: React.FC<{
                 ))}
               </div>
 
-              {/* Holoo 9.6 Classic Grid Footer Totals Bar */}
-              <div className="bg-slate-100 dark:bg-slate-950 border-t-2 border-slate-300 dark:border-slate-700 px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
-                <div className="flex flex-wrap items-center gap-3">
+              {/* Spatial Grid Footer Totals Bar */}
+              <div className="bg-white/75 dark:bg-[#0B131E]/85 border-t border-slate-200/70 dark:border-white/[0.12] px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs rounded-b-2xl">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
                     onClick={appendBalancedLine}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 font-semibold text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 rounded-md hover:bg-teal-100 dark:hover:bg-teal-950"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 font-semibold text-[#00668A] dark:text-[#67E8F9] bg-sky-100/80 dark:bg-sky-400/15 border border-[#00668A]/30 dark:border-cyan-300/35 rounded-xl hover:bg-sky-200/80 dark:hover:bg-sky-400/25 cursor-pointer transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>آرتیکل جدید (Insert)</span>
@@ -2408,7 +2408,7 @@ export const VouchersView: React.FC<{
                     <button
                       type="button"
                       onClick={() => autoBalanceRow(lines.length - 1)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 font-semibold text-amber-900 dark:text-amber-200 bg-amber-100 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 rounded-md hover:bg-amber-200/80"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 font-semibold text-amber-900 dark:text-amber-200 bg-amber-100/90 dark:bg-amber-500/15 border border-amber-300/80 dark:border-amber-400/35 rounded-xl hover:bg-amber-200/80 dark:hover:bg-amber-500/25 cursor-pointer transition-colors"
                     >
                       <Scale className="w-3.5 h-3.5" />
                       <span>تراز خودکار اختلاف (F9)</span>
@@ -2418,27 +2418,27 @@ export const VouchersView: React.FC<{
 
                 <div className="flex flex-wrap items-center gap-5">
                   {isFxMode && (
-                    <span className="text-teal-800 dark:text-teal-300 font-code tabular-nums">
+                    <span className="text-[#00668A] dark:text-[#67E8F9] font-code tabular-nums">
                       جمع ارزی: <strong>{formatForeignMoney(foreignTotalDebit, currencyCode, currencies, fxDecimals)}</strong>
                     </span>
                   )}
-                  <span>
+                  <span className="text-slate-600 dark:text-[#94A3B8]">
                     جمع بدهکار:{' '}
-                    <strong className="font-code tabular-nums text-slate-900 dark:text-white">
+                    <strong className="font-code tabular-nums text-[#141C27] dark:text-[#F8FAFC]">
                       {formatMoney(totalDebit, unit)}
                     </strong>
                   </span>
-                  <span>
+                  <span className="text-slate-600 dark:text-[#94A3B8]">
                     جمع بستانکار:{' '}
-                    <strong className="font-code tabular-nums text-slate-900 dark:text-white">
+                    <strong className="font-code tabular-nums text-[#141C27] dark:text-[#F8FAFC]">
                       {formatMoney(totalCredit, unit)}
                     </strong>
                   </span>
                   <span
                     className={`font-bold ${
                       isBalanced
-                        ? 'text-emerald-700 dark:text-emerald-400'
-                        : 'text-rose-700 dark:text-rose-400'
+                        ? 'text-emerald-700 dark:text-[#34D399]'
+                        : 'text-rose-700 dark:text-[#FB7185]'
                     }`}
                   >
                     {isBalanced
@@ -2520,13 +2520,13 @@ export const VouchersView: React.FC<{
               );
             })()}
 
-            {/* Amount in Words & Holoo Save Buttons */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
-              <div className="text-[11px] text-slate-500">
+            {/* Amount in Words & Save Buttons */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-200/70 dark:border-white/[0.10]">
+              <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">
                 {totalDebit > 0 && (
                   <span>
                     مبلغ به حروف:{' '}
-                    <strong className="text-slate-800 dark:text-slate-200">
+                    <strong className="text-[#141C27] dark:text-[#F8FAFC]">
                       {numberToPersianWords(totalDebit, unit)}
                     </strong>
                   </span>
@@ -2537,7 +2537,7 @@ export const VouchersView: React.FC<{
                   type="button"
                   disabled={!isBalanced}
                   onClick={(e) => handleSave(e, 'draft', false)}
-                  className="px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 whitespace-nowrap"
+                  className="px-3.5 py-2 text-xs font-medium rounded-xl glass-pill text-slate-700 dark:text-[#F8FAFC] disabled:opacity-50 whitespace-nowrap cursor-pointer"
                 >
                   {editingVoucherId ? 'ذخیره اصلاحات (موقت)' : 'ذخیره در کارتابل موقت'}
                 </button>
@@ -2546,7 +2546,7 @@ export const VouchersView: React.FC<{
                     type="button"
                     disabled={!isBalanced}
                     onClick={(e) => handleSave(e, 'permanent', true)}
-                    className="px-3.5 py-2 text-xs font-semibold rounded-lg border border-teal-300 dark:border-teal-800 bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-950/70 disabled:opacity-50 whitespace-nowrap"
+                    className="px-3.5 py-2 text-xs font-semibold rounded-xl border border-[#00668A]/35 dark:border-cyan-300/40 bg-sky-100/80 dark:bg-sky-400/15 text-[#00668A] dark:text-[#67E8F9] hover:bg-sky-200/80 dark:hover:bg-sky-400/25 disabled:opacity-50 whitespace-nowrap cursor-pointer transition-colors"
                   >
                     ثبت و سند بعدی
                   </button>
@@ -2554,7 +2554,7 @@ export const VouchersView: React.FC<{
                 <button
                   type="submit"
                   disabled={!isBalanced}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-bold text-white dark:text-[#00354A] bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 cyan-glow disabled:opacity-50 rounded-xl whitespace-nowrap cursor-pointer transition-all"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>ثبت و دائم‌سازی سند</span>
@@ -2566,35 +2566,35 @@ export const VouchersView: React.FC<{
         </form>
       )}
 
-      {/* Holoo Apex 9.6 Voucher & Dispatch Cartable View */}
+      {/* Spatial Voucher & Dispatch Cartable View */}
       {viewMode === 'cartable' ? (
         <div className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-              <div className="text-xs text-slate-500">اسناد موقت در انتظار تأیید</div>
+            <div className="glass-panel rounded-[22px] p-4">
+              <div className="text-xs text-slate-600 dark:text-[#94A3B8]">اسناد موقت در انتظار تأیید</div>
               <div className="text-2xl font-bold font-code tabular-nums text-amber-700 dark:text-amber-400 mt-1">
                 {toPersianDigits(draftCount)} سند
               </div>
-              <div className="text-[11px] text-slate-500 mt-1">قابل ویرایش، حذف یا دائم‌سازی گروهی</div>
+              <div className="text-[11px] text-slate-500 dark:text-[#94A3B8] mt-1">قابل ویرایش، حذف یا دائم‌سازی گروهی</div>
             </div>
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-              <div className="text-xs text-slate-500">پرونده‌های وارداتی در جریان ترخیص</div>
-              <div className="text-2xl font-bold font-code tabular-nums text-cyan-700 dark:text-cyan-400 mt-1">
+            <div className="glass-panel rounded-[22px] p-4">
+              <div className="text-xs text-slate-600 dark:text-[#94A3B8]">پرونده‌های وارداتی در جریان ترخیص</div>
+              <div className="text-2xl font-bold font-code tabular-nums text-[#00668A] dark:text-[#67E8F9] mt-1">
                 {toPersianDigits(pendingImports.length)} پرونده
               </div>
-              <div className="text-[11px] text-slate-500 mt-1">در انتظار ثبت سند ترخیص و بهای تمام‌شده</div>
+              <div className="text-[11px] text-slate-500 dark:text-[#94A3B8] mt-1">در انتظار ثبت سند ترخیص و بهای تمام‌شده</div>
             </div>
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-              <div className="text-xs text-slate-500">حواله‌ها و سفارش‌های فروش باز</div>
-              <div className="text-2xl font-bold font-code tabular-nums text-indigo-700 dark:text-indigo-400 mt-1">
+            <div className="glass-panel rounded-[22px] p-4">
+              <div className="text-xs text-slate-600 dark:text-[#94A3B8]">حواله‌ها و سفارش‌های فروش باز</div>
+              <div className="text-2xl font-bold font-code tabular-nums text-emerald-700 dark:text-[#34D399] mt-1">
                 {toPersianDigits(pendingDispatches.length)} حواله
               </div>
-              <div className="text-[11px] text-slate-500 mt-1">در انتظار توزین باسکول یا صدور فاکتور</div>
+              <div className="text-[11px] text-slate-500 dark:text-[#94A3B8] mt-1">در انتظار توزین باسکول یا صدور فاکتور</div>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div className="glass-panel rounded-[22px] overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-slate-200/70 dark:border-white/[0.10] flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 {draftVouchers.length > 0 && (
                   <input
@@ -2604,10 +2604,10 @@ export const VouchersView: React.FC<{
                     aria-checked={allVisibleSelected ? 'true' : someVisibleSelected ? 'mixed' : 'false'}
                     checked={allVisibleSelected}
                     onChange={toggleSelectAllVisibleVouchers}
-                    className="rounded border-slate-300 dark:border-slate-600 text-teal-600 focus:ring-teal-500 cursor-pointer"
+                    className="rounded border-slate-300 dark:border-white/25 text-sky-500 focus:ring-cyan-400 cursor-pointer"
                   />
                 )}
-                <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                   اسناد حسابداری موقت در کارتابل بررسی ({toPersianDigits(draftCount)})
                 </h2>
               </div>
@@ -2615,7 +2615,7 @@ export const VouchersView: React.FC<{
                 <button
                   type="button"
                   onClick={() => finalizeAllDraftVouchers()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white dark:text-[#00354A] bg-emerald-600 hover:bg-emerald-700 dark:bg-[#34D399] dark:hover:bg-emerald-300 rounded-xl cursor-pointer transition-colors"
                 >
                   <Lock className="w-3.5 h-3.5" />
                   <span>تأیید و دائم‌سازی همه اسناد کارتابل</span>
@@ -2623,12 +2623,12 @@ export const VouchersView: React.FC<{
               )}
             </div>
             {draftVouchers.length === 0 ? (
-              <div className="p-8 text-center text-xs text-emerald-700 dark:text-emerald-400 font-medium">
+              <div className="p-8 text-center text-xs text-emerald-700 dark:text-[#34D399] font-medium">
                 کارتابل اسناد موقت پاک است؛ تمامی اسناد حسابداری بررسی و دائم‌سازی شده‌اند.
               </div>
             ) : (
               <LayoutGroup id="vouchers-cartable-drafts">
-                <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                <div className="divide-y divide-slate-200/60 dark:divide-white/[0.08]">
                   <AnimatePresence initial={false} mode="popLayout">
                     {draftVouchers.map((v) => (
                       <motion.div
@@ -2719,9 +2719,9 @@ export const VouchersView: React.FC<{
         >
           <div
             style={{ ['--voucher-split-pct' as string]: `${voucherSplitPct}%` }}
-            className="w-full xl:w-[var(--voucher-split-pct)] xl:shrink-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden flex flex-col no-print"
+            className="w-full xl:w-[var(--voucher-split-pct)] xl:shrink-0 glass-panel rounded-[22px] overflow-hidden flex flex-col no-print"
           >
-            <div ref={voucherSearchWrapRef} className="p-3.5 border-b border-slate-200 dark:border-slate-800 space-y-2.5">
+            <div ref={voucherSearchWrapRef} className="p-3.5 border-b border-slate-200/70 dark:border-white/[0.10] space-y-2.5">
               <FuzzyTableSearch
                 options={voucherSearchOptions}
                 query={search}
@@ -2757,17 +2757,17 @@ export const VouchersView: React.FC<{
                           key={t.id}
                           type="button"
                           onClick={() => setStatusFilter(t.id)}
-                          className={`relative px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
+                          className={`relative px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
                             isActive
-                              ? 'text-teal-800 dark:text-teal-300'
-                              : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'
+                              ? 'text-[#00668A] dark:text-[#67E8F9] font-semibold'
+                              : 'text-slate-600 dark:text-[#94A3B8] hover:bg-white/60 dark:hover:bg-white/[0.06]'
                           }`}
                         >
                           {isActive && (
                             <motion.span
                               layoutId="vouchers-status-active-bg"
                               transition={FILTER_PILL_SPRING}
-                              className="absolute inset-0 rounded-md bg-teal-50 dark:bg-teal-950/50"
+                              className="absolute inset-0 rounded-lg bg-sky-100/85 dark:bg-sky-400/20 border border-[#00668A]/30 dark:border-cyan-300/45"
                             />
                           )}
                           <span className="relative z-10">{t.label}</span>
@@ -2816,7 +2816,7 @@ export const VouchersView: React.FC<{
                   if (activeVoucherViewId === viewId) setActiveVoucherViewId(null);
                 }}
               />
-              <div className="hidden sm:flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400 font-code">
+              <div className="hidden sm:flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-[#94A3B8] font-code">
                 <Keyboard className="w-3 h-3" />
                 <span>↑↓ پیمایش اسناد · / جستجو · Alt+N سند جدید</span>
               </div>
@@ -2824,18 +2824,18 @@ export const VouchersView: React.FC<{
               {/* Context-Aware Bulk Action Toolbar (always rendered; Print & Delete disabled gracefully when inapplicable) */}
               <div
                 data-testid="vouchers-bulk-action-toolbar"
-                className={`px-2.5 py-2 rounded-lg border transition-colors flex flex-wrap items-center justify-between gap-2 text-[11px] ${
+                className={`px-2.5 py-2 rounded-xl border transition-colors flex flex-wrap items-center justify-between gap-2 text-[11px] ${
                   selectedVouchersBulkSummary.count > 0
-                    ? 'bg-teal-50/80 dark:bg-teal-950/40 border-teal-200 dark:border-teal-800/80 text-teal-900 dark:text-teal-100'
-                    : 'bg-slate-50/80 dark:bg-slate-950/60 border-slate-200/80 dark:border-slate-800 text-slate-500 dark:text-slate-400'
+                    ? 'bg-sky-100/75 dark:bg-sky-400/15 border-[#00668A]/35 dark:border-cyan-300/40 text-[#00668A] dark:text-[#F8FAFC]'
+                    : 'glass-subcard text-slate-500 dark:text-[#94A3B8]'
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
                   <CheckSquare
                     className={`w-3.5 h-3.5 shrink-0 ${
                       selectedVouchersBulkSummary.count > 0
-                        ? 'text-teal-700 dark:text-teal-400'
-                        : 'text-slate-500 dark:text-slate-500'
+                        ? 'text-[#00668A] dark:text-[#67E8F9]'
+                        : 'text-slate-400 dark:text-[#94A3B8]'
                     }`}
                   />
                   <span className="font-semibold truncate">
@@ -2855,7 +2855,7 @@ export const VouchersView: React.FC<{
                       type="button"
                       onClick={() => setSelectedVoucherIds(new Set())}
                       title="لغو انتخاب همه ردیف‌ها"
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-slate-600 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-600 dark:text-[#94A3B8] hover:bg-white/80 dark:hover:bg-white/10 transition-colors cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                       <span>لغو</span>
@@ -2871,7 +2871,7 @@ export const VouchersView: React.FC<{
                         ? 'ابتدا حداقل یک سند را انتخاب کنید'
                         : 'چاپ اسناد انتخاب‌شده'
                     }
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-45 disabled:text-slate-400 disabled:cursor-not-allowed disabled:pointer-events-none font-medium transition-opacity cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg glass-pill text-slate-700 dark:text-[#F8FAFC] disabled:opacity-45 disabled:text-slate-400 disabled:cursor-not-allowed disabled:pointer-events-none font-medium transition-opacity cursor-pointer"
                   >
                     <Printer className="w-3 h-3" />
                     <span>چاپ</span>
@@ -2894,7 +2894,7 @@ export const VouchersView: React.FC<{
                           ? 'اسناد دائم قابل حذف مستقیم نیستند (تنها اسناد موقت حذف می‌شوند)'
                           : 'حذف گروهی اسناد موقت انتخاب‌شده'
                     }
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-rose-200 dark:border-rose-900/70 bg-white dark:bg-slate-900 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 disabled:opacity-45 disabled:border-slate-200 dark:disabled:border-slate-800 disabled:text-slate-400 disabled:cursor-not-allowed disabled:pointer-events-none font-medium transition-opacity cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-rose-300/70 dark:border-rose-400/35 bg-white/80 dark:bg-rose-500/10 text-rose-700 dark:text-[#FB7185] hover:bg-rose-50 dark:hover:bg-rose-500/20 disabled:opacity-45 disabled:border-slate-200 dark:disabled:border-white/10 disabled:text-slate-400 disabled:cursor-not-allowed disabled:pointer-events-none font-medium transition-opacity cursor-pointer"
                   >
                     <Trash2 className="w-3 h-3" />
                     <span>حذف</span>
@@ -3060,38 +3060,38 @@ export const VouchersView: React.FC<{
                             tableDensity === 'compact' ? 'px-3.5 py-2.5' : 'p-4'
                           } ${
                             active
-                              ? 'bg-teal-50/75 dark:bg-teal-950/30 ring-1 ring-inset ring-teal-500/30'
-                              : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                              ? 'bg-sky-100/75 dark:bg-sky-400/15 ring-1 ring-inset ring-cyan-400/40'
+                              : 'hover:bg-white/60 dark:hover:bg-white/[0.04]'
                           }`}
                         >
                           <div className="flex items-start gap-2.5">
-                            <div className="w-7 shrink-0 flex items-start justify-center pt-0.5 pl-1 border-l border-slate-100 dark:border-slate-800/80">
+                            <div className="w-7 shrink-0 flex items-start justify-center pt-0.5 pl-1 border-l border-slate-200/60 dark:border-white/[0.08]">
                               <input
                                 type="checkbox"
                                 checked={selectedVoucherIds.has(v.id)}
                                 onClick={(e) => e.stopPropagation()}
                                 onChange={() => toggleVoucherSelection(v.id)}
                                 aria-label={`انتخاب سند شماره ${v.voucherNumber}`}
-                                className="rounded border-slate-300 dark:border-slate-600 text-teal-600 focus:ring-teal-500 cursor-pointer shrink-0"
+                                className="rounded border-slate-300 dark:border-white/25 text-sky-500 focus:ring-cyan-400 cursor-pointer shrink-0"
                               />
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center justify-between text-xs">
-                                <span className="font-code font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                                <span className="font-code font-bold text-[#141C27] dark:text-[#F8FAFC] flex items-center gap-1.5">
                                   <RowHoverPreview
                                     content={<VoucherPreviewContent voucher={v} unit={unit} />}
                                   >
-                                    <span className="underline decoration-dotted decoration-slate-300 dark:decoration-slate-600 underline-offset-4 tabular-nums">
+                                    <span className="underline decoration-dotted decoration-slate-300 dark:decoration-white/25 underline-offset-4 tabular-nums">
                                       سند #{toPersianDigits(v.voucherNumber)}
                                     </span>
                                   </RowHoverPreview>
                                   {isForeignCurrency(v.currencyCode) && (
-                                    <span className="text-[10.5px] font-semibold text-teal-700 dark:text-teal-400">
+                                    <span className="text-[10.5px] font-semibold text-[#00668A] dark:text-[#67E8F9]">
                                       · ارزی {v.currencyCode}
                                     </span>
                                   )}
                                   {isUnbalanced && (
-                                    <span className="inline-flex items-center gap-1 text-[10px] font-sans font-bold text-rose-700 dark:text-rose-400">
+                                    <span className="inline-flex items-center gap-1 text-[10px] font-sans font-bold text-rose-700 dark:text-[#FB7185]">
                                       <AlertTriangle className="w-3 h-3 shrink-0" />
                                       <span>نامتوازن</span>
                                     </span>
@@ -3224,16 +3224,16 @@ export const VouchersView: React.FC<{
             )}
 
             {/* Sticky Dynamic Summary Footer for Filtered Vouchers */}
-            <div className="px-4 py-2.5 border-t-2 border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-[11px] space-y-1">
+            <div className="px-4 py-2.5 border-t border-slate-200/70 dark:border-white/[0.12] bg-white/75 dark:bg-[#0B131E]/80 text-[11px] space-y-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold text-slate-700 dark:text-slate-300">
+                <span className="font-semibold text-slate-700 dark:text-[#F8FAFC]">
                   جمع فیلترشده ({toPersianDigits(filteredVouchersSummary.count)} سند)
                 </span>
                 <span
                   className={`font-semibold ${
                     filteredVouchersSummary.diff === 0 && filteredVouchersSummary.unbalancedCount === 0
-                      ? 'text-emerald-700 dark:text-emerald-400'
-                      : 'text-rose-600 dark:text-rose-400'
+                      ? 'text-emerald-700 dark:text-[#34D399]'
+                      : 'text-rose-600 dark:text-[#FB7185]'
                   }`}
                 >
                   {filteredVouchersSummary.diff === 0 && filteredVouchersSummary.unbalancedCount === 0
@@ -3241,7 +3241,7 @@ export const VouchersView: React.FC<{
                     : `اختلاف: ${formatMoney(Math.abs(filteredVouchersSummary.diff), unit)}`}
                 </span>
               </div>
-              <div className="flex items-center justify-between gap-2 font-code tabular-nums text-slate-600 dark:text-slate-400">
+              <div className="flex items-center justify-between gap-2 font-code tabular-nums text-slate-600 dark:text-[#94A3B8]">
                 {(() => {
                   const deb = formatMoneyParts(filteredVouchersSummary.debit, unit);
                   const crd = formatMoneyParts(filteredVouchersSummary.credit, unit);
@@ -3249,14 +3249,14 @@ export const VouchersView: React.FC<{
                     <>
                       <span>
                         بدهکار:{' '}
-                        <strong className="text-slate-900 dark:text-white">
+                        <strong className="text-[#141C27] dark:text-[#F8FAFC]">
                           {deb.numberText}
                           <span className="apex-currency-unit">{deb.unitLabel}</span>
                         </strong>
                       </span>
                       <span>
                         بستانکار:{' '}
-                        <strong className="text-slate-900 dark:text-white">
+                        <strong className="text-[#141C27] dark:text-[#F8FAFC]">
                           {crd.numberText}
                           <span className="apex-currency-unit">{crd.unitLabel}</span>
                         </strong>
@@ -3291,14 +3291,14 @@ export const VouchersView: React.FC<{
             subtitle={selectedVoucher ? `تاریخ ${toPersianDigits(selectedVoucher.date)}` : undefined}
             disableResize={voucherDetailViewMode === 'cards'}
             toolbarExtra={
-              <div className="inline-flex items-center gap-0.5 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-900">
+              <div className="inline-flex items-center gap-0.5 p-0.5 rounded-xl glass-subcard">
                 <button
                   type="button"
                   onClick={() => setPersistedVoucherDetailViewMode('table')}
-                  className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     voucherDetailViewMode === 'table'
-                      ? 'bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-sm'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-white dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9] shadow-sm font-semibold'
+                      : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
                   }`}
                 >
                   <Table2 className="w-3.5 h-3.5 shrink-0" />
@@ -3307,10 +3307,10 @@ export const VouchersView: React.FC<{
                 <button
                   type="button"
                   onClick={() => setPersistedVoucherDetailViewMode('cards')}
-                  className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     voucherDetailViewMode === 'cards'
-                      ? 'bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-sm'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-white dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9] shadow-sm font-semibold'
+                      : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
                   }`}
                 >
                   <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
@@ -3318,7 +3318,7 @@ export const VouchersView: React.FC<{
                 </button>
               </div>
             }
-            className="flex-1 min-w-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden print-container"
+            className="flex-1 min-w-0 glass-panel active-card-glow rounded-[22px] overflow-hidden print-container"
             stickySummary={
               selectedVoucher ? (
                 <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1.5 text-[11px]">
@@ -3370,22 +3370,22 @@ export const VouchersView: React.FC<{
           >
             {selectedVoucher ? (
               <>
-                <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div className="px-5 py-4 border-b border-slate-200/70 dark:border-white/[0.10] flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white tabular-nums">
+                      <h3 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] tabular-nums">
                         سند حسابداری شماره {toPersianDigits(selectedVoucher.voucherNumber)}
                         {isForeignCurrency(selectedVoucher.currencyCode) && (
-                          <span className="mr-2 font-code text-xs font-semibold text-teal-700 dark:text-teal-400">
+                          <span className="mr-2 font-code text-xs font-semibold text-[#00668A] dark:text-[#67E8F9]">
                             (ارزی — {selectedVoucher.currencyCode})
                           </span>
                         )}
                       </h3>
                       <span
-                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold ${
+                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${
                           selectedVoucher.status === 'permanent'
-                            ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200/80 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300'
-                            : 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-200/80 dark:border-amber-800/70 text-amber-800 dark:text-amber-300'
+                            ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-700 dark:text-[#34D399]'
+                            : 'bg-amber-500/15 border-amber-500/30 text-amber-800 dark:text-amber-300'
                         }`}
                       >
                         {selectedVoucher.status === 'permanent' ? (
@@ -3398,14 +3398,14 @@ export const VouchersView: React.FC<{
                         </span>
                       </span>
                     </div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
+                    <div className="text-xs text-slate-600 dark:text-[#94A3B8] mt-1 tabular-nums">
                       تاریخ {toPersianDigits(selectedVoucher.date)} · نوع:{' '}
                       {VOUCHER_TYPE_LABELS[selectedVoucher.voucherType]}
                       {isForeignCurrency(selectedVoucher.currencyCode) && selectedVoucher.exchangeRate && (
                         <>
                           {' '}
                           · نرخ برابری:{' '}
-                          <span className="font-code tabular-nums font-semibold text-slate-700 dark:text-slate-200">
+                          <span className="font-code tabular-nums font-semibold text-[#141C27] dark:text-[#F8FAFC]">
                             {formatMoney(selectedVoucher.exchangeRate, unit)}
                           </span>
                         </>
@@ -3420,23 +3420,23 @@ export const VouchersView: React.FC<{
                       type="button"
                       onClick={() => setPreviewVoucherIds([selectedVoucher.id])}
                       title="پیش‌نمایش زنده کاغذی A4/A5 با مهر وضعیت خودکار"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-xl glass-pill text-slate-700 dark:text-[#F8FAFC] cursor-pointer whitespace-nowrap"
                     >
-                      <Printer className="w-3.5 h-3.5" />
+                      <Printer className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
                       <span>پیش‌نمایش چاپ</span>
                     </button>
                     {selectedVoucher.status === 'draft' ? (
                       <>
                         <button
                           onClick={() => openEditDraft(selectedVoucher)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-xl glass-pill text-slate-700 dark:text-[#F8FAFC] cursor-pointer whitespace-nowrap"
                         >
-                          <Edit3 className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+                          <Edit3 className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
                           <span>ویرایش</span>
                         </button>
                         <button
                           onClick={() => handleDeleteDraft(selectedVoucher)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer whitespace-nowrap"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-xl border border-rose-300/70 dark:border-rose-400/35 bg-white/75 dark:bg-rose-500/10 text-rose-700 dark:text-[#FB7185] hover:bg-rose-50 dark:hover:bg-rose-500/20 cursor-pointer whitespace-nowrap"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           <span>حذف</span>
@@ -3457,7 +3457,7 @@ export const VouchersView: React.FC<{
                               if (ok) void finalizeVoucher(selectedVoucher.id);
                             });
                           }}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg shadow-xs cursor-pointer whitespace-nowrap"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-white dark:text-[#00354A] bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 cyan-glow rounded-xl cursor-pointer whitespace-nowrap"
                         >
                           <Lock className="w-3.5 h-3.5" />
                           <span>دائم‌سازی</span>
@@ -3466,7 +3466,7 @@ export const VouchersView: React.FC<{
                     ) : (
                       <button
                         onClick={() => handleReversePermanent(selectedVoucher)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-xl border border-amber-300/70 dark:border-amber-400/35 bg-amber-50/70 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 hover:bg-amber-100/80 dark:hover:bg-amber-500/20 cursor-pointer whitespace-nowrap"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
                         <span>صدور سند اصلاحی / معکوس</span>
@@ -3522,12 +3522,12 @@ export const VouchersView: React.FC<{
                       return (
                         <div
                           key={`${selectedVoucher.id}-card-${origIdx}-${detailSortField || 'none'}-${detailSortDir}`}
-                          className="rounded-xl border border-slate-200/85 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 p-3 space-y-2 text-xs"
+                          className="rounded-2xl glass-subcard p-3 space-y-2 text-xs"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="font-code font-semibold text-teal-800 dark:text-teal-400">
+                                <span className="font-code font-semibold text-[#00668A] dark:text-[#67E8F9]">
                                   <AccountQuickPeek
                                     accountCode={l.accountCode}
                                     onOpenLedger={(code) => onNavigate?.('reports', `ledger:${code}`)}
@@ -3535,18 +3535,18 @@ export const VouchersView: React.FC<{
                                     {l.accountCode}
                                   </AccountQuickPeek>
                                 </span>
-                                <span className="font-semibold text-slate-900 dark:text-slate-100">
+                                <span className="font-semibold text-[#141C27] dark:text-[#F8FAFC]">
                                   {l.accountTitle}
                                 </span>
                               </div>
                               {l.partyName && (
-                                <div className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
+                                <div className="text-[11px] text-slate-600 dark:text-[#94A3B8] mt-0.5">
                                   تفصیلی:{' '}
                                   {l.partyId ? (
                                     <button
                                       type="button"
                                       onClick={() => setDrawerPartyId(l.partyId!)}
-                                      className="text-teal-700 dark:text-teal-400 hover:underline underline-offset-2 font-medium cursor-pointer"
+                                      className="text-[#00668A] dark:text-[#67E8F9] hover:underline underline-offset-2 font-medium cursor-pointer"
                                     >
                                       {l.partyName}
                                     </button>
@@ -3556,31 +3556,31 @@ export const VouchersView: React.FC<{
                                 </div>
                               )}
                               {l.description && (
-                                <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                                <div className="text-[11px] text-slate-500 dark:text-[#94A3B8] mt-1">
                                   {l.description}
                                 </div>
                               )}
                             </div>
                           </div>
-                          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800/80 tabular-nums font-code">
+                          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.08] tabular-nums font-code">
                             <div>
-                              <div className="font-sans text-[10px] text-slate-500 dark:text-slate-400">بدهکار</div>
-                              <div className="font-bold text-slate-900 dark:text-white mt-0.5">
+                              <div className="font-sans text-[10px] text-slate-500 dark:text-[#94A3B8]">بدهکار</div>
+                              <div className="font-bold text-[#141C27] dark:text-[#F8FAFC] mt-0.5">
                                 {l.debit > 0 ? formatMoney(l.debit, unit, false) : '—'}
                               </div>
                               {selIsFx && l.foreignDebit !== undefined && l.foreignDebit > 0 && (
-                                <div className="text-[10px] text-teal-700 dark:text-teal-400">
+                                <div className="text-[10px] text-[#00668A] dark:text-[#67E8F9]">
                                   {formatForeignNumber(l.foreignDebit, 2)} {selectedVoucher.currencyCode}
                                 </div>
                               )}
                             </div>
                             <div className="text-left">
-                              <div className="font-sans text-[10px] text-slate-500 dark:text-slate-400">بستانکار</div>
-                              <div className="font-bold text-slate-900 dark:text-white mt-0.5">
+                              <div className="font-sans text-[10px] text-slate-500 dark:text-[#94A3B8]">بستانکار</div>
+                              <div className="font-bold text-[#141C27] dark:text-[#F8FAFC] mt-0.5">
                                 {l.credit > 0 ? formatMoney(l.credit, unit, false) : '—'}
                               </div>
                               {selIsFx && l.foreignCredit !== undefined && l.foreignCredit > 0 && (
-                                <div className="text-[10px] text-teal-700 dark:text-teal-400">
+                                <div className="text-[10px] text-[#00668A] dark:text-[#67E8F9]">
                                   {formatForeignNumber(l.foreignCredit, 2)} {selectedVoucher.currencyCode}
                                 </div>
                               )}
@@ -3589,20 +3589,20 @@ export const VouchersView: React.FC<{
                         </div>
                       );
                     })}
-                    <div className="rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 space-y-1.5 text-xs font-bold text-slate-900 dark:text-white">
+                    <div className="rounded-2xl glass-subcard border border-[#00668A]/30 dark:border-cyan-300/30 p-3 space-y-1.5 text-xs font-bold text-[#141C27] dark:text-[#F8FAFC]">
                       <div className="flex items-center justify-between gap-2">
                         <span>جمع کل سند ({toPersianDigits(selectedVoucher.lines.length)} آرتیکل)</span>
                       </div>
-                      <div className="text-[11px] font-normal text-slate-500">
+                      <div className="text-[11px] font-normal text-slate-600 dark:text-[#94A3B8]">
                         به حروف: {numberToPersianWords(selectedVoucher.totalDebit, unit)}
                       </div>
-                      <div className="grid grid-cols-2 gap-2 pt-1.5 border-t border-slate-200/70 dark:border-slate-800 font-code tabular-nums">
+                      <div className="grid grid-cols-2 gap-2 pt-1.5 border-t border-slate-200/70 dark:border-white/[0.08] font-code tabular-nums">
                         <div>
-                          <span className="font-sans text-[10px] text-slate-500 block">جمع بدهکار</span>
+                          <span className="font-sans text-[10px] text-slate-500 dark:text-[#94A3B8] block">جمع بدهکار</span>
                           {formatMoney(selectedVoucher.totalDebit, unit)}
                         </div>
                         <div className="text-left">
-                          <span className="font-sans text-[10px] text-slate-500 block">جمع بستانکار</span>
+                          <span className="font-sans text-[10px] text-slate-500 dark:text-[#94A3B8] block">جمع بستانکار</span>
                           {formatMoney(selectedVoucher.totalCredit, unit)}
                         </div>
                       </div>
@@ -3611,15 +3611,15 @@ export const VouchersView: React.FC<{
                 ) : (
                 <div className="overflow-auto max-h-[540px] scroll-pt-2 mt-3">
                   <table className="w-full text-right text-xs border-collapse">
-                    <thead className="sticky top-0 z-10 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-sm">
-                      <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                    <thead className="sticky top-0 z-10 bg-white/90 dark:bg-[#0B131E]/90 backdrop-blur-md">
+                      <tr className="border-b border-slate-200/70 dark:border-white/[0.10] text-slate-600 dark:text-[#94A3B8]">
                         <th className="py-2.5 px-4 whitespace-nowrap">کد معین</th>
                         <th className="py-2.5 px-4 whitespace-nowrap">
                           <button
                             type="button"
                             onClick={() => toggleDetailSortField('account')}
-                            className={`inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer ${
-                              detailSortField === 'account' ? 'text-teal-700 dark:text-teal-400 font-bold' : ''
+                            className={`inline-flex items-center gap-1 hover:text-[#141C27] dark:hover:text-[#F8FAFC] transition-colors cursor-pointer ${
+                              detailSortField === 'account' ? 'text-[#00668A] dark:text-[#67E8F9] font-bold' : ''
                             }`}
                           >
                             <span>عنوان حساب، طرف‌حساب و شرح</span>
@@ -3634,8 +3634,8 @@ export const VouchersView: React.FC<{
                           <button
                             type="button"
                             onClick={() => toggleDetailSortField('debit')}
-                            className={`inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer ${
-                              detailSortField === 'debit' ? 'text-teal-700 dark:text-teal-400 font-bold' : ''
+                            className={`inline-flex items-center gap-1 hover:text-[#141C27] dark:hover:text-[#F8FAFC] transition-colors cursor-pointer ${
+                              detailSortField === 'debit' ? 'text-[#00668A] dark:text-[#67E8F9] font-bold' : ''
                             }`}
                           >
                             <span>بدهکار</span>
@@ -3650,8 +3650,8 @@ export const VouchersView: React.FC<{
                           <button
                             type="button"
                             onClick={() => toggleDetailSortField('credit')}
-                            className={`inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer ${
-                              detailSortField === 'credit' ? 'text-teal-700 dark:text-teal-400 font-bold' : ''
+                            className={`inline-flex items-center gap-1 hover:text-[#141C27] dark:hover:text-[#F8FAFC] transition-colors cursor-pointer ${
+                              detailSortField === 'credit' ? 'text-[#00668A] dark:text-[#67E8F9] font-bold' : ''
                             }`}
                           >
                             <span>بستانکار</span>
@@ -3664,7 +3664,7 @@ export const VouchersView: React.FC<{
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.08]">
                       {displayedDetailLines.map(({ line: l, origIdx }, rowIdx) => {
                         const selIsFx = isForeignCurrency(selectedVoucher.currencyCode);
                         return (
@@ -3677,8 +3677,9 @@ export const VouchersView: React.FC<{
                               delay: Math.min(rowIdx, 12) * 0.015,
                               ease: 'easeOut',
                             }}
+                            className="hover:bg-sky-50/50 dark:hover:bg-white/[0.04] transition-colors"
                           >
-                            <td className="py-3 px-4 font-code font-semibold text-teal-800 dark:text-teal-400">
+                            <td className="py-3 px-4 font-code font-semibold text-[#00668A] dark:text-[#67E8F9]">
                               <AccountQuickPeek
                                 accountCode={l.accountCode}
                                 onOpenLedger={(code) => onNavigate?.('reports', `ledger:${code}`)}
@@ -3687,7 +3688,7 @@ export const VouchersView: React.FC<{
                               </AccountQuickPeek>
                             </td>
                             <td className="py-3 px-4">
-                              <div className="font-medium text-slate-900 dark:text-slate-100">
+                              <div className="font-medium text-[#141C27] dark:text-[#F8FAFC]">
                                 {l.accountTitle}
                                 {l.partyName && (
                                   <>
@@ -3697,7 +3698,7 @@ export const VouchersView: React.FC<{
                                       <button
                                         type="button"
                                         onClick={() => setDrawerPartyId(l.partyId!)}
-                                        className="text-teal-700 dark:text-teal-400 hover:underline underline-offset-2 cursor-pointer"
+                                        className="text-[#00668A] dark:text-[#67E8F9] hover:underline underline-offset-2 cursor-pointer"
                                         title="مشاهده کارت حساب تفصیلی"
                                       >
                                         {l.partyName}
@@ -3709,20 +3710,20 @@ export const VouchersView: React.FC<{
                                   </>
                                 )}
                               </div>
-                              <div className="text-[11px] text-slate-500 mt-0.5">{l.description}</div>
+                              <div className="text-[11px] text-slate-500 dark:text-[#94A3B8] mt-0.5">{l.description}</div>
                             </td>
-                            <td className="py-3 px-4 text-left font-code tabular-nums text-slate-900 dark:text-slate-100">
+                            <td className="py-3 px-4 text-left font-code tabular-nums text-[#141C27] dark:text-[#F8FAFC]">
                               <div>{l.debit > 0 ? formatMoney(l.debit, unit, false) : '—'}</div>
                               {selIsFx && l.foreignDebit !== undefined && l.foreignDebit > 0 && (
-                                <div className="text-[10.5px] text-teal-700 dark:text-teal-400">
+                                <div className="text-[10.5px] text-[#00668A] dark:text-[#67E8F9]">
                                   {formatForeignNumber(l.foreignDebit, 2)} {selectedVoucher.currencyCode}
                                 </div>
                               )}
                             </td>
-                            <td className="py-3 px-4 text-left font-code tabular-nums text-slate-900 dark:text-slate-100">
+                            <td className="py-3 px-4 text-left font-code tabular-nums text-[#141C27] dark:text-[#F8FAFC]">
                               <div>{l.credit > 0 ? formatMoney(l.credit, unit, false) : '—'}</div>
                               {selIsFx && l.foreignCredit !== undefined && l.foreignCredit > 0 && (
-                                <div className="text-[10.5px] text-teal-700 dark:text-teal-400">
+                                <div className="text-[10.5px] text-[#00668A] dark:text-[#67E8F9]">
                                   {formatForeignNumber(l.foreignCredit, 2)} {selectedVoucher.currencyCode}
                                 </div>
                               )}
@@ -3732,10 +3733,10 @@ export const VouchersView: React.FC<{
                       })}
                     </tbody>
                     <tfoot>
-                      <tr className="border-t-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold text-slate-900 dark:text-white">
+                      <tr className="border-t border-slate-200/80 dark:border-white/[0.12] bg-white/75 dark:bg-[#0B131E]/85 font-bold text-[#141C27] dark:text-[#F8FAFC]">
                         <td colSpan={2} className="py-3 px-4">
                           <div>جمع کل سند ({toPersianDigits(selectedVoucher.lines.length)} آرتیکل)</div>
-                          <div className="text-[11px] font-normal text-slate-500 mt-0.5">
+                          <div className="text-[11px] font-normal text-slate-600 dark:text-[#94A3B8] mt-0.5">
                             به حروف: {numberToPersianWords(selectedVoucher.totalDebit, unit)}
                           </div>
                         </td>
@@ -3866,20 +3867,20 @@ export const VouchersView: React.FC<{
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ type: 'spring', stiffness: 460, damping: 36 }}
-            className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+94px)] lg:bottom-4 left-1/2 -translate-x-1/2 z-[45] w-[min(calc(100vw-2rem),800px)] rounded-2xl border border-slate-700/80 bg-slate-900/95 dark:bg-slate-950/95 text-white shadow-2xl backdrop-blur-md px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 no-print"
+            className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+94px)] lg:bottom-4 left-1/2 -translate-x-1/2 z-[45] w-[min(calc(100vw-2rem),800px)] rounded-2xl border border-cyan-300/40 bg-[#0B131E]/92 text-[#F8FAFC] shadow-[0_18px_48px_rgba(0,0,0,0.55)] backdrop-blur-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 no-print"
           >
             <div className="flex flex-wrap items-center gap-3 text-xs">
-              <span className="inline-flex items-center gap-1.5 font-extrabold text-teal-400">
+              <span className="inline-flex items-center gap-1.5 font-extrabold text-[#67E8F9]">
                 <CheckSquare className="w-4 h-4" />
                 <span>{toPersianDigits(selectedVouchersBulkSummary.count)} سند انتخاب شد</span>
               </span>
-              <span className="text-slate-600">|</span>
+              <span className="text-white/20">|</span>
               <span className="font-code tabular-nums text-slate-200">
                 جمع گردش: <strong>{formatMoney(selectedVouchersBulkSummary.debit, unit)}</strong>
               </span>
               {selectedVouchersBulkSummary.draftIds.length > 0 && (
                 <>
-                  <span className="text-slate-600">|</span>
+                  <span className="text-white/20">|</span>
                   <span className="text-amber-300 font-semibold">
                     {toPersianDigits(selectedVouchersBulkSummary.draftIds.length)} سند موقت
                   </span>
@@ -3892,7 +3893,7 @@ export const VouchersView: React.FC<{
                   type="button"
                   disabled={bulkFinalizing}
                   onClick={() => void handleBulkFinalizeSelected()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-xs font-bold transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-[#00354A] text-xs font-bold transition-colors whitespace-nowrap cursor-pointer"
                 >
                   {bulkFinalizing ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -3908,7 +3909,7 @@ export const VouchersView: React.FC<{
                 type="button"
                 disabled={selectedVouchersBulkSummary.count === 0}
                 onClick={handleBulkPrintSelected}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-bold transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-bold transition-colors whitespace-nowrap cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>چاپ منتخب</span>
@@ -3927,7 +3928,7 @@ export const VouchersView: React.FC<{
                       : 'حذف گروهی اسناد موقت انتخاب‌شده'
                 }
                 onClick={() => setShowBulkDeleteConfirm(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-bold transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/90 hover:bg-rose-500 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-bold transition-colors whitespace-nowrap cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>حذف منتخب</span>
@@ -3935,7 +3936,7 @@ export const VouchersView: React.FC<{
               <button
                 type="button"
                 onClick={handleExportSelectedVouchers}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-400 hover:bg-cyan-300 text-[#00354A] cyan-glow text-xs font-bold transition-colors whitespace-nowrap cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>خروجی اکسل منتخب</span>
@@ -3943,7 +3944,7 @@ export const VouchersView: React.FC<{
               <button
                 type="button"
                 onClick={() => setSelectedVoucherIds(new Set())}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
                 <span>لغو</span>
@@ -3968,7 +3969,7 @@ export const VouchersView: React.FC<{
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={MODAL_BACKDROP_TRANSITION}
-            className="fixed inset-0 z-[80] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 no-print"
+            className="fixed inset-0 z-[80] bg-[#0B131E]/75 backdrop-blur-md flex items-center justify-center p-4 no-print"
             onClick={() => !bulkDeleting && setShowBulkDeleteConfirm(false)}
           >
             <motion.div
@@ -3980,22 +3981,22 @@ export const VouchersView: React.FC<{
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4 text-right"
+              className="w-full max-w-md rounded-[24px] glass-panel active-card-glow shadow-2xl p-5 space-y-4 text-right"
             >
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900 flex items-center justify-center text-rose-600 dark:text-rose-400 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-400/35 flex items-center justify-center text-rose-600 dark:text-[#FB7185] shrink-0">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
                 <div className="space-y-1 flex-1 min-w-0">
                   <h3
                     id="bulk-delete-vouchers-title"
-                    className="text-sm font-bold text-slate-900 dark:text-white"
+                    className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]"
                   >
                     تأیید حذف گروهی اسناد حسابداری
                   </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-5">
+                  <p className="text-xs text-slate-600 dark:text-[#94A3B8] leading-5">
                     شما{' '}
-                    <strong className="text-rose-700 dark:text-rose-400 font-bold">
+                    <strong className="text-rose-700 dark:text-[#FB7185] font-bold">
                       {toPersianDigits(selectedVouchersBulkSummary.count)} سند حسابداری
                     </strong>{' '}
                     را برای حذف انتخاب کرده‌اید. آیا از ادامه این عملیات اطمینان دارید؟
@@ -4003,21 +4004,21 @@ export const VouchersView: React.FC<{
                 </div>
               </div>
 
-              <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 text-[11px] space-y-1.5 text-slate-600 dark:text-slate-300">
+              <div className="rounded-2xl glass-subcard p-3 text-[11px] space-y-1.5 text-slate-600 dark:text-[#94A3B8]">
                 <div className="flex items-center justify-between">
                   <span>تعداد کل اسناد انتخاب‌شده:</span>
-                  <strong className="font-code text-slate-900 dark:text-white">
+                  <strong className="font-code text-[#141C27] dark:text-[#F8FAFC]">
                     {toPersianDigits(selectedVouchersBulkSummary.count)} سند
                   </strong>
                 </div>
                 <div className="flex items-center justify-between">
                   <span>اسناد موقت قابل حذف:</span>
-                  <strong className="font-code text-emerald-700 dark:text-emerald-400">
+                  <strong className="font-code text-emerald-700 dark:text-[#34D399]">
                     {toPersianDigits(selectedVouchersBulkSummary.draftIds.length)} سند
                   </strong>
                 </div>
                 {selectedVouchersBulkSummary.permanentIds.length > 0 && (
-                  <div className="pt-1 border-t border-slate-200 dark:border-slate-800 text-amber-700 dark:text-amber-300 leading-5">
+                  <div className="pt-1 border-t border-slate-200/70 dark:border-white/[0.08] text-amber-700 dark:text-amber-300 leading-5">
                     {toPersianDigits(selectedVouchersBulkSummary.permanentIds.length)} سند دائم در بین موارد انتخاب‌شده وجود دارد که برای حفظ اصالت دفاتر حسابرسی به‌صورت مستقیم حذف نمی‌شود.
                   </div>
                 )}
@@ -4028,7 +4029,7 @@ export const VouchersView: React.FC<{
                   type="button"
                   disabled={bulkDeleting}
                   onClick={() => setShowBulkDeleteConfirm(false)}
-                  className="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl glass-pill text-xs font-medium text-slate-700 dark:text-[#F8FAFC] cursor-pointer"
                 >
                   انصراف
                 </button>
@@ -4036,7 +4037,7 @@ export const VouchersView: React.FC<{
                   type="button"
                   disabled={bulkDeleting || selectedVouchersBulkSummary.draftIds.length === 0}
                   onClick={() => void handleConfirmBulkDeleteSelected()}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-bold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-bold cursor-pointer"
                 >
                   {bulkDeleting ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />

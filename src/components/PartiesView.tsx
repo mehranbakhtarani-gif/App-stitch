@@ -403,10 +403,10 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
             مدیریت طرف‌حساب‌ها و اشخاص (F5)
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-1">
             معرفی، ویرایش، کنترل سقف اعتبار و دریافت صورتحساب تفصیلی دقیق مشتریان، تأمین‌کنندگان و واسطه‌ها
           </p>
         </div>
@@ -414,9 +414,9 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
           <button
             type="button"
             onClick={() => setShowSplitCompare(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap cursor-pointer"
+            className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl text-[#141C27] dark:text-[#F8FAFC] hover:bg-slate-100/80 dark:hover:bg-white/[0.10] whitespace-nowrap cursor-pointer"
           >
-            <Columns2 className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
+            <Columns2 className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
             <span>مقایسه دوتایی</span>
           </button>
           <button
@@ -445,7 +445,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                 ])
               )
             }
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 whitespace-nowrap"
+            className="glass-pill inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-xl text-[#141C27] dark:text-[#F8FAFC] hover:bg-slate-100/80 dark:hover:bg-white/[0.10] whitespace-nowrap cursor-pointer"
           >
             <Download className="w-4 h-4" />
             <span>خروجی CSV</span>
@@ -456,10 +456,10 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               setFollowupPartyId(null);
               setShowFollowupDrawer(true);
             }}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-xl transition-colors cursor-pointer whitespace-nowrap ${
               dueFollowupsCount > 0
-                ? 'border-amber-300 dark:border-amber-800 bg-amber-50/80 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100'
-                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+                ? 'border border-amber-300/80 dark:border-amber-400/35 bg-amber-50/80 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100'
+                : 'glass-pill text-[#141C27] dark:text-[#F8FAFC] hover:bg-slate-100/80 dark:hover:bg-white/[0.10]'
             }`}
           >
             <CalendarClock className="w-4 h-4" />
@@ -471,22 +471,22 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
           <button
             type="button"
             onClick={() => setShowCommissionModal(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap"
+            className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-xl text-[#141C27] dark:text-[#F8FAFC] hover:bg-slate-100/80 dark:hover:bg-white/[0.10] transition-colors cursor-pointer whitespace-nowrap"
           >
-            <Percent className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+            <Percent className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
             <span>تسویه پورسانت بازاریاب‌ها</span>
           </button>
           <button
             type="button"
             onClick={() => setConsolidatedPartyId('')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 transition-colors cursor-pointer whitespace-nowrap"
+            className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-xl text-emerald-700 dark:text-[#34D399] hover:bg-emerald-50/80 dark:hover:bg-emerald-400/15 transition-colors cursor-pointer whitespace-nowrap"
           >
             <FileSpreadsheet className="w-4 h-4" />
             <span>صورتحساب تجمیعی</span>
           </button>
           <button
             onClick={openCreate}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl whitespace-nowrap transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>طرف‌حساب جدید</span>
@@ -497,10 +497,10 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 no-print"
+          className="glass-panel active-card-glow rounded-[24px] p-5 space-y-4 no-print"
         >
-          <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+          <div className="flex items-center justify-between border-b border-slate-200/70 dark:border-white/[0.10] pb-3">
+            <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
               {editingParty
                 ? `ویرایش طرف‌حساب کد ${toPersianDigits(editingParty.code)}`
                 : 'تعریف طرف‌حساب جدید'}
@@ -511,28 +511,28 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                 setShowForm(false);
                 setEditingParty(null);
               }}
-              className="p-1 text-slate-500"
+              className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-100/80 dark:hover:bg-white/10 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
             <div className="md:col-span-2">
-              <label className="block text-slate-500 mb-1">نام کامل شخص یا شرکت</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">نام کامل شخص یا شرکت</label>
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="ورود نام شخص حقیقی یا شرکت"
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
-              <div className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">نام رسمی جهت درج در فاکتور و صورتحساب</div>
+              <div className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">نام رسمی جهت درج در فاکتور و صورتحساب</div>
             </div>
             <div>
-              <label className="block text-slate-500 mb-1">نوع طرف‌حساب</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">نوع طرف‌حساب</label>
               <select
                 value={partyType}
                 onChange={(e) => setPartyType(e.target.value as PartyType)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               >
                 {Object.entries(PARTY_LABELS).map(([k, v]) => (
                   <option key={k} value={k}>
@@ -542,57 +542,57 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               </select>
             </div>
             <div>
-              <label className="block text-slate-500 mb-1">شناسه ملی / کد ملی</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">شناسه ملی / کد ملی</label>
               <input
                 value={nationalId}
                 onChange={(e) => setNationalId(e.target.value)}
                 placeholder="ورود ۱۰ یا ۱۱ رقم شناسه"
-                className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
-              <div className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">جهت صدور فاکتور رسمی مودیان</div>
+              <div className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">جهت صدور فاکتور رسمی مودیان</div>
             </div>
             <div>
-              <label className="block text-slate-500 mb-1">کد اقتصادی (سامانه مودیان)</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">کد اقتصادی (سامانه مودیان)</label>
               <input
                 value={economicCode}
                 onChange={(e) => setEconomicCode(e.target.value)}
                 placeholder="ورود کد اقتصادی"
-                className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
             <div>
-              <label className="block text-slate-500 mb-1">تلفن تماس</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">تلفن تماس</label>
               <input
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="ورود شماره تماس یا موبایل"
-                className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
-              <div className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">جهت ارسال یادآور چک و صورتحساب</div>
+              <div className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">جهت ارسال یادآور چک و صورتحساب</div>
             </div>
             <div>
-              <label className="block text-slate-500 mb-1">سقف اعتبار مجاز (ریال)</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">سقف اعتبار مجاز (ریال)</label>
               <MoneyInput
                 value={creditLimit}
                 onValueChange={(n) => setCreditLimit(n)}
                 placeholder="ورود سقف اعتبار به ریال"
                 unitLabel="ریال"
                 hint="حداکثر مانده بدهکاری مجاز مشتری"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
               />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-slate-500 mb-1">نشانی کامل</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">نشانی کامل</label>
               <input
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="ورود آدرس دقیق پستی یا کارخانه"
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
             {partyType === 'intermediary' && (
               <div>
-                <label className="block text-slate-500 mb-1">درصد پورسانت واسطه</label>
+                <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">درصد پورسانت واسطه</label>
                 <MoneyInput
                   allowDecimal
                   value={commissionRate}
@@ -600,14 +600,14 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                   placeholder="درصد حق‌العمل فروش"
                   unitLabel="٪"
                   hint="بازه ۰ تا ۱۰۰ درصد از مبلغ فروش"
-                  className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
                 />
               </div>
             )}
             {(partyType === 'customer' || partyType === 'both') && (
               <>
                 <div className="md:col-span-2">
-                  <label className="block text-slate-500 mb-1">تیپ قیمتی مشتری</label>
+                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">تیپ قیمتی مشتری</label>
                   <select
                     value={pricingTier}
                     onChange={(e) => {
@@ -615,7 +615,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                       setPricingTier(nextTier);
                       setTierDiscountPct(PRICING_TIER_LABELS[nextTier].defaultDiscountPct);
                     }}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                   >
                     {(Object.keys(PRICING_TIER_LABELS) as PartyPricingTier[]).map((t) => (
                       <option key={t} value={t}>
@@ -625,7 +625,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-slate-500 mb-1">درصد تخفیف خودکار فاکتور</label>
+                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">درصد تخفیف خودکار فاکتور</label>
                   <MoneyInput
                     allowDecimal
                     value={tierDiscountPct}
@@ -633,7 +633,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                     placeholder="ورود درصد تخفیف"
                     unitLabel="٪"
                     hint="تخفیف پیش‌فرض روی فاکتورهای این مشتری"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
                   />
                 </div>
               </>
@@ -646,13 +646,13 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                 setShowForm(false);
                 setEditingParty(null);
               }}
-              className="px-4 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700"
+              className="glass-pill px-4 py-2 text-xs rounded-xl text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
             >
               انصراف
             </button>
             <button
               type="submit"
-              className="px-5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+              className="px-5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
             >
               {editingParty ? 'ذخیره تغییرات' : 'ثبت طرف‌حساب'}
             </button>
@@ -672,15 +672,15 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                   onClick={() => setFilter(t)}
                   className={`relative px-3 py-1.5 text-xs font-medium rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     isActive
-                      ? 'text-[#2554EB] dark:text-white font-semibold'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                      ? 'text-[#00668A] dark:text-[#00354A] font-bold'
+                      : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="parties-type-active-bg"
                       transition={FILTER_PILL_SPRING}
-                      className="absolute inset-0 rounded-xl bg-white dark:bg-[#3B66F5] shadow-xs"
+                      className="absolute inset-0 rounded-xl bg-white dark:bg-sky-400 shadow-xs"
                     />
                   )}
                   <span className="relative z-10">{t === 'all' ? 'همه اشخاص' : PARTY_LABELS[t]}</span>
@@ -725,16 +725,16 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
         title="فهرست طرف‌حساب‌ها"
         subtitle={`${toPersianDigits(filtered.length)} طرف‌حساب`}
         disableResize={viewMode === 'cards'}
-        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden no-print"
+        className="glass-panel rounded-[24px] overflow-hidden no-print"
         toolbarExtra={
-          <div className="inline-flex items-center gap-0.5 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-900">
+          <div className="glass-subcard inline-flex items-center gap-0.5 p-0.5 rounded-xl">
             <button
               type="button"
               onClick={() => setPersistedViewMode('table')}
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                 viewMode === 'table'
-                  ? 'bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-white/95 dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9] shadow-xs'
+                  : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
               }`}
             >
               <Table2 className="w-3.5 h-3.5 shrink-0" />
@@ -743,10 +743,10 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
             <button
               type="button"
               onClick={() => setPersistedViewMode('cards')}
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                 viewMode === 'cards'
-                  ? 'bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-white/95 dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9] shadow-xs'
+                  : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
@@ -765,7 +765,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                 p.creditLimit > 0 ? Math.max(0, Math.round((Math.max(0, bal) / p.creditLimit) * 100)) : 0;
               const barWidth = Math.min(100, usedPct);
               const barTone =
-                usedPct > 100 ? 'bg-rose-600' : usedPct >= 80 ? 'bg-amber-500' : 'bg-emerald-500';
+                usedPct > 100 ? 'bg-rose-500' : usedPct >= 80 ? 'bg-amber-500' : 'bg-emerald-500';
               const quickBalanceMsg = formatPartyStatementShareMessage({
                 partyName: p.name,
                 balanceIrr: bal,
@@ -775,15 +775,15 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               return (
                 <div
                   key={p.id}
-                  className="flex flex-col justify-between gap-3 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40 hover:border-teal-300 dark:hover:border-teal-800 transition-colors"
+                  className="glass-subcard flex flex-col justify-between gap-3 p-4 rounded-2xl hover:border-sky-300/60 dark:hover:border-white/[0.18] transition-colors"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 text-[11px] font-code text-teal-800 dark:text-teal-400">
+                        <div className="flex items-center gap-1.5 text-[11px] font-code text-[#00668A] dark:text-[#67E8F9]">
                           <span className="font-semibold">{toPersianDigits(p.code)}</span>
-                          <span className="text-slate-300 dark:text-slate-700">·</span>
-                          <span className="font-sans text-slate-500 dark:text-slate-400 truncate">
+                          <span className="text-slate-300 dark:text-white/20">·</span>
+                          <span className="font-sans text-slate-500 dark:text-[#94A3B8] truncate">
                             {PARTY_LABELS[p.partyType]}
                           </span>
                         </div>
@@ -791,7 +791,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                           type="button"
                           onClick={() => setQuickDrawerParty(p)}
                           title="پیش‌نمایش سریع گردش، قیمت‌ها و چک‌های طرف‌حساب"
-                          className="text-right text-sm font-bold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors truncate mt-0.5 block max-w-full cursor-pointer"
+                          className="text-right text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] hover:text-[#00668A] dark:hover:text-[#67E8F9] transition-colors truncate mt-0.5 block max-w-full cursor-pointer"
                         >
                           {p.name}
                         </button>
@@ -974,8 +974,8 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
           className="overflow-x-auto max-h-[600px] overflow-y-auto"
         >
           <table className="w-full text-right text-xs border-collapse">
-            <thead className="sticky top-0 z-10">
-              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-500">
+            <thead className="sticky top-0 z-10 border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
+              <tr>
                 <th className="py-3 px-4">کد</th>
                 <th className="py-3 px-4">نام طرف‌حساب</th>
                 <th className="py-3 px-4">نقش</th>
@@ -986,7 +986,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                 <th className="py-3 px-4">عملیات</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
               {partiesVirtualList.topPadding > 0 && (
                 <tr aria-hidden="true">
                   <td colSpan={8} style={{ height: `${partiesVirtualList.topPadding}px`, padding: 0, border: 0 }} />
@@ -1000,7 +1000,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                   return (
                     <tr key={p.id} style={{ height: `${partiesVirtualList.rowHeight}px` }} aria-hidden="true">
                       <td colSpan={8} className="px-4 py-2">
-                        <div className="h-4 w-3/4 rounded bg-slate-100 dark:bg-slate-800/60" />
+                        <div className="h-4 w-3/4 rounded bg-slate-200/70 dark:bg-white/10" />
                       </td>
                     </tr>
                   );
@@ -1015,8 +1015,8 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                   unit,
                 });
                 return (
-                  <tr key={p.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="py-3 px-4 font-code font-semibold text-teal-800 dark:text-teal-400">
+                  <tr key={p.id} className="hover:bg-sky-50/60 dark:hover:bg-white/[0.05] transition-colors">
+                    <td className="py-3 px-4 font-code font-semibold text-[#00668A] dark:text-[#67E8F9]">
                       {toPersianDigits(p.code)}
                     </td>
                     <td className="py-3 px-4">
@@ -1026,7 +1026,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                             type="button"
                             onClick={() => setQuickDrawerParty(p)}
                             title="پیش‌نمایش سریع گردش، تاریخچه قیمت و چک‌ها در پنل کناری"
-                            className="font-semibold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline transition-colors text-right cursor-pointer"
+                            className="font-semibold text-[#141C27] dark:text-[#F8FAFC] hover:text-[#00668A] dark:hover:text-[#67E8F9] hover:underline transition-colors text-right cursor-pointer"
                           >
                             {p.name}
                           </button>
@@ -1283,7 +1283,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               aria-modal="true"
               aria-label="صورتحساب تفصیلی طرف‌حساب"
               onClick={() => setStatementParty(null)}
-              className="apex-invoice-print-portal fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/60 p-3 sm:p-4 overflow-y-auto"
+              className="apex-invoice-print-portal fixed inset-0 z-[80] flex items-center justify-center bg-[#0B131E]/75 backdrop-blur-md p-3 sm:p-4 overflow-y-auto"
             >
               <motion.div
                 initial={MODAL_DIALOG_INITIAL}
@@ -1291,25 +1291,25 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                 exit={MODAL_DIALOG_EXIT}
                 transition={MODAL_SPRING_TRANSITION}
                 onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-4xl max-h-[90dvh] overflow-y-auto rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-5 print-container"
+                className="w-full max-w-4xl max-h-[90dvh] overflow-y-auto glass-panel active-card-glow rounded-[24px] text-[#141C27] dark:text-[#F8FAFC] p-4 sm:p-6 space-y-5 print-container"
               >
-            <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+            <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-200/70 dark:border-white/[0.10] pb-4">
               <div>
                 <h3 className="text-base font-bold">
                   صورتحساب تفصیلی طرف‌حساب — {statementParty.name}
                 </h3>
-                <div className="text-xs text-slate-500 mt-1">
+                <div className="text-xs text-slate-600 dark:text-[#94A3B8] mt-1">
                   کد تفصیلی: {toPersianDigits(statementParty.code)} · شرکت: {profile.companyName} · سال
                   مالی {toPersianDigits(profile.fiscalYear)}
                 </div>
               </div>
               <div className="flex items-center gap-3 no-print">
-                <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
+                <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-[#94A3B8] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={includeCheques}
                     onChange={(e) => setIncludeCheques(e.target.checked)}
-                    className="rounded border-slate-300 text-teal-700"
+                    className="rounded border-slate-300 text-[#00668A]"
                   />
                   نمایش گردش حساب چک‌ها (۱۰۳/۳۰۲)
                 </label>
@@ -1317,17 +1317,17 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                   type="button"
                   aria-label="بستن صورتحساب"
                   onClick={() => setStatementParty(null)}
-                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                  className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-100/80 dark:hover:bg-white/10 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto rounded-2xl border border-slate-200/70 dark:border-white/[0.10]">
               <table className="w-full text-right text-xs border-collapse">
-                <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-500">
+                <thead className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
+                  <tr>
                     <th className="py-2.5 px-3">سند</th>
                     <th className="py-2.5 px-3">تاریخ</th>
                     <th className="py-2.5 px-3">معین</th>
@@ -1337,23 +1337,23 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                     <th className="py-2.5 px-3 text-left">مانده در خط</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
                   {statementEntries.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="py-8 text-center text-slate-500">
+                      <td colSpan={7} className="py-8 text-center text-slate-500 dark:text-[#94A3B8]">
                         گردشی برای این طرف‌حساب ثبت نشده است.
                       </td>
                     </tr>
                   ) : (
                     statementEntries.map((row, idx) => (
-                      <tr key={idx}>
+                      <tr key={idx} className="hover:bg-sky-50/60 dark:hover:bg-white/[0.05]">
                         <td className="py-2.5 px-3 font-code">
                           #{toPersianDigits(row.voucherNumber)}
                         </td>
-                        <td className="py-2.5 px-3 font-code text-slate-500">
+                        <td className="py-2.5 px-3 font-code text-slate-500 dark:text-[#94A3B8]">
                           {toPersianDigits(row.date)}
                         </td>
-                        <td className="py-2.5 px-3 font-code text-teal-700 dark:text-teal-400">
+                        <td className="py-2.5 px-3 font-code text-[#00668A] dark:text-[#67E8F9]">
                           {row.accountCode}
                         </td>
                         <td className="py-2.5 px-3">{row.description}</td>
@@ -1375,10 +1375,10 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
             </div>
 
             {statementShare && (
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div className="glass-subcard p-3.5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                 <div>
-                  <span className="text-slate-500">مانده نهایی قابل تسویه: </span>
-                  <strong className="font-code text-slate-900 dark:text-white">
+                  <span className="text-slate-600 dark:text-[#94A3B8]">مانده نهایی قابل تسویه: </span>
+                  <strong className="font-code text-[#141C27] dark:text-[#F8FAFC]">
                     {formatMoney(Math.abs(statementShare.balance), unit)}{' '}
                     {statementShare.balance === 0
                       ? '(تسویه)'
@@ -1387,13 +1387,13 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                         : '(بستانکار)'}
                   </strong>
                 </div>
-                <div className="text-[11px] text-slate-600 dark:text-slate-400">
-                  به حروف: <strong>{numberToPersianWords(Math.abs(statementShare.balance), unit)}</strong>
+                <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">
+                  به حروف: <strong className="text-[#141C27] dark:text-[#F8FAFC]">{numberToPersianWords(Math.abs(statementShare.balance), unit)}</strong>
                 </div>
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-slate-800 no-print">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200/70 dark:border-white/[0.10] no-print">
               <div className="flex flex-wrap items-center gap-1.5">
                 {statementShare && (
                   <>
@@ -1409,7 +1409,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                       href={buildSmsUrl(statementParty.phone, statementShare.text)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                      className="glass-pill inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl text-[#141C27] dark:text-[#F8FAFC]"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
                       <span>ارسال پیامک</span>
@@ -1424,7 +1424,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                           showToast('دسترسی کلیپ‌بورد فعال نیست؛ از دکمه مستقیم واتساپ یا تلگرام استفاده کنید.');
                         }
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                      className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
                     >
                       <Copy className="w-3.5 h-3.5" />
                       <span>کپی متن صورتحساب</span>
@@ -1435,13 +1435,13 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setStatementParty(null)}
-                  className="px-4 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700"
+                  className="glass-pill px-4 py-2 text-xs rounded-xl text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
                 >
                   بستن
                 </button>
                 <button
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
                 >
                   <Printer className="w-4 h-4" />
                   <span>چاپ صورتحساب</span>
@@ -1479,7 +1479,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={MODAL_BACKDROP_TRANSITION}
-            className="fixed inset-0 z-[75] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+            className="fixed inset-0 z-[75] bg-[#0B131E]/75 backdrop-blur-md flex items-center justify-center p-4"
             onClick={() => setShowCommissionModal(false)}
           >
             <motion.div
@@ -1488,17 +1488,17 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-6xl max-h-[90vh] bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+              className="w-full max-w-6xl max-h-[90vh] glass-panel active-card-glow rounded-[24px] shadow-2xl overflow-hidden flex flex-col"
             >
-              <div className="px-5 py-3.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                <div className="text-sm font-bold text-slate-900 dark:text-white">
+              <div className="px-5 py-3.5 bg-slate-100/80 dark:bg-[#0B131E]/85 border-b border-slate-200/70 dark:border-white/[0.10] flex items-center justify-between">
+                <div className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                   تسویه پورسانت بازاریابان بر اساس وصول واقعی
                 </div>
                 <button
                   type="button"
                   aria-label="بستن پنجره پورسانت بازاریابان"
                   onClick={() => setShowCommissionModal(false)}
-                  className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                  className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/70 dark:hover:bg-white/10 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>

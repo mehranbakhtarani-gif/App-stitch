@@ -216,8 +216,8 @@ const SHAMSI_MONTHS = [
   { key: '12', name: 'اسفند' },
 ];
 
-const EXPENSE_COLORS = ['#4f46e5', '#0284c7', '#10b981', '#d97706', '#f43f5e', '#64748b'];
-const BANK_COLORS = ['#4f46e5', '#0ea5e9', '#10b981', '#6366f1', '#14b8a6'];
+const EXPENSE_COLORS = ['#38bdf8', '#67e8f9', '#34d399', '#f59e0b', '#fb7185', '#94a3b8'];
+const BANK_COLORS = ['#38bdf8', '#67e8f9', '#34d399', '#0284c7', '#14b8a6'];
 
 const snappySpring = {
   type: 'spring' as const,
@@ -912,10 +912,10 @@ export const DashboardView: React.FC<{
           : latestBalance;
     const strokeColor =
       liquidityMetric === 'inflow'
-        ? '#10b981'
+        ? '#34d399'
         : liquidityMetric === 'outflow'
-          ? '#f43f5e'
-          : '#3b66f5';
+          ? '#fb7185'
+          : '#38bdf8';
     const caption =
       liquidityMetric === 'inflow'
         ? 'مجموع جریان ورودی دوره'
@@ -1472,18 +1472,18 @@ export const DashboardView: React.FC<{
       <header className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+            <h1 className="text-lg sm:text-2xl font-bold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
               <span className="sm:hidden">داشبورد مالی</span>
               <span className="hidden sm:inline">داشبورد مدیریت مالی Billion</span>
             </h1>
             {showOfflineIndicator && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/50 px-2.5 py-1 rounded-lg">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-800 dark:text-amber-300 glass-pill border-amber-400/40 px-2.5 py-1 rounded-xl">
                 <WifiOff className="w-3.5 h-3.5 shrink-0" />
                 <span>آفلاین (ذخیره محلی PWA)</span>
               </span>
             )}
           </div>
-          <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+          <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8] mt-1">
             <span className="hidden sm:inline">{profile.companyName}</span>
             <span aria-hidden="true" className="hidden sm:inline">·</span>
             <span className="tabular-nums">سال مالی {toPersianDigits(profile.fiscalYear)}</span>
@@ -1491,12 +1491,19 @@ export const DashboardView: React.FC<{
             <button
               type="button"
               onClick={() => onNavigate('reports', 'balance', 'rep-balance')}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 rounded-xl glass-pill px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                 balanceSheet.isBalanced
-                  ? 'bg-emerald-50/85 dark:bg-emerald-950/40 border-emerald-200/85 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100/80 dark:hover:bg-emerald-950/70'
-                  : 'bg-rose-50/85 dark:bg-rose-950/40 border-rose-200/85 dark:border-rose-800/70 text-rose-700 dark:text-rose-300 hover:bg-rose-100/80 dark:hover:bg-rose-950/70'
+                  ? 'border-emerald-400/45 text-emerald-700 dark:text-[#34D399] hover:border-emerald-400/70'
+                  : 'border-rose-400/45 text-rose-700 dark:text-[#FB7185] hover:border-rose-400/70'
               }`}
             >
+              <span
+                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                  balanceSheet.isBalanced
+                    ? 'bg-emerald-500 dark:bg-[#34D399] shadow-[0_0_8px_rgba(52,211,153,0.75)]'
+                    : 'bg-rose-500 dark:bg-[#FB7185] shadow-[0_0_8px_rgba(251,113,133,0.75)]'
+                }`}
+              />
               <span>ترازنامه: {balanceSheet.isBalanced ? 'متوازن' : 'نیاز به بررسی'}</span>
             </button>
           </div>
@@ -1611,14 +1618,14 @@ export const DashboardView: React.FC<{
                 aria-expanded={showMobileDisplayTools}
                 className={`sm:hidden h-9 px-3 rounded-xl border inline-flex items-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   showMobileDisplayTools || showPeriodComparison || isCustomizingLayout
-                    ? 'bg-[#3B66F5]/10 dark:bg-[#3B66F5]/20 border-[#3B66F5]/40 text-[#2554EB] dark:text-[#8FB0FF]'
-                    : 'bg-white/90 dark:bg-[#10182E] border-slate-200/85 dark:border-white/[0.1] text-slate-700 dark:text-slate-200'
+                    ? 'bg-sky-100/85 dark:bg-sky-400/20 border-[#00668A]/35 dark:border-cyan-300/50 text-[#00668A] dark:text-[#67E8F9]'
+                    : 'glass-pill text-slate-700 dark:text-slate-200'
                 }`}
               >
                 <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
                 <span>نما</span>
                 {(showPeriodComparison || isCustomizingLayout) && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#3B66F5] shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#00668A] dark:bg-[#67E8F9] shrink-0" />
                 )}
               </button>
 
@@ -1639,8 +1646,8 @@ export const DashboardView: React.FC<{
                   showMobileDisplayTools ? 'inline-flex' : 'hidden sm:inline-flex'
                 } h-9 px-3 rounded-xl border items-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   showPeriodComparison
-                    ? 'bg-teal-600 border-teal-600 text-white shadow-xs'
-                    : 'bg-white/90 dark:bg-[#10182E] border-slate-200/85 dark:border-white/[0.1] text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-white/20'
+                    ? 'bg-emerald-600 dark:bg-emerald-400/20 border-emerald-500/70 dark:border-emerald-300/50 text-white dark:text-[#34D399] shadow-xs'
+                    : 'glass-pill text-slate-700 dark:text-slate-200 hover:border-[#00668A]/45 dark:hover:border-cyan-300/45'
                 }`}
               >
                 <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" />
@@ -1652,7 +1659,7 @@ export const DashboardView: React.FC<{
                 onClick={openSuggestedGallery}
                 className={`${
                   showMobileDisplayTools ? 'inline-flex' : 'hidden sm:inline-flex'
-                } h-9 px-3 rounded-xl border border-slate-200/85 dark:border-white/[0.1] bg-white/90 dark:bg-[#10182E] text-slate-700 dark:text-slate-200 hover:border-indigo-400 items-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer`}
+                } h-9 px-3 rounded-xl glass-pill text-slate-700 dark:text-slate-200 hover:border-[#00668A]/45 dark:hover:border-cyan-300/45 items-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer`}
               >
                 <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
                 <span>کارت‌های پیشنهادی و مخفی</span>
@@ -1667,8 +1674,8 @@ export const DashboardView: React.FC<{
                   showMobileDisplayTools ? 'inline-flex' : 'hidden sm:inline-flex'
                 } h-9 px-3 rounded-xl border items-center gap-1.5 text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
                   showDesignLawsHub
-                    ? 'bg-blue-50 dark:bg-blue-950/50 border-blue-300 dark:border-blue-700 text-[#2563EB] dark:text-blue-300 shadow-xs'
-                    : 'bg-white/90 dark:bg-slate-900 border-slate-200/85 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600'
+                    ? 'bg-sky-100/85 dark:bg-sky-400/20 border-[#00668A]/40 dark:border-cyan-300/50 text-[#00668A] dark:text-[#67E8F9] shadow-xs'
+                    : 'glass-pill text-slate-700 dark:text-slate-200 hover:border-[#00668A]/45 dark:hover:border-cyan-300/45'
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5 shrink-0" />
@@ -1683,8 +1690,8 @@ export const DashboardView: React.FC<{
                   showMobileDisplayTools ? 'inline-flex' : 'hidden sm:inline-flex'
                 } h-9 px-3 rounded-xl border items-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   isCustomizingLayout
-                    ? 'bg-[#2563EB] border-[#2563EB] text-white shadow-xs'
-                    : 'bg-white/90 dark:bg-slate-900 border-slate-200/85 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600'
+                    ? 'bg-[#00668A] dark:bg-sky-400 border-cyan-300/70 text-white dark:text-[#00354A] cyan-glow'
+                    : 'glass-pill text-slate-700 dark:text-slate-200 hover:border-[#00668A]/45 dark:hover:border-cyan-300/45'
                 }`}
               >
                 {isCustomizingLayout ? (
@@ -1749,7 +1756,7 @@ export const DashboardView: React.FC<{
           (localMesh?.peerStates.filter((p) => p.status === 'connected').length ?? 0) > 0 ? 1 : 0;
         const goalDoneCount = Math.min(10, doneSteps * 2 + (doneSteps < 5 ? connectedPeerBonus : 0));
 
-        const pragnanzPalette = ['#2563EB', '#60A5FA', '#0F172A', '#CBD5E1'];
+        const pragnanzPalette = ['#38BDF8', '#67E8F9', '#34D399', '#94A3B8'];
         const donutSegments =
           expensePieData.length > 0
             ? expensePieData.slice(0, 4).map((item, idx) => ({
@@ -1758,9 +1765,9 @@ export const DashboardView: React.FC<{
                 color: pragnanzPalette[idx % pragnanzPalette.length],
               }))
             : [
-                { label: 'فروش خالص', value: Math.max(1, incomeStatement.netSales), color: '#2563EB' },
-                { label: 'نقدینگی در دسترس', value: Math.max(1, liquidity), color: '#60A5FA' },
-                { label: 'دارایی‌های کل', value: Math.max(1, balanceSheet.totalAssets), color: '#0F172A' },
+                { label: 'فروش خالص', value: Math.max(1, incomeStatement.netSales), color: '#38BDF8' },
+                { label: 'نقدینگی در دسترس', value: Math.max(1, liquidity), color: '#67E8F9' },
+                { label: 'دارایی‌های کل', value: Math.max(1, balanceSheet.totalAssets), color: '#34D399' },
               ];
 
         const directTrendSeries = cashFlowChartData.map((d) => ({
@@ -1799,17 +1806,17 @@ export const DashboardView: React.FC<{
       {!workspaceConfig.coreCards.sync_health_bar.hidden && (
         <section
           aria-label="کارت واحد سلامت بکاپ و همگام‌سازی سه‌دستگاهه"
-          className={`glisse-card-elevate rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs ${getCardToneSurfaceClass(
+          className={`glass-panel glisse-card-elevate rounded-[20px] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs ${getCardToneSurfaceClass(
             workspaceConfig.coreCards.sync_health_bar.tone
           )}`}
         >
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
             {workspaceConfig.coreCards.sync_health_bar.customTitle && (
               <>
-                <span className="font-bold text-slate-900 dark:text-white">
+                <span className="font-bold text-[#141C27] dark:text-[#F8FAFC]">
                   {workspaceConfig.coreCards.sync_health_bar.customTitle}
                 </span>
-                <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">
+                <span className="text-slate-300 dark:text-white/20" aria-hidden="true">
                   |
                 </span>
               </>
@@ -1817,19 +1824,21 @@ export const DashboardView: React.FC<{
             <span
               className={`inline-flex items-center gap-1.5 font-semibold whitespace-nowrap ${
                 isBrowserOnline
-                  ? 'text-emerald-700 dark:text-emerald-400'
+                  ? 'text-emerald-700 dark:text-[#34D399]'
                   : 'text-amber-700 dark:text-amber-400'
               }`}
             >
               <span
                 className={`w-2 h-2 rounded-full shrink-0 ${
-                  isBrowserOnline ? 'bg-emerald-500' : 'bg-amber-500'
+                  isBrowserOnline
+                    ? 'bg-emerald-500 dark:bg-[#34D399] shadow-[0_0_8px_rgba(52,211,153,0.7)]'
+                    : 'bg-amber-500'
                 }`}
               />
               <span>{isBrowserOnline ? 'آنلاین (ذخیره محلی فعال)' : 'آفلاین (ذخیره امن محلی)'}</span>
             </span>
 
-            <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">
+            <span className="text-slate-300 dark:text-white/20" aria-hidden="true">
               |
             </span>
 
@@ -1842,29 +1851,29 @@ export const DashboardView: React.FC<{
                   setActiveWorkspaceTab('sync_health');
                 }
               }}
-              className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-200 hover:text-[#00668A] dark:hover:text-[#67E8F9] font-medium whitespace-nowrap cursor-pointer transition-colors"
             >
               <span>
                 همگام‌سازی سه‌دستگاهه:{' '}
-                <strong className="font-code">
+                <strong className="font-code text-[#00668A] dark:text-[#67E8F9]">
                   {toPersianDigits(localMesh?.peerStates.filter((p) => p.status === 'connected').length ?? 0)}
                 </strong>{' '}
                 دستگاه متصل
               </span>
               {(localMesh?.pendingOutboxCount ?? 0) > 0 && (
-                <span className="px-1.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[10.5px] font-bold">
+                <span className="px-1.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-400/20 text-amber-800 dark:text-amber-300 text-[10.5px] font-bold">
                   {toPersianDigits(localMesh?.pendingOutboxCount ?? 0)} در صف
                 </span>
               )}
             </button>
 
-            <span className="hidden md:inline text-slate-300 dark:text-slate-700" aria-hidden="true">
+            <span className="hidden md:inline text-slate-300 dark:text-white/20" aria-hidden="true">
               |
             </span>
 
-            <span className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+            <span className="text-[11px] text-slate-600 dark:text-[#94A3B8] truncate">
               آخرین بکاپ:{' '}
-              <strong className="font-code text-slate-700 dark:text-slate-200">
+              <strong className="font-code text-slate-800 dark:text-slate-200">
                 {lastLocalBackupAt ? toPersianDigits(lastLocalBackupAt) : 'ثبت‌نشده'}
               </strong>
             </span>
@@ -1876,7 +1885,7 @@ export const DashboardView: React.FC<{
               onClick={() => openInspectCoreSection('sync_health_bar')}
               title={`تنظیمات کارت ${CORE_SECTION_DEFAULT_TITLES.sync_health_bar}`}
               aria-label={`تنظیمات کارت ${CORE_SECTION_DEFAULT_TITLES.sync_health_bar}`}
-              className="h-7 w-7 rounded-lg border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 inline-flex items-center justify-center cursor-pointer"
+              className="h-7 w-7 rounded-lg glass-pill text-slate-600 dark:text-slate-300 hover:text-[#00668A] dark:hover:text-[#67E8F9] inline-flex items-center justify-center cursor-pointer transition-colors"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
             </button>
@@ -1886,7 +1895,7 @@ export const DashboardView: React.FC<{
                 onClick={() => handleUpdateCoreSection('sync_health_bar', { hidden: true })}
                 title="مخفی کردن نوار وضعیت همگام‌سازی"
                 aria-label="مخفی کردن نوار وضعیت همگام‌سازی"
-                className="h-7 w-7 rounded-lg border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900 text-slate-500 hover:text-rose-600 inline-flex items-center justify-center cursor-pointer"
+                className="h-7 w-7 rounded-lg glass-pill text-slate-500 hover:text-rose-600 dark:hover:text-[#FB7185] inline-flex items-center justify-center cursor-pointer transition-colors"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
@@ -1896,7 +1905,7 @@ export const DashboardView: React.FC<{
               onClick={() => {
                 void triggerLocalBackupNow(false);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shadow-xs transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] text-[11px] font-bold cyan-glow transition-colors whitespace-nowrap cursor-pointer"
             >
               <HardDrive className="w-3.5 h-3.5 shrink-0" />
               <span>بکاپ فوری</span>
@@ -2075,13 +2084,13 @@ export const DashboardView: React.FC<{
                           />
                         ) : (
                           <div
-                            className={`relative h-full apex-hero-chart-surface rounded-[24px] p-4 sm:p-6 flex flex-col justify-between overflow-hidden shadow-sm ${getCardToneSurfaceClass(
+                            className={`relative h-full glass-panel active-card-glow spatial-grid-pattern apex-hero-chart-surface rounded-[24px] p-4 sm:p-6 flex flex-col justify-between overflow-hidden ${getCardToneSurfaceClass(
                               heroCfg.tone
                             )}`}
                           >
                             <div className="relative z-10 flex flex-wrap items-start justify-between gap-3 mb-3.5 sm:mb-4">
                               <div className="min-w-0">
-                                <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-[#8BA3D8]">
+                                <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-[#67E8F9]/85">
                                   <span>
                                     {heroCfg.customTitle ||
                                       CORE_SECTION_DEFAULT_TITLES.hero_liquidity}
@@ -2094,9 +2103,9 @@ export const DashboardView: React.FC<{
                                     value={toPersianDigits(
                                       liquidityMetricSummary.headlineValue.toLocaleString('en-US')
                                     )}
-                                    className="text-3xl sm:text-[34px] font-extrabold tracking-tight text-[#0F172A] dark:text-white font-code"
+                                    className="text-3xl sm:text-[34px] font-extrabold tracking-tight text-[#141C27] dark:text-[#F8FAFC] font-code"
                                   />
-                                  <span className="text-xs font-medium text-slate-500 dark:text-[#7E95C7]">
+                                  <span className="text-xs font-medium text-slate-600 dark:text-[#94A3B8]">
                                     {liquidityMetricSummary.caption}
                                   </span>
                                 </div>
@@ -2106,7 +2115,7 @@ export const DashboardView: React.FC<{
                                 <div
                                   role="tablist"
                                   aria-label="فیلتر سری نمودار اصلی نقدینگی"
-                                  className="inline-flex items-center p-0.5 rounded-xl bg-slate-100/95 dark:bg-[#060B18]/90 border border-slate-200/80 dark:border-[#1E2E54]"
+                                  className="inline-flex items-center p-0.5 rounded-xl glass-subcard"
                                 >
                                   {metricOptions.map((opt) => {
                                     const active = liquidityMetric === opt.id;
@@ -2119,8 +2128,8 @@ export const DashboardView: React.FC<{
                                         onClick={() => setLiquidityMetric(opt.id)}
                                         className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                                           active
-                                            ? 'text-[#0F172A] dark:text-white'
-                                            : 'text-slate-500 dark:text-[#7A8FB8] hover:text-slate-900 dark:hover:text-white'
+                                            ? 'text-[#00668A] dark:text-[#00354A] font-bold'
+                                            : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-white'
                                         }`}
                                       >
                                         {active && (
@@ -2131,7 +2140,7 @@ export const DashboardView: React.FC<{
                                                 ? { type: 'spring', stiffness: 460, damping: 34 }
                                                 : { duration: 0 }
                                             }
-                                            className="absolute inset-0 rounded-lg bg-white dark:bg-[#3B66F5] shadow-xs"
+                                            className="absolute inset-0 rounded-lg bg-white dark:bg-sky-400 shadow-xs"
                                           />
                                         )}
                                         <span className="relative z-10">{opt.label}</span>
@@ -2143,7 +2152,7 @@ export const DashboardView: React.FC<{
                                 <button
                                   type="button"
                                   onClick={() => setActiveWorkspaceTab('analytics')}
-                                  className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200/80 dark:border-[#1E2E54] text-xs font-semibold text-[#2554EB] dark:text-[#7FA2FF] hover:bg-slate-100/70 dark:hover:bg-[#3B66F5]/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                                  className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl glass-pill text-xs font-semibold text-[#00668A] dark:text-[#67E8F9] hover:border-[#00668A]/45 dark:hover:border-cyan-300/55 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                                 >
                                   <span>رادار ۳۰ روزه</span>
                                   <ChevronLeft className="w-3.5 h-3.5" />
@@ -2154,7 +2163,7 @@ export const DashboardView: React.FC<{
                                   onClick={() => openInspectCoreSection('hero_liquidity')}
                                   title="تنظیمات کارت نبض نقدینگی"
                                   aria-label="تنظیمات کارت نبض نقدینگی"
-                                  className="h-8 w-8 rounded-xl border border-slate-200/80 dark:border-[#1E2E54] text-slate-500 dark:text-[#8BA3D8] hover:text-[#2554EB] dark:hover:text-white inline-flex items-center justify-center cursor-pointer"
+                                  className="h-8 w-8 rounded-xl glass-pill text-slate-600 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] inline-flex items-center justify-center cursor-pointer transition-colors"
                                 >
                                   <SlidersHorizontal className="w-3.5 h-3.5" />
                                 </button>
@@ -2167,7 +2176,7 @@ export const DashboardView: React.FC<{
                                     }
                                     title="مخفی کردن نمودار نبض نقدینگی"
                                     aria-label="مخفی کردن نمودار نبض نقدینگی"
-                                    className="h-8 w-8 rounded-xl border border-slate-200/80 dark:border-[#1E2E54] text-slate-500 hover:text-rose-600 inline-flex items-center justify-center cursor-pointer"
+                                    className="h-8 w-8 rounded-xl glass-pill text-slate-500 hover:text-rose-600 dark:hover:text-[#FB7185] inline-flex items-center justify-center cursor-pointer transition-colors"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
                                   </button>
@@ -2192,7 +2201,7 @@ export const DashboardView: React.FC<{
                                       <stop
                                         offset="5%"
                                         stopColor={liquidityMetricSummary.strokeColor}
-                                        stopOpacity={0.38}
+                                        stopOpacity={0.42}
                                       />
                                       <stop
                                         offset="95%"
@@ -2211,25 +2220,25 @@ export const DashboardView: React.FC<{
                                     axisLine={false}
                                     tickLine={false}
                                     interval="preserveStartEnd"
-                                    tick={{ fontSize: 11, fill: '#64748b' }}
+                                    tick={{ fontSize: 11, fill: '#94a3b8' }}
                                   />
                                   <YAxis
                                     width={36}
                                     axisLine={false}
                                     tickLine={false}
-                                    tick={{ fontSize: 11, fill: '#64748b' }}
+                                    tick={{ fontSize: 11, fill: '#94a3b8' }}
                                   />
                                   <Tooltip
                                     contentStyle={{
                                       borderRadius: '14px',
-                                      border: '1px solid rgba(255,255,255,0.16)',
-                                      backgroundColor: 'rgba(11,18,38,0.95)',
-                                      backdropFilter: 'blur(12px)',
+                                      border: '1px solid rgba(103,232,249,0.28)',
+                                      backgroundColor: 'rgba(11,19,30,0.94)',
+                                      backdropFilter: 'blur(14px)',
                                       color: '#f8fafc',
                                       fontSize: '12px',
                                       direction: 'rtl',
                                       textAlign: 'right',
-                                      boxShadow: '0 20px 40px -12px rgba(0, 0, 0, 0.55)',
+                                      boxShadow: '0 20px 40px -12px rgba(0, 0, 0, 0.58)',
                                     }}
                                     itemStyle={{ color: '#f8fafc' }}
                                     labelStyle={{ color: '#94a3b8', marginBottom: 4 }}
@@ -2253,18 +2262,18 @@ export const DashboardView: React.FC<{
                               </ResponsiveContainer>
                             </div>
 
-                            <div className="relative z-10 mt-3 pt-3 border-t border-slate-200/70 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs">
+                            <div className="relative z-10 mt-3 pt-3 border-t border-slate-200/70 dark:border-white/[0.09] flex flex-wrap items-center justify-between gap-3 text-xs">
                               <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 tabular-nums">
                                 <button
                                   type="button"
                                   onClick={() => setLiquidityMetric('balance')}
                                   className={`inline-flex items-center gap-1.5 cursor-pointer transition-opacity ${
                                     liquidityMetric === 'balance'
-                                      ? 'opacity-100 font-bold text-[#0F172A] dark:text-white'
-                                      : 'opacity-75 hover:opacity-100 text-slate-600 dark:text-slate-300'
+                                      ? 'opacity-100 font-bold text-[#141C27] dark:text-[#F8FAFC]'
+                                      : 'opacity-75 hover:opacity-100 text-slate-600 dark:text-[#94A3B8]'
                                   }`}
                                 >
-                                  <span className="w-2.5 h-2.5 rounded-sm bg-[#3B66F5]" />
+                                  <span className="w-2.5 h-2.5 rounded-sm bg-sky-400" />
                                   <span>مانده نقد:</span>
                                   <span className="font-code">
                                     {toPersianDigits(
@@ -2277,11 +2286,11 @@ export const DashboardView: React.FC<{
                                   onClick={() => setLiquidityMetric('inflow')}
                                   className={`inline-flex items-center gap-1.5 cursor-pointer transition-opacity ${
                                     liquidityMetric === 'inflow'
-                                      ? 'opacity-100 font-bold text-[#0F172A] dark:text-white'
-                                      : 'opacity-75 hover:opacity-100 text-slate-600 dark:text-slate-300'
+                                      ? 'opacity-100 font-bold text-[#141C27] dark:text-[#F8FAFC]'
+                                      : 'opacity-75 hover:opacity-100 text-slate-600 dark:text-[#94A3B8]'
                                   }`}
                                 >
-                                  <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500" />
+                                  <span className="w-2.5 h-2.5 rounded-sm bg-emerald-400" />
                                   <span>ورودی دوره:</span>
                                   <span className="font-code">
                                     {toPersianDigits(
@@ -2294,11 +2303,11 @@ export const DashboardView: React.FC<{
                                   onClick={() => setLiquidityMetric('outflow')}
                                   className={`inline-flex items-center gap-1.5 cursor-pointer transition-opacity ${
                                     liquidityMetric === 'outflow'
-                                      ? 'opacity-100 font-bold text-[#0F172A] dark:text-white'
-                                      : 'opacity-75 hover:opacity-100 text-slate-600 dark:text-slate-300'
+                                      ? 'opacity-100 font-bold text-[#141C27] dark:text-[#F8FAFC]'
+                                      : 'opacity-75 hover:opacity-100 text-slate-600 dark:text-[#94A3B8]'
                                   }`}
                                 >
-                                  <span className="w-2.5 h-2.5 rounded-sm bg-rose-500" />
+                                  <span className="w-2.5 h-2.5 rounded-sm bg-rose-400" />
                                   <span>خروجی دوره:</span>
                                   <span className="font-code">
                                     {toPersianDigits(
@@ -2307,7 +2316,7 @@ export const DashboardView: React.FC<{
                                   </span>
                                 </button>
                               </div>
-                              <span className="text-[11px] text-slate-500 dark:text-[#667AA3]">
+                              <span className="text-[11px] text-slate-600 dark:text-[#94A3B8]">
                                 واحد اعداد: {unitLabel}
                               </span>
                             </div>
@@ -2625,8 +2634,8 @@ export const DashboardView: React.FC<{
                                   return (
                                     <Glass
                                       variant="regular"
-                                      style={{ borderRadius: 26 }}
-                                      className={`h-full glisse-card-elevate p-5 flex flex-col justify-between gap-4 overflow-hidden ${getCardToneSurfaceClass(
+                                      style={{ borderRadius: 24 }}
+                                      className={`h-full glass-panel glisse-card-elevate p-5 flex flex-col justify-between gap-4 overflow-hidden ${getCardToneSurfaceClass(
                                         entry.tone
                                       )}`}
                                     >
@@ -2635,18 +2644,18 @@ export const DashboardView: React.FC<{
                                           <div className="flex items-start gap-2 min-w-0">
                                             {dragControls}
                                             <div className="min-w-0">
-                                              <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">
+                                              <h2 className="text-sm sm:text-base font-bold text-[#141C27] dark:text-[#F8FAFC] leading-snug">
                                                 {entry.customTitle || 'سررسید چک‌های اولویت‌دار'}
                                               </h2>
-                                              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+                                              <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-0.5 tabular-nums">
                                                 وضعیت نقدینگی ۳۰ روزه:{' '}
                                                 <span
                                                   className={`font-semibold ${
                                                     liquidityRadar.riskLevel === 'critical'
-                                                      ? 'text-rose-600 dark:text-rose-400'
+                                                      ? 'text-rose-600 dark:text-[#FB7185]'
                                                       : liquidityRadar.riskLevel === 'watch'
                                                         ? 'text-amber-600 dark:text-amber-400'
-                                                        : 'text-emerald-600 dark:text-emerald-400'
+                                                        : 'text-emerald-600 dark:text-[#34D399]'
                                                   }`}
                                                 >
                                                   {liquidityRadar.riskLevel === 'critical'
@@ -2661,18 +2670,18 @@ export const DashboardView: React.FC<{
                                           <button
                                             type="button"
                                             onClick={() => onNavigate('treasury', 'cheques', 'tr-cheques')}
-                                            className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                                            className="text-xs font-semibold text-[#00668A] dark:text-[#67E8F9] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                                           >
                                             مدیریت چک‌ها
                                           </button>
                                         </div>
 
                                         {pendingCheques.length === 0 ? (
-                                          <div className="py-8 text-center text-xs text-slate-600 dark:text-slate-300 rounded-2xl bg-white/30 dark:bg-white/[0.04] border border-white/45 dark:border-white/[0.09]">
+                                          <div className="py-8 text-center text-xs text-slate-600 dark:text-[#94A3B8] rounded-2xl glass-subcard">
                                             چک در جریان وصول یا سررسید نزدیک ثبت نشده است.
                                           </div>
                                         ) : (
-                                          <div className="divide-y divide-white/35 dark:divide-white/[0.08] border-t border-b border-white/35 dark:border-white/[0.08]">
+                                          <div className="space-y-2">
                                             {pendingCheques.slice(0, 4).map((alert) => {
                                               const ch = alert.cheque;
                                               const isCritical =
@@ -2688,7 +2697,7 @@ export const DashboardView: React.FC<{
                                               return (
                                                 <div
                                                   key={ch.id}
-                                                  className="py-2.5 px-1.5 rounded-xl flex flex-col gap-2 text-xs text-right hover:bg-white/40 dark:hover:bg-white/[0.07] transition-colors"
+                                                  className="glass-subcard p-3 rounded-2xl flex flex-col gap-2 text-xs text-right hover:border-[#00668A]/35 dark:hover:border-cyan-300/35 transition-colors"
                                                 >
                                                   <div className="flex items-center justify-between gap-2">
                                                     <button
@@ -2698,10 +2707,10 @@ export const DashboardView: React.FC<{
                                                       }
                                                       className="min-w-0 text-right flex-1 cursor-pointer"
                                                     >
-                                                      <div className="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
+                                                      <div className="font-semibold text-[#141C27] dark:text-[#F8FAFC] leading-snug">
                                                         {ch.partyName}
                                                       </div>
-                                                      <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5 tabular-nums flex-wrap">
+                                                      <div className="text-[11px] text-slate-600 dark:text-[#94A3B8] mt-0.5 flex items-center gap-1.5 tabular-nums flex-wrap">
                                                         <span className="font-code">
                                                           {toPersianDigits(ch.dueDate)}
                                                         </span>
@@ -2709,8 +2718,8 @@ export const DashboardView: React.FC<{
                                                         <span
                                                           className={
                                                             ch.direction === 'receivable'
-                                                              ? 'text-emerald-600 dark:text-emerald-400 font-medium'
-                                                              : 'text-rose-600 dark:text-rose-400 font-medium'
+                                                              ? 'text-emerald-700 dark:text-[#34D399] font-medium'
+                                                              : 'text-rose-600 dark:text-[#FB7185] font-medium'
                                                           }
                                                         >
                                                           {ch.direction === 'receivable'
@@ -2721,7 +2730,7 @@ export const DashboardView: React.FC<{
                                                         <span
                                                           className={
                                                             isCritical
-                                                              ? 'text-rose-600 dark:text-rose-400 font-semibold'
+                                                              ? 'text-rose-600 dark:text-[#FB7185] font-semibold'
                                                               : 'text-amber-600 dark:text-amber-400 font-medium'
                                                           }
                                                         >
@@ -2729,13 +2738,13 @@ export const DashboardView: React.FC<{
                                                         </span>
                                                       </div>
                                                     </button>
-                                                    <div className="font-code tabular-nums font-bold text-slate-900 dark:text-white shrink-0">
+                                                    <div className="font-code tabular-nums font-bold text-[#141C27] dark:text-[#F8FAFC] shrink-0">
                                                       {formatCompactMoney(ch.amount, unit)}
                                                     </div>
                                                   </div>
 
                                                   {ch.status !== 'cleared' && ch.status !== 'cancelled' && (
-                                                    <div className="flex flex-wrap items-center justify-between gap-1.5 pt-1">
+                                                    <div className="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-slate-200/60 dark:border-white/[0.08]">
                                                       <div className="inline-flex items-center gap-1.5">
                                                         <button
                                                           type="button"
@@ -2744,7 +2753,7 @@ export const DashboardView: React.FC<{
                                                               bankAccountCode: '10201',
                                                             });
                                                           }}
-                                                          className="px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-[10.5px] font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 cursor-pointer"
+                                                          className="px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-[10.5px] font-bold text-emerald-700 dark:text-[#34D399] hover:bg-emerald-500/25 cursor-pointer transition-colors"
                                                         >
                                                           وصول شد
                                                         </button>
@@ -2754,7 +2763,7 @@ export const DashboardView: React.FC<{
                                                             onClick={() => {
                                                               void updateChequeStatus(ch.id, 'bounced');
                                                             }}
-                                                            className="px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 text-[10.5px] font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-100 cursor-pointer"
+                                                            className="px-2.5 py-1 rounded-xl bg-rose-500/15 border border-rose-500/35 text-[10.5px] font-bold text-rose-700 dark:text-[#FB7185] hover:bg-rose-500/25 cursor-pointer transition-colors"
                                                           >
                                                             برگشتی
                                                           </button>
@@ -2775,11 +2784,11 @@ export const DashboardView: React.FC<{
                                         )}
                                       </div>
 
-                                      <div className="flex items-center justify-between gap-2 pt-1 text-xs">
+                                      <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/60 dark:border-white/[0.08] text-xs">
                                         <button
                                           type="button"
                                           onClick={() => setActiveWorkspaceTab('operations')}
-                                          className="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium inline-flex items-center gap-1 cursor-pointer"
+                                          className="text-slate-600 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] font-medium inline-flex items-center gap-1 cursor-pointer transition-colors"
                                         >
                                           <Zap className="w-3.5 h-3.5" />
                                           <span>میز کار سریع</span>
@@ -2787,7 +2796,7 @@ export const DashboardView: React.FC<{
                                         <button
                                           type="button"
                                           onClick={() => setActiveWorkspaceTab('sync_health')}
-                                          className="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium inline-flex items-center gap-1 cursor-pointer"
+                                          className="text-slate-600 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] font-medium inline-flex items-center gap-1 cursor-pointer transition-colors"
                                         >
                                           <Activity className="w-3.5 h-3.5" />
                                           <span>سلامت آفلاین و سینک</span>
@@ -2954,11 +2963,11 @@ export const DashboardView: React.FC<{
             return (
               <Glass
                 variant="regular"
-                style={{ borderRadius: 22 }}
-                className="glisse-card-elevate px-4 py-3 grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs overflow-hidden"
+                style={{ borderRadius: 24 }}
+                className="glass-panel glisse-card-elevate p-3.5 grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs overflow-hidden"
               >
-                <div className="flex flex-col gap-0.5">
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                <div className="glass-subcard rounded-2xl p-3 flex flex-col gap-1">
+                  <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">
                     <FinancialRatioTooltip
                       title="حاشیه سود ناخالص"
                       valueLabel={`${toPersianDigits(grossPct.toFixed(1))}٪`}
@@ -2970,13 +2979,13 @@ export const DashboardView: React.FC<{
                       <span>حاشیه سود ناخالص</span>
                     </FinancialRatioTooltip>
                   </div>
-                  <div className="font-code tabular-nums text-sm font-extrabold text-slate-900 dark:text-white">
+                  <div className="font-code tabular-nums text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">
                     {toPersianDigits(grossPct.toFixed(1))}٪
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-0.5">
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                <div className="glass-subcard rounded-2xl p-3 flex flex-col gap-1">
+                  <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">
                     <FinancialRatioTooltip
                       title="حاشیه سود خالص"
                       valueLabel={`${toPersianDigits(netPct.toFixed(1))}٪`}
@@ -2991,16 +3000,16 @@ export const DashboardView: React.FC<{
                   <div
                     className={`font-code tabular-nums text-sm font-extrabold ${
                       netPct >= 0
-                        ? 'text-emerald-700 dark:text-emerald-400'
-                        : 'text-rose-700 dark:text-rose-400'
+                        ? 'text-emerald-700 dark:text-[#34D399]'
+                        : 'text-rose-700 dark:text-[#FB7185]'
                     }`}
                   >
                     {toPersianDigits(netPct.toFixed(1))}٪
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-0.5">
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                <div className="glass-subcard rounded-2xl p-3 flex flex-col gap-1">
+                  <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">
                     <FinancialRatioTooltip
                       title="نسبت پوشش دارایی به بدهی"
                       valueLabel={currentRatio > 0 ? `${toPersianDigits(currentRatio.toFixed(2))} برابر` : '—'}
@@ -3012,13 +3021,13 @@ export const DashboardView: React.FC<{
                       <span>نسبت پوشش دارایی/بدهی</span>
                     </FinancialRatioTooltip>
                   </div>
-                  <div className="font-code tabular-nums text-sm font-extrabold text-slate-900 dark:text-white">
+                  <div className="font-code tabular-nums text-sm font-extrabold text-[#00668A] dark:text-[#67E8F9]">
                     {currentRatio > 0 ? `${toPersianDigits(currentRatio.toFixed(2))}×` : '—'}
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-0.5">
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                <div className="glass-subcard rounded-2xl p-3 flex flex-col gap-1">
+                  <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">
                     <FinancialRatioTooltip
                       title="دوره وصول مطالبات (DSO)"
                       valueLabel={`${toPersianDigits(dsoDays)} روز`}
@@ -3030,7 +3039,7 @@ export const DashboardView: React.FC<{
                       <span>دوره وصول مطالبات (DSO)</span>
                     </FinancialRatioTooltip>
                   </div>
-                  <div className="font-code tabular-nums text-sm font-extrabold text-slate-900 dark:text-white">
+                  <div className="font-code tabular-nums text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">
                     {toPersianDigits(dsoDays)} روز
                   </div>
                 </div>

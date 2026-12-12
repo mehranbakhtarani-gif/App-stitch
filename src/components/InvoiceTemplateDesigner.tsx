@@ -434,16 +434,16 @@ export const InvoiceTemplateDesigner: React.FC<InvoiceTemplateDesignerProps> = (
   return (
     <div className="space-y-5">
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 dark:border-white/[0.10] pb-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-teal-700/10 dark:bg-teal-400/10 text-teal-700 dark:text-teal-400 flex items-center justify-center">
+          <div className="w-9 h-9 rounded-xl bg-sky-400/20 border border-[#00668A]/30 dark:border-cyan-300/45 text-[#00668A] dark:text-[#67E8F9] cyan-glow flex items-center justify-center shrink-0">
             <Palette className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+            <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
               طراح بصری Drag & Drop قالب فاکتور، ستون‌ها، لوگو و فونت فارسی
             </h2>
-            <p className="text-[11px] text-slate-500 mt-0.5">
+            <p className="text-[11px] text-slate-600 dark:text-[#94A3B8] mt-0.5">
               ستون‌ها و بخش‌های فاکتور را با کشیدن و رها کردن (Drag & Drop) جابه‌جا کنید، لوگوی شرکت را بارگذاری کنید و فونت فارسی دلخواه را انتخاب نمایید.
             </p>
           </div>
@@ -454,9 +454,9 @@ export const InvoiceTemplateDesigner: React.FC<InvoiceTemplateDesignerProps> = (
             onReset();
             onNotify('قالب فاکتور، ستون‌ها، لوگو و فونت به حالت استاندارد بازنشانی شد.');
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass-pill text-slate-700 dark:text-[#F8FAFC] text-xs font-medium cursor-pointer"
         >
-          <RotateCcw className="w-3.5 h-3.5" />
+          <RotateCcw className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
           <span>بازنشانی پیش‌فرض</span>
         </button>
       </div>
@@ -520,9 +520,9 @@ export const InvoiceTemplateDesigner: React.FC<InvoiceTemplateDesignerProps> = (
           {/* Tab 1: Drag-and-Drop Columns */}
           {activeDesignerTab === 'columns' && (
             <div className="space-y-3">
-              <div className="flex items-center justify-between text-[11px] text-slate-500">
+              <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-[#94A3B8]">
                 <span>ستون‌ها را بکشید و رها کنید یا عنوان هر ستون را ویرایش نمایید:</span>
-                <span className="font-code font-bold text-teal-700 dark:text-teal-400">
+                <span className="font-code font-bold text-[#00668A] dark:text-[#67E8F9]">
                   {toPersianDigits(visibleColumns.length)} از {toPersianDigits(settings.columnOrder.length)} فعال
                 </span>
               </div>
@@ -546,24 +546,24 @@ export const InvoiceTemplateDesigner: React.FC<InvoiceTemplateDesignerProps> = (
                       setDraggedColIdx(null);
                       setDragOverColIdx(null);
                     }}
-                    className={`flex items-center gap-2 p-2 rounded-lg border transition-all cursor-grab active:cursor-grabbing ${
+                    className={`flex items-center gap-2 p-2 rounded-xl border transition-all cursor-grab active:cursor-grabbing ${
                       dragOverColIdx === idx
-                        ? 'border-teal-600 bg-teal-50/70 dark:bg-teal-950/40 ring-2 ring-teal-500/20'
+                        ? 'border-[#00668A] dark:border-cyan-300/70 bg-sky-100/75 dark:bg-sky-400/15 ring-2 ring-cyan-400/25'
                         : col.visible
-                          ? 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/60'
-                          : 'border-slate-200/70 dark:border-slate-800/60 bg-slate-50/60 dark:bg-slate-950/20 opacity-65'
+                          ? 'glass-subcard'
+                          : 'glass-subcard opacity-60'
                     }`}
                   >
-                    <GripVertical className="w-4 h-4 text-slate-400 shrink-0" />
+                    <GripVertical className="w-4 h-4 text-slate-400 dark:text-[#94A3B8] shrink-0" />
                     <button
                       type="button"
                       role="checkbox"
                       aria-checked={col.visible}
                       onClick={() => handleToggleColumn(col.key)}
-                      className={`w-4 h-4 rounded flex items-center justify-center border shrink-0 transition-colors ${
+                      className={`w-4 h-4 rounded flex items-center justify-center border shrink-0 transition-colors cursor-pointer ${
                         col.visible
-                          ? 'bg-teal-700 border-teal-700 text-white'
-                          : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700'
+                          ? 'bg-[#00668A] dark:bg-sky-400 border-[#00668A] dark:border-sky-400 text-white dark:text-[#00354A]'
+                          : 'bg-white/80 dark:bg-[#0B131E]/75 border-slate-300 dark:border-white/25'
                       }`}
                     >
                       {col.visible && <Check className="w-3 h-3 stroke-[3]" />}
@@ -572,7 +572,7 @@ export const InvoiceTemplateDesigner: React.FC<InvoiceTemplateDesignerProps> = (
                       type="text"
                       value={col.label}
                       onChange={(e) => handleRenameColumn(col.key, e.target.value)}
-                      className="flex-1 min-w-0 px-2 py-1 text-xs rounded border border-transparent hover:border-slate-200 dark:hover:border-slate-700 focus:border-teal-500 bg-transparent text-slate-900 dark:text-slate-100 font-medium"
+                      className="flex-1 min-w-0 px-2 py-1 text-xs rounded-lg border border-transparent hover:border-slate-300/70 dark:hover:border-white/20 focus:border-cyan-400 bg-transparent text-[#141C27] dark:text-[#F8FAFC] font-medium focus:outline-none"
                       placeholder="عنوان ستون"
                     />
                     <div className="flex items-center gap-0.5 shrink-0">
@@ -630,22 +630,22 @@ export const InvoiceTemplateDesigner: React.FC<InvoiceTemplateDesignerProps> = (
                       setDraggedSecIdx(null);
                       setDragOverSecIdx(null);
                     }}
-                    className={`flex items-center justify-between gap-2.5 p-3 rounded-xl border cursor-grab active:cursor-grabbing transition-all ${
+                    className={`flex items-center justify-between gap-2.5 p-3 rounded-2xl border cursor-grab active:cursor-grabbing transition-all ${
                       dragOverSecIdx === idx
-                        ? 'border-teal-600 bg-teal-50/70 dark:bg-teal-950/40 ring-2 ring-teal-500/20'
-                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/60'
+                        ? 'border-[#00668A] dark:border-cyan-300/70 bg-sky-100/75 dark:bg-sky-400/15 ring-2 ring-cyan-400/25'
+                        : 'glass-subcard'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <GripVertical className="w-4 h-4 text-slate-400 shrink-0" />
-                      <span className="w-5 h-5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-code text-[11px] font-bold flex items-center justify-center shrink-0">
+                      <GripVertical className="w-4 h-4 text-slate-400 dark:text-[#94A3B8] shrink-0" />
+                      <span className="w-5 h-5 rounded-lg bg-sky-400/20 border border-[#00668A]/25 dark:border-cyan-300/35 text-[#00668A] dark:text-[#67E8F9] font-code text-[11px] font-bold flex items-center justify-center shrink-0">
                         {toPersianDigits(idx + 1)}
                       </span>
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                        <div className="text-xs font-bold text-[#141C27] dark:text-[#F8FAFC] truncate">
                           {SECTION_LABELS[secKey].title}
                         </div>
-                        <div className="text-[10.5px] text-slate-500 truncate">
+                        <div className="text-[10.5px] text-slate-600 dark:text-[#94A3B8] truncate">
                           {SECTION_LABELS[secKey].desc}
                         </div>
                       </div>
@@ -657,7 +657,7 @@ export const InvoiceTemplateDesigner: React.FC<InvoiceTemplateDesignerProps> = (
                         onClick={() =>
                           onUpdate({ sectionOrder: reorderListItem(settings.sectionOrder, idx, idx - 1) })
                         }
-                        className="p-1 rounded text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 disabled:opacity-25"
+                        className="p-1 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] disabled:opacity-25 cursor-pointer"
                       >
                         <ArrowUp className="w-3.5 h-3.5" />
                       </button>
@@ -667,7 +667,7 @@ export const InvoiceTemplateDesigner: React.FC<InvoiceTemplateDesignerProps> = (
                         onClick={() =>
                           onUpdate({ sectionOrder: reorderListItem(settings.sectionOrder, idx, idx + 1) })
                         }
-                        className="p-1 rounded text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 disabled:opacity-25"
+                        className="p-1 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] disabled:opacity-25 cursor-pointer"
                       >
                         <ArrowDown className="w-3.5 h-3.5" />
                       </button>
@@ -676,7 +676,7 @@ export const InvoiceTemplateDesigner: React.FC<InvoiceTemplateDesignerProps> = (
                 ))}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.10]">
                 {(
                   [
                     ['showPartyBalance', 'مانده قبلی و جدید مشتری'],
@@ -687,7 +687,7 @@ export const InvoiceTemplateDesigner: React.FC<InvoiceTemplateDesignerProps> = (
                 ).map(([key, label]) => (
                   <div
                     key={key}
-                    className="inline-flex items-center justify-between gap-2 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-700 dark:text-slate-300"
+                    className="inline-flex items-center justify-between gap-2 p-2.5 rounded-xl glass-subcard text-[11px] text-[#141C27] dark:text-[#F8FAFC]"
                   >
                     <span>{label}</span>
                     <Switch
@@ -738,10 +738,10 @@ export const InvoiceTemplateDesigner: React.FC<InvoiceTemplateDesignerProps> = (
                     if (file) processLogoFile(file);
                   }}
                   onClick={() => logoInputRef.current?.click()}
-                  className={`p-4 rounded-xl border-2 border-dashed text-center cursor-pointer transition-colors ${
+                  className={`p-4 rounded-2xl border-2 border-dashed text-center cursor-pointer transition-colors ${
                     logoDragActive
-                      ? 'border-teal-600 bg-teal-50/70 dark:bg-teal-950/30'
-                      : 'border-slate-300 dark:border-slate-700 hover:border-teal-500 bg-slate-50/70 dark:bg-slate-950/40'
+                      ? 'border-[#00668A] dark:border-cyan-300/75 bg-sky-100/75 dark:bg-sky-400/15'
+                      : 'glass-subcard border-slate-300/80 dark:border-white/20 hover:border-cyan-400/60'
                   }`}
                 >
                   <input
@@ -762,18 +762,18 @@ export const InvoiceTemplateDesigner: React.FC<InvoiceTemplateDesignerProps> = (
                         alt="پیش‌نمایش لوگو"
                         className="h-12 max-w-[120px] object-contain rounded border border-slate-200 bg-white p-1"
                       />
-                      <div className="text-right text-[11px] text-slate-600 dark:text-slate-300">
-                        <div className="font-bold text-teal-700 dark:text-teal-400">لوگو بارگذاری شد</div>
+                      <div className="text-right text-[11px] text-slate-600 dark:text-[#94A3B8]">
+                        <div className="font-bold text-[#00668A] dark:text-[#67E8F9]">لوگو بارگذاری شد</div>
                         <div>برای تعویض، فایل جدید را بکشید یا کلیک کنید</div>
                       </div>
                     </div>
                   ) : (
                     <div className="space-y-1">
-                      <ImagePlus className="w-6 h-6 mx-auto text-teal-700 dark:text-teal-400" />
-                      <div className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                      <ImagePlus className="w-6 h-6 mx-auto text-[#00668A] dark:text-[#67E8F9]" />
+                      <div className="text-xs font-semibold text-[#141C27] dark:text-[#F8FAFC]">
                         تصویر لوگو را اینجا بکشید و رها کنید (یا کلیک کنید)
                       </div>
-                      <div className="text-[10.5px] text-slate-500">
+                      <div className="text-[10.5px] text-slate-500 dark:text-[#94A3B8]">
                         فرمت‌های PNG، JPG و WebP — بهینه‌سازی خودکار برای چاپ
                       </div>
                     </div>
@@ -874,28 +874,28 @@ export const InvoiceTemplateDesigner: React.FC<InvoiceTemplateDesignerProps> = (
                         key={fontKey}
                         type="button"
                         onClick={() => onUpdate({ fontFamily: fontKey })}
-                        className={`w-full text-right p-2.5 rounded-xl border transition-colors ${
+                        className={`w-full text-right p-2.5 rounded-2xl border transition-all cursor-pointer ${
                           active
-                            ? 'border-teal-600 bg-teal-50/70 dark:bg-teal-950/40'
-                            : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                            ? 'glass-subcard active-card-glow border-[#00668A]/50 dark:border-cyan-300/55 bg-sky-100/75 dark:bg-sky-400/15'
+                            : 'glass-subcard hover:bg-white/75 dark:hover:bg-white/[0.06]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span
                             style={{ fontFamily: opt.headingFontCss }}
-                            className="text-xs font-bold text-slate-900 dark:text-white"
+                            className="text-xs font-bold text-[#141C27] dark:text-[#F8FAFC]"
                           >
                             {opt.label}
                           </span>
                           {active && (
-                            <span className="text-[10px] font-bold text-teal-700 dark:text-teal-400">
+                            <span className="text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9]">
                               فعال
                             </span>
                           )}
                         </div>
                         <div
                           style={{ fontFamily: opt.bodyFontCss }}
-                          className="text-[11px] text-slate-700 dark:text-slate-300 mt-1"
+                          className="text-[11px] text-slate-600 dark:text-[#94A3B8] mt-1"
                         >
                           {opt.sample}
                         </div>
@@ -916,13 +916,13 @@ export const InvoiceTemplateDesigner: React.FC<InvoiceTemplateDesignerProps> = (
                     key={tpl}
                     type="button"
                     onClick={() => onUpdate({ template: tpl })}
-                    className={`p-2.5 rounded-lg border text-right transition-colors ${
+                    className={`p-2.5 rounded-xl border text-right transition-all cursor-pointer ${
                       settings.template === tpl
-                        ? 'border-teal-600 bg-teal-50/70 dark:bg-teal-950/40'
-                        : 'border-slate-200 dark:border-slate-800'
+                        ? 'glass-subcard active-card-glow border-[#00668A]/50 dark:border-cyan-300/55 bg-sky-100/75 dark:bg-sky-400/15'
+                        : 'glass-subcard hover:bg-white/75 dark:hover:bg-white/[0.06]'
                     }`}
                   >
-                    <div className="font-bold text-slate-900 dark:text-white text-xs">
+                    <div className="font-bold text-[#141C27] dark:text-[#F8FAFC] text-xs">
                       {TEMPLATE_LABELS[tpl].title}
                     </div>
                   </button>
@@ -979,56 +979,56 @@ export const InvoiceTemplateDesigner: React.FC<InvoiceTemplateDesignerProps> = (
               </div>
 
               <div>
-                <label className="block text-slate-500 mb-1">عنوان سربرگ فاکتور</label>
+                <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">عنوان سربرگ فاکتور</label>
                 <input
                   value={settings.customTitle}
                   onChange={(e) => onUpdate({ customTitle: e.target.value })}
                   placeholder="عنوان چاپی بالای فاکتور فروش"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-slate-500 mb-1">نشانی فروشنده / انبار</label>
+                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">نشانی فروشنده / انبار</label>
                   <input
                     value={settings.sellerAddress}
                     onChange={(e) => onUpdate({ sellerAddress: e.target.value })}
                     placeholder="نشانی دقیق دفتر یا انبار"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-500 mb-1">تلفن فروشنده</label>
+                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">تلفن فروشنده</label>
                   <input
                     value={settings.sellerPhone}
                     onChange={(e) => onUpdate({ sellerPhone: e.target.value })}
                     placeholder="شماره تلفن تماس فروشنده"
-                    className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-slate-500 mb-1">
+                <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">
                   شماره شبا و مشخصات حساب بانکی (درج در فاکتور و پیام‌رسان‌ها)
                 </label>
                 <input
                   value={settings.bankInfo}
                   onChange={(e) => onUpdate({ bankInfo: e.target.value })}
                   placeholder="نام بانک، شماره حساب یا شبا جهت واریز وجه"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-500 mb-1">توضیحات و شرایط پاورقی فاکتور</label>
+                <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">توضیحات و شرایط پاورقی فاکتور</label>
                 <textarea
                   rows={2}
                   value={settings.footerTerms}
                   onChange={(e) => onUpdate({ footerTerms: e.target.value })}
                   placeholder="شرایط تحویل، مهلت تسویه یا توضیحات حقوقی پایین فاکتور"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               </div>
             </div>
@@ -1038,21 +1038,21 @@ export const InvoiceTemplateDesigner: React.FC<InvoiceTemplateDesignerProps> = (
 
         {/* Live WYSIWYG Interactive Invoice Preview Canvas */}
         <div className="xl:col-span-7 space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-            <div className="inline-flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-300">
-              <Eye className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-[#94A3B8]">
+            <div className="inline-flex items-center gap-1.5 font-semibold text-[#141C27] dark:text-[#F8FAFC]">
+              <Eye className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
               <span>پیش‌نمایش زنده قالب فاکتور (ذخیره خودکار آنی)</span>
             </div>
-            <span className="font-code text-teal-700 dark:text-teal-400">
+            <span className="font-code text-[#00668A] dark:text-[#67E8F9]">
               {PAPER_SIZE_LABELS[settings.paperSize]} · {fontSpec.label}
             </span>
           </div>
 
-          <div className="rounded-xl bg-slate-100/90 dark:bg-slate-950 p-3 sm:p-4 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+          <div className="rounded-[22px] glass-panel p-3.5 sm:p-5 overflow-x-auto">
             <div
               dir="rtl"
               style={{ fontFamily: fontSpec.bodyFontCss }}
-              className={`mx-auto bg-white text-slate-900 rounded-lg shadow-lg border ${
+              className={`mx-auto bg-white text-slate-900 rounded-xl shadow-2xl border ${
                 settings.template === 'official_tax'
                   ? 'border-2 border-slate-900'
                   : 'border-slate-300'

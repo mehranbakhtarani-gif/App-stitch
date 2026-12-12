@@ -840,20 +840,20 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
     <div className="space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
             خزانه‌داری، چک صیادی، بانک و راس‌گیری (F7)
           </h1>
-          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap gap-2">
+          <div className="text-xs text-slate-600 dark:text-[#94A3B8] mt-1 flex flex-wrap gap-2">
             <span>
               چک‌های دریافتنی در جریان:{' '}
-              <strong className="font-code tabular-nums text-emerald-700 dark:text-emerald-400">
+              <strong className="font-code tabular-nums text-emerald-700 dark:text-[#34D399]">
                 {formatMoney(receivableTotal, unit)}
               </strong>
             </span>
             <span>·</span>
             <span>
               چک‌های پرداختنی در جریان:{' '}
-              <strong className="font-code tabular-nums text-rose-700 dark:text-rose-400">
+              <strong className="font-code tabular-nums text-rose-700 dark:text-[#FB7185]">
                 {formatMoney(payableTotal, unit)}
               </strong>
             </span>
@@ -862,7 +862,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             <button
               type="button"
               onClick={() => setShowSmsParserModal(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-teal-200 dark:border-teal-800 bg-teal-50/70 dark:bg-teal-950/30 text-teal-800 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-950/60 text-xs font-semibold cursor-pointer whitespace-nowrap"
+              className="glass-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[#00668A] dark:text-[#67E8F9] hover:border-cyan-400/40 text-xs font-semibold cursor-pointer whitespace-nowrap transition-colors"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>تبدیل پیامک بانکی به سند</span>
@@ -870,7 +870,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             <button
               type="button"
               onClick={() => setShowShiftCloseModal(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold cursor-pointer whitespace-nowrap"
+              className="glass-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[#141C27] dark:text-[#F8FAFC] hover:text-[#00668A] dark:hover:text-[#67E8F9] text-xs font-semibold cursor-pointer whitespace-nowrap transition-colors"
             >
               <Wallet className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
               <span>بستن شیفت و گزارش Z صندوق</span>
@@ -911,17 +911,17 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
           return (
             <div
               key={acc.id}
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 sm:p-3.5"
+              className="glass-panel rounded-[20px] p-3.5 sm:p-4"
             >
-              <div className="flex items-center justify-between text-[11px] text-slate-500">
+              <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-[#94A3B8]">
                 <span className="truncate">{acc.title}</span>
-                <span className="font-code text-teal-700 dark:text-teal-400">{acc.code}</span>
+                <span className="font-code text-[#00668A] dark:text-[#67E8F9]">{acc.code}</span>
               </div>
               <div
                 className={`mt-1.5 text-sm font-bold font-code tabular-nums ${
                   bal < 0
-                    ? 'text-rose-700 dark:text-rose-400'
-                    : 'text-slate-900 dark:text-white'
+                    ? 'text-rose-700 dark:text-[#FB7185]'
+                    : 'text-[#141C27] dark:text-[#F8FAFC]'
                 }`}
               >
                 {formatMoney(bal, unit)}
@@ -954,17 +954,17 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               type="button"
               onClick={() => setShowMobileChequeFilters((prev) => !prev)}
               aria-expanded={showMobileChequeFilters}
-              className={`w-full py-2 px-3 rounded-xl border text-xs font-bold inline-flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+              className={`w-full py-2.5 px-3.5 rounded-2xl border text-xs font-bold inline-flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                 showMobileChequeFilters || maturityBucket !== 'all' || dirFilter !== 'all' || statusFilter !== 'all'
-                  ? 'bg-teal-50 dark:bg-teal-950/40 border-teal-300 dark:border-teal-800 text-teal-800 dark:text-teal-300'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200'
+                  ? 'glass-panel active-card-glow text-[#00668A] dark:text-[#67E8F9]'
+                  : 'glass-panel text-[#141C27] dark:text-[#F8FAFC]'
               }`}
             >
               <span className="inline-flex items-center gap-1.5">
                 <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
                 <span>فیلترهای پیشرفته چک و خط زمانی سررسید</span>
               </span>
-              <span className="inline-flex items-center gap-1 text-[11px] font-code px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">
+              <span className="inline-flex items-center gap-1 text-[11px] font-code px-2 py-0.5 rounded-lg glass-pill">
                 <span>{showMobileChequeFilters ? 'بستن' : 'نمایش'}</span>
                 <motion.span
                   animate={{ rotate: showMobileChequeFilters ? 180 : 0 }}
@@ -991,9 +991,9 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
           </AnimatedFilterPanel>
 
           {/* Holoo Smart Cheque Search Bar */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col lg:flex-row lg:items-end justify-between gap-3 min-w-0">
+          <div className="glass-panel rounded-[22px] p-4 flex flex-col lg:flex-row lg:items-end justify-between gap-3 min-w-0">
             <div className="flex-1 min-w-0 w-full">
-              <label className="block text-[11px] font-medium text-slate-500 mb-1">
+              <label className="block text-[11px] font-medium text-slate-600 dark:text-[#94A3B8] mb-1">
                 جستجوی هوشمند چک (اولین ارقام صیادی، سریال، مبلغ، سررسید یا نام طرف‌حساب را تایپ کنید)
               </label>
               <FuzzyTableSearch
@@ -1022,12 +1022,12 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               <button
                 type="button"
                 onClick={() => setOnlyNeedsActionCheques((v) => !v)}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg font-medium whitespace-nowrap max-w-full transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl font-semibold whitespace-nowrap max-w-full transition-colors cursor-pointer ${
                   onlyNeedsActionCheques
-                    ? 'bg-amber-600 text-white'
+                    ? 'bg-amber-500 text-slate-950 font-bold'
                     : needsActionChequesCount > 0
-                      ? 'bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-300 hover:bg-amber-100'
-                      : 'border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                      ? 'bg-amber-500/15 border border-amber-400/40 text-amber-800 dark:text-amber-300 hover:bg-amber-500/20'
+                      : 'glass-pill text-slate-600 dark:text-[#CBD5E1]'
                 }`}
               >
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
@@ -1050,10 +1050,10 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                     }
                     setShowBatchChequeModal(true);
                   }}
-                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg font-medium whitespace-nowrap max-w-full transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl font-semibold whitespace-nowrap max-w-full transition-colors cursor-pointer ${
                     selectedChequesList.length > 0
-                      ? 'bg-teal-700 hover:bg-teal-800 text-white font-semibold'
-                      : 'border border-teal-200 dark:border-teal-800/70 bg-teal-50/70 dark:bg-teal-950/30 text-teal-800 dark:text-teal-300 hover:bg-teal-100'
+                      ? 'bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] font-bold cyan-glow'
+                      : 'glass-pill text-[#00668A] dark:text-[#67E8F9] hover:border-cyan-400/40'
                   }`}
                 >
                   <Landmark className="w-3.5 h-3.5 shrink-0" />
@@ -1067,7 +1067,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 <select
                   value={dirFilter}
                   onChange={(e) => setDirFilter(e.target.value as 'all' | ChequeDirection)}
-                  className="min-w-0 max-w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="min-w-0 max-w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 >
                   <option value="all">همه چک‌ها</option>
                   <option value="receivable">فقط دریافتی</option>
@@ -1076,7 +1076,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value as 'all' | ChequeStatus)}
-                  className="min-w-0 max-w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="min-w-0 max-w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 >
                   <option value="all">همه وضعیت‌ها</option>
                   {Object.entries(CHEQUE_STATUS_LABELS).map(([k, v]) => (
@@ -1089,7 +1089,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               <button
                 type="button"
                 onClick={() => setShowAddCheque(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg whitespace-nowrap max-w-full cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl whitespace-nowrap max-w-full transition-colors cursor-pointer"
               >
                 <Plus className="w-4 h-4 shrink-0" />
                 <span className="truncate">ثبت چک صیادی جدید</span>
@@ -1139,49 +1139,53 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
           {showAddCheque && (
             <form
               onSubmit={handleCreateCheque}
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 text-xs"
+              className="glass-panel active-card-glow rounded-[24px] p-5 space-y-4 text-xs"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-                <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
+                <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                   ثبت چک صیادی با صدور سند دوبل اتوماتیک
                 </h2>
-                <button type="button" onClick={() => setShowAddCheque(false)}>
-                  <X className="w-4 h-4 text-slate-500" />
+                <button
+                  type="button"
+                  onClick={() => setShowAddCheque(false)}
+                  className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
                 </button>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-slate-500 mb-1">نوع چک</label>
+                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">نوع چک</label>
                   <select
                     value={direction}
                     onChange={(e) => setDirection(e.target.value as ChequeDirection)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                   >
                     <option value="receivable">چک دریافتی از مشتری</option>
                     <option value="payable">چک پرداختی به تأمین‌کننده</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-slate-500 mb-1">شناسه ۱۶ رقمی صیادی</label>
+                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">شناسه ۱۶ رقمی صیادی</label>
                   <input
                     value={sayadiId}
                     onChange={(e) => setSayadiId(e.target.value)}
                     placeholder="ورود شناسه ۱۶ رقمی صیادی"
-                    className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                   />
-                  <div className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">کد بالای برگه چک صیادی</div>
+                  <div className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">کد بالای برگه چک صیادی</div>
                 </div>
                 <div>
-                  <label className="block text-slate-500 mb-1">شماره سریال چک</label>
+                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">شماره سریال چک</label>
                   <input
                     value={serial}
                     onChange={(e) => setSerial(e.target.value)}
                     placeholder="ورود سریال برگه چک"
-                    className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-500 mb-1">طرف‌حساب (جستجوی هوشمند)</label>
+                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">طرف‌حساب (جستجوی هوشمند)</label>
                   <SmartSearchCombobox
                     options={partyOptions}
                     value={partyId}
@@ -1191,60 +1195,60 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-500 mb-1">بانک</label>
+                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">بانک</label>
                   <input
                     value={bankName}
                     onChange={(e) => setBankName(e.target.value)}
                     placeholder="نام بانک صادرکننده چک"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-500 mb-1">شعبه</label>
+                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">شعبه</label>
                   <input
                     value={branch}
                     onChange={(e) => setBranch(e.target.value)}
                     placeholder="نام یا کد شعبه بانک"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-500 mb-1">مبلغ چک (ریال)</label>
+                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">مبلغ چک (ریال)</label>
                   <MoneyInput
                     value={amount}
                     onValueChange={(n) => setAmount(n)}
                     placeholder="ورود مبلغ چک به ریال"
                     unitLabel="ریال"
                     hint="مبلغ دقیق روی چک (جداکننده ۳رقمی خودکار)"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-500 mb-1">تاریخ سررسید</label>
+                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">تاریخ سررسید</label>
                   <input
                     value={dueDate}
                     onChange={(e) => setDueDate(e.target.value)}
                     placeholder="تاریخ سررسید (مثلاً 1405/09/15)"
-                    className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                   />
-                  <div className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">تاریخ وصول چک (شمسی)</div>
+                  <div className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">تاریخ وصول چک (شمسی)</div>
                 </div>
                 <div>
-                  <label className="block text-slate-500 mb-1">تاریخ صدور</label>
+                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">تاریخ صدور</label>
                   <input
                     value={issueDate}
                     onChange={(e) => setIssueDate(e.target.value)}
                     placeholder="تاریخ صدور چک"
-                    className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                   />
                 </div>
                 <div className="md:col-span-2 lg:col-span-3">
-                  <label className="block text-slate-500 mb-1">توضیحات / بابت</label>
+                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">توضیحات / بابت</label>
                   <input
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="شرح علت دریافت یا پرداخت چک"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                   />
                 </div>
               </div>
@@ -1252,7 +1256,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 <button
                   type="submit"
                   disabled={savingCheque}
-                  className="px-5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
+                  className="px-5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
                 >
                   {savingCheque ? 'در حال ثبت چک...' : 'ثبت چک و صدور سند خزانه'}
                 </button>
@@ -1265,7 +1269,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             title="فهرست چک‌های دریافتی و پرداختی"
             subtitle={`${toPersianDigits(filteredCheques.length)} فقره چک`}
             disableResize={chequeViewMode === 'cards'}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden"
+            className="glass-panel rounded-[24px] overflow-hidden"
             toolbarExtra={
               <div className="flex items-center gap-1.5">
                 {pinnedCheques.pinnedCount > 0 && (
@@ -1273,21 +1277,21 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                     type="button"
                     onClick={pinnedCheques.clearPinned}
                     title="برداشتن سنجاق همه چک‌ها"
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 hover:bg-amber-100 whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-xl text-[11px] font-semibold text-amber-800 dark:text-amber-300 bg-amber-500/15 border border-amber-400/35 hover:bg-amber-500/25 whitespace-nowrap cursor-pointer"
                   >
                     <Pin className="w-3 h-3 fill-amber-500" />
                     <span>{toPersianDigits(pinnedCheques.pinnedCount)}</span>
                     <X className="w-3 h-3 opacity-70" />
                   </button>
                 )}
-                <div className="inline-flex items-center gap-0.5 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-900">
+                <div className="inline-flex items-center gap-0.5 p-0.5 rounded-xl glass-subcard">
                   <button
                     type="button"
                     onClick={() => setPersistedChequeViewMode('table')}
-                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       chequeViewMode === 'table'
-                        ? 'bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-sm'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] shadow-sm'
+                        : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
                     }`}
                   >
                     <Table2 className="w-3.5 h-3.5 shrink-0" />
@@ -1296,10 +1300,10 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                   <button
                     type="button"
                     onClick={() => setPersistedChequeViewMode('cards')}
-                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       chequeViewMode === 'cards'
-                        ? 'bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-sm'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] shadow-sm'
+                        : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
                     }`}
                   >
                     <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
@@ -1327,10 +1331,10 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                   return (
                     <div
                       key={ch.id}
-                      className={`flex flex-col justify-between gap-3 p-4 rounded-xl border transition-colors ${
+                      className={`flex flex-col justify-between gap-3 p-4 rounded-2xl transition-colors ${
                         highlightedChequeId === ch.id || isChecked
-                          ? 'border-teal-400 dark:border-teal-700 bg-teal-50/50 dark:bg-teal-950/30'
-                          : 'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40 hover:border-slate-300 dark:hover:border-slate-700'
+                          ? 'glass-subcard active-card-glow border-cyan-400/50'
+                          : 'glass-subcard hover:border-cyan-400/30'
                       }`}
                     >
                       <div className="space-y-2.5">
@@ -1597,18 +1601,18 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             >
               <table className={`w-full text-right border-collapse ${tableDensity === 'compact' ? 'text-[11.5px]' : 'text-xs'}`}>
                 <thead className="sticky top-0 z-10">
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-500">
+                  <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
                     <th className={`${tableDensity === 'compact' ? 'py-2 px-2' : 'py-3 px-3'} w-9 text-center`}>
                       <button
                         type="button"
                         onClick={toggleAllSelectableCheques}
                         title="انتخاب همه چک‌های قابل واگذاری / وصول"
                         aria-label="انتخاب همه چک‌ها"
-                        className="inline-flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-700 cursor-pointer"
+                        className="inline-flex items-center justify-center text-slate-500 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] cursor-pointer"
                       >
                         {selectableCheques.length > 0 &&
                         selectableCheques.every((c) => selectedChequeIds.has(c.id)) ? (
-                          <CheckSquare className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+                          <CheckSquare className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
                         ) : (
                           <Square className="w-4 h-4" />
                         )}
@@ -1625,7 +1629,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                   </tr>
                 </thead>
                 <LayoutGroup id="treasury-cheques-rows">
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
                     {chequesVirtualList.topPadding > 0 && (
                       <tr aria-hidden="true">
                         <td colSpan={9} style={{ height: `${chequesVirtualList.topPadding}px`, padding: 0, border: 0 }} />
@@ -1647,7 +1651,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                             return (
                               <tr key={ch.id} style={{ height: `${chequesVirtualList.rowHeight}px` }} aria-hidden="true">
                                 <td colSpan={9} className="px-4 py-2">
-                                  <div className="h-4 w-2/3 rounded bg-slate-100 dark:bg-slate-800/60" />
+                                  <div className="h-4 w-2/3 rounded bg-slate-200/60 dark:bg-white/[0.08]" />
                                 </td>
                               </tr>
                             );
@@ -1665,8 +1669,8 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                             transition={ROW_LAYOUT_TRANSITION}
                             className={`transition-colors ${
                               highlightedChequeId === ch.id || isChecked
-                                ? 'bg-teal-50/80 dark:bg-teal-950/40'
-                                : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                                ? 'bg-sky-100/75 dark:bg-sky-400/15'
+                                : 'hover:bg-sky-50/60 dark:hover:bg-white/[0.05]'
                             }`}
                           >
                             <td className={`${tableDensity === 'compact' ? 'py-1.5 px-2' : 'py-3 px-3'} text-center`}>
@@ -1953,31 +1957,31 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 </LayoutGroup>
                 {filteredCheques.length > 0 && (
                   <tfoot className="sticky bottom-0 z-10">
-                    <tr className="border-t-2 border-slate-300 dark:border-slate-700 bg-slate-100/95 dark:bg-slate-950/95 backdrop-blur-sm text-xs font-bold text-slate-900 dark:text-white">
+                    <tr className="border-t border-slate-300/80 dark:border-white/[0.12] bg-slate-100/90 dark:bg-[#0B131E]/95 backdrop-blur-md text-xs font-bold text-[#141C27] dark:text-[#F8FAFC]">
                       <td colSpan={4} className="py-2.5 px-4">
                         جمع فیلترشده ({toPersianDigits(filteredChequesSummary.activeCount)} چک فعال)
                       </td>
-                      <td className="py-2.5 px-4 text-[11px] font-normal text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                      <td className="py-2.5 px-4 text-[11px] font-normal text-slate-600 dark:text-[#94A3B8] whitespace-nowrap">
                         دریافتی:{' '}
-                        <strong className="font-code tabular-nums text-emerald-700 dark:text-emerald-400">
+                        <strong className="font-code tabular-nums text-emerald-700 dark:text-[#34D399]">
                           {formatMoney(filteredChequesSummary.receivableTotal, unit, false)}
                         </strong>
                       </td>
-                      <td className="py-2.5 px-4 text-left font-code tabular-nums text-teal-800 dark:text-teal-300 whitespace-nowrap">
+                      <td className="py-2.5 px-4 text-left font-code tabular-nums text-[#00668A] dark:text-[#67E8F9] whitespace-nowrap">
                         {formatMoney(filteredChequesSummary.receivableTotal + filteredChequesSummary.payableTotal, unit)}
                       </td>
-                      <td colSpan={3} className="py-2.5 px-4 text-[11px] font-normal text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                      <td colSpan={3} className="py-2.5 px-4 text-[11px] font-normal text-slate-600 dark:text-[#94A3B8] whitespace-nowrap">
                         پرداختی:{' '}
-                        <strong className="font-code tabular-nums text-rose-700 dark:text-rose-400">
+                        <strong className="font-code tabular-nums text-rose-700 dark:text-[#FB7185]">
                           {formatMoney(filteredChequesSummary.payableTotal, unit, false)}
                         </strong>
-                        <span aria-hidden="true" className="mx-2 text-slate-500 dark:text-slate-400">·</span>
+                        <span aria-hidden="true" className="mx-2 text-slate-500 dark:text-[#94A3B8]">·</span>
                         خالص جریان چک:{' '}
                         <strong
                           className={`font-code tabular-nums ${
                             filteredChequesSummary.netTotal >= 0
-                              ? 'text-emerald-700 dark:text-emerald-400'
-                              : 'text-rose-700 dark:text-rose-400'
+                              ? 'text-emerald-700 dark:text-[#34D399]'
+                              : 'text-rose-700 dark:text-[#FB7185]'
                           }`}
                         >
                           {filteredChequesSummary.netTotal >= 0 ? '+' : '−'}
@@ -2044,27 +2048,27 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
       {tab === 'quick' && (
         <form
           onSubmit={handleQuickTx}
-          className="max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4 text-xs"
+          className="max-w-2xl glass-panel rounded-[24px] p-6 space-y-4 text-xs"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
+            <h2 className="text-base font-bold text-[#141C27] dark:text-[#F8FAFC]">
               عملیات دریافت و پرداخت سریع صندوق، تنخواه و بانک‌ها
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-slate-500 mb-1">نوع تراکنش</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">نوع تراکنش</label>
               <select
                 value={txDir}
                 onChange={(e) => setTxDir(e.target.value as 'receipt' | 'payment')}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               >
                 <option value="receipt">دریافت وجه از طرف‌حساب</option>
                 <option value="payment">پرداخت وجه به طرف‌حساب</option>
               </select>
             </div>
             <div>
-              <label className="block text-slate-500 mb-1">حساب صندوق / تنخواه / بانک</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">حساب صندوق / تنخواه / بانک</label>
               <SmartSearchCombobox
                 options={treasuryAccountOptions}
                 value={txAccountCode}
@@ -2074,7 +2078,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               />
             </div>
             <div>
-              <label className="block text-slate-500 mb-1">طرف‌حساب (جستجوی هوشمند)</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">طرف‌حساب (جستجوی هوشمند)</label>
               <SmartSearchCombobox
                 options={partyOptions}
                 value={txPartyId}
@@ -2084,31 +2088,31 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               />
             </div>
             <div>
-              <label className="block text-slate-500 mb-1">مبلغ (ریال)</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">مبلغ (ریال)</label>
               <MoneyInput
                 value={txAmount}
                 onValueChange={(n) => setTxAmount(n)}
                 placeholder="ورود مبلغ دریافت یا پرداخت"
                 unitLabel="ریال"
                 hint="مبلغ نقدی یا بانکی به ریال"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
               />
             </div>
             <div>
-              <label className="block text-slate-500 mb-1">تاریخ</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">تاریخ</label>
               <input
                 value={txDate}
                 onChange={(e) => setTxDate(e.target.value)}
-                className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
             <div>
-              <label className="block text-slate-500 mb-1">شرح سند دریافت/پرداخت</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">شرح سند دریافت/پرداخت</label>
               <input
                 value={txDesc}
                 onChange={(e) => setTxDesc(e.target.value)}
                 placeholder="بابت تسویه علی‌الحساب فاکتور..."
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
           </div>
@@ -2116,7 +2120,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             <button
               type="submit"
               disabled={savingQuickTx}
-              className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
+              className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>{savingQuickTx ? 'در حال ثبت...' : 'ثبت در خزانه و صدور سند دوبل'}</span>
@@ -2128,17 +2132,17 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
       {tab === 'transfer' && (
         <form
           onSubmit={handleTransfer}
-          className="max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4 text-xs"
+          className="max-w-2xl glass-panel rounded-[24px] p-6 space-y-4 text-xs"
         >
-          <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-            <ArrowLeftRight className="w-4 h-4 text-teal-700 dark:text-teal-400" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+          <div className="flex items-center gap-2 border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
+            <ArrowLeftRight className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
+            <h2 className="text-base font-bold text-[#141C27] dark:text-[#F8FAFC]">
               حواله انتقال وجه بین صندوق، تنخواه‌گردان و حساب‌های بانکی
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-slate-500 mb-1">از حساب (بستانکار)</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">از حساب (بستانکار)</label>
               <SmartSearchCombobox
                 options={treasuryAccountOptions}
                 value={fromAccountCode}
@@ -2148,7 +2152,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               />
             </div>
             <div>
-              <label className="block text-slate-500 mb-1">به حساب (بدهکار)</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">به حساب (بدهکار)</label>
               <SmartSearchCombobox
                 options={treasuryAccountOptions}
                 value={toAccountCode}
@@ -2158,31 +2162,31 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               />
             </div>
             <div>
-              <label className="block text-slate-500 mb-1">مبلغ انتقال (ریال)</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">مبلغ انتقال (ریال)</label>
               <MoneyInput
                 value={transferAmount}
                 onValueChange={(n) => setTransferAmount(n)}
                 placeholder="ورود مبلغ جابجایی وجه"
                 unitLabel="ریال"
                 hint="مبلغ انتقال از مبدأ به مقصد"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
               />
             </div>
             <div>
-              <label className="block text-slate-500 mb-1">تاریخ انتقال</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">تاریخ انتقال</label>
               <input
                 value={transferDate}
                 onChange={(e) => setTransferDate(e.target.value)}
-                className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-slate-500 mb-1">شرح سند انتقال</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">شرح سند انتقال</label>
               <input
                 value={transferDesc}
                 onChange={(e) => setTransferDesc(e.target.value)}
                 placeholder="مثلاً واریز وجه نقد صندوق به حساب جاری بانک ملت یا شارژ تنخواه"
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
           </div>
@@ -2190,7 +2194,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             <button
               type="submit"
               disabled={savingTransfer}
-              className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
+              className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
             >
               <ArrowLeftRight className="w-4 h-4" />
               <span>{savingTransfer ? 'در حال ثبت انتقال...' : 'ثبت انتقال وجه و صدور سند حسابداری'}</span>
@@ -2201,18 +2205,18 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
 
       {tab === 'rasgiri' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 text-xs">
+          <div className="lg:col-span-8 glass-panel rounded-[24px] p-5 space-y-4 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Calculator className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+              <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] flex items-center gap-2">
+                <Calculator className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
                 <span>محاسبه‌گر راس‌گیری چک‌ها</span>
               </h2>
               <div className="flex items-center gap-2">
-                <span className="text-slate-500">تاریخ مبنا:</span>
+                <span className="text-slate-600 dark:text-[#94A3B8]">تاریخ مبنا:</span>
                 <input
                   value={baseDate}
                   onChange={(e) => setBaseDate(e.target.value)}
-                  className="w-28 px-2.5 py-1.5 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-28 px-2.5 py-1.5 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               </div>
             </div>
@@ -2220,7 +2224,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             <div className="space-y-2">
               {rasItems.map((it, idx) => (
                 <div key={idx} className="grid grid-cols-12 gap-2 items-center">
-                  <div className="col-span-1 font-code text-slate-500 dark:text-slate-400">
+                  <div className="col-span-1 font-code text-slate-500 dark:text-[#94A3B8]">
                     {toPersianDigits(idx + 1)}
                   </div>
                   <div className="col-span-5">
@@ -2233,7 +2237,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                       }
                       placeholder="مبلغ چک به ریال"
                       unitLabel="ریال"
-                      className="py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                      className="py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
                     />
                   </div>
                   <div className="col-span-5">
@@ -2245,7 +2249,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                         )
                       }
                       placeholder="تاریخ سررسید چک (شمسی)"
-                      className="w-full px-3 py-1.5 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                      className="w-full px-3 py-1.5 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                     />
                   </div>
                   <div className="col-span-1 text-left">
@@ -2253,7 +2257,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                       <button
                         type="button"
                         onClick={() => setRasItems((prev) => prev.filter((_, i) => i !== idx))}
-                        className="text-rose-600 p-1"
+                        className="text-rose-600 dark:text-[#FB7185] p-1 cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -2269,11 +2273,11 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 onClick={() =>
                   setRasItems((prev) => [...prev, { amount: 0, dueDate: '' }])
                 }
-                className="text-teal-700 dark:text-teal-400 font-semibold hover:underline"
+                className="text-[#00668A] dark:text-[#67E8F9] font-semibold hover:underline cursor-pointer"
               >
                 + افزودن فقره چک
               </button>
-              <span className="text-slate-300">·</span>
+              <span className="text-slate-400 dark:text-white/20">·</span>
               <button
                 type="button"
                 onClick={() => {
@@ -2283,11 +2287,11 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                   if (rec.length > 0) setRasItems(rec);
                   else showToast('چک دریافتی در جریانی ثبت نشده است.');
                 }}
-                className="text-slate-600 dark:text-slate-300 hover:underline"
+                className="text-slate-600 dark:text-[#CBD5E1] hover:underline cursor-pointer"
               >
                 بارگذاری چک‌های دریافتی
               </button>
-              <span className="text-slate-300">·</span>
+              <span className="text-slate-400 dark:text-white/20">·</span>
               <button
                 type="button"
                 onClick={() => {
@@ -2297,34 +2301,34 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                   if (pay.length > 0) setRasItems(pay);
                   else showToast('چک پرداختی در جریانی ثبت نشده است.');
                 }}
-                className="text-slate-600 dark:text-slate-300 hover:underline"
+                className="text-slate-600 dark:text-[#CBD5E1] hover:underline cursor-pointer"
               >
                 بارگذاری چک‌های پرداختی
               </button>
             </div>
           </div>
 
-          <div className="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+          <div className="lg:col-span-4 glass-panel active-card-glow rounded-[24px] p-5 space-y-4">
+            <h3 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-[#34D399]" />
               <span>نتیجه راس‌گیری</span>
             </h3>
             <div className="space-y-3 text-xs">
-              <div className="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
-                <span className="text-slate-500">جمع کل مبالغ چک‌ها:</span>
-                <span className="font-code tabular-nums font-bold text-slate-900 dark:text-white">
+              <div className="flex justify-between py-2 border-b border-slate-200/60 dark:border-white/[0.08]">
+                <span className="text-slate-600 dark:text-[#94A3B8]">جمع کل مبالغ چک‌ها:</span>
+                <span className="font-code tabular-nums font-bold text-[#141C27] dark:text-[#F8FAFC]">
                   {formatMoney(rasResult.totalAmount, unit)}
                 </span>
               </div>
-              <div className="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
-                <span className="text-slate-500">مدت راس از تاریخ مبنا:</span>
-                <span className="font-code tabular-nums font-bold text-teal-700 dark:text-teal-400">
+              <div className="flex justify-between py-2 border-b border-slate-200/60 dark:border-white/[0.08]">
+                <span className="text-slate-600 dark:text-[#94A3B8]">مدت راس از تاریخ مبنا:</span>
+                <span className="font-code tabular-nums font-bold text-[#00668A] dark:text-[#67E8F9]">
                   {toPersianDigits(rasResult.weightedDaysFromBase)} روز
                 </span>
               </div>
               <div className="flex justify-between py-2">
-                <span className="text-slate-500">تاریخ دقیق راس چک‌ها:</span>
-                <span className="font-code text-base font-extrabold text-slate-900 dark:text-white">
+                <span className="text-slate-600 dark:text-[#94A3B8]">تاریخ دقیق راس چک‌ها:</span>
+                <span className="font-code text-base font-extrabold text-[#141C27] dark:text-[#F8FAFC]">
                   {toPersianDigits(rasResult.averageDueDate)}
                 </span>
               </div>
@@ -2335,14 +2339,14 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
 
       {tab === 'reconciliation' && (
         <div className="space-y-4 text-xs">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
+          <div className="glass-panel rounded-[24px] p-5 space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div>
-                <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <FileSpreadsheet className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+                <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] flex items-center gap-2">
+                  <FileSpreadsheet className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
                   <span>صورت مغایرت بانکی قابل ممیزی (CSV / TSV / JSON)</span>
                 </h2>
-                <p className="text-[11px] text-slate-500 mt-0.5">
+                <p className="text-[11px] text-slate-600 dark:text-[#94A3B8] mt-0.5">
                   فرمت پیشنهادی: <span className="font-code">تاریخ,شرح,واریز,برداشت[,مانده,شماره پیگیری]</span> یا آرایه JSON. هیچ تطبیق خودکاری بدون تأیید صریح کاربر نهایی نمی‌شود.
                 </p>
               </div>
@@ -2350,7 +2354,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 <select
                   value={reconBankCode}
                   onChange={(e) => setReconBankCode(e.target.value)}
-                  className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 >
                   {bankAccounts.map((b) => (
                     <option key={b.id} value={b.code}>
@@ -2358,7 +2362,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                     </option>
                   ))}
                 </select>
-                <label className="cursor-pointer px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium">
+                <label className="glass-pill cursor-pointer px-3 py-2 rounded-xl font-semibold text-[#141C27] dark:text-[#F8FAFC] hover:text-[#00668A] dark:hover:text-[#67E8F9] transition-colors">
                   <span>بارگذاری CSV / JSON بانک</span>
                   <input
                     type="file"
@@ -2381,20 +2385,20 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               dir="ltr"
               value={bankCsvText}
               onChange={(e) => setBankCsvText(e.target.value)}
-              className="w-full p-3 font-code text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-left"
+              className="w-full p-3 font-code text-xs rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] text-left focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               placeholder="1405/08/22,کارمزد حواله ساتنا,0,18500000"
             />
 
-            <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 p-3.5 rounded-2xl glass-subcard">
               <div>
-                <div className="text-[11px] text-slate-500">مانده دفتر بانک ({toPersianDigits(reconBankCode)})</div>
-                <div className="font-code font-bold text-slate-900 dark:text-white mt-0.5 tabular-nums">
+                <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">مانده دفتر بانک ({toPersianDigits(reconBankCode)})</div>
+                <div className="font-code font-bold text-[#141C27] dark:text-[#F8FAFC] mt-0.5 tabular-nums">
                   {formatMoney(reconReport.summary.bookEndingBalanceIrr, unit)}
                 </div>
               </div>
               <div>
-                <div className="text-[11px] text-slate-500">خالص گردش / مانده بانک</div>
-                <div className="font-code font-bold text-slate-900 dark:text-white mt-0.5 tabular-nums">
+                <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">خالص گردش / مانده بانک</div>
+                <div className="font-code font-bold text-[#141C27] dark:text-[#F8FAFC] mt-0.5 tabular-nums">
                   {formatMoney(
                     reconReport.summary.statementEndingBalanceIrr ??
                       reconReport.summary.statementNetMovementIrr,
@@ -2403,21 +2407,21 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 </div>
               </div>
               <div>
-                <div className="text-[11px] text-slate-500">اختلاف مانده بانک و دفاتر</div>
+                <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">اختلاف مانده بانک و دفاتر</div>
                 <div
                   className={`font-code font-bold mt-0.5 tabular-nums ${
                     reconReport.summary.bankVsBookDifferenceIrr === 0
-                      ? 'text-emerald-700 dark:text-emerald-400'
-                      : 'text-rose-700 dark:text-rose-400'
+                      ? 'text-emerald-700 dark:text-[#34D399]'
+                      : 'text-rose-700 dark:text-[#FB7185]'
                   }`}
                 >
                   {formatMoney(reconReport.summary.bankVsBookDifferenceIrr, unit)}
                 </div>
               </div>
               <div>
-                <div className="text-[11px] text-slate-500">تطبیق / مبهم / بدون سند</div>
+                <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">تطبیق / مبهم / بدون سند</div>
                 <div className="font-code font-bold mt-0.5">
-                  <span className="text-emerald-700 dark:text-emerald-400">
+                  <span className="text-emerald-700 dark:text-[#34D399]">
                     {toPersianDigits(reconReport.summary.matchedAutoCount)}
                   </span>
                   {' / '}
@@ -2425,19 +2429,19 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                     {toPersianDigits(reconReport.summary.ambiguousCount)}
                   </span>
                   {' / '}
-                  <span className="text-rose-700 dark:text-rose-400">
+                  <span className="text-rose-700 dark:text-[#FB7185]">
                     {toPersianDigits(reconReport.summary.unmatchedBankCount)}
                   </span>
                 </div>
               </div>
               <div>
-                <div className="text-[11px] text-slate-500">تأییدشده / در انتظار بازبینی</div>
+                <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">تأییدشده / در انتظار بازبینی</div>
                 <div className="font-code font-bold mt-0.5">
-                  <span className="text-teal-700 dark:text-teal-400">
+                  <span className="text-[#00668A] dark:text-[#67E8F9]">
                     {toPersianDigits(reconReport.summary.confirmedCount)}
                   </span>
                   {' / '}
-                  <span className="text-slate-700 dark:text-slate-300">
+                  <span className="text-slate-700 dark:text-[#CBD5E1]">
                     {toPersianDigits(reconReport.summary.pendingReviewCount)}
                   </span>
                 </div>
@@ -2447,7 +2451,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             {(reconReport.summary.duplicateStatementCount > 0 ||
               reconReport.summary.duplicateBookCount > 0 ||
               reconReport.summary.unmatchedBookCount > 0) && (
-              <div className="flex flex-wrap gap-3 text-[11px] p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200">
+              <div className="flex flex-wrap gap-3 text-[11px] p-3 rounded-2xl bg-amber-500/15 border border-amber-400/35 text-amber-900 dark:text-amber-200">
                 {reconReport.summary.duplicateStatementCount > 0 && (
                   <span>
                     • هشدار ردیف تکراری در فایل بانک: <strong>{toPersianDigits(reconReport.summary.duplicateStatementCount)}</strong>
@@ -2467,10 +2471,10 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               </div>
             )}
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto rounded-2xl border border-slate-200/70 dark:border-white/[0.08]">
               <table className="w-full text-right border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 bg-slate-50/70 dark:bg-slate-950/60">
+                  <tr className="border-b border-slate-200/70 dark:border-white/[0.10] text-[11px] text-slate-600 dark:text-[#94A3B8] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md">
                     <th className="py-2.5 px-3">تاریخ</th>
                     <th className="py-2.5 px-3">شرح صورت‌حساب بانک</th>
                     <th className="py-2.5 px-3 text-left">واریز (بدهکار بانک)</th>
@@ -2480,7 +2484,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                     <th className="py-2.5 px-3 text-left">تأیید دستی / اقدام</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
                   {reconReport.rows.map((row) => {
                     const selectedKey =
                       reconCandidateSelection[row.statementLine.id] ||
@@ -2490,9 +2494,9 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                       row.alternativeCandidates.find((c) => c.lineKey === selectedKey) ||
                       row.suggestedMatch;
                     return (
-                      <tr key={row.statementLine.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-                        <td className="py-2.5 px-3 font-code">{toPersianDigits(row.statementLine.date)}</td>
-                        <td className="py-2.5 px-3 font-medium text-slate-900 dark:text-white">
+                      <tr key={row.statementLine.id} className="hover:bg-sky-50/60 dark:hover:bg-white/[0.05] transition-colors">
+                        <td className="py-2.5 px-3 font-code text-slate-700 dark:text-[#CBD5E1]">{toPersianDigits(row.statementLine.date)}</td>
+                        <td className="py-2.5 px-3 font-medium text-[#141C27] dark:text-[#F8FAFC]">
                           <div>{row.statementLine.description}</div>
                           {row.isDuplicateInStatement && (
                             <span className="inline-block mt-0.5 text-[10px] font-bold text-rose-700 dark:text-rose-400">
@@ -2615,17 +2619,17 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
 
       {tab === 'cheque-print' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
-          <div className="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Printer className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+          <div className="lg:col-span-4 glass-panel rounded-[24px] p-5 space-y-4">
+            <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] flex items-center gap-2">
+              <Printer className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
               <span>تنظیم و کالیبراسیون چاپ برگه چک صیادی</span>
             </h2>
             <div>
-              <label className="block text-slate-500 mb-1">انتخاب چک از لیست خزانه</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">انتخاب چک از لیست خزانه</label>
               <select
                 value={selectedPrintCheque?.id || ''}
                 onChange={(e) => setPrintChequeId(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               >
                 {cheques.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -2635,16 +2639,16 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               </select>
             </div>
             <div>
-              <label className="block text-slate-500 mb-1">شناسه / کد ملی ذینفع روی برگه چک</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">شناسه / کد ملی ذینفع روی برگه چک</label>
               <input
                 value={printNationalId}
                 onChange={(e) => setPrintNationalId(e.target.value)}
-                className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-slate-500 mb-1">
+                <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">
                   تنظیم افقی X ({toPersianDigits(printOffsetXmm)} mm)
                 </label>
                 <SmoothSlider
@@ -2658,7 +2662,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 />
               </div>
               <div>
-                <label className="block text-slate-500 mb-1">
+                <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">
                   تنظیم عمودی Y ({toPersianDigits(printOffsetYmm)} mm)
                 </label>
                 <SmoothSlider
@@ -2676,17 +2680,17 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               type="button"
               onClick={() => window.print()}
               disabled={!selectedPrintCheque}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold disabled:opacity-50"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] font-bold cyan-glow disabled:opacity-50 transition-colors cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               <span>چاپ مستقیم روی برگه چک صیادی</span>
             </button>
           </div>
 
-          <div className="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 overflow-x-auto">
+          <div className="lg:col-span-8 glass-panel rounded-[24px] p-5 overflow-x-auto">
             {selectedPrintCheque ? (
               <div
-                className="relative mx-auto bg-purple-50/40 dark:bg-slate-950 border-2 border-dashed border-purple-300 dark:border-purple-900 rounded-lg p-6 text-slate-900 dark:text-slate-100"
+                className="relative mx-auto bg-white border-2 border-dashed border-purple-300 rounded-xl p-6 text-slate-900 shadow-lg"
                 style={{
                   width: '175mm',
                   minHeight: '85mm',
@@ -2760,7 +2764,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             role="dialog"
             aria-modal="true"
             aria-label="ویرایش مشخصات چک صیادی"
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/60 p-4 overflow-y-auto"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0B131E]/75 backdrop-blur-md p-4 overflow-y-auto"
           >
             <motion.form
               initial={MODAL_DIALOG_INITIAL}
@@ -2769,52 +2773,52 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
               onSubmit={handleSaveChequeEdit}
-              className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4 text-xs"
+              className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-[24px] glass-panel active-card-glow p-5 space-y-4 text-xs"
             >
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
+              <h3 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                 ویرایش مشخصات چک صیادی {toPersianDigits(editingCheque.sayadiId)}
               </h3>
               <button
                 type="button"
                 aria-label="بستن"
                 onClick={() => setEditingCheque(null)}
-                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="space-y-3">
               <div>
-                <label className="block text-slate-500 mb-1">نام بانک</label>
+                <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">نام بانک</label>
                 <input
                   value={editBankName}
                   onChange={(e) => setEditBankName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               </div>
               <div>
-                <label className="block text-slate-500 mb-1">شعبه</label>
+                <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">شعبه</label>
                 <input
                   value={editBranch}
                   onChange={(e) => setEditBranch(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               </div>
               <div>
-                <label className="block text-slate-500 mb-1">تاریخ سررسید</label>
+                <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">تاریخ سررسید</label>
                 <input
                   value={editDueDate}
                   onChange={(e) => setEditDueDate(e.target.value)}
-                  className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               </div>
               <div>
-                <label className="block text-slate-500 mb-1">یادداشت / بابت</label>
+                <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">یادداشت / بابت</label>
                 <input
                   value={editNotes}
                   onChange={(e) => setEditNotes(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               </div>
             </div>
@@ -2822,13 +2826,13 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               <button
                 type="button"
                 onClick={() => setEditingCheque(null)}
-                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700"
+                className="glass-pill px-4 py-2 rounded-xl font-semibold text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
               >
                 انصراف
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+                className="px-5 py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
               >
                 ذخیره تغییرات
               </button>
@@ -2850,7 +2854,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             role="dialog"
             aria-modal="true"
             aria-label="تغییر وضعیت چک"
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/60 p-4 overflow-y-auto"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0B131E]/75 backdrop-blur-md p-4 overflow-y-auto"
           >
             <motion.form
               initial={MODAL_DIALOG_INITIAL}
@@ -2859,10 +2863,10 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
               onSubmit={confirmPendingTransition}
-              className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4 text-xs"
+              className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-[24px] glass-panel active-card-glow p-5 space-y-4 text-xs"
             >
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
+              <h3 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                 {pendingTransition.targetStatus === 'endorsed'
                   ? 'خرج چک دریافتی (واگذاری به غیر)'
                   : pendingTransition.cheque.status === 'cleared'
@@ -2875,16 +2879,16 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 type="button"
                 aria-label="بستن"
                 onClick={() => setPendingTransition(null)}
-                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 space-y-1">
+            <div className="p-3.5 rounded-2xl glass-subcard space-y-1 text-[#141C27] dark:text-[#F8FAFC]">
               <div>
                 شناسه صیادی:{' '}
-                <strong className="font-code">{toPersianDigits(pendingTransition.cheque.sayadiId)}</strong>
+                <strong className="font-code text-[#00668A] dark:text-[#67E8F9]">{toPersianDigits(pendingTransition.cheque.sayadiId)}</strong>
               </div>
               <div>
                 مبلغ چک:{' '}
@@ -2892,12 +2896,12 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                   {formatMoney(pendingTransition.cheque.amount, unit)}
                 </strong>
               </div>
-              <div>طرف‌حساب اولیه: {pendingTransition.cheque.partyName}</div>
+              <div className="text-slate-600 dark:text-[#94A3B8]">طرف‌حساب اولیه: {pendingTransition.cheque.partyName}</div>
             </div>
 
             {pendingTransition.targetStatus === 'endorsed' ? (
               <div>
-                <label className="block text-slate-500 mb-1">
+                <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">
                   انتخاب طرف‌حساب دریافت‌کننده چک (جستجوی هوشمند)
                 </label>
                 <SmartSearchCombobox
@@ -2910,13 +2914,13 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               </div>
             ) : (
               <div>
-                <label className="block text-slate-500 mb-1">
+                <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">
                   انتخاب حساب بانکی مرتبط با سند وصول / عودت
                 </label>
                 <select
                   value={transitionBankCode}
                   onChange={(e) => setTransitionBankCode(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 >
                   {bankAccounts.map((b) => (
                     <option key={b.id} value={b.code}>
@@ -2931,14 +2935,14 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               <button
                 type="button"
                 onClick={() => setPendingTransition(null)}
-                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700"
+                className="glass-pill px-4 py-2 rounded-xl font-semibold text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
               >
                 انصراف
               </button>
               <button
                 type="submit"
                 disabled={savingTransition}
-                className="px-5 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
+                className="px-5 py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
               >
                 {savingTransition ? 'در حال ثبت وضعیت...' : 'تایید و صدور سند حسابداری'}
               </button>

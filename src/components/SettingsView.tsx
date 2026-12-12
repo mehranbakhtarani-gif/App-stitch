@@ -585,38 +585,38 @@ export const SettingsView: React.FC<{
   return (
     <div className="space-y-6 max-w-5xl">
       <div>
-        <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+        <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
           تنظیمات شرکتی، طراحی قالب فاکتور، پشتیبان‌گیری و نصب اپلیکیشن
         </h1>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+        <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-1">
           مدیریت اطلاعات رسمی مودیان، سفارشی‌سازی کامل فاکتورهای چندواحدی نخ، پشتیبان‌گیری رمزنگاری‌شده و همگام‌سازی مستقیم P2P بین ۳ دستگاه
         </p>
       </div>
 
       {/* Holoo Apex 9.6 Smart Settings Search Bar */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+      <div className="glass-panel rounded-[22px] p-4 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-slate-400 dark:text-[#64748B] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={settingsQuery}
               onChange={(e) => setSettingsQuery(e.target.value)}
               placeholder="جستجوی هوشمند تنظیمات Billion (مثلاً: نرخ رندر، اسکرول مجازی، چاپ فاکتور، پشتیبان، RBAC، ریال، P2P)..."
-              className="w-full pr-9 pl-8 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#3B66F5]/30 focus:border-[#3B66F5]"
+              className="w-full pr-9 pl-8 py-2 text-xs rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] placeholder:text-slate-400 dark:placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-cyan-400/35 focus:border-[#00668A] dark:focus:border-[#38BDF8]"
             />
             {settingsQuery && (
               <button
                 type="button"
                 onClick={() => setSettingsQuery('')}
-                className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
                 aria-label="پاک کردن جستجو"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
-          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-code shrink-0">
+          <span className="text-[11px] text-slate-500 dark:text-[#94A3B8] font-code shrink-0">
             {toPersianDigits(matchedSettingsSections.length)} بخش یافت شد
           </span>
         </div>
@@ -632,10 +632,10 @@ export const SettingsView: React.FC<{
                 key={sec.id}
                 type="button"
                 onClick={() => jumpToSettingsSection(sec.id)}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all whitespace-nowrap cursor-pointer ${
                   highlightedSection === sec.id
-                    ? 'bg-[#3B66F5] text-white border-[#3B66F5]'
-                    : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-[#3B66F5]/60 dark:hover:border-[#6087FF]/60'
+                    ? 'bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] cyan-glow'
+                    : 'glass-pill text-slate-700 dark:text-[#CBD5E1] hover:text-[#00668A] dark:hover:text-[#67E8F9]'
                 }`}
               >
                 {sec.title}
@@ -648,25 +648,23 @@ export const SettingsView: React.FC<{
       {/* Device Render Rate & Virtual Scrolling Control Panel (Persisted in localStorage) */}
       <div
         ref={renderRateRef}
-        className={`bg-white dark:bg-[#10182E] border rounded-2xl p-5 space-y-4 transition-colors ${
-          highlightedSection === 'render-rate'
-            ? 'border-[#3B66F5] ring-2 ring-[#3B66F5]/25'
-            : 'border-slate-200 dark:border-slate-800/90'
+        className={`glass-panel rounded-[24px] p-5 space-y-4 transition-all ${
+          highlightedSection === 'render-rate' ? 'active-card-glow ring-1 ring-sky-400/40' : ''
         }`}
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <Gauge className="w-4 h-4 text-[#3B66F5] dark:text-[#6087FF] shrink-0" />
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+              <Gauge className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9] shrink-0" />
+              <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                 تنظیم نرخ رندر و اسکرول مجازی دستگاه
               </h2>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-600 dark:text-[#94A3B8]">
               موتور اسکرول مجازی به‌صورت خودکار فقط ردیف‌های قابل مشاهده جداول مالی سنگین را در DOM رندر می‌کند. این تنظیم روی حافظه همین دستگاه ذخیره می‌شود.
             </p>
           </div>
-          <div className="text-[11px] font-code tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">
+          <div className="glass-pill px-2.5 py-1 rounded-lg text-[11px] font-code tabular-nums text-slate-600 dark:text-[#94A3B8] whitespace-nowrap">
             {toPersianDigits(renderQualityCtrl.hardwareHint.cores)} هسته پردازشی
             {renderQualityCtrl.hardwareHint.deviceMemoryGb
               ? ` · ${toPersianDigits(renderQualityCtrl.hardwareHint.deviceMemoryGb)} گیگ رم`
@@ -684,7 +682,7 @@ export const SettingsView: React.FC<{
                 title: 'بیشینه کارایی',
                 subtitle: 'مناسب سیستم‌های ضعیف، لپ‌تاپ‌های قدیمی و موبایل',
                 icon: Zap,
-                accent: 'text-emerald-600 dark:text-emerald-400',
+                accent: 'text-emerald-600 dark:text-[#34D399]',
                 points: [
                   'حذف کامل افکت‌های تاری (Blur)، سایه‌های سنگین و بوم پس‌زمینه',
                   'اسکرول مجازی سخت‌گیرانه با حداقل بافر (۲ ردیف) برای کمترین مصرف رم و CPU',
@@ -696,7 +694,7 @@ export const SettingsView: React.FC<{
                 title: 'کیفیت حداکثری',
                 subtitle: 'مناسب سیستم‌های قدرتمند و نمایشگرهای پرسرعت',
                 icon: Sparkles,
-                accent: 'text-[#3B66F5] dark:text-[#6087FF]',
+                accent: 'text-[#00668A] dark:text-[#67E8F9]',
                 points: [
                   'انیمیشن‌های ۱۲۰Hz فوق‌روان، گذارهای نرم و عمق بصری کامل',
                   'بافر پیش‌بارگذاری گسترده در اسکرول مجازی برای پیمایش بدون چشمک',
@@ -719,32 +717,32 @@ export const SettingsView: React.FC<{
                       : 'حالت «کیفیت حداکثری» روی این دستگاه فعال و ذخیره شد.'
                   );
                 }}
-                className={`p-4 rounded-xl border text-right transition-colors cursor-pointer flex flex-col justify-between gap-3 ${
+                className={`p-4 rounded-2xl text-right transition-all cursor-pointer flex flex-col justify-between gap-3 ${
                   active
-                    ? 'border-[#3B66F5] bg-[#3B66F5]/[0.07] dark:bg-[#3B66F5]/[0.14]'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#0C1327]/70 hover:border-slate-300 dark:hover:border-slate-700'
+                    ? 'glass-subcard active-card-glow border-[#00668A]/60 dark:border-sky-400/50 bg-sky-50/70 dark:bg-sky-400/[0.10]'
+                    : 'glass-subcard hover:border-sky-400/35'
                 }`}
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <Icon className={`w-4 h-4 shrink-0 ${card.accent}`} />
-                      <span className="text-xs font-bold text-slate-900 dark:text-white">
+                      <span className="text-xs font-bold text-[#141C27] dark:text-[#F8FAFC]">
                         {card.title}
                       </span>
                     </div>
                     {active && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#3B66F5] dark:text-[#6087FF]">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#00668A] dark:text-[#67E8F9]">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>فعال</span>
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">{card.subtitle}</p>
-                  <ul className="space-y-1 pt-1 text-[11px] text-slate-600 dark:text-slate-300">
+                  <p className="text-[11px] text-slate-600 dark:text-[#94A3B8]">{card.subtitle}</p>
+                  <ul className="space-y-1 pt-1 text-[11px] text-slate-600 dark:text-[#CBD5E1]">
                     {card.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-1.5">
-                        <span className="text-slate-500 dark:text-slate-400 mt-0.5">·</span>
+                        <span className="text-[#00668A] dark:text-[#67E8F9] mt-0.5">·</span>
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -755,12 +753,12 @@ export const SettingsView: React.FC<{
           })}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200/70 dark:border-white/[0.08] text-[11px] text-slate-600 dark:text-[#94A3B8]">
           <div className="flex items-center gap-2">
-            <Cpu className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <Cpu className="w-3.5 h-3.5 text-slate-400 dark:text-[#64748B] shrink-0" />
             <span>
               حالت فعلی دستگاه:{' '}
-              <strong className="text-slate-800 dark:text-slate-200">
+              <strong className="text-[#141C27] dark:text-[#F8FAFC]">
                 {renderQualityCtrl.mode === 'max_performance'
                   ? 'بیشینه کارایی'
                   : renderQualityCtrl.mode === 'max_quality'
@@ -783,7 +781,7 @@ export const SettingsView: React.FC<{
                 renderQualityCtrl.setMode('balanced');
                 showToast('نرخ رندر به حالت «تطبیقی هوشمند» بازنشانی شد.');
               }}
-              className="text-xs font-medium text-[#3B66F5] dark:text-[#6087FF] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#00668A] dark:text-[#67E8F9] hover:underline cursor-pointer"
             >
               بازگشت به حالت تطبیقی هوشمند
             </button>
@@ -797,18 +795,18 @@ export const SettingsView: React.FC<{
       </div>
 
       {/* Offline Web Audio API Sound Feedback Controls */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="glass-panel rounded-[24px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
           {audioEnabled ? (
-            <Volume2 className="w-5 h-5 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5" />
+            <Volume2 className="w-5 h-5 text-[#00668A] dark:text-[#67E8F9] shrink-0 mt-0.5" />
           ) : (
-            <VolumeX className="w-5 h-5 text-slate-400 shrink-0 mt-0.5" />
+            <VolumeX className="w-5 h-5 text-slate-400 dark:text-[#64748B] shrink-0 mt-0.5" />
           )}
           <div>
-            <div className="text-sm font-bold text-slate-900 dark:text-white">
+            <div className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
               سیستم بازخورد صوتی بومی (Web Audio API — ۱۰۰٪ آفلاین)
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-5">
+            <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-1 leading-5">
               تولید صدای نرم و مدرن تایید هنگام ثبت موفق اسناد، فاکتورها و تراکنش‌ها، و صدای متمایز خطا هنگام مغایرت حسابداری یا هشدار بدون نیاز به اینترنت و دانلود فایل صوتی.
             </p>
           </div>
@@ -817,24 +815,24 @@ export const SettingsView: React.FC<{
           <button
             type="button"
             onClick={() => playSuccessChime(true)}
-            className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/40 hover:bg-teal-100/80 transition-colors"
+            className="glass-pill px-3 py-1.5 text-xs font-semibold rounded-xl text-emerald-700 dark:text-[#34D399] hover:border-emerald-400/40 transition-colors cursor-pointer"
           >
             تست صدای تایید
           </button>
           <button
             type="button"
             onClick={() => playErrorTone(true)}
-            className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-300 bg-rose-50/70 dark:bg-rose-950/40 hover:bg-rose-100/80 transition-colors"
+            className="glass-pill px-3 py-1.5 text-xs font-semibold rounded-xl text-rose-700 dark:text-[#FB7185] hover:border-rose-400/40 transition-colors cursor-pointer"
           >
             تست صدای خطا
           </button>
           <button
             type="button"
             onClick={() => setAudioEnabled(!audioEnabled)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-xl transition-colors cursor-pointer ${
               audioEnabled
-                ? 'bg-teal-700 hover:bg-teal-800 text-white'
-                : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700'
+                ? 'bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow'
+                : 'glass-pill text-slate-700 dark:text-[#CBD5E1]'
             }`}
           >
             {audioEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
@@ -847,31 +845,29 @@ export const SettingsView: React.FC<{
       <form
         ref={companyRef}
         onSubmit={handleSave}
-        className={`bg-white dark:bg-slate-900 border rounded-xl p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
-          highlightedSection === 'company'
-            ? 'border-teal-500 ring-2 ring-teal-500/20'
-            : 'border-slate-200 dark:border-slate-800'
+        className={`glass-panel rounded-[24px] p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
+          highlightedSection === 'company' ? 'active-card-glow ring-1 ring-sky-400/40' : ''
         }`}
       >
-        <h2 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
           مشخصات حقوقی شرکت و تنظیمات پایه
         </h2>
-        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+        <div className="glass-subcard flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl">
           <div className="flex items-center gap-3">
             {profile.profilePhotoData ? (
               <img
                 src={profile.profilePhotoData}
                 alt={displayName || 'پروفایل کاربر'}
-                className="w-12 h-12 rounded-full object-cover border border-slate-200 dark:border-slate-700 shrink-0"
+                className="w-12 h-12 rounded-full object-cover border border-slate-300/70 dark:border-white/[0.15] shrink-0"
               />
             ) : (
-              <div className="w-12 h-12 rounded-full bg-teal-700/10 text-teal-700 dark:text-teal-400 flex items-center justify-center font-bold text-sm shrink-0">
+              <div className="w-12 h-12 rounded-full bg-sky-500/15 text-[#00668A] dark:text-[#67E8F9] border border-sky-400/25 flex items-center justify-center font-bold text-sm shrink-0">
                 {(displayName || companyName || 'ه').slice(0, 1)}
               </div>
             )}
             <div>
-              <div className="font-semibold text-slate-800 dark:text-slate-100">تصویر پروفایل مدیر مالی</div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400">
+              <div className="font-semibold text-[#141C27] dark:text-[#F8FAFC]">تصویر پروفایل مدیر مالی</div>
+              <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">
                 فشرده‌سازی خودکار به فرمت JPEG (حداکثر ۱۵۰ کیلوبایت) با همگام‌سازی ابری
               </div>
             </div>
@@ -888,9 +884,9 @@ export const SettingsView: React.FC<{
               type="button"
               disabled={profilePhotoBusy}
               onClick={() => profilePhotoInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold disabled:opacity-50"
+              className="glass-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[#141C27] dark:text-[#F8FAFC] font-semibold disabled:opacity-50 cursor-pointer"
             >
-              <Camera className="w-3.5 h-3.5" />
+              <Camera className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
               <span>{profilePhotoBusy ? 'در حال ذخیره...' : 'انتخاب تصویر'}</span>
             </button>
             {profile.profilePhotoData && (
@@ -898,7 +894,7 @@ export const SettingsView: React.FC<{
                 type="button"
                 disabled={profilePhotoBusy}
                 onClick={() => void handleRemoveProfilePhoto()}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 font-medium disabled:opacity-50"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-rose-700 dark:text-[#FB7185] hover:bg-rose-500/10 font-medium disabled:opacity-50 cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>حذف</span>
@@ -908,43 +904,43 @@ export const SettingsView: React.FC<{
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-slate-500 mb-1">نام رسمی شرکت (درج در فاکتور رسمی)</label>
+            <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">نام رسمی شرکت (درج در فاکتور رسمی)</label>
             <input
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
               placeholder="ورود نام ثبتی و رسمی شرکت"
-              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+              className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
             />
           </div>
           <div>
-            <label className="block text-slate-500 mb-1">نام مدیر مالی / کاربر</label>
+            <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">نام مدیر مالی / کاربر</label>
             <input
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               placeholder="نام و نام خانوادگی مدیر مالی یا کاربر اصلی"
-              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+              className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
             />
           </div>
           <div>
-            <label className="block text-slate-500 mb-1">شناسه ملی شرکت</label>
+            <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">شناسه ملی شرکت</label>
             <input
               value={nationalId}
               onChange={(e) => setNationalId(e.target.value)}
               placeholder="ورود شناسه ملی ۱۱ رقمی شرکت"
-              className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+              className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
             />
           </div>
           <div>
-            <label className="block text-slate-500 mb-1">کد اقتصادی (۱۲ رقمی مودیان)</label>
+            <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">کد اقتصادی (۱۲ رقمی مودیان)</label>
             <input
               value={economicCode}
               onChange={(e) => setEconomicCode(e.target.value)}
               placeholder="ورود کد اقتصادی ۱۲ رقمی سامانه مودیان"
-              className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+              className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
             />
           </div>
           <div>
-            <label className="block text-slate-500 mb-1">سال مالی فعال</label>
+            <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">سال مالی فعال</label>
             <Select
               aria-label="سال مالی فعال"
               value={fiscalYear}
@@ -958,7 +954,7 @@ export const SettingsView: React.FC<{
             />
           </div>
           <div>
-            <label className="block text-slate-500 mb-1">واحد نمایش مبالغ</label>
+            <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">واحد نمایش مبالغ</label>
             <Select
               aria-label="واحد نمایش مبالغ"
               value={currencyUnit}
@@ -974,7 +970,7 @@ export const SettingsView: React.FC<{
         <div className="flex justify-end">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+            className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
           >
             <Save className="w-4 h-4" />
             <span>ذخیره تنظیمات</span>
@@ -985,10 +981,8 @@ export const SettingsView: React.FC<{
       {/* Holoo Invoice Designer & Customization Studio */}
       <div
         ref={designerRef}
-        className={`bg-white dark:bg-slate-900 border rounded-xl p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
-          highlightedSection === 'designer'
-            ? 'border-teal-500 ring-2 ring-teal-500/20'
-            : 'border-slate-200 dark:border-slate-800'
+        className={`glass-panel rounded-[24px] p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
+          highlightedSection === 'designer' ? 'active-card-glow ring-1 ring-sky-400/40' : ''
         }`}
       >
         <InvoiceTemplateDesigner
@@ -1005,26 +999,24 @@ export const SettingsView: React.FC<{
       {/* Multi-User RBAC Roles & Operator Switcher */}
       <div
         ref={rbacRef}
-        className={`bg-white dark:bg-slate-900 border rounded-xl p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
-          highlightedSection === 'rbac'
-            ? 'border-teal-500 ring-2 ring-teal-500/20'
-            : 'border-slate-200 dark:border-slate-800'
+        className={`glass-panel rounded-[24px] p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
+          highlightedSection === 'rbac' ? 'active-card-glow ring-1 ring-sky-400/40' : ''
         }`}
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
           <div className="flex items-center gap-2">
-            <Users className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+            <Users className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
             <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                 مدیریت کاربران، نقش‌های دسترسی (RBAC) و تعویض اپراتور فعال
               </h2>
-              <p className="text-[11px] text-slate-500 mt-0.5">
+              <p className="text-[11px] text-slate-600 dark:text-[#94A3B8] mt-0.5">
                 تعریف دسترسی مجزا برای مدیر مالی، حسابدار، انباردار، فروش و حسابرس — تمامی عملیات با نام اپراتور فعال ثبت ممیزی می‌شود.
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <UserCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+            <UserCheck className="w-4 h-4 text-emerald-600 dark:text-[#34D399] shrink-0" />
             <Select
               size="sm"
               aria-label="اپراتور فعال سیستم"
@@ -1044,9 +1036,9 @@ export const SettingsView: React.FC<{
         {pendingSwitchOpId && (
           <form
             onSubmit={handleConfirmSwitchPin}
-            className="p-3.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 flex flex-wrap items-center gap-2.5"
+            className="glass-subcard p-3.5 rounded-2xl border-amber-400/40 bg-amber-50/70 dark:bg-amber-950/30 flex flex-wrap items-center gap-2.5"
           >
-            <span className="font-semibold text-amber-900 dark:text-amber-200">
+            <span className="font-semibold text-amber-900 dark:text-amber-300">
               تأیید پین امنیتی برای ورود به نقش «
               {rbacOperators.find((o) => o.id === pendingSwitchOpId)?.fullName}»:
             </span>
@@ -1057,11 +1049,11 @@ export const SettingsView: React.FC<{
               placeholder="پین امنیتی مدیر"
               dir="ltr"
               autoFocus
-              className="px-3 py-1.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 font-code w-40"
+              className="px-3 py-1.5 rounded-xl border border-amber-400/50 bg-white/85 dark:bg-[#0B131E]/80 text-[#141C27] dark:text-[#F8FAFC] font-code w-40 focus:outline-none focus:ring-2 focus:ring-amber-400/35"
             />
             <button
               type="submit"
-              className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold"
+              className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold cursor-pointer"
             >
               تأیید و ورود
             </button>
@@ -1072,12 +1064,12 @@ export const SettingsView: React.FC<{
                 setSwitchPinInput('');
                 setSwitchPinError(null);
               }}
-              className="px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800"
+              className="glass-pill px-3 py-1.5 rounded-xl text-slate-700 dark:text-[#CBD5E1] cursor-pointer"
             >
               انصراف
             </button>
             {switchPinError && (
-              <span className="w-full text-[11px] font-semibold text-rose-600 dark:text-rose-400">
+              <span className="w-full text-[11px] font-semibold text-rose-700 dark:text-[#FB7185]">
                 {switchPinError}
               </span>
             )}
@@ -1085,15 +1077,15 @@ export const SettingsView: React.FC<{
         )}
 
         {/* Privileged Role PIN Gate Configuration */}
-        <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+        <div className="glass-subcard p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-2.5">
           <div className="space-y-0.5">
-            <div className="font-bold text-slate-800 dark:text-slate-100">
+            <div className="font-bold text-[#141C27] dark:text-[#F8FAFC]">
               قفل پین امنیتی تغییر نقش مدیریتی (RBAC PIN Gate) —{' '}
-              <span className={rbacPinEnabled ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}>
+              <span className={rbacPinEnabled ? 'text-emerald-700 dark:text-[#34D399]' : 'text-amber-700 dark:text-amber-400'}>
                 {rbacPinEnabled ? 'فعال (SHA-256)' : 'غیرفعال'}
               </span>
             </div>
-            <div className="text-[11px] text-slate-500">
+            <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">
               با فعال‌سازی پین، جابجایی از نقش‌های کم‌دسترسی به مدیر سیستم یا مدیر مالی تنها پس از وارد کردن پین مجاز خواهد بود.
             </div>
           </div>
@@ -1106,7 +1098,7 @@ export const SettingsView: React.FC<{
                   onChange={(e) => setRbacCurrentPin(e.target.value)}
                   placeholder="پین فعلی"
                   dir="ltr"
-                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-code w-28"
+                  className="px-2.5 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code w-28 focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               )}
               <input
@@ -1115,7 +1107,7 @@ export const SettingsView: React.FC<{
                 onChange={(e) => setRbacNewPin(e.target.value)}
                 placeholder="پین جدید (۴ تا ۲۴)"
                 dir="ltr"
-                className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-code w-36"
+                className="px-2.5 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code w-36 focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
               <button
                 type="button"
@@ -1129,7 +1121,7 @@ export const SettingsView: React.FC<{
                     showToast(res.error, 'error');
                   }
                 }}
-                className="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-teal-700 hover:bg-slate-800 text-white font-semibold"
+                className="px-3.5 py-1.5 rounded-xl bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] font-bold cyan-glow transition-colors cursor-pointer"
               >
                 {rbacPinEnabled ? 'تغییر پین' : 'فعال‌سازی پین'}
               </button>
@@ -1146,7 +1138,7 @@ export const SettingsView: React.FC<{
                       showToast(res.error, 'error');
                     }
                   }}
-                  className="px-2.5 py-1.5 rounded-lg border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                  className="glass-pill px-2.5 py-1.5 rounded-xl border-rose-400/40 text-rose-700 dark:text-[#FB7185] font-semibold hover:bg-rose-500/10 cursor-pointer"
                 >
                   حذف پین
                 </button>
@@ -1156,17 +1148,17 @@ export const SettingsView: React.FC<{
         </div>
 
         {/* Session Idle Lock Timer & Quick Operator Lock PIN */}
-        <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-3">
+        <div className="glass-subcard p-3.5 rounded-2xl space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="space-y-0.5">
-              <div className="font-bold text-slate-800 dark:text-slate-100 inline-flex items-center gap-1.5">
-                <Lock className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+              <div className="font-bold text-[#141C27] dark:text-[#F8FAFC] inline-flex items-center gap-1.5">
+                <Lock className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
                 <span>قفل خودکار بیکاری نشست و تغییر سریع اپراتور —</span>{' '}
                 <span
                   className={
                     hasConfiguredSessionPin(sessionLockCfg)
-                      ? 'text-emerald-600 dark:text-emerald-400'
-                      : 'text-amber-600 dark:text-amber-400'
+                      ? 'text-emerald-700 dark:text-[#34D399]'
+                      : 'text-amber-700 dark:text-amber-400'
                   }
                 >
                   {hasConfiguredSessionPin(sessionLockCfg)
@@ -1174,7 +1166,7 @@ export const SettingsView: React.FC<{
                     : 'بدون پین شخصی'}
                 </span>
               </div>
-              <div className="text-[11px] text-slate-500">
+              <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">
                 پس از مدت عدم فعالیت مشخص‌شده (در صورت تنظیم پین) یا با میانبر Alt+L صفحه به‌صورت امن قفل می‌شود و فرم‌های باز حفظ می‌مانند.
               </div>
             </div>
@@ -1190,9 +1182,9 @@ export const SettingsView: React.FC<{
             </GlisseButton>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1 border-t border-slate-200/70 dark:border-slate-800 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-200/70 dark:border-white/[0.08] min-w-0">
             <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
-              <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              <span className="text-[11px] font-semibold text-slate-600 dark:text-[#CBD5E1]">
                 تایمر قفل خودکار:
               </span>
               <ScrollableSegmentedStrip
@@ -1224,7 +1216,7 @@ export const SettingsView: React.FC<{
                   onChange={(e) => setSessionCurrentPin(e.target.value)}
                   placeholder="پین قفل فعلی"
                   dir="ltr"
-                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-code w-28"
+                  className="px-2.5 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code w-28 focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               )}
               <input
@@ -1233,7 +1225,7 @@ export const SettingsView: React.FC<{
                 onChange={(e) => setSessionNewPin(e.target.value)}
                 placeholder="پین قفل جدید (۴ تا ۲۴)"
                 dir="ltr"
-                className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-code w-36"
+                className="px-2.5 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code w-36 focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
               <button
                 type="button"
@@ -1248,7 +1240,7 @@ export const SettingsView: React.FC<{
                     showToast(res.error, 'error');
                   }
                 }}
-                className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] font-bold cyan-glow transition-colors cursor-pointer"
               >
                 {hasConfiguredSessionPin(sessionLockCfg) ? 'تغییر پین قفل' : 'تنظیم پین قفل'}
               </button>
@@ -1266,7 +1258,7 @@ export const SettingsView: React.FC<{
                       showToast(res.error, 'error');
                     }
                   }}
-                  className="px-2.5 py-1.5 rounded-lg border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer"
+                  className="glass-pill px-2.5 py-1.5 rounded-xl border-rose-400/40 text-rose-700 dark:text-[#FB7185] font-semibold hover:bg-rose-500/10 cursor-pointer"
                 >
                   حذف پین قفل
                 </button>
@@ -1278,33 +1270,33 @@ export const SettingsView: React.FC<{
         {/* Add New Operator Form */}
         <form
           onSubmit={handleAddOperator}
-          className="grid grid-cols-1 md:grid-cols-12 gap-3 p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800"
+          className="glass-subcard grid grid-cols-1 md:grid-cols-12 gap-3 p-3.5 rounded-2xl"
         >
           <div className="md:col-span-4">
-            <label className="block text-[11px] text-slate-500 mb-1">نام کامل کاربر جدید</label>
+            <label className="block text-[11px] text-slate-600 dark:text-[#94A3B8] mb-1">نام کامل کاربر جدید</label>
             <input
               value={newOpName}
               onChange={(e) => setNewOpName(e.target.value)}
               placeholder="نام و نام خانوادگی اپراتور جدید"
-              className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+              className="w-full px-3 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
             />
           </div>
           <div className="md:col-span-3">
-            <label className="block text-[11px] text-slate-500 mb-1">ایمیل یا شناسه کاربری</label>
+            <label className="block text-[11px] text-slate-600 dark:text-[#94A3B8] mb-1">ایمیل یا شناسه کاربری</label>
             <input
               value={newOpEmail}
               onChange={(e) => setNewOpEmail(e.target.value)}
               placeholder="ایمیل یا نام کاربری ورود اپراتور"
               dir="ltr"
-              className="w-full px-3 py-1.5 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+              className="w-full px-3 py-1.5 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
             />
           </div>
           <div className="md:col-span-3">
-            <label className="block text-[11px] text-slate-500 mb-1">نقش سازمانی</label>
+            <label className="block text-[11px] text-slate-600 dark:text-[#94A3B8] mb-1">نقش سازمانی</label>
             <select
               value={newOpRole}
               onChange={(e) => setNewOpRole(e.target.value as RbacRoleKey)}
-              className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+              className="w-full px-3 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
             >
               {(Object.keys(RBAC_ROLE_LABELS) as RbacRoleKey[]).map((rk) => (
                 <option key={rk} value={rk}>
@@ -1316,7 +1308,7 @@ export const SettingsView: React.FC<{
           <div className="md:col-span-2 flex items-end">
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg whitespace-nowrap"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors whitespace-nowrap cursor-pointer"
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>افزودن کاربر</span>
@@ -1331,27 +1323,27 @@ export const SettingsView: React.FC<{
             return (
               <div
                 key={op.id}
-                className={`p-4 rounded-lg border transition-colors space-y-3 ${
+                className={`glass-subcard p-4 rounded-2xl transition-all space-y-3 ${
                   isActiveUser
-                    ? 'border-teal-500/70 bg-teal-50/30 dark:bg-teal-950/25'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/40'
+                    ? 'active-card-glow border-[#00668A]/55 dark:border-sky-400/50 bg-sky-50/60 dark:bg-sky-400/[0.08]'
+                    : ''
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="font-bold text-slate-900 dark:text-white text-sm">
+                    <span className="font-bold text-[#141C27] dark:text-[#F8FAFC] text-sm">
                       {op.fullName}
                     </span>
-                    <span className="text-[11px] text-teal-700 dark:text-teal-400 font-medium">
+                    <span className="text-[11px] text-[#00668A] dark:text-[#67E8F9] font-semibold">
                       {RBAC_ROLE_LABELS[op.role]}
                     </span>
                     {op.email && (
-                      <span className="text-[11px] font-code text-slate-500" dir="ltr">
+                      <span className="text-[11px] font-code text-slate-500 dark:text-[#94A3B8]" dir="ltr">
                         {op.email}
                       </span>
                     )}
                     {isActiveUser && (
-                      <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                      <span className="text-[11px] font-semibold text-emerald-700 dark:text-[#34D399]">
                         · اپراتور فعال
                       </span>
                     )}
@@ -1366,7 +1358,7 @@ export const SettingsView: React.FC<{
                           permissions: { ...RBAC_ROLE_PRESETS[nextRole] },
                         });
                       }}
-                      className="px-2 py-1 text-[11px] rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                      className="px-2.5 py-1 text-[11px] rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                     >
                       {(Object.keys(RBAC_ROLE_LABELS) as RbacRoleKey[]).map((rk) => (
                         <option key={rk} value={rk}>
@@ -1378,7 +1370,7 @@ export const SettingsView: React.FC<{
                       <button
                         type="button"
                         onClick={() => handleRequestOperatorSwitch(op.id)}
-                        className="px-2.5 py-1 text-[11px] font-semibold text-teal-700 dark:text-teal-400 hover:underline"
+                        className="glass-pill px-2.5 py-1 text-[11px] font-semibold text-[#00668A] dark:text-[#67E8F9] rounded-xl cursor-pointer"
                       >
                         ورود به نقش
                       </button>
@@ -1388,18 +1380,18 @@ export const SettingsView: React.FC<{
                         type="button"
                         onClick={() => deleteRbacOperator(op.id)}
                         title="حذف کاربر"
-                        className="p-1 text-slate-500 dark:text-slate-400 hover:text-rose-600"
+                        className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-rose-700 dark:hover:text-[#FB7185] hover:bg-rose-500/10 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     )}
                   </div>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2.5 border-t border-slate-200/70 dark:border-white/[0.08]">
                   {PERMISSION_LABELS.map(({ key, label }) => (
                     <label
                       key={key}
-                      className="inline-flex items-center gap-2 text-[11px] text-slate-700 dark:text-slate-300 cursor-pointer"
+                      className="inline-flex items-center gap-2 text-[11px] text-slate-700 dark:text-[#CBD5E1] cursor-pointer"
                     >
                       <Checkbox
                         checked={Boolean(op.permissions[key])}
@@ -1425,20 +1417,18 @@ export const SettingsView: React.FC<{
       {/* Live Audit Activity Log (گزارش ممیزی و تاریخچه عملیات کاربران) */}
       <div
         ref={auditLogRef}
-        className={`bg-white dark:bg-slate-900 border rounded-xl p-6 space-y-4 text-xs scroll-mt-20 transition-all ${
-          highlightedSection === 'audit-log'
-            ? 'border-teal-500 ring-2 ring-teal-500/20'
-            : 'border-slate-200 dark:border-slate-800'
+        className={`glass-panel rounded-[24px] p-6 space-y-4 text-xs scroll-mt-20 transition-all ${
+          highlightedSection === 'audit-log' ? 'active-card-glow ring-1 ring-sky-400/40' : ''
         }`}
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
           <div className="flex items-center gap-2">
-            <ClipboardList className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+            <ClipboardList className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
             <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                 گزارش ممیزی و تاریخچه عملیات کاربران ({toPersianDigits(auditLogs.length)} رویداد)
               </h2>
-              <p className="text-[11px] text-slate-500 mt-0.5">
+              <p className="text-[11px] text-slate-600 dark:text-[#94A3B8] mt-0.5">
                 ثبت خودکار تمامی اسناد، فاکتورها، ترخیص واردات، باسکول و تغییرات نرخ ارز به تفکیک اپراتور و ساعت
               </p>
             </div>
@@ -1468,46 +1458,48 @@ export const SettingsView: React.FC<{
                   ])
                 )
               }
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+              className="glass-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[#141C27] dark:text-[#F8FAFC] font-semibold whitespace-nowrap cursor-pointer"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
               <span>خروجی CSV</span>
             </button>
           </div>
         </div>
 
-        <div className="overflow-x-auto max-h-80 overflow-y-auto border border-slate-200 dark:border-slate-800 rounded-lg">
+        <div className="overflow-x-auto max-h-80 overflow-y-auto border border-slate-200/70 dark:border-white/[0.10] rounded-2xl">
           <table className="w-full text-right text-xs border-collapse">
-            <thead className="sticky top-0 bg-slate-50 dark:bg-slate-950 text-slate-500 border-b border-slate-200 dark:border-slate-800">
+            <thead className="sticky top-0 border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
               <tr>
-                <th className="py-2.5 px-3">زمان ثبت</th>
-                <th className="py-2.5 px-3">اپراتور</th>
-                <th className="py-2.5 px-3">بخش</th>
-                <th className="py-2.5 px-3">عملیات</th>
-                <th className="py-2.5 px-3">شرح ممیزی</th>
+                <th className="py-2.5 px-3 font-semibold">زمان ثبت</th>
+                <th className="py-2.5 px-3 font-semibold">اپراتور</th>
+                <th className="py-2.5 px-3 font-semibold">بخش</th>
+                <th className="py-2.5 px-3 font-semibold">عملیات</th>
+                <th className="py-2.5 px-3 font-semibold">شرح ممیزی</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
               {filteredAuditLogs.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-6 text-center text-slate-500">
+                  <td colSpan={5} className="py-6 text-center text-slate-500 dark:text-[#94A3B8]">
                     رویدادی مطابق جستجو یافت نشد.
                   </td>
                 </tr>
               ) : (
                 filteredAuditLogs.map((log) => (
-                  <tr key={log.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="py-2 px-3 font-code text-slate-500 whitespace-nowrap">
+                  <tr key={log.id} className="hover:bg-sky-50/60 dark:hover:bg-white/[0.05] transition-colors">
+                    <td className="py-2 px-3 font-code text-slate-600 dark:text-[#94A3B8] whitespace-nowrap">
                       {toPersianDigits(log.timestamp)}
                     </td>
-                    <td className="py-2 px-3 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                    <td className="py-2 px-3 font-semibold text-[#141C27] dark:text-[#F8FAFC] whitespace-nowrap">
                       {log.operatorName}
                     </td>
-                    <td className="py-2 px-3 text-teal-700 dark:text-teal-400 whitespace-nowrap">
+                    <td className="py-2 px-3 text-[#00668A] dark:text-[#67E8F9] font-medium whitespace-nowrap">
                       {log.module}
                     </td>
-                    <td className="py-2 px-3 font-medium whitespace-nowrap">{log.action}</td>
-                    <td className="py-2 px-3 text-slate-600 dark:text-slate-300">{log.details}</td>
+                    <td className="py-2 px-3 font-medium text-[#141C27] dark:text-[#F8FAFC] whitespace-nowrap">
+                      {log.action}
+                    </td>
+                    <td className="py-2 px-3 text-slate-600 dark:text-[#CBD5E1]">{log.details}</td>
                   </tr>
                 ))
               )}
@@ -1539,23 +1531,23 @@ export const SettingsView: React.FC<{
       )}
 
       {/* P2P Mesh & Local Backup Sync Conflict Resolution Default Preference */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3">
+      <div className="glass-panel rounded-[24px] p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-teal-600 dark:text-teal-400" />
-            <span className="font-bold text-slate-900 dark:text-white text-sm">
+            <ShieldCheck className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
+            <span className="font-bold text-[#141C27] dark:text-[#F8FAFC] text-sm">
               حل تداخلات همگام‌سازی اسناد بین ۳ دستگاه (P2P Mesh و فایل پشتیبان)
             </span>
           </div>
           {operationalDbStats && (
-            <span className="font-code text-[11px] px-2.5 py-0.5 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
+            <span className="glass-pill font-code text-[11px] px-2.5 py-1 rounded-xl text-slate-600 dark:text-[#CBD5E1]">
               IndexedDB عملیاتی: {toPersianDigits(operationalDbStats.totalRecords)} رکورد · نسخه #
               {toPersianDigits(operationalDbStats.localRevision)}
             </span>
           )}
         </div>
 
-        <p className="text-xs text-slate-600 dark:text-slate-400 leading-5">
+        <p className="text-xs text-slate-600 dark:text-[#94A3B8] leading-5">
           اگر یک سند حسابداری یا فاکتور همزمان روی دو دستگاه ویرایش شود، مشخص کنید سامانه چگونه تصمیم بگیرد:
         </p>
 
@@ -1563,14 +1555,14 @@ export const SettingsView: React.FC<{
           <button
             type="button"
             onClick={() => updateConflictDefaultMode('ask')}
-            className={`p-3 rounded-lg border text-right transition-colors space-y-1 cursor-pointer ${
+            className={`glass-subcard p-3.5 rounded-2xl text-right transition-all space-y-1 cursor-pointer ${
               conflictDefaultMode === 'ask'
-                ? 'border-teal-600 bg-teal-50/80 dark:bg-teal-950/50 text-teal-950 dark:text-teal-100'
-                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-teal-400'
+                ? 'active-card-glow border-[#00668A]/60 dark:border-sky-400/50 bg-sky-50/70 dark:bg-sky-400/[0.10] text-[#141C27] dark:text-[#F8FAFC]'
+                : 'text-slate-700 dark:text-[#CBD5E1] hover:border-sky-400/35'
             }`}
           >
             <div className="font-bold text-xs">همیشه از من بپرس (پیشنهادی)</div>
-            <div className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-4">
+            <div className="text-[10.5px] text-slate-600 dark:text-[#94A3B8] leading-4">
               نمایش مقایسه اسناد متداخل و ادغام امن دستی به تفکیک رکورد
             </div>
           </button>
@@ -1578,14 +1570,14 @@ export const SettingsView: React.FC<{
           <button
             type="button"
             onClick={() => updateConflictDefaultMode('keep_local')}
-            className={`p-3 rounded-lg border text-right transition-colors space-y-1 cursor-pointer ${
+            className={`glass-subcard p-3.5 rounded-2xl text-right transition-all space-y-1 cursor-pointer ${
               conflictDefaultMode === 'keep_local'
-                ? 'border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100'
-                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-emerald-400'
+                ? 'active-card-glow border-emerald-500/60 dark:border-emerald-400/50 bg-emerald-50/70 dark:bg-emerald-400/[0.10] text-[#141C27] dark:text-[#F8FAFC]'
+                : 'text-slate-700 dark:text-[#CBD5E1] hover:border-emerald-400/35'
             }`}
           >
             <div className="font-bold text-xs">خودکار: حفظ آخرین تغییر محلی</div>
-            <div className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-4">
+            <div className="text-[10.5px] text-slate-600 dark:text-[#94A3B8] leading-4">
               در تداخلات آینده، تغییرات این دستگاه اولویت دارد و به همتایان ارسال می‌شود
             </div>
           </button>
@@ -1593,14 +1585,14 @@ export const SettingsView: React.FC<{
           <button
             type="button"
             onClick={() => updateConflictDefaultMode('restore_remote')}
-            className={`p-3 rounded-lg border text-right transition-colors space-y-1 cursor-pointer ${
+            className={`glass-subcard p-3.5 rounded-2xl text-right transition-all space-y-1 cursor-pointer ${
               conflictDefaultMode === 'restore_remote'
-                ? 'border-sky-600 bg-sky-50/80 dark:bg-sky-950/50 text-sky-950 dark:text-sky-100'
-                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-sky-400'
+                ? 'active-card-glow border-sky-500/60 dark:border-cyan-400/50 bg-sky-50/70 dark:bg-cyan-400/[0.10] text-[#141C27] dark:text-[#F8FAFC]'
+                : 'text-slate-700 dark:text-[#CBD5E1] hover:border-cyan-400/35'
             }`}
           >
             <div className="font-bold text-xs">خودکار: اعمال نسخه جدید همتا (LWW)</div>
-            <div className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-4">
+            <div className="text-[10.5px] text-slate-600 dark:text-[#94A3B8] leading-4">
               در تداخلات آینده، آخرین تغییر ثبت‌شده در دستگاه همتا اعمال می‌گردد
             </div>
           </button>
@@ -1610,22 +1602,20 @@ export const SettingsView: React.FC<{
       {/* Multi-Device Concurrency (3 Simultaneous Devices) & Automatic Local Internal Storage Backup */}
       <div
         ref={localBackupRef}
-        className={`bg-white dark:bg-slate-900 border rounded-xl p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
-          highlightedSection === 'local-backup'
-            ? 'border-teal-500 ring-2 ring-teal-500/20'
-            : 'border-slate-200 dark:border-slate-800'
+        className={`glass-panel rounded-[24px] p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
+          highlightedSection === 'local-backup' ? 'active-card-glow ring-1 ring-sky-400/40' : ''
         }`}
       >
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3.5">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200/70 dark:border-white/[0.08] pb-3.5">
           <div className="flex items-start gap-2.5">
-            <span className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 flex items-center justify-center shrink-0">
+            <span className="w-9 h-9 rounded-xl bg-sky-500/15 text-[#00668A] dark:text-[#67E8F9] border border-sky-400/25 flex items-center justify-center shrink-0">
               <Smartphone className="w-4 h-4" />
             </span>
             <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                 پشتیبان‌گیری خودکار روی حافظه داخلی دستگاه و همزمانی بدون تداخل (۳ دستگاه همزمان)
               </h2>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-5">
+              <p className="text-[11px] text-slate-600 dark:text-[#94A3B8] mt-0.5 leading-5">
                 شماره‌گذاری اتمی اسناد، تراکنش اتمی موجودی انبار و کنترل نسخه (_version) از تداخل ورود همزمان روی موبایل مهران، موبایل احسان و لپ‌تاپ مغازه جلوگیری می‌کند. هنگام بستن برنامه به‌صورت خودکار یک پشتیبان در حافظه داخلی این دستگاه ذخیره می‌شود.
               </p>
             </div>
@@ -1634,7 +1624,7 @@ export const SettingsView: React.FC<{
             <button
               type="button"
               onClick={() => void triggerLocalBackupNow(false)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors whitespace-nowrap cursor-pointer"
             >
               <HardDrive className="w-3.5 h-3.5" />
               <span>پشتیبان فوری روی حافظه دستگاه</span>
@@ -1642,9 +1632,9 @@ export const SettingsView: React.FC<{
             <button
               type="button"
               onClick={() => void triggerLocalBackupNow(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+              className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 font-semibold rounded-xl text-[#141C27] dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
               <span>ذخیره + دانلود فایل JSON</span>
             </button>
           </div>
@@ -1652,13 +1642,13 @@ export const SettingsView: React.FC<{
 
         {/* Device Identity & Auto-Backup Toggle */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2.5">
+          <div className="glass-subcard p-4 rounded-2xl space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                <Laptop className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+              <span className="font-bold text-[#141C27] dark:text-[#F8FAFC] flex items-center gap-1.5">
+                <Laptop className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
                 <span>هویت این دستگاه در ثبت همزمان</span>
               </span>
-              <span className="font-code text-[11px] text-slate-500">
+              <span className="font-code text-[11px] text-slate-500 dark:text-[#94A3B8]">
                 ID: {deviceId.slice(-8)}
               </span>
             </div>
@@ -1667,22 +1657,22 @@ export const SettingsView: React.FC<{
                 value={deviceNameInput}
                 onChange={(e) => setDeviceNameInput(e.target.value)}
                 placeholder="مثلاً: کامپیوتر دفتر، تبلت انبار، گوشی مدیر..."
-                className="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                className="flex-1 px-3 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
               <button
                 type="button"
                 onClick={() => setDeviceLabel(deviceNameInput)}
-                className="px-3 py-1.5 font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg whitespace-nowrap"
+                className="px-3.5 py-1.5 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors whitespace-nowrap cursor-pointer"
               >
                 ثبت نام دستگاه
               </button>
             </div>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-slate-600 dark:text-[#94A3B8]">
               نام دستگاه در تاریخچه ممیزی و هر ویرایش همزمان ثبت می‌شود تا تداخلی میان کاربران ۳ دستگاه رخ ندهد.
             </p>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-2.5">
+          <div className="glass-subcard p-4 rounded-2xl flex flex-col justify-between gap-2.5">
             <div className="flex items-start gap-2.5">
               <Switch
                 checked={autoBackupOnClose}
@@ -1690,17 +1680,17 @@ export const SettingsView: React.FC<{
                 aria-label="پشتیبان‌گیری خودکار در حافظه داخلی هنگام بستن برنامه"
               />
               <div>
-                <div className="font-bold text-slate-800 dark:text-slate-200">
+                <div className="font-bold text-[#141C27] dark:text-[#F8FAFC]">
                   پشتیبان‌گیری خودکار در حافظه داخلی هنگام بستن برنامه (و پس از تغییرات)
                 </div>
-                <div className="text-[11px] text-slate-500 mt-0.5">
+                <div className="text-[11px] text-slate-600 dark:text-[#94A3B8] mt-0.5">
                   قبل از بسته شدن تب، خروج از اپلیکیشن موبایل/دسکتاپ یا پس از ثبت اسناد، آخرین نسخه کامل به‌طور خودکار در حافظه داخلی (IndexedDB + بافر خروجی) ذخیره می‌شود.
                 </div>
               </div>
             </div>
-            <div className="flex items-center justify-between text-[11px] pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-400">
+            <div className="flex items-center justify-between text-[11px] pt-2 border-t border-slate-200/70 dark:border-white/[0.08] text-slate-600 dark:text-[#94A3B8]">
               <span>تعداد نسخه‌های ذخیره‌شده روی این دستگاه:</span>
-              <span className="font-code font-bold text-indigo-700 dark:text-indigo-400">
+              <span className="font-code font-bold text-[#00668A] dark:text-[#67E8F9]">
                 {toPersianDigits(localSnapshots.length)} نسخه ·{' '}
                 {lastLocalBackupAt ? `آخرین: ${toPersianDigits(lastLocalBackupAt)}` : 'آماده'}
               </span>
@@ -1709,39 +1699,39 @@ export const SettingsView: React.FC<{
         </div>
 
         {/* Local Device Snapshots Table */}
-        <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
+        <div className="overflow-x-auto border border-slate-200/70 dark:border-white/[0.10] rounded-2xl">
           <table className="w-full text-right text-xs border-collapse">
-            <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 border-b border-slate-200 dark:border-slate-800">
+            <thead className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
               <tr>
-                <th className="py-2.5 px-3">تاریخ و ساعت ذخیره</th>
-                <th className="py-2.5 px-3">نحوه ثبت</th>
-                <th className="py-2.5 px-3">دستگاه</th>
-                <th className="py-2.5 px-3">آمار اطلاعات</th>
-                <th className="py-2.5 px-3">حجم</th>
-                <th className="py-2.5 px-3 text-left">عملیات</th>
+                <th className="py-2.5 px-3 font-semibold">تاریخ و ساعت ذخیره</th>
+                <th className="py-2.5 px-3 font-semibold">نحوه ثبت</th>
+                <th className="py-2.5 px-3 font-semibold">دستگاه</th>
+                <th className="py-2.5 px-3 font-semibold">آمار اطلاعات</th>
+                <th className="py-2.5 px-3 font-semibold">حجم</th>
+                <th className="py-2.5 px-3 text-left font-semibold">عملیات</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
               {localSnapshots.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-5 text-center text-slate-500">
+                  <td colSpan={6} className="py-5 text-center text-slate-500 dark:text-[#94A3B8]">
                     هنوز نسخه پشتیبانی در حافظه داخلی ثبت نشده است — روی دکمه «پشتیبان فوری» کلیک کنید یا هنگام بستن برنامه به‌صورت خودکار ذخیره می‌شود.
                   </td>
                 </tr>
               ) : (
                 localSnapshots.map((snap) => (
-                  <tr key={snap.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="py-2.5 px-3 font-code font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                  <tr key={snap.id} className="hover:bg-sky-50/60 dark:hover:bg-white/[0.05] transition-colors">
+                    <td className="py-2.5 px-3 font-code font-semibold text-[#141C27] dark:text-[#F8FAFC] whitespace-nowrap">
                       {toPersianDigits(snap.savedAtShamsi)}
                     </td>
                     <td className="py-2.5 px-3 whitespace-nowrap">
                       <span
-                        className={`font-medium ${
+                        className={`font-semibold ${
                           snap.reason === 'before_close'
-                            ? 'text-indigo-700 dark:text-indigo-400'
+                            ? 'text-sky-700 dark:text-sky-300'
                             : snap.reason === 'manual'
-                              ? 'text-teal-700 dark:text-teal-400'
-                              : 'text-slate-600 dark:text-slate-300'
+                              ? 'text-[#00668A] dark:text-[#67E8F9]'
+                              : 'text-slate-600 dark:text-[#CBD5E1]'
                         }`}
                       >
                         {snap.reason === 'before_close'
@@ -1751,15 +1741,15 @@ export const SettingsView: React.FC<{
                             : 'خودکار پس از تغییر'}
                       </span>
                     </td>
-                    <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300">
+                    <td className="py-2.5 px-3 text-slate-700 dark:text-[#CBD5E1]">
                       {snap.deviceLabel}
                     </td>
-                    <td className="py-2.5 px-3 font-code tabular-nums text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                    <td className="py-2.5 px-3 font-code tabular-nums text-slate-600 dark:text-[#94A3B8] whitespace-nowrap">
                       {toPersianDigits(snap.voucherCount)} سند ·{' '}
                       {toPersianDigits(snap.invoiceCount)} فاکتور ·{' '}
                       {toPersianDigits(snap.productCount)} کالا
                     </td>
-                    <td className="py-2.5 px-3 font-code tabular-nums text-slate-500 whitespace-nowrap">
+                    <td className="py-2.5 px-3 font-code tabular-nums text-slate-500 dark:text-[#94A3B8] whitespace-nowrap">
                       {toPersianDigits(snap.sizeKb)} KB
                     </td>
                     <td className="py-2.5 px-3 text-left whitespace-nowrap">
@@ -1767,7 +1757,7 @@ export const SettingsView: React.FC<{
                         <button
                           type="button"
                           onClick={() => void restoreFromLocalSnapshot(snap.id)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-950/50 rounded-md"
+                          className="glass-pill inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-[#00668A] dark:text-[#67E8F9] rounded-xl cursor-pointer"
                         >
                           <RefreshCw className="w-3 h-3" />
                           <span>بازیابی</span>
@@ -1776,7 +1766,7 @@ export const SettingsView: React.FC<{
                           type="button"
                           onClick={() => void removeLocalSnapshot(snap.id)}
                           title="حذف از حافظه دستگاه"
-                          className="p-1 text-slate-500 dark:text-slate-400 hover:text-rose-600"
+                          className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-rose-700 dark:hover:text-[#FB7185] hover:bg-rose-500/10 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1795,19 +1785,17 @@ export const SettingsView: React.FC<{
       {/* Backup & Restore Center */}
       <div
         ref={jsonBackupRef}
-        className={`bg-white dark:bg-slate-900 border rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 scroll-mt-20 transition-all ${
-          highlightedSection === 'json-backup'
-            ? 'border-teal-500 ring-2 ring-teal-500/20'
-            : 'border-slate-200 dark:border-slate-800'
+        className={`glass-panel rounded-[24px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 scroll-mt-20 transition-all ${
+          highlightedSection === 'json-backup' ? 'active-card-glow ring-1 ring-sky-400/40' : ''
         }`}
       >
         <div className="flex items-start gap-3">
-          <HardDrive className="w-5 h-5 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
+          <HardDrive className="w-5 h-5 text-[#00668A] dark:text-[#67E8F9] shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+            <h3 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
               پشتیبان‌گیری و بازیابی اطلاعات حسابداری (JSON)
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-5">
+            <p className="text-xs text-slate-600 dark:text-[#94A3B8] leading-5">
               دریافت نسخه پشتیبان کامل از کدینگ، اسناد، فاکتورها، انبار نخ، طرف‌حساب‌ها، چک‌ها، پرسنل و اموال جهت بایگانی یا انتقال به دستگاه دیگر.
             </p>
           </div>
@@ -1816,7 +1804,7 @@ export const SettingsView: React.FC<{
           <button
             type="button"
             onClick={handleDownloadBackup}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors whitespace-nowrap cursor-pointer"
           >
             <Download className="w-4 h-4" />
             <span>دریافت پشتیبان</span>
@@ -1824,9 +1812,9 @@ export const SettingsView: React.FC<{
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+            className="glass-pill inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl text-[#141C27] dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer"
           >
-            <Upload className="w-4 h-4" />
+            <Upload className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
             <span>بازیابی فایل</span>
           </button>
           <input
@@ -1854,13 +1842,13 @@ export const SettingsView: React.FC<{
       )}
 
       {/* Manual application update */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3">
+      <div className="glass-panel rounded-[24px] p-5 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <RefreshCw className="w-5 h-5 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
+            <RefreshCw className="w-5 h-5 text-[#00668A] dark:text-[#67E8F9] shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">دریافت و اعمال دستی بروزرسانی برنامه</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-5">
+              <h3 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">دریافت و اعمال دستی بروزرسانی برنامه</h3>
+              <p className="text-xs text-slate-600 dark:text-[#94A3B8] leading-5">
                 نسخه جدید سرویس‌ورکر PWA را بررسی و در صورت وجود، پس از تهیه پشتیبان ایمنی در IndexedDB دریافت و اعمال می‌کند.
               </p>
             </div>
@@ -1868,7 +1856,7 @@ export const SettingsView: React.FC<{
           <GlisseButton
             type="button"
             variant="filled"
-            tint="#0f766e"
+            tint="#00668A"
             loading={manualUpdateBusy}
             disabled={manualUpdateBusy}
             icon={<RefreshCw />}
@@ -1886,17 +1874,15 @@ export const SettingsView: React.FC<{
       {/* PWA & Desktop App Installation Center */}
       <div
         ref={pwaRef}
-        className={`bg-white dark:bg-slate-900 border rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 scroll-mt-20 transition-all ${
-          highlightedSection === 'pwa'
-            ? 'border-teal-500 ring-2 ring-teal-500/20'
-            : 'border-slate-200 dark:border-slate-800'
+        className={`glass-panel rounded-[24px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 scroll-mt-20 transition-all ${
+          highlightedSection === 'pwa' ? 'active-card-glow ring-1 ring-sky-400/40' : ''
         }`}
       >
         <div className="space-y-1">
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+          <h3 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
             نصب اپلیکیشن دسکتاپ و موبایل (PWA) برای کارکنان
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400 leading-5">
+          <p className="text-xs text-slate-600 dark:text-[#94A3B8] leading-5">
             این سامانه به‌صورت کامل از استاندارد PWA (Service Worker، کش آفلاین و میانبرهای سریع) پشتیبانی می‌کند و بدون نیاز به فروشگاه نرم‌افزاری روی ویندوز، مک، اندروید و آیفون نصب می‌شود.
           </p>
         </div>
@@ -1910,8 +1896,8 @@ export const SettingsView: React.FC<{
       />
 
       {/* Security Reminder */}
-      <div className="p-4 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-start gap-3 text-xs text-slate-600 dark:text-slate-400">
-        <ShieldCheck className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
+      <div className="glass-subcard p-4 rounded-2xl flex items-start gap-3 text-xs text-slate-600 dark:text-[#94A3B8]">
+        <ShieldCheck className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9] shrink-0 mt-0.5" />
         <span>
           ذخیره‌سازی کاملاً محلی در IndexedDB با پشتیبانی از پشتیبان رمزنگاری‌شده AES-256-GCM، همگام‌سازی مستقیم P2P بین ۳ دستگاه، کنترل تراز دوبل اسناد و قفل اسناد دائم پیاده‌سازی شده‌اند.
         </span>

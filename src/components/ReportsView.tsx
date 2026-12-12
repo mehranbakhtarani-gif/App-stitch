@@ -854,27 +854,27 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
       />
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
             گزارش‌گیری مالی پیشرفته و دفاتر قانونی (F9)
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-1">
             تراز آزمایشی ۲/۴/۶/۸ ستونی، سود و زیان، ترازنامه، دفتر کل و معین، صورتحساب طرف‌حساب، ارزش افزوده مودیان و سود ناخالص کالا
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs">
-            <span className="font-code font-semibold text-teal-700 dark:text-teal-400">
+          <div className="glass-pill inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs">
+            <span className="font-code font-semibold text-[#00668A] dark:text-[#67E8F9]">
               سال مالی {toPersianDigits(profile.fiscalYear)}
             </span>
-            <span className="h-3.5 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
+            <span className="h-3.5 w-px bg-slate-300/70 dark:bg-white/[0.14]" aria-hidden="true" />
             <button
               type="button"
               onClick={() => setIncludeDraftsInReports(!includeDraftsInReports)}
               title="بر اساس استاندارد حسابداری، گزارش‌های رسمی فقط شامل اسناد قطعی هستند."
-              className={`font-semibold transition-colors ${
+              className={`font-semibold transition-colors cursor-pointer ${
                 includeDraftsInReports
                   ? 'text-amber-700 dark:text-amber-400'
-                  : 'text-emerald-700 dark:text-emerald-400'
+                  : 'text-emerald-700 dark:text-[#34D399]'
               }`}
             >
               {includeDraftsInReports ? 'شامل اسناد موقت' : 'فقط اسناد قطعی (رسمی)'}
@@ -884,10 +884,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             type="button"
             onClick={() => setShowMobileReportTools((prev) => !prev)}
             aria-expanded={showMobileReportTools}
-            className={`sm:hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+            className={`sm:hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-xl transition-colors whitespace-nowrap cursor-pointer ${
               showMobileReportTools || showPeriodComparison
-                ? 'bg-teal-50 dark:bg-teal-950/40 border-teal-300 dark:border-teal-800 text-teal-800 dark:text-teal-300'
-                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200'
+                ? 'bg-sky-500/15 border border-cyan-500/35 text-[#00668A] dark:text-[#67E8F9]'
+                : 'glass-pill text-[#141C27] dark:text-[#F8FAFC]'
             }`}
           >
             <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
@@ -910,7 +910,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             <button
               type="button"
               onClick={() => setShowCloseChecklist(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-300 hover:bg-indigo-100/70 dark:hover:bg-indigo-950/70 transition-colors whitespace-nowrap cursor-pointer"
+              className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border-indigo-400/30 text-indigo-700 dark:text-indigo-300 transition-colors whitespace-nowrap cursor-pointer"
             >
               <ClipboardCheck className="w-4 h-4" />
               <span>چک‌لیست بستن دوره</span>
@@ -918,7 +918,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             <button
               type="button"
               onClick={() => setShowSplitCompare(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-teal-200 dark:border-teal-800 bg-teal-50/70 dark:bg-teal-950/40 text-teal-800 dark:text-teal-300 hover:bg-teal-100/70 dark:hover:bg-teal-950/70 transition-colors whitespace-nowrap cursor-pointer"
+              className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border-cyan-500/30 dark:border-cyan-400/30 text-[#00668A] dark:text-[#67E8F9] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Columns2 className="w-4 h-4" />
               <span>مقایسه دوتایی (Split)</span>
@@ -926,7 +926,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             <button
               type="button"
               onClick={() => setShowAuditPrintPreview(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-600 transition-colors whitespace-nowrap cursor-pointer"
+              className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl text-[#141C27] dark:text-[#F8FAFC] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Printer className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
               <span>پیش‌نمایش چاپ / بسته حسابرسی</span>
@@ -934,10 +934,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             <button
               type="button"
               onClick={() => setShowPeriodComparison((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl transition-colors whitespace-nowrap cursor-pointer ${
                 showPeriodComparison
-                  ? 'border-teal-600 bg-teal-600 text-white shadow-sm'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+                  ? 'bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] font-bold cyan-glow'
+                  : 'glass-pill text-[#141C27] dark:text-[#F8FAFC]'
               }`}
             >
               <BarChart3 className="w-4 h-4" />
@@ -946,7 +946,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             <button
               type="button"
               onClick={handleExportCurrentReport}
-              className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+              className="glass-pill inline-flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-xl text-[#141C27] dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>خروجی اکسل (CSV)</span>
@@ -955,11 +955,11 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           <button
             type="button"
             onClick={() => setPrintModalOpen(true)}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg shadow-sm whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] rounded-xl cyan-glow whitespace-nowrap transition-colors cursor-pointer"
           >
             <FileText className="w-4 h-4" />
             <span>PDF و چاپ استاندارد</span>
-            <span className="inline-flex items-center gap-1 pr-1.5 mr-0.5 border-r border-teal-500/50 text-[10.5px] font-medium text-teal-100">
+            <span className="inline-flex items-center gap-1 pr-1.5 mr-0.5 border-r border-white/30 dark:border-[#00354A]/30 text-[10.5px] font-semibold">
               <Columns3 className="w-3.5 h-3.5" />
               <span>انتخاب ستون</span>
             </span>
@@ -968,7 +968,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             type="button"
             onClick={handleQuickStandardPrint}
             title="چاپ فوری همین گزارش با ستون‌های ذخیره‌شده و سربرگ رسمی حسابداری"
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-teal-700/40 dark:border-teal-500/40 bg-teal-50/70 dark:bg-teal-950/30 text-teal-800 dark:text-teal-300 hover:bg-teal-100/70 dark:hover:bg-teal-950/60 whitespace-nowrap"
+            className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border-cyan-500/35 dark:border-cyan-400/35 text-[#00668A] dark:text-[#67E8F9] whitespace-nowrap cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             <span>چاپ فوری</span>
@@ -1048,21 +1048,21 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
       >
       {/* Holoo Signature Report: Moroor-e Hesabha (Multi-Level Drill-Down) */}
       {tab === 'moroor' && (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden print-container">
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="glass-panel rounded-[24px] overflow-hidden print-container">
+          <div className="px-5 py-4 border-b border-slate-200/70 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                 مرور حساب‌ها (گروه → کل → معین → ریز گردش دفتر)
               </h2>
-              <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 mt-1.5">
+              <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-600 dark:text-[#94A3B8] mt-1.5">
                 <button
                   onClick={() => {
                     setMoroorLevel('group');
                     setMoroorParent(undefined);
                     setMoroorBreadcrumb([]);
                   }}
-                  className={`hover:text-teal-700 dark:hover:text-teal-400 ${
-                    moroorLevel === 'group' ? 'font-bold text-teal-700 dark:text-teal-400' : ''
+                  className={`hover:text-[#00668A] dark:hover:text-[#67E8F9] cursor-pointer ${
+                    moroorLevel === 'group' ? 'font-bold text-[#00668A] dark:text-[#67E8F9]' : ''
                   }`}
                 >
                   همه گروه‌های حساب
@@ -1082,7 +1082,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                           setMoroorBreadcrumb(moroorBreadcrumb.slice(0, idx + 1));
                         }
                       }}
-                      className="hover:text-teal-700 dark:hover:text-teal-400 font-semibold text-slate-800 dark:text-slate-200"
+                      className="hover:text-[#00668A] dark:hover:text-[#67E8F9] font-semibold text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
                     >
                       {bc.code} — {bc.title}
                     </button>
@@ -1093,23 +1093,23 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
 
             <div className="flex flex-wrap items-center gap-2 text-xs no-print">
               <div className="flex items-center gap-1.5">
-                <span className="text-slate-500">از تاریخ:</span>
+                <span className="text-slate-600 dark:text-[#94A3B8]">از تاریخ:</span>
                 <input
                   dir="ltr"
                   value={fromDate}
                   onChange={(e) => setFromDate(e.target.value)}
                   placeholder="1404/01/01"
-                  className="w-28 px-2.5 py-1.5 font-code text-left rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-28 px-2.5 py-1.5 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
                 />
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="text-slate-500">تا تاریخ:</span>
+                <span className="text-slate-600 dark:text-[#94A3B8]">تا تاریخ:</span>
                 <input
                   dir="ltr"
                   value={toDate}
                   onChange={(e) => setToDate(e.target.value)}
                   placeholder="1404/12/29"
-                  className="w-28 px-2.5 py-1.5 font-code text-left rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-28 px-2.5 py-1.5 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
                 />
               </div>
               {(fromDate || toDate) && (
@@ -1118,7 +1118,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                     setFromDate('');
                     setToDate('');
                   }}
-                  className="text-rose-600 hover:underline"
+                  className="text-rose-600 dark:text-[#FB7185] hover:underline cursor-pointer"
                 >
                   حذف بازه
                 </button>
@@ -1132,7 +1132,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           >
             <table className="w-full text-right text-xs border-collapse">
               <thead className="sticky top-0 z-10">
-                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-500">
+                <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
                   <th className="py-3 px-4">کد</th>
                   <th className="py-3 px-4">عنوان سرفصل (کلیک برای دریل‌داون)</th>
                   <th className="py-3 px-3 text-left">تعداد گردش</th>
@@ -1142,7 +1142,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                   <th className="py-3 px-4 text-left">مانده بستانکار</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
                 {moroorRows.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="py-8 text-center text-slate-500">
@@ -1178,15 +1178,15 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                           setTab('ledger');
                         }
                       }}
-                      className="cursor-pointer hover:bg-teal-50/50 dark:hover:bg-teal-950/20 transition-colors"
+                      className="cursor-pointer hover:bg-sky-50/60 dark:hover:bg-white/[0.05] transition-colors"
                     >
-                      <td className="py-2.5 px-4 font-code font-bold text-teal-800 dark:text-teal-400">
+                      <td className="py-2.5 px-4 font-code font-bold text-[#00668A] dark:text-[#67E8F9]">
                         {row.code}
                       </td>
-                      <td className="py-2.5 px-4 font-medium text-slate-900 dark:text-slate-100">
+                      <td className="py-2.5 px-4 font-medium text-[#141C27] dark:text-[#F8FAFC]">
                         {row.title}
                       </td>
-                      <td className="py-2.5 px-3 text-left font-code tabular-nums text-slate-500">
+                      <td className="py-2.5 px-3 text-left font-code tabular-nums text-slate-600 dark:text-[#94A3B8]">
                         {toPersianDigits(row.txCount)}
                       </td>
                       <td className="py-2.5 px-4 text-left font-code tabular-nums">
@@ -1198,7 +1198,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                       <td className="py-2.5 px-4 text-left font-code tabular-nums font-semibold">
                         {row.balanceDebit > 0 ? formatMoney(row.balanceDebit, unit, false) : '—'}
                       </td>
-                      <td className="py-2.5 px-4 text-left font-code tabular-nums font-semibold text-emerald-700 dark:text-emerald-400">
+                      <td className="py-2.5 px-4 text-left font-code tabular-nums font-semibold text-emerald-700 dark:text-[#34D399]">
                         {row.balanceCredit > 0 ? formatMoney(row.balanceCredit, unit, false) : '—'}
                       </td>
                     </tr>
@@ -1213,7 +1213,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               </tbody>
               {moroorRows.length > 0 && (
                 <tfoot>
-                  <tr className="border-t-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold">
+                  <tr className="border-t-2 border-slate-300/70 dark:border-white/[0.14] bg-slate-100/85 dark:bg-[#0B131E]/90 font-bold text-[#141C27] dark:text-[#F8FAFC]">
                     <td colSpan={3} className="py-3 px-4">
                       جمع کل این سطح ({toPersianDigits(moroorRows.length)} سرفصل)
                     </td>
@@ -1243,14 +1243,14 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           tableKey="reports-trial"
           title={`تراز آزمایشی ${toPersianDigits(trialCols)} ستونی`}
           subtitle={profile.companyName}
-          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden print-container"
+          className="glass-panel rounded-[24px] overflow-hidden print-container"
         >
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="px-5 py-4 border-b border-slate-200/70 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                 تراز آزمایشی {toPersianDigits(trialCols)} ستونی — {profile.companyName}
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-0.5">
                 سال مالی {toPersianDigits(profile.fiscalYear)} · واحد پول:{' '}
                 {unit === 'IRT' ? 'تومان' : 'ریال'}
               </p>
@@ -1277,7 +1277,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           >
             <table className="w-full text-right text-xs border-collapse">
               <thead className="sticky top-0 z-10">
-                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-500">
+                <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
                   <th className="py-3 px-3 apex-sticky-col">کد</th>
                   <th className="py-3 px-3">عنوان حساب</th>
                   {trialCols === 8 && (
@@ -1303,7 +1303,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 </tr>
               </thead>
               <LayoutGroup id="trial-balance-rows">
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
                   {trialVirtualList.topPadding > 0 && (
                     <tr aria-hidden="true">
                       <td
@@ -1330,9 +1330,9 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                           animate={TABLE_ROW_ANIMATE}
                           exit={animateTrialRows ? TABLE_ROW_EXIT : undefined}
                           transition={ROW_LAYOUT_TRANSITION}
-                          className="hover:bg-slate-50 dark:hover:bg-slate-800/40 will-change-transform"
+                          className="hover:bg-sky-50/60 dark:hover:bg-white/[0.05] will-change-transform transition-colors"
                         >
-                          <td className="py-2.5 px-3 font-code font-semibold text-teal-800 dark:text-teal-400 apex-sticky-col">
+                          <td className="py-2.5 px-3 font-code font-semibold text-[#00668A] dark:text-[#67E8F9] apex-sticky-col">
                             <AccountQuickPeek
                               accountCode={r.accountCode}
                               onOpenLedger={(code) => {
@@ -1343,25 +1343,25 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                               {r.accountCode}
                             </AccountQuickPeek>
                           </td>
-                          <td className="py-2.5 px-3 font-medium text-slate-900 dark:text-slate-100">
+                          <td className="py-2.5 px-3 font-medium text-[#141C27] dark:text-[#F8FAFC]">
                             {r.accountTitle}
                           </td>
                           {trialCols === 8 && (
                             <>
-                              <td className="py-2.5 px-3 text-left font-code tabular-nums text-slate-500">
+                              <td className="py-2.5 px-3 text-left font-code tabular-nums text-slate-600 dark:text-[#94A3B8]">
                                 {r.openingDebit > 0 ? formatMoney(r.openingDebit, unit, false) : '—'}
                               </td>
-                              <td className="py-2.5 px-3 text-left font-code tabular-nums text-slate-500">
+                              <td className="py-2.5 px-3 text-left font-code tabular-nums text-slate-600 dark:text-[#94A3B8]">
                                 {r.openingCredit > 0 ? formatMoney(r.openingCredit, unit, false) : '—'}
                               </td>
                             </>
                           )}
                           {trialCols >= 6 && (
                             <>
-                              <td className="py-2.5 px-3 text-left font-code tabular-nums text-slate-600 dark:text-slate-300">
+                              <td className="py-2.5 px-3 text-left font-code tabular-nums text-slate-700 dark:text-slate-300">
                                 {r.periodDebit > 0 ? formatMoney(r.periodDebit, unit, false) : '—'}
                               </td>
-                              <td className="py-2.5 px-3 text-left font-code tabular-nums text-slate-600 dark:text-slate-300">
+                              <td className="py-2.5 px-3 text-left font-code tabular-nums text-slate-700 dark:text-slate-300">
                                 {r.periodCredit > 0 ? formatMoney(r.periodCredit, unit, false) : '—'}
                               </td>
                             </>
@@ -1376,10 +1376,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                               </td>
                             </>
                           )}
-                          <td className="py-2.5 px-3 text-left font-code tabular-nums font-semibold text-slate-900 dark:text-white">
+                          <td className="py-2.5 px-3 text-left font-code tabular-nums font-semibold text-[#141C27] dark:text-[#F8FAFC]">
                             {r.balanceDebit > 0 ? formatMoney(r.balanceDebit, unit, false) : '—'}
                           </td>
-                          <td className="py-2.5 px-3 text-left font-code tabular-nums font-semibold text-emerald-700 dark:text-emerald-400">
+                          <td className="py-2.5 px-3 text-left font-code tabular-nums font-semibold text-emerald-700 dark:text-[#34D399]">
                             {r.balanceCredit > 0 ? formatMoney(r.balanceCredit, unit, false) : '—'}
                           </td>
                         </motion.tr>
@@ -1397,7 +1397,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 </tbody>
               </LayoutGroup>
               <tfoot className="sticky bottom-0 z-10">
-                <tr className="border-t-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold text-slate-900 dark:text-white">
+                <tr className="border-t-2 border-slate-300/70 dark:border-white/[0.14] bg-slate-100/90 dark:bg-[#0B131E]/95 backdrop-blur-md font-bold text-[#141C27] dark:text-[#F8FAFC]">
                   <td colSpan={2} className="py-3 px-3">
                     جمع کل تراز آزمایشی
                   </td>
@@ -1447,28 +1447,28 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
       {/* Income Statement (P&L) */}
       {tab === 'pnl' && (
         <div className="space-y-5">
-        <div className="max-w-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4 print-container">
-          <div className="border-b border-slate-200 dark:border-slate-800 pb-3">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+        <div className="max-w-3xl glass-panel rounded-[24px] p-6 space-y-4 print-container">
+          <div className="border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
+            <h2 className="text-base font-bold text-[#141C27] dark:text-[#F8FAFC]">
               صورت سود و زیان جامع — سال مالی {toPersianDigits(profile.fiscalYear)}
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">{profile.companyName}</p>
+            <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-0.5">{profile.companyName}</p>
           </div>
 
-          <div className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+          <div className="divide-y divide-slate-200/60 dark:divide-white/[0.06] text-sm">
             <div className="py-3 flex justify-between">
               <span className="text-slate-700 dark:text-slate-300">درآمد ناخالص فروش کالا و خدمات</span>
-              <span className="font-code tabular-nums font-semibold">
+              <span className="font-code tabular-nums font-semibold text-[#141C27] dark:text-[#F8FAFC]">
                 {formatMoney(incomeStatement.grossSales, unit)}
               </span>
             </div>
-            <div className="py-3 flex justify-between text-rose-700 dark:text-rose-400">
+            <div className="py-3 flex justify-between text-rose-700 dark:text-[#FB7185]">
               <span>کسر می‌شود: برگشت از فروش و تخفیفات</span>
               <span className="font-code tabular-nums">
                 ({formatMoney(incomeStatement.salesReturns, unit)})
               </span>
             </div>
-            <div className="py-3 flex justify-between font-bold bg-slate-50 dark:bg-slate-950/70 px-3 rounded">
+            <div className="py-3 flex justify-between font-bold glass-subcard px-3.5 rounded-xl my-1 text-[#141C27] dark:text-[#F8FAFC]">
               <span>فروش خالص دوره</span>
               <span className="font-code tabular-nums">{formatMoney(incomeStatement.netSales, unit)}</span>
             </div>
@@ -1478,7 +1478,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 ({formatMoney(incomeStatement.cogs, unit)})
               </span>
             </div>
-            <div className="py-3 flex justify-between font-bold text-teal-800 dark:text-teal-400 bg-teal-50/50 dark:bg-teal-950/30 px-3 rounded">
+            <div className="py-3 flex justify-between font-bold text-[#00668A] dark:text-[#67E8F9] bg-sky-500/10 border border-cyan-500/20 px-3.5 rounded-xl my-1">
               <FinancialRatioTooltip
                 title="حاشیه سود ناخالص"
                 valueLabel={`${toPersianDigits(incomeStatement.grossMarginPct.toFixed(1))}٪`}
@@ -1501,7 +1501,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               .map((exp) => (
                 <div
                   key={exp.code}
-                  className="py-2.5 flex justify-between text-xs text-slate-600 dark:text-slate-400 pr-4"
+                  className="py-2.5 flex justify-between text-xs text-slate-600 dark:text-[#94A3B8] pr-4"
                 >
                   <span>
                     {exp.code} — {exp.title}
@@ -1510,7 +1510,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 </div>
               ))}
 
-            <div className="py-3 flex justify-between font-bold text-indigo-800 dark:text-indigo-300 bg-indigo-50/50 dark:bg-indigo-950/30 px-3 rounded">
+            <div className="py-3 flex justify-between font-bold text-indigo-800 dark:text-indigo-300 bg-indigo-500/10 border border-indigo-400/20 px-3.5 rounded-xl my-1">
               <span>سود (زیان) عملیاتی دوره</span>
               <span className="font-code tabular-nums">
                 {formatMoney(incomeStatement.operatingProfit, unit)}
@@ -1518,7 +1518,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             </div>
 
             {incomeStatement.otherRevenue !== 0 && (
-              <div className="py-3 flex justify-between text-emerald-700 dark:text-emerald-400">
+              <div className="py-3 flex justify-between text-emerald-700 dark:text-[#34D399]">
                 <span>
                   اضافه می‌شود: سایر درآمدها و اضافی انبارگردانی
                   {incomeStatement.fxGain !== 0
@@ -1536,7 +1536,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               .map((exp) => (
                 <div
                   key={exp.code}
-                  className="py-2.5 flex justify-between text-xs text-rose-700 dark:text-rose-400 pr-4"
+                  className="py-2.5 flex justify-between text-xs text-rose-700 dark:text-[#FB7185] pr-4"
                 >
                   <span>
                     {exp.code} — {exp.title} (غیرعملیاتی / مالی)
@@ -1545,7 +1545,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 </div>
               ))}
 
-            <div className="py-4 flex justify-between text-base font-extrabold border-t-2 border-slate-300 dark:border-slate-700">
+            <div className="py-4 flex justify-between text-base font-extrabold border-t-2 border-slate-300/70 dark:border-white/[0.14] text-[#141C27] dark:text-[#F8FAFC]">
               <FinancialRatioTooltip
                 title="حاشیه سود خالص دوره"
                 valueLabel={`${toPersianDigits(incomeStatement.netMarginPct.toFixed(1))}٪`}
@@ -1561,8 +1561,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               <span
                 className={`font-code tabular-nums ${
                   incomeStatement.netProfit >= 0
-                    ? 'text-emerald-700 dark:text-emerald-400'
-                    : 'text-rose-700 dark:text-rose-400'
+                    ? 'text-emerald-700 dark:text-[#34D399]'
+                    : 'text-rose-700 dark:text-[#FB7185]'
                 }`}
               >
                 {formatAccountingMoney(incomeStatement.netProfit, unit)}
@@ -1608,181 +1608,181 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
         return (
         <div className="space-y-4 print-container">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5">
-              <div className="text-slate-500">سرمایه در گردش (دارایی جاری − بدهی جاری)</div>
+            <div className="glass-panel rounded-[20px] p-4">
+              <div className="text-slate-600 dark:text-[#94A3B8]">سرمایه در گردش (دارایی جاری − بدهی جاری)</div>
               <div
                 className={`mt-1.5 font-code tabular-nums font-bold text-sm ${
                   workingCapital >= 0
-                    ? 'text-emerald-700 dark:text-emerald-400'
-                    : 'text-rose-700 dark:text-rose-400'
+                    ? 'text-emerald-700 dark:text-[#34D399]'
+                    : 'text-rose-700 dark:text-[#FB7185]'
                 }`}
               >
                 {formatAccountingMoney(workingCapital, unit)}
               </div>
             </div>
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5">
-              <div className="text-slate-500">نسبت جاری (توان ایفای تعهدات کوتاه‌مدت)</div>
+            <div className="glass-panel rounded-[20px] p-4">
+              <div className="text-slate-600 dark:text-[#94A3B8]">نسبت جاری (توان ایفای تعهدات کوتاه‌مدت)</div>
               <div
                 className={`mt-1.5 font-code tabular-nums font-bold text-sm ${
                   currentRatio === null || currentRatio >= 1.5
-                    ? 'text-emerald-700 dark:text-emerald-400'
+                    ? 'text-emerald-700 dark:text-[#34D399]'
                     : currentRatio >= 1
                       ? 'text-amber-700 dark:text-amber-400'
-                      : 'text-rose-700 dark:text-rose-400'
+                      : 'text-rose-700 dark:text-[#FB7185]'
                 }`}
               >
                 {currentRatio === null ? 'بدون بدهی جاری' : `${toPersianDigits(currentRatio.toFixed(2))} برابر`}
               </div>
             </div>
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5">
-              <div className="text-slate-500">نسبت بدهی به کل دارایی‌ها</div>
-              <div className="mt-1.5 font-code tabular-nums font-bold text-sm text-slate-900 dark:text-white">
+            <div className="glass-panel rounded-[20px] p-4">
+              <div className="text-slate-600 dark:text-[#94A3B8]">نسبت بدهی به کل دارایی‌ها</div>
+              <div className="mt-1.5 font-code tabular-nums font-bold text-sm text-[#141C27] dark:text-[#F8FAFC]">
                 {toPersianDigits(debtToAssetPct.toFixed(1))}٪
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
+            <div className="glass-panel rounded-[24px] p-5 space-y-4">
               <div className="space-y-2">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2">
+                <h3 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] border-b border-slate-200/70 dark:border-white/[0.08] pb-2">
                   دارایی‌های جاری
                 </h3>
-                <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                <div className="divide-y divide-slate-200/60 dark:divide-white/[0.06] text-xs">
                   {currentAssets.map((a) => (
                     <div key={a.code} className="py-2 flex justify-between gap-2">
                       <span className="text-slate-700 dark:text-slate-300">
-                        <span className="font-code text-slate-500 dark:text-slate-400 ml-2">{a.code}</span>
+                        <span className="font-code text-[#00668A] dark:text-[#67E8F9] ml-2">{a.code}</span>
                         {a.title}
                       </span>
-                      <span className="font-code tabular-nums font-medium">
+                      <span className="font-code tabular-nums font-medium text-[#141C27] dark:text-[#F8FAFC]">
                         {formatAccountingMoney(a.amount, unit)}
                       </span>
                     </div>
                   ))}
                   {currentAssets.length === 0 && (
-                    <div className="py-2 text-slate-500 dark:text-slate-400">مانده دارایی جاری ثبت نشده است.</div>
+                    <div className="py-2 text-slate-500 dark:text-[#94A3B8]">مانده دارایی جاری ثبت نشده است.</div>
                   )}
                 </div>
-                <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between text-xs font-bold text-slate-800 dark:text-slate-200">
+                <div className="pt-2 border-t border-slate-200/70 dark:border-white/[0.08] flex justify-between text-xs font-bold text-[#141C27] dark:text-[#F8FAFC]">
                   <span>جمع دارایی‌های جاری</span>
                   <span className="font-code tabular-nums">{formatAccountingMoney(totalCurrentAssets, unit)}</span>
                 </div>
               </div>
 
               <div className="space-y-2 pt-1">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2">
+                <h3 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] border-b border-slate-200/70 dark:border-white/[0.08] pb-2">
                   دارایی‌های غیرجاری
                 </h3>
-                <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                <div className="divide-y divide-slate-200/60 dark:divide-white/[0.06] text-xs">
                   {nonCurrentAssets.map((a) => (
                     <div key={a.code} className="py-2 flex justify-between gap-2">
                       <span className="text-slate-700 dark:text-slate-300">
-                        <span className="font-code text-slate-500 dark:text-slate-400 ml-2">{a.code}</span>
+                        <span className="font-code text-[#00668A] dark:text-[#67E8F9] ml-2">{a.code}</span>
                         {a.title}
                       </span>
-                      <span className="font-code tabular-nums font-medium">
+                      <span className="font-code tabular-nums font-medium text-[#141C27] dark:text-[#F8FAFC]">
                         {formatAccountingMoney(a.amount, unit)}
                       </span>
                     </div>
                   ))}
                   {nonCurrentAssets.length === 0 && (
-                    <div className="py-2 text-slate-500 dark:text-slate-400">مانده دارایی غیرجاری (ثابت/بلندمدت) ثبت نشده است.</div>
+                    <div className="py-2 text-slate-500 dark:text-[#94A3B8]">مانده دارایی غیرجاری (ثابت/بلندمدت) ثبت نشده است.</div>
                   )}
                 </div>
-                <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between text-xs font-bold text-slate-800 dark:text-slate-200">
+                <div className="pt-2 border-t border-slate-200/70 dark:border-white/[0.08] flex justify-between text-xs font-bold text-[#141C27] dark:text-[#F8FAFC]">
                   <span>جمع دارایی‌های غیرجاری</span>
                   <span className="font-code tabular-nums">{formatAccountingMoney(totalNonCurrentAssets, unit)}</span>
                 </div>
               </div>
 
-              <div className="pt-3 border-t-2 border-slate-300 dark:border-slate-700 flex justify-between text-sm font-bold text-slate-900 dark:text-white">
+              <div className="pt-3 border-t-2 border-slate-300/70 dark:border-white/[0.14] flex justify-between text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                 <span>جمع کل دارایی‌ها</span>
-                <span className="font-code tabular-nums text-teal-700 dark:text-teal-400">
+                <span className="font-code tabular-nums text-[#00668A] dark:text-[#67E8F9]">
                   {formatAccountingMoney(balanceSheet.totalAssets, unit)}
                 </span>
               </div>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
+            <div className="glass-panel rounded-[24px] p-5 space-y-4">
               <div className="space-y-2">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2">
+                <h3 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] border-b border-slate-200/70 dark:border-white/[0.08] pb-2">
                   بدهی‌های جاری
                 </h3>
-                <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                <div className="divide-y divide-slate-200/60 dark:divide-white/[0.06] text-xs">
                   {currentLiabilities.map((l) => (
                     <div key={l.code} className="py-2 flex justify-between gap-2">
                       <span className="text-slate-700 dark:text-slate-300">
-                        <span className="font-code text-slate-500 dark:text-slate-400 ml-2">{l.code}</span>
+                        <span className="font-code text-[#00668A] dark:text-[#67E8F9] ml-2">{l.code}</span>
                         {l.title}
                       </span>
-                      <span className="font-code tabular-nums font-medium">
+                      <span className="font-code tabular-nums font-medium text-[#141C27] dark:text-[#F8FAFC]">
                         {formatAccountingMoney(l.amount, unit)}
                       </span>
                     </div>
                   ))}
                   {currentLiabilities.length === 0 && (
-                    <div className="py-2 text-slate-500 dark:text-slate-400">مانده بدهی جاری ثبت نشده است.</div>
+                    <div className="py-2 text-slate-500 dark:text-[#94A3B8]">مانده بدهی جاری ثبت نشده است.</div>
                   )}
                 </div>
-                <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between text-xs font-bold text-slate-800 dark:text-slate-200">
+                <div className="pt-2 border-t border-slate-200/70 dark:border-white/[0.08] flex justify-between text-xs font-bold text-[#141C27] dark:text-[#F8FAFC]">
                   <span>جمع بدهی‌های جاری</span>
                   <span className="font-code tabular-nums">{formatAccountingMoney(totalCurrentLiabilities, unit)}</span>
                 </div>
               </div>
 
               <div className="space-y-2 pt-1">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2">
+                <h3 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] border-b border-slate-200/70 dark:border-white/[0.08] pb-2">
                   بدهی‌های غیرجاری
                 </h3>
-                <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                <div className="divide-y divide-slate-200/60 dark:divide-white/[0.06] text-xs">
                   {nonCurrentLiabilities.map((l) => (
                     <div key={l.code} className="py-2 flex justify-between gap-2">
                       <span className="text-slate-700 dark:text-slate-300">
-                        <span className="font-code text-slate-500 dark:text-slate-400 ml-2">{l.code}</span>
+                        <span className="font-code text-[#00668A] dark:text-[#67E8F9] ml-2">{l.code}</span>
                         {l.title}
                       </span>
-                      <span className="font-code tabular-nums font-medium">
+                      <span className="font-code tabular-nums font-medium text-[#141C27] dark:text-[#F8FAFC]">
                         {formatAccountingMoney(l.amount, unit)}
                       </span>
                     </div>
                   ))}
                   {nonCurrentLiabilities.length === 0 && (
-                    <div className="py-2 text-slate-500 dark:text-slate-400">مانده بدهی غیرجاری (تسهیلات بلندمدت) ثبت نشده است.</div>
+                    <div className="py-2 text-slate-500 dark:text-[#94A3B8]">مانده بدهی غیرجاری (تسهیلات بلندمدت) ثبت نشده است.</div>
                   )}
                 </div>
-                <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between text-xs font-bold text-slate-800 dark:text-slate-200">
+                <div className="pt-2 border-t border-slate-200/70 dark:border-white/[0.08] flex justify-between text-xs font-bold text-[#141C27] dark:text-[#F8FAFC]">
                   <span>جمع کل بدهی‌ها</span>
                   <span className="font-code tabular-nums">{formatAccountingMoney(totalCurrentLiabilities + totalNonCurrentLiabilities, unit)}</span>
                 </div>
               </div>
 
               <div className="space-y-2 pt-1">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2">
+                <h3 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] border-b border-slate-200/70 dark:border-white/[0.08] pb-2">
                   حقوق صاحبان سهام
                 </h3>
-                <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                <div className="divide-y divide-slate-200/60 dark:divide-white/[0.06] text-xs">
                   {balanceSheet.equity.map((e) => (
                     <div key={e.code} className="py-2 flex justify-between gap-2">
                       <span className="text-slate-700 dark:text-slate-300">
-                        <span className="font-code text-slate-500 dark:text-slate-400 ml-2">{e.code}</span>
+                        <span className="font-code text-[#00668A] dark:text-[#67E8F9] ml-2">{e.code}</span>
                         {e.title}
                       </span>
-                      <span className="font-code tabular-nums font-medium">
+                      <span className="font-code tabular-nums font-medium text-[#141C27] dark:text-[#F8FAFC]">
                         {formatAccountingMoney(e.amount, unit)}
                       </span>
                     </div>
                   ))}
                 </div>
-                <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between text-xs font-bold text-slate-800 dark:text-slate-200">
+                <div className="pt-2 border-t border-slate-200/70 dark:border-white/[0.08] flex justify-between text-xs font-bold text-[#141C27] dark:text-[#F8FAFC]">
                   <span>جمع حقوق صاحبان سهام</span>
                   <span className="font-code tabular-nums">{formatAccountingMoney(balanceSheet.totalEquity, unit)}</span>
                 </div>
               </div>
 
-              <div className="pt-3 border-t-2 border-slate-300 dark:border-slate-700 flex justify-between text-sm font-bold text-slate-900 dark:text-white">
+              <div className="pt-3 border-t-2 border-slate-300/70 dark:border-white/[0.14] flex justify-between text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                 <span>جمع بدهی‌ها و حقوق صاحبان سهام</span>
-                <span className="font-code tabular-nums text-emerald-700 dark:text-emerald-400">
+                <span className="font-code tabular-nums text-emerald-700 dark:text-[#34D399]">
                   {formatAccountingMoney(balanceSheet.totalLiabilities + balanceSheet.totalEquity, unit)}
                 </span>
               </div>
@@ -1809,21 +1809,21 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
       {/* Direct-Method Cash Flow Statement (استاندارد حسابداری شماره ۲) */}
       {tab === 'cashflow' && (
         <div className="space-y-4 print-container">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div className="glass-panel rounded-[24px] p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
               <div>
-                <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                   صورت جریان وجوه نقد (روش مستقیم) — سال مالی {toPersianDigits(profile.fiscalYear)}
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-0.5">
                   تفکیک فعالیت‌های عملیاتی، سرمایه‌گذاری و تأمین مالی (انتقالات داخلی صندوق↔بانک خنثی شده‌اند)
                 </p>
               </div>
               <span
                 className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
                   cashFlowSummary.isReconciled
-                    ? 'text-emerald-700 dark:text-emerald-400'
-                    : 'text-rose-700 dark:text-rose-400'
+                    ? 'text-emerald-700 dark:text-[#34D399]'
+                    : 'text-rose-700 dark:text-[#FB7185]'
                 }`}
               >
                 {cashFlowSummary.isReconciled ? (
@@ -1840,51 +1840,51 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-slate-500">موجودی نقد ابتدای دوره</div>
-                <div className="mt-1.5 font-code tabular-nums font-bold text-sm text-slate-900 dark:text-white">
+              <div className="glass-subcard p-3.5 rounded-2xl">
+                <div className="text-slate-600 dark:text-[#94A3B8]">موجودی نقد ابتدای دوره</div>
+                <div className="mt-1.5 font-code tabular-nums font-bold text-sm text-[#141C27] dark:text-[#F8FAFC]">
                   {formatAccountingMoney(cashFlowSummary.openingCash, unit)}
                 </div>
               </div>
-              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-slate-500">خالص فعالیت‌های عملیاتی</div>
+              <div className="glass-subcard p-3.5 rounded-2xl">
+                <div className="text-slate-600 dark:text-[#94A3B8]">خالص فعالیت‌های عملیاتی</div>
                 <div
                   className={`mt-1.5 font-code tabular-nums font-bold text-sm ${
                     cashFlowSummary.netOperating >= 0
-                      ? 'text-emerald-700 dark:text-emerald-400'
-                      : 'text-rose-700 dark:text-rose-400'
+                      ? 'text-emerald-700 dark:text-[#34D399]'
+                      : 'text-rose-700 dark:text-[#FB7185]'
                   }`}
                 >
                   {formatAccountingMoney(cashFlowSummary.netOperating, unit)}
                 </div>
               </div>
-              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-slate-500">خالص فعالیت‌های سرمایه‌گذاری</div>
+              <div className="glass-subcard p-3.5 rounded-2xl">
+                <div className="text-slate-600 dark:text-[#94A3B8]">خالص فعالیت‌های سرمایه‌گذاری</div>
                 <div
                   className={`mt-1.5 font-code tabular-nums font-bold text-sm ${
                     cashFlowSummary.netInvesting >= 0
-                      ? 'text-slate-900 dark:text-white'
-                      : 'text-rose-700 dark:text-rose-400'
+                      ? 'text-[#141C27] dark:text-[#F8FAFC]'
+                      : 'text-rose-700 dark:text-[#FB7185]'
                   }`}
                 >
                   {formatAccountingMoney(cashFlowSummary.netInvesting, unit)}
                 </div>
               </div>
-              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-slate-500">خالص فعالیت‌های تأمین مالی</div>
+              <div className="glass-subcard p-3.5 rounded-2xl">
+                <div className="text-slate-600 dark:text-[#94A3B8]">خالص فعالیت‌های تأمین مالی</div>
                 <div
                   className={`mt-1.5 font-code tabular-nums font-bold text-sm ${
                     cashFlowSummary.netFinancing >= 0
-                      ? 'text-slate-900 dark:text-white'
-                      : 'text-rose-700 dark:text-rose-400'
+                      ? 'text-[#141C27] dark:text-[#F8FAFC]'
+                      : 'text-rose-700 dark:text-[#FB7185]'
                   }`}
                 >
                   {formatAccountingMoney(cashFlowSummary.netFinancing, unit)}
                 </div>
               </div>
-              <div className="p-3.5 rounded-lg bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800">
-                <div className="text-teal-800 dark:text-teal-300 font-semibold">موجودی نقد پایان دوره</div>
-                <div className="mt-1.5 font-code tabular-nums font-bold text-sm text-teal-900 dark:text-teal-200">
+              <div className="glass-subcard active-card-glow p-3.5 rounded-2xl">
+                <div className="text-[#00668A] dark:text-[#67E8F9] font-semibold">موجودی نقد پایان دوره</div>
+                <div className="mt-1.5 font-code tabular-nums font-bold text-sm text-[#00668A] dark:text-[#67E8F9]">
                   {formatAccountingMoney(cashFlowSummary.closingCash, unit)}
                 </div>
               </div>
@@ -1893,7 +1893,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             <div className="overflow-x-auto">
               <table className="w-full text-right text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500">
+                  <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
                     <th className="py-2.5 px-3">شماره سند</th>
                     <th className="py-2.5 px-3">تاریخ</th>
                     <th className="py-2.5 px-3">طبقه‌بندی فعالیت</th>
@@ -1902,10 +1902,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                     <th className="py-2.5 px-3 text-left">ورود / خروج نقدی</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
                   {cashFlowSummary.lines.map((line, idx) => (
-                    <tr key={`${line.voucherId}_${idx}`} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                      <td className="py-2.5 px-3 font-code font-semibold text-teal-800 dark:text-teal-400">
+                    <tr key={`${line.voucherId}_${idx}`} className="hover:bg-sky-50/60 dark:hover:bg-white/[0.05] transition-colors">
+                      <td className="py-2.5 px-3 font-code font-semibold text-[#00668A] dark:text-[#67E8F9]">
                         #{toPersianDigits(line.voucherNumber)}
                       </td>
                       <td className="py-2.5 px-3 font-code">{line.date}</td>
@@ -1917,15 +1917,15 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                             : 'تأمین مالی'}
                       </td>
                       <td className="py-2.5 px-3">
-                        <span className="font-code text-slate-500 ml-1">{line.counterpartCode}</span>
+                        <span className="font-code text-slate-500 dark:text-[#94A3B8] ml-1">{line.counterpartCode}</span>
                         {line.counterpartTitle}
                       </td>
-                      <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300">{line.description}</td>
+                      <td className="py-2.5 px-3 text-slate-700 dark:text-slate-300">{line.description}</td>
                       <td
                         className={`py-2.5 px-3 text-left font-code tabular-nums font-semibold ${
                           line.amount >= 0
-                            ? 'text-emerald-700 dark:text-emerald-400'
-                            : 'text-rose-700 dark:text-rose-400'
+                            ? 'text-emerald-700 dark:text-[#34D399]'
+                            : 'text-rose-700 dark:text-[#FB7185]'
                         }`}
                       >
                         {formatAccountingMoney(line.amount, unit)}
@@ -1955,13 +1955,13 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
 
         return (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-        <div className={`${splitVoucher ? 'xl:col-span-7' : 'xl:col-span-12'} bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl print-container transition-all`}>
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div className={`${splitVoucher ? 'xl:col-span-7' : 'xl:col-span-12'} glass-panel rounded-[24px] overflow-hidden print-container transition-all`}>
+          <div className="px-5 py-4 border-b border-slate-200/70 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                 دفتر کل و معین (گردش با مانده در خط)
               </h2>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 no-print">
+              <p className="text-[11px] text-slate-600 dark:text-[#94A3B8] mt-0.5 no-print">
                 روی هر ردیف کلیک کنید تا کل سند مربوطه در پنل کناری بدون خروج از دفتر نمایش داده شود
               </p>
             </div>
@@ -1984,14 +1984,14 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 value={fromDate}
                 onChange={(e) => setFromDate(e.target.value)}
                 placeholder="از تاریخ 1404/01/01"
-                className="w-32 px-2.5 py-1.5 font-code text-left rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-32 px-2.5 py-1.5 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
               />
               <input
                 dir="ltr"
                 value={toDate}
                 onChange={(e) => setToDate(e.target.value)}
                 placeholder="تا تاریخ 1404/12/29"
-                className="w-32 px-2.5 py-1.5 font-code text-left rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-32 px-2.5 py-1.5 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
               />
             </div>
           </div>
@@ -2001,7 +2001,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           >
             <table className="w-full text-right text-xs border-collapse">
               <thead className="sticky top-0 z-10">
-                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-sm text-slate-500">
+                <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
                   <th className="py-3 px-4">شماره سند</th>
                   <th className="py-3 px-4">تاریخ</th>
                   <th className="py-3 px-4">شرح آرتیکل</th>
@@ -2010,10 +2010,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                   <th className="py-3 px-4 text-left">مانده در خط</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
                 {ledgerEntries.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-8 text-center text-slate-500">
+                    <td colSpan={6} className="py-8 text-center text-slate-500 dark:text-[#94A3B8]">
                       گردشی برای این حساب ثبت نشده است.
                     </td>
                   </tr>
@@ -2035,8 +2035,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                             onClick={() => setSplitVoucherNum(isSplitActive ? null : row.voucherNumber)}
                             className={`cursor-pointer transition-colors ${
                               isSplitActive
-                                ? 'bg-indigo-50/75 dark:bg-indigo-950/40'
-                                : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                                ? 'bg-sky-100/75 dark:bg-sky-400/15'
+                                : 'hover:bg-sky-50/60 dark:hover:bg-white/[0.05]'
                             }`}
                           >
                             <td className="py-2.5 px-4 font-code font-semibold">
@@ -2046,16 +2046,16 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                                   e.stopPropagation();
                                   setSplitVoucherNum(row.voucherNumber);
                                 }}
-                                className="text-teal-700 dark:text-teal-400 hover:underline cursor-pointer"
+                                className="text-[#00668A] dark:text-[#67E8F9] hover:underline cursor-pointer"
                                 title="پیش‌نمایش سند در پنل کناری"
                               >
                                 #{toPersianDigits(row.voucherNumber)}
                               </button>
                             </td>
-                            <td className="py-2.5 px-4 font-code text-slate-600 dark:text-slate-300">
+                            <td className="py-2.5 px-4 font-code text-slate-600 dark:text-[#94A3B8]">
                               {toPersianDigits(row.date)}
                             </td>
-                            <td className="py-2.5 px-4 text-slate-900 dark:text-slate-100">
+                            <td className="py-2.5 px-4 text-[#141C27] dark:text-[#F8FAFC]">
                               {row.description}
                               {row.partyName ? ` (${row.partyName})` : ''}
                             </td>
@@ -2082,7 +2082,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               </tbody>
               {ledgerEntries.length > 0 && (
                 <tfoot>
-                  <tr className="border-t-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold">
+                  <tr className="border-t-2 border-slate-300/70 dark:border-white/[0.14] bg-slate-100/85 dark:bg-[#0B131E]/90 font-bold text-[#141C27] dark:text-[#F8FAFC]">
                     <td colSpan={3} className="py-3 px-4">
                       جمع گردش حساب {ledgerCode}
                     </td>
@@ -2117,29 +2117,29 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
 
         {/* Instant Split-Pane Side Voucher Preview */}
         {splitVoucher && (
-          <aside className="xl:col-span-5 bg-white dark:bg-slate-900 border-2 border-indigo-200 dark:border-indigo-900/70 rounded-xl overflow-hidden shadow-md sticky top-4 no-print">
-            <div className="px-4 py-3 bg-indigo-50/80 dark:bg-indigo-950/50 border-b border-indigo-200/80 dark:border-indigo-900/60 flex items-center justify-between gap-2">
+          <aside className="xl:col-span-5 glass-panel active-card-glow rounded-[24px] overflow-hidden sticky top-4 no-print">
+            <div className="px-4 py-3 bg-sky-500/10 border-b border-slate-200/70 dark:border-white/[0.10] flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="font-code font-extrabold text-indigo-800 dark:text-indigo-300">
+                  <span className="font-code font-extrabold text-[#00668A] dark:text-[#67E8F9]">
                     سند #{toPersianDigits(splitVoucher.voucherNumber)}
                   </span>
-                  <span className="text-slate-500 dark:text-slate-400">·</span>
+                  <span className="text-slate-500 dark:text-[#94A3B8]">·</span>
                   <span className="font-code text-slate-600 dark:text-slate-300">
                     {toPersianDigits(splitVoucher.date)}
                   </span>
-                  <span className="text-slate-500 dark:text-slate-400">·</span>
+                  <span className="text-slate-500 dark:text-[#94A3B8]">·</span>
                   <span
                     className={
                       splitVoucher.status === 'permanent'
-                        ? 'text-emerald-700 dark:text-emerald-400 font-semibold'
+                        ? 'text-emerald-700 dark:text-[#34D399] font-semibold'
                         : 'text-amber-700 dark:text-amber-400 font-semibold'
                     }
                   >
                     {splitVoucher.status === 'permanent' ? 'دائم' : 'موقت'}
                   </span>
                 </div>
-                <p className="text-[11.5px] text-slate-700 dark:text-slate-200 truncate mt-0.5">
+                <p className="text-[11.5px] text-[#141C27] dark:text-[#F8FAFC] truncate mt-0.5">
                   {splitVoucher.description}
                 </p>
               </div>
@@ -2147,7 +2147,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 <button
                   type="button"
                   onClick={() => openVoucherByNumber(splitVoucher.voucherNumber)}
-                  className="px-2 py-1 rounded-md text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 cursor-pointer whitespace-nowrap"
+                  className="glass-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#00668A] dark:text-[#67E8F9] cursor-pointer whitespace-nowrap"
                 >
                   نمای کامل
                 </button>
@@ -2155,7 +2155,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                   type="button"
                   onClick={() => setSplitVoucherNum(null)}
                   aria-label="بستن پیش‌نمایش سند"
-                  className="p-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                  className="p-1 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2164,14 +2164,14 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
 
             <div className="overflow-x-auto max-h-[460px] overflow-y-auto">
               <table className="w-full text-right text-[11.5px] border-collapse">
-                <thead className="bg-slate-50 dark:bg-slate-950/70 text-slate-500 border-b border-slate-200 dark:border-slate-800 sticky top-0">
+                <thead className="bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8] border-b border-slate-200/70 dark:border-white/[0.10] sticky top-0">
                   <tr>
                     <th className="py-2 px-3 font-semibold">سرفصل</th>
                     <th className="py-2 px-3 text-left font-semibold">بدهکار</th>
                     <th className="py-2 px-3 text-left font-semibold">بستانکار</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
                   {splitVoucher.lines.map((line, lIdx) => {
                     const isMatchedAcc = line.accountCode.startsWith(ledgerCode);
                     return (
@@ -2179,30 +2179,30 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                         key={lIdx}
                         className={
                           isMatchedAcc
-                            ? 'bg-teal-50/70 dark:bg-teal-950/35'
-                            : 'bg-white dark:bg-slate-900'
+                            ? 'bg-sky-100/70 dark:bg-sky-400/15'
+                            : 'hover:bg-sky-50/40 dark:hover:bg-white/[0.04]'
                         }
                       >
                         <td className="py-2 px-3">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-code font-bold text-teal-800 dark:text-teal-400">
+                            <span className="font-code font-bold text-[#00668A] dark:text-[#67E8F9]">
                               {toPersianDigits(line.accountCode)}
                             </span>
-                            <span className="font-medium text-slate-900 dark:text-slate-100">
+                            <span className="font-medium text-[#141C27] dark:text-[#F8FAFC]">
                               {line.accountTitle}
                             </span>
                           </div>
                           {(line.description || line.partyName) && (
-                            <div className="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 truncate max-w-[230px]">
+                            <div className="text-[10.5px] text-slate-500 dark:text-[#94A3B8] mt-0.5 truncate max-w-[230px]">
                               {line.partyName ? `${line.partyName} · ` : ''}
                               {line.description}
                             </div>
                           )}
                         </td>
-                        <td className="py-2 px-3 text-left font-code tabular-nums text-slate-800 dark:text-slate-200">
+                        <td className="py-2 px-3 text-left font-code tabular-nums text-[#141C27] dark:text-[#F8FAFC]">
                           {line.debit > 0 ? formatMoney(line.debit, unit, false) : '—'}
                         </td>
-                        <td className="py-2 px-3 text-left font-code tabular-nums text-slate-800 dark:text-slate-200">
+                        <td className="py-2 px-3 text-left font-code tabular-nums text-[#141C27] dark:text-[#F8FAFC]">
                           {line.credit > 0 ? formatMoney(line.credit, unit, false) : '—'}
                         </td>
                       </tr>
@@ -2210,7 +2210,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                   })}
                 </tbody>
                 <tfoot>
-                  <tr className="border-t-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold text-[11.5px]">
+                  <tr className="border-t-2 border-slate-300/70 dark:border-white/[0.14] bg-slate-100/85 dark:bg-[#0B131E]/90 font-bold text-[11.5px] text-[#141C27] dark:text-[#F8FAFC]">
                     <td className="py-2 px-3">جمع سند ({toPersianDigits(splitVoucher.lines.length)} آرتیکل)</td>
                     <td className="py-2 px-3 text-left font-code tabular-nums">
                       {formatMoney(splitVoucher.totalDebit, unit, false)}
@@ -2230,13 +2230,13 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
 
       {/* Party Subsidiary Ledger */}
       {tab === 'party-ledger' && (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl print-container">
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="glass-panel rounded-[24px] overflow-hidden print-container">
+          <div className="px-5 py-4 border-b border-slate-200/70 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                 صورتحساب تفصیلی طرف‌حساب {selectedPartyObj ? `— ${selectedPartyObj.name}` : ''}
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-0.5">
                 {profile.companyName} · سال مالی {toPersianDigits(profile.fiscalYear)}
               </p>
             </div>
@@ -2256,14 +2256,14 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 value={fromDate}
                 onChange={(e) => setFromDate(e.target.value)}
                 placeholder="از تاریخ"
-                className="w-28 px-2.5 py-1.5 font-code text-left rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-28 px-2.5 py-1.5 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
               />
               <input
                 dir="ltr"
                 value={toDate}
                 onChange={(e) => setToDate(e.target.value)}
                 placeholder="تا تاریخ"
-                className="w-28 px-2.5 py-1.5 font-code text-left rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-28 px-2.5 py-1.5 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
               />
               <label className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 cursor-pointer">
                 <input
@@ -2281,7 +2281,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           >
             <table className="w-full text-right text-xs border-collapse">
               <thead className="sticky top-0 z-10">
-                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-sm text-slate-500">
+                <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
                   <th className="py-3 px-4">شماره سند</th>
                   <th className="py-3 px-4">تاریخ</th>
                   <th className="py-3 px-4">حساب معین</th>
@@ -2291,10 +2291,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                   <th className="py-3 px-4 text-left">مانده در خط</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
                 {partyLedgerEntries.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-8 text-center text-slate-500">
+                    <td colSpan={7} className="py-8 text-center text-slate-500 dark:text-[#94A3B8]">
                       گردش مالی برای این طرف‌حساب ثبت نشده است.
                     </td>
                   </tr>
@@ -2310,24 +2310,24 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                       .map((row, sliceIdx) => {
                         const idx = partyLedgerVirtualList.visibleStart + sliceIdx;
                         return (
-                          <tr key={`${row.voucherNumber}-${row.accountCode}-${idx}`}>
+                          <tr key={`${row.voucherNumber}-${row.accountCode}-${idx}`} className="hover:bg-sky-50/60 dark:hover:bg-white/[0.05] transition-colors">
                             <td className="py-2.5 px-4 font-code font-semibold">
                               <button
                                 type="button"
                                 onClick={() => openVoucherByNumber(row.voucherNumber)}
-                                className="text-teal-700 dark:text-teal-400 hover:underline"
+                                className="text-[#00668A] dark:text-[#67E8F9] hover:underline cursor-pointer"
                                 title="مشاهده جزئیات سند حسابداری (نمایش جزئیات سند)"
                               >
                                 #{toPersianDigits(row.voucherNumber)}
                               </button>
                             </td>
-                            <td className="py-2.5 px-4 font-code text-slate-600 dark:text-slate-300">
+                            <td className="py-2.5 px-4 font-code text-slate-600 dark:text-[#94A3B8]">
                               {toPersianDigits(row.date)}
                             </td>
-                            <td className="py-2.5 px-4 font-code text-teal-800 dark:text-teal-400">
+                            <td className="py-2.5 px-4 font-code text-[#00668A] dark:text-[#67E8F9]">
                               {row.accountCode}
                             </td>
-                            <td className="py-2.5 px-4 text-slate-900 dark:text-slate-100">
+                            <td className="py-2.5 px-4 text-[#141C27] dark:text-[#F8FAFC]">
                               {row.description}
                             </td>
                             <td className="py-2.5 px-4 text-left font-code tabular-nums">
@@ -2353,7 +2353,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               </tbody>
               {partyLedgerEntries.length > 0 && (
                 <tfoot>
-                  <tr className="border-t-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold">
+                  <tr className="border-t-2 border-slate-300/70 dark:border-white/[0.14] bg-slate-100/85 dark:bg-[#0B131E]/90 font-bold text-[#141C27] dark:text-[#F8FAFC]">
                     <td colSpan={4} className="py-3 px-4">
                       جمع صورتحساب {selectedPartyObj?.name}
                     </td>
@@ -2392,84 +2392,84 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
       {/* VAT Quarterly Tax Report (Reconciled with GL 30301 & 30302) */}
       {tab === 'vat' && (
         <div className="space-y-5">
-        <div className="max-w-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5 print-container">
-          <div className="border-b border-slate-200 dark:border-slate-800 pb-3">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+        <div className="max-w-3xl glass-panel rounded-[24px] p-6 space-y-5 print-container">
+          <div className="border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
+            <h2 className="text-base font-bold text-[#141C27] dark:text-[#F8FAFC]">
               خلاصه اظهارنامه مالیات بر ارزش افزوده و سامانه مودیان
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-0.5">
               محاسبه خالص پس از کسر برگشت از فروش/خرید و حذف فاکتورهای ابطالی · مطابق دفتر کل ۳۰۳۰۱ و ۳۰۳۰۲
             </p>
           </div>
-          <div className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+          <div className="divide-y divide-slate-200/60 dark:divide-white/[0.06] text-sm">
             <div className="py-3 flex justify-between">
-              <span className="text-slate-600 dark:text-slate-400">
+              <span className="text-slate-600 dark:text-[#94A3B8]">
                 فروش خالص مشمول مالیات (پس از برگشت از فروش)
               </span>
-              <span className="font-code tabular-nums font-semibold">
+              <span className="font-code tabular-nums font-semibold text-[#141C27] dark:text-[#F8FAFC]">
                 {formatMoney(vatSummary.netSalesBase, unit)}
               </span>
             </div>
             <div className="py-3 flex justify-between">
-              <span className="text-slate-600 dark:text-slate-400">
+              <span className="text-slate-600 dark:text-[#94A3B8]">
                 مالیات بر ارزش افزوده فروش (۱۰٪ خالص)
               </span>
-              <span className="font-code tabular-nums font-semibold text-rose-700 dark:text-rose-400">
+              <span className="font-code tabular-nums font-semibold text-rose-700 dark:text-[#FB7185]">
                 {formatMoney(vatSummary.netSalesTax, unit)}
               </span>
             </div>
             <div className="py-3 flex justify-between">
-              <span className="text-slate-600 dark:text-slate-400">
+              <span className="text-slate-600 dark:text-[#94A3B8]">
                 خرید خالص مشمول اعتبار مالیاتی (پس از برگشت از خرید)
               </span>
-              <span className="font-code tabular-nums font-semibold">
+              <span className="font-code tabular-nums font-semibold text-[#141C27] dark:text-[#F8FAFC]">
                 {formatMoney(vatSummary.netPurchaseBase, unit)}
               </span>
             </div>
             <div className="py-3 flex justify-between">
-              <span className="text-slate-600 dark:text-slate-400">
+              <span className="text-slate-600 dark:text-[#94A3B8]">
                 مالیات بر ارزش افزوده خرید (اعتبار خالص)
               </span>
-              <span className="font-code tabular-nums font-semibold text-emerald-700 dark:text-emerald-400">
+              <span className="font-code tabular-nums font-semibold text-emerald-700 dark:text-[#34D399]">
                 ({formatMoney(vatSummary.netPurchaseTax, unit)})
               </span>
             </div>
-            <div className="py-4 flex justify-between text-base font-extrabold border-t-2 border-slate-300 dark:border-slate-700">
+            <div className="py-4 flex justify-between text-base font-extrabold border-t-2 border-slate-300/70 dark:border-white/[0.14] text-[#141C27] dark:text-[#F8FAFC]">
               <span>مالیات بر ارزش افزوده قابل پرداخت (یا بستانکاری مالیاتی)</span>
-              <span className="font-code tabular-nums text-teal-700 dark:text-teal-400">
+              <span className="font-code tabular-nums text-[#00668A] dark:text-[#67E8F9]">
                 {formatMoney(vatSummary.netPayableVat, unit)}
               </span>
             </div>
           </div>
 
           {/* Live Audit Reconciliation Status */}
-          <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs space-y-2">
-            <div className="font-bold text-slate-900 dark:text-white">
+          <div className="glass-subcard p-4 rounded-2xl text-xs space-y-2">
+            <div className="font-bold text-[#141C27] dark:text-[#F8FAFC]">
               تطبیق کنترلی با مانده دفاتر کل (۳۰۳۰۱ / ۳۰۳۰۲)
             </div>
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+              <span className="flex items-center gap-1.5 text-slate-600 dark:text-[#94A3B8]">
                 {vatSalesMatchesGl ? (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-[#34D399]" />
                 ) : (
-                  <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+                  <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                 )}
                 <span>مانده حساب کل ۳۰۳۰۱ (مالیات فروش):</span>
               </span>
-              <span className="font-code tabular-nums font-semibold">
+              <span className="font-code tabular-nums font-semibold text-[#141C27] dark:text-[#F8FAFC]">
                 {formatMoney(auditReport.reconciliation.glSalesVat, unit)}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+              <span className="flex items-center gap-1.5 text-slate-600 dark:text-[#94A3B8]">
                 {vatPurchaseMatchesGl ? (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-[#34D399]" />
                 ) : (
-                  <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+                  <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                 )}
                 <span>مانده حساب کل ۳۰۳۰۲ (اعتبار خرید):</span>
               </span>
-              <span className="font-code tabular-nums font-semibold">
+              <span className="font-code tabular-nums font-semibold text-[#141C27] dark:text-[#F8FAFC]">
                 {formatMoney(auditReport.reconciliation.glPurchaseVat, unit)}
               </span>
             </div>
@@ -2483,19 +2483,19 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
 
       {/* Seasonal 169 Tax Report (معاملات فصلی ماده ۱۶۹) */}
       {tab === 'seasonal-169' && (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden print-container">
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+        <div className="glass-panel rounded-[24px] overflow-hidden print-container">
+          <div className="px-5 py-4 border-b border-slate-200/70 dark:border-white/[0.08]">
+            <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
               گزارش معاملات فصلی (ماده ۱۶۹ قانون مالیات‌های مستقیم) — {profile.companyName}
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-0.5">
               تجمیع خالص خرید و فروش و مالیات ارزش افزوده به تفکیک هر طرف‌حساب همراه با شناسه ملی و کد اقتصادی (پس از کسر برگشتی‌ها و حذف فاکتورهای ابطالی)
             </p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-right text-xs border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500">
+                <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
                   <th className="py-3 px-4">کد</th>
                   <th className="py-3 px-4">نام طرف‌حساب</th>
                   <th className="py-3 px-3">شناسه / کد ملی</th>
@@ -2507,26 +2507,26 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                   <th className="py-3 px-4 text-left">مالیات خرید</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
                 {seasonal169Rows.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="py-8 text-center text-slate-500">
+                    <td colSpan={9} className="py-8 text-center text-slate-500 dark:text-[#94A3B8]">
                       معامله مشمول ماده ۱۶۹ ثبت نشده است.
                     </td>
                   </tr>
                 ) : (
                   seasonal169Rows.map((r) => (
-                    <tr key={r.partyId} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                      <td className="py-2.5 px-4 font-code text-teal-800 dark:text-teal-400 font-semibold">
+                    <tr key={r.partyId} className="hover:bg-sky-50/60 dark:hover:bg-white/[0.05] transition-colors">
+                      <td className="py-2.5 px-4 font-code text-[#00668A] dark:text-[#67E8F9] font-semibold">
                         {toPersianDigits(r.partyCode)}
                       </td>
-                      <td className="py-2.5 px-4 font-medium text-slate-900 dark:text-slate-100">
+                      <td className="py-2.5 px-4 font-medium text-[#141C27] dark:text-[#F8FAFC]">
                         {r.partyName}
                       </td>
-                      <td className="py-2.5 px-3 font-code text-slate-600 dark:text-slate-300">
+                      <td className="py-2.5 px-3 font-code text-slate-600 dark:text-[#94A3B8]">
                         {r.nationalId}
                       </td>
-                      <td className="py-2.5 px-3 font-code text-slate-600 dark:text-slate-300">
+                      <td className="py-2.5 px-3 font-code text-slate-600 dark:text-[#94A3B8]">
                         {r.economicCode}
                       </td>
                       <td className="py-2.5 px-3 text-left font-code tabular-nums">
@@ -2535,13 +2535,13 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                       <td className="py-2.5 px-4 text-left font-code tabular-nums font-semibold">
                         {r.salesNet !== 0 ? formatMoney(r.salesNet, unit, false) : '—'}
                       </td>
-                      <td className="py-2.5 px-4 text-left font-code tabular-nums text-rose-700 dark:text-rose-400">
+                      <td className="py-2.5 px-4 text-left font-code tabular-nums text-rose-700 dark:text-[#FB7185]">
                         {r.salesVat !== 0 ? formatMoney(r.salesVat, unit, false) : '—'}
                       </td>
                       <td className="py-2.5 px-4 text-left font-code tabular-nums font-semibold">
                         {r.purchasesNet !== 0 ? formatMoney(r.purchasesNet, unit, false) : '—'}
                       </td>
-                      <td className="py-2.5 px-4 text-left font-code tabular-nums text-emerald-700 dark:text-emerald-400">
+                      <td className="py-2.5 px-4 text-left font-code tabular-nums text-emerald-700 dark:text-[#34D399]">
                         {r.purchasesVat !== 0 ? formatMoney(r.purchasesVat, unit, false) : '—'}
                       </td>
                     </tr>
@@ -2550,7 +2550,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               </tbody>
               {seasonal169Rows.length > 0 && (
                 <tfoot>
-                  <tr className="border-t-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold">
+                  <tr className="border-t-2 border-slate-300/70 dark:border-white/[0.14] bg-slate-100/85 dark:bg-[#0B131E]/90 font-bold text-[#141C27] dark:text-[#F8FAFC]">
                     <td colSpan={5} className="py-3 px-4">
                       جمع کل معاملات فصلی ماده ۱۶۹ ({toPersianDigits(seasonal169Rows.length)} طرف‌حساب)
                     </td>
@@ -2576,35 +2576,35 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
 
       {/* Product & Invoice Profitability Report */}
       {tab === 'product-profit' && (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden print-container">
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="glass-panel rounded-[24px] overflow-hidden print-container">
+          <div className="px-5 py-4 border-b border-slate-200/70 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                 {profitMode === 'product'
                   ? 'گزارش سود و زیان ناخالص فروش به تفکیک کالا'
                   : 'گزارش سود و زیان ناخالص به تفکیک هر فاکتور فروش'}
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-0.5">
                 محاسبه بر اساس فاکتورهای فروش قطعی و بهای تمام‌شده خرید کالاها
               </p>
             </div>
-            <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-950 rounded-lg no-print">
+            <div className="glass-subcard flex items-center gap-1 p-1 rounded-xl no-print">
               <button
                 onClick={() => setProfitMode('product')}
-                className={`px-3 py-1 text-xs font-medium rounded ${
+                className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                   profitMode === 'product'
-                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-                    : 'text-slate-500'
+                    ? 'bg-white dark:bg-sky-400 text-[#00668A] dark:text-[#00354A] shadow-sm'
+                    : 'text-slate-600 dark:text-[#94A3B8]'
                 }`}
               >
                 به تفکیک کالا
               </button>
               <button
                 onClick={() => setProfitMode('invoice')}
-                className={`px-3 py-1 text-xs font-medium rounded ${
+                className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                   profitMode === 'invoice'
-                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-                    : 'text-slate-500'
+                    ? 'bg-white dark:bg-sky-400 text-[#00668A] dark:text-[#00354A] shadow-sm'
+                    : 'text-slate-600 dark:text-[#94A3B8]'
                 }`}
               >
                 به تفکیک هر فاکتور
@@ -2616,7 +2616,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             <div className="overflow-x-auto">
               <table className="w-full text-right text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500">
+                  <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
                     <th className="py-3 px-4">کد کالا</th>
                     <th className="py-3 px-4">شرح کالا</th>
                     <th className="py-3 px-3 text-left">تعداد فروش</th>
@@ -2628,26 +2628,26 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                     <th className="py-3 px-3 text-left">حاشیه سود</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
                   {productProfitability.length === 0 ? (
                     <tr>
-                      <td colSpan={9} className="py-8 text-center text-slate-500">
+                      <td colSpan={9} className="py-8 text-center text-slate-500 dark:text-[#94A3B8]">
                         هنوز فاکتور فروش قطعی ثبت نشده است.
                       </td>
                     </tr>
                   ) : (
                     productProfitability.map((r) => (
-                      <tr key={r.productId} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                        <td className="py-2.5 px-4 font-code font-semibold text-teal-800 dark:text-teal-400">
+                      <tr key={r.productId} className="hover:bg-sky-50/60 dark:hover:bg-white/[0.05] transition-colors">
+                        <td className="py-2.5 px-4 font-code font-semibold text-[#00668A] dark:text-[#67E8F9]">
                           {r.sku}
                         </td>
-                        <td className="py-2.5 px-4 font-medium text-slate-900 dark:text-slate-100">
+                        <td className="py-2.5 px-4 font-medium text-[#141C27] dark:text-[#F8FAFC]">
                           {r.productName}
                         </td>
                         <td className="py-2.5 px-3 text-left font-code tabular-nums">
                           {toPersianDigits(r.soldQty)}
                         </td>
-                        <td className="py-2.5 px-3 text-left font-code tabular-nums text-rose-700 dark:text-rose-400">
+                        <td className="py-2.5 px-3 text-left font-code tabular-nums text-rose-700 dark:text-[#FB7185]">
                           {r.returnedQty > 0 ? toPersianDigits(r.returnedQty) : '—'}
                         </td>
                         <td className="py-2.5 px-3 text-left font-code tabular-nums font-semibold">
@@ -2662,8 +2662,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                         <td
                           className={`py-2.5 px-4 text-left font-code tabular-nums font-bold ${
                             r.grossProfit >= 0
-                              ? 'text-emerald-700 dark:text-emerald-400'
-                              : 'text-rose-700 dark:text-rose-400'
+                              ? 'text-emerald-700 dark:text-[#34D399]'
+                              : 'text-rose-700 dark:text-[#FB7185]'
                           }`}
                         >
                           {formatMoney(r.grossProfit, unit, false)}
@@ -2677,7 +2677,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 </tbody>
                 {productProfitability.length > 0 && (
                   <tfoot>
-                    <tr className="border-t-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold">
+                    <tr className="border-t-2 border-slate-300/70 dark:border-white/[0.14] bg-slate-100/85 dark:bg-[#0B131E]/90 font-bold text-[#141C27] dark:text-[#F8FAFC]">
                       <td colSpan={5} className="py-3 px-4">
                         جمع کل سود ناخالص کالاها
                       </td>
@@ -2695,7 +2695,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                           false
                         )}
                       </td>
-                      <td className="py-3 px-4 text-left font-code tabular-nums text-emerald-700 dark:text-emerald-400">
+                      <td className="py-3 px-4 text-left font-code tabular-nums text-emerald-700 dark:text-[#34D399]">
                         {formatMoney(
                           productProfitabilityTotals.grossProfit,
                           unit,
@@ -2715,7 +2715,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             >
               <table className="w-full text-right text-xs border-collapse">
                 <thead className="sticky top-0 z-10">
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-sm text-slate-500">
+                  <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
                     <th className="py-3 px-4">شماره فاکتور</th>
                     <th className="py-3 px-4">تاریخ</th>
                     <th className="py-3 px-4">مشتری / خریدار</th>
@@ -2725,10 +2725,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                     <th className="py-3 px-3 text-left">حاشیه سود</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
                   {invoiceProfitability.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="py-8 text-center text-slate-500">
+                      <td colSpan={7} className="py-8 text-center text-slate-500 dark:text-[#94A3B8]">
                         هنوز فاکتور فروش قطعی ثبت نشده است.
                       </td>
                     </tr>
@@ -2742,14 +2742,14 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                       {invoiceProfitability
                         .slice(invoiceProfitVirtualList.visibleStart, invoiceProfitVirtualList.visibleEnd)
                         .map((r) => (
-                          <tr key={r.invoiceId} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                            <td className="py-2.5 px-4 font-code font-semibold text-teal-800 dark:text-teal-400">
+                          <tr key={r.invoiceId} className="hover:bg-sky-50/60 dark:hover:bg-white/[0.05] transition-colors">
+                            <td className="py-2.5 px-4 font-code font-semibold text-[#00668A] dark:text-[#67E8F9]">
                               {r.invoiceNumber}
                             </td>
-                            <td className="py-2.5 px-4 font-code text-slate-600 dark:text-slate-300">
+                            <td className="py-2.5 px-4 font-code text-slate-600 dark:text-[#94A3B8]">
                               {toPersianDigits(r.date)}
                             </td>
-                            <td className="py-2.5 px-4 font-medium text-slate-900 dark:text-slate-100">
+                            <td className="py-2.5 px-4 font-medium text-[#141C27] dark:text-[#F8FAFC]">
                               {r.partyName}
                             </td>
                             <td className="py-2.5 px-4 text-left font-code tabular-nums">
@@ -2761,8 +2761,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                             <td
                               className={`py-2.5 px-4 text-left font-code tabular-nums font-bold ${
                                 r.grossProfit >= 0
-                                  ? 'text-emerald-700 dark:text-emerald-400'
-                                  : 'text-rose-700 dark:text-rose-400'
+                                  ? 'text-emerald-700 dark:text-[#34D399]'
+                                  : 'text-rose-700 dark:text-[#FB7185]'
                               }`}
                             >
                               {formatMoney(r.grossProfit, unit, false)}
@@ -2782,7 +2782,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 </tbody>
                 {invoiceProfitability.length > 0 && (
                   <tfoot>
-                    <tr className="border-t-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold">
+                    <tr className="border-t-2 border-slate-300/70 dark:border-white/[0.14] bg-slate-100/85 dark:bg-[#0B131E]/90 font-bold text-[#141C27] dark:text-[#F8FAFC]">
                       <td colSpan={3} className="py-3 px-4">
                         جمع کل ({toPersianDigits(invoiceProfitability.length)} فاکتور فروش)
                       </td>
@@ -2800,7 +2800,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                           false
                         )}
                       </td>
-                      <td className="py-3 px-4 text-left font-code tabular-nums text-emerald-700 dark:text-emerald-400">
+                      <td className="py-3 px-4 text-left font-code tabular-nums text-emerald-700 dark:text-[#34D399]">
                         {formatMoney(
                           invoiceProfitabilityTotals.grossProfit,
                           unit,
@@ -2819,19 +2819,19 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
 
       {/* Receivables Aging Report (گزارش سنی مطالبات) */}
       {tab === 'aging' && (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden print-container">
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+        <div className="glass-panel rounded-[24px] overflow-hidden print-container">
+          <div className="px-5 py-4 border-b border-slate-200/70 dark:border-white/[0.08]">
+            <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
               گزارش سنی مطالبات مشتریان (Aging Report) — مبنای تاریخ {toPersianDigits(getTodayShamsi())}
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-0.5">
               تفکیک مانده بدهی مشتریان به بازه‌های ۰ تا ۳۰ روز، ۳۱ تا ۶۰ روز، ۶۱ تا ۹۰ روز و معوقات بالای ۹۰ روز همراه با یادآوری مستقیم واتس‌اپ و تلگرام
             </p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-right text-xs border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500">
+                <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
                   <th className="py-3 px-4">مشتری</th>
                   <th className="py-3 px-3 text-left">۰ تا ۳۰ روز</th>
                   <th className="py-3 px-3 text-left">۳۱ تا ۶۰ روز</th>
@@ -2841,10 +2841,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                   <th className="py-3 px-3 text-left no-print">پیگیری وصول</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
                 {agingRows.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-8 text-center text-slate-500">
+                    <td colSpan={7} className="py-8 text-center text-slate-500 dark:text-[#94A3B8]">
                       مطلب باز یا معوقه‌ای از مشتریان ثبت نشده است.
                     </td>
                   </tr>
@@ -2852,10 +2852,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                   agingRows.map((r) => {
                     const reminderRawText = `با سلام و احترام، ${r.partyName} گرامی؛ مانده حساب باز شما نزد ${profile.companyName} مبلغ ${formatMoney(r.totalReceivable, unit)} می‌باشد. لطفاً جهت تسویه هماهنگ فرمایید.`;
                     return (
-                      <tr key={r.partyId} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <tr key={r.partyId} className="hover:bg-sky-50/60 dark:hover:bg-white/[0.05] transition-colors">
                         <td className="py-2.5 px-4">
-                          <div className="font-semibold text-slate-900 dark:text-white">{r.partyName}</div>
-                          <div className="text-[11px] text-slate-500 font-code">
+                          <div className="font-semibold text-[#141C27] dark:text-[#F8FAFC]">{r.partyName}</div>
+                          <div className="text-[11px] text-slate-500 dark:text-[#94A3B8] font-code">
                             کد {toPersianDigits(r.partyCode)} · قدیمی‌ترین فاکتور: {r.oldestInvoiceDate ? toPersianDigits(r.oldestInvoiceDate) : 'مانده اول دوره'}
                           </div>
                         </td>
@@ -2868,10 +2868,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                         <td className="py-2.5 px-3 text-left font-code tabular-nums text-orange-700 dark:text-orange-400">
                           {r.bucket61to90 > 0 ? formatMoney(r.bucket61to90, unit, false) : '—'}
                         </td>
-                        <td className="py-2.5 px-3 text-left font-code tabular-nums font-bold text-rose-700 dark:text-rose-400">
+                        <td className="py-2.5 px-3 text-left font-code tabular-nums font-bold text-rose-700 dark:text-[#FB7185]">
                           {r.bucketOver90 > 0 ? formatMoney(r.bucketOver90, unit, false) : '—'}
                         </td>
-                        <td className="py-2.5 px-4 text-left font-code tabular-nums font-bold text-slate-900 dark:text-white">
+                        <td className="py-2.5 px-4 text-left font-code tabular-nums font-bold text-[#141C27] dark:text-[#F8FAFC]">
                           {formatMoney(r.totalReceivable, unit, false)}
                         </td>
                         <td className="py-2.5 px-3 text-left no-print">
@@ -2890,7 +2890,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               </tbody>
               {agingRows.length > 0 && (
                 <tfoot>
-                  <tr className="border-t-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold">
+                  <tr className="border-t-2 border-slate-300/70 dark:border-white/[0.14] bg-slate-100/85 dark:bg-[#0B131E]/90 font-bold text-[#141C27] dark:text-[#F8FAFC]">
                     <td className="py-3 px-4">جمع کل مطالبات</td>
                     <td className="py-3 px-3 text-left font-code tabular-nums">
                       {formatMoney(agingTotals.bucket0to30, unit, false)}
@@ -2923,21 +2923,21 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
       {tab === 'statutory' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 text-xs">
           {/* Tamin Social Security Diskette */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div className="glass-panel rounded-[24px] p-5 flex flex-col justify-between space-y-4">
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-                <FileCode2 className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+              <div className="flex items-center gap-2 text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
+                <FileCode2 className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
                 <span>دیسکت لیست بیمه تأمین اجتماعی (DSK)</span>
               </div>
-              <p className="text-slate-500 leading-relaxed">
-                تولید همزمان فایل‌های کارگاهی <span className="font-code">DSKKAR00.TXT</span> و ریز کارکنان <span className="font-code">DSKWOR00.TXT</span> بر اساس حقوق مشمول بیمه {toPersianDigits(employees.filter((e) => e.active).length)} پرسنل فعال.
+              <p className="text-slate-600 dark:text-[#94A3B8] leading-relaxed">
+                تولید همزمان فایل‌های کارگاهی <span className="font-code text-[#00668A] dark:text-[#67E8F9]">DSKKAR00.TXT</span> و ریز کارکنان <span className="font-code text-[#00668A] dark:text-[#67E8F9]">DSKWOR00.TXT</span> بر اساس حقوق مشمول بیمه {toPersianDigits(employees.filter((e) => e.active).length)} پرسنل فعال.
               </p>
               <div>
-                <label className="block text-slate-500 mb-1">ماه / دوره عملکرد</label>
+                <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">ماه / دوره عملکرد</label>
                 <input
                   value={statutoryMonth}
                   onChange={(e) => setStatutoryMonth(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
                 />
               </div>
             </div>
@@ -2949,7 +2949,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                   downloadTextFile('DSKKAR00.TXT', karFile);
                   showToast('فایل کارگاهی DSKKAR00.TXT با موفقیت دریافت شد.');
                 }}
-                className="flex-1 py-2 px-3 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold"
+                className="flex-1 py-2 px-3 rounded-xl bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] font-bold cyan-glow transition-colors cursor-pointer"
               >
                 دانلود DSKKAR00
               </button>
@@ -2960,7 +2960,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                   downloadTextFile('DSKWOR00.TXT', worFile);
                   showToast('فایل ریز کارکنان DSKWOR00.TXT با موفقیت دریافت شد.');
                 }}
-                className="flex-1 py-2 px-3 rounded-lg border border-teal-700 text-teal-800 dark:text-teal-300 font-semibold hover:bg-teal-50 dark:hover:bg-teal-950/30"
+                className="glass-pill flex-1 py-2 px-3 rounded-xl border-cyan-500/35 dark:border-cyan-400/35 text-[#00668A] dark:text-[#67E8F9] font-semibold cursor-pointer"
               >
                 دانلود DSKWOR00
               </button>
@@ -2968,13 +2968,13 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           </div>
 
           {/* Salary Tax TTMS */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div className="glass-panel rounded-[24px] p-5 flex flex-col justify-between space-y-4">
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-                <Download className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+              <div className="flex items-center gap-2 text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
+                <Download className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
                 <span>فایل مالیات حقوق اداره دارایی (TTMS)</span>
               </div>
-              <p className="text-slate-500 leading-relaxed">
+              <p className="text-slate-600 dark:text-[#94A3B8] leading-relaxed">
                 خروجی استاندارد لیست حقوق و دستمزد، معافیت بیمه سهم کارگر، درآمد مشمول و مالیات پلکانی حقوق جهت بارگذاری در سامانه مالیات حقوق.
               </p>
             </div>
@@ -2985,28 +2985,28 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 downloadTextFile(`TTMS-Salary-${profile.fiscalYear}.csv`, csv, 'text/csv;charset=utf-8');
                 showToast('فایل مالیات حقوق TTMS با موفقیت دریافت شد.');
               }}
-              className="w-full py-2.5 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] font-bold cyan-glow transition-colors cursor-pointer"
             >
               دریافت فایل مالیات حقوق (CSV / TTMS)
             </button>
           </div>
 
           {/* Moadian Tax Portal JSON */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div className="glass-panel rounded-[24px] p-5 flex flex-col justify-between space-y-4">
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-                <FileCode2 className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+              <div className="flex items-center gap-2 text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
+                <FileCode2 className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
                 <span>خروجی صورتحساب الکترونیکی سامانه مودیان (JSON)</span>
               </div>
-              <p className="text-slate-500 leading-relaxed">
+              <p className="text-slate-600 dark:text-[#94A3B8] leading-relaxed">
                 تولید بسته استاندارد TPIS (نوع اول B2B شامل شماره منحصر‌به‌فرد مالیاتی، کد اقتصادی خریدار/فروشنده، اقلام وزنی و ارزش افزوده) آماده ارسال به شرکت معتمد.
               </p>
               <div>
-                <label className="block text-slate-500 mb-1">انتخاب فاکتور فروش</label>
+                <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">انتخاب فاکتور فروش</label>
                 <select
                   value={selectedMoadianInvId || invoices.find((i) => i.invoiceType === 'sale')?.id || ''}
                   onChange={(e) => setSelectedMoadianInvId(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
                 >
                   {invoices
                     .filter((i) => i.invoiceType === 'sale' || i.invoiceType === 'sale_return')
@@ -3033,7 +3033,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 downloadTextFile(`Moadian-${inv.invoiceNumber}.json`, json, 'application/json;charset=utf-8');
                 showToast(`فایل JSON سامانه مودیان فاکتور ${inv.invoiceNumber} دریافت شد.`);
               }}
-              className="w-full py-2.5 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] font-bold cyan-glow transition-colors cursor-pointer"
             >
               دانلود JSON استاندارد سامانه مودیان
             </button>
@@ -3045,46 +3045,46 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
       {tab === 'abc' && (
         <div className="space-y-6 text-xs print-container">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-              <div className="text-[11px] text-slate-500">مشتریان طلایی (رده A — ۷۰٪ فروش)</div>
+            <div className="glass-panel rounded-[20px] p-4">
+              <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">مشتریان طلایی (رده A — ۷۰٪ فروش)</div>
               <div className="text-xl font-extrabold font-code text-amber-700 dark:text-amber-400 mt-1">
                 {toPersianDigits(abcReport.goldCustomersCount)} مشتری
               </div>
             </div>
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-              <div className="text-[11px] text-slate-500">مشتریان پرریسک (چک برگشتی / عبور اعتبار)</div>
-              <div className="text-xl font-extrabold font-code text-rose-700 dark:text-rose-400 mt-1">
+            <div className="glass-panel rounded-[20px] p-4">
+              <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">مشتریان پرریسک (چک برگشتی / عبور اعتبار)</div>
+              <div className="text-xl font-extrabold font-code text-rose-700 dark:text-[#FB7185] mt-1">
                 {toPersianDigits(abcReport.riskCustomersCount)} مشتری
               </div>
             </div>
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-              <div className="text-[11px] text-slate-500">اقلام راکد انبار (بدون فروش در دوره)</div>
-              <div className="text-xl font-extrabold font-code text-slate-900 dark:text-white mt-1">
+            <div className="glass-panel rounded-[20px] p-4">
+              <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">اقلام راکد انبار (بدون فروش در دوره)</div>
+              <div className="text-xl font-extrabold font-code text-[#141C27] dark:text-[#F8FAFC] mt-1">
                 {toPersianDigits(abcReport.stagnantProductsCount)} قلم نخ
               </div>
             </div>
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-              <div className="text-[11px] text-slate-500">سرمایه خوابیده در موجودی راکد</div>
-              <div className="text-xl font-extrabold font-code tabular-nums text-teal-700 dark:text-teal-400 mt-1">
+            <div className="glass-panel rounded-[20px] p-4">
+              <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">سرمایه خوابیده در موجودی راکد</div>
+              <div className="text-xl font-extrabold font-code tabular-nums text-[#00668A] dark:text-[#67E8F9] mt-1">
                 {formatMoney(abcReport.stagnantStockValueIrr, unit)}
               </div>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-teal-600" />
+          <div className="glass-panel rounded-[24px] overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-slate-200/70 dark:border-white/[0.08] flex items-center justify-between">
+              <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
                 <span>تحلیل هوشمند ABC کالاها (پرفروش‌ترین‌ها و شناسایی موجودی راکد)</span>
               </h2>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-[11px] text-slate-600 dark:text-[#94A3B8]">
                 رده A: ۷۰٪ درآمد اول · رده B: ۲۰٪ بعدی · رده C: ۱۰٪ پایانی
               </span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-right border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500">
+                  <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
                     <th className="py-2.5 px-4">کد</th>
                     <th className="py-2.5 px-4">نام نخ / کالا</th>
                     <th className="py-2.5 px-4 text-center">رده ABC</th>
@@ -3096,19 +3096,19 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                     <th className="py-2.5 px-4">وضعیت انبار</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
                   {abcReport.products.map((row) => (
-                    <tr key={row.productId} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
-                      <td className="py-2.5 px-4 font-code text-teal-700 dark:text-teal-400">{row.sku}</td>
-                      <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">{row.name}</td>
+                    <tr key={row.productId} className="hover:bg-sky-50/60 dark:hover:bg-white/[0.05] transition-colors">
+                      <td className="py-2.5 px-4 font-code text-[#00668A] dark:text-[#67E8F9]">{row.sku}</td>
+                      <td className="py-2.5 px-4 font-semibold text-[#141C27] dark:text-[#F8FAFC]">{row.name}</td>
                       <td className="py-2.5 px-4 text-center">
                         <span
-                          className={`inline-block px-2 py-0.5 rounded font-code font-bold ${
+                          className={`inline-block px-2 py-0.5 rounded-lg font-code font-bold ${
                             row.grade === 'A'
-                              ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300'
+                              ? 'bg-emerald-500/15 text-emerald-700 dark:text-[#34D399]'
                               : row.grade === 'B'
-                                ? 'bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300'
-                                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                                ? 'bg-sky-500/15 text-[#00668A] dark:text-[#67E8F9]'
+                                : 'bg-slate-200/70 dark:bg-white/[0.08] text-slate-600 dark:text-[#94A3B8]'
                           }`}
                         >
                           {row.grade}
@@ -3120,7 +3120,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                       <td className="py-2.5 px-4 text-left font-code tabular-nums font-semibold">
                         {formatMoney(row.revenueIrr, unit, false)}
                       </td>
-                      <td className="py-2.5 px-4 text-left font-code tabular-nums text-emerald-700 dark:text-emerald-400">
+                      <td className="py-2.5 px-4 text-left font-code tabular-nums text-emerald-700 dark:text-[#34D399]">
                         {formatMoney(row.grossProfitIrr, unit, false)}
                       </td>
                       <td className="py-2.5 px-4 text-left font-code tabular-nums">
@@ -3131,11 +3131,11 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                       </td>
                       <td className="py-2.5 px-4">
                         {row.isStagnant ? (
-                          <span className="text-rose-700 dark:text-rose-400 font-semibold">
+                          <span className="text-rose-700 dark:text-[#FB7185] font-semibold">
                             راکد ({formatMoney(row.stockValueIrr, unit)})
                           </span>
                         ) : (
-                          <span className="text-emerald-700 dark:text-emerald-400">پویا</span>
+                          <span className="text-emerald-700 dark:text-[#34D399]">پویا</span>
                         )}
                       </td>
                     </tr>
@@ -3145,16 +3145,16 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             </div>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+          <div className="glass-panel rounded-[24px] overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-slate-200/70 dark:border-white/[0.08]">
+              <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
                 رتبه‌بندی هوشمند ABC و امتیاز اعتباری مشتریان
               </h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-right border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500">
+                  <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
                     <th className="py-2.5 px-4">کد</th>
                     <th className="py-2.5 px-4">نام مشتری</th>
                     <th className="py-2.5 px-4 text-center">رتبه هوشمند</th>
@@ -3165,23 +3165,23 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                     <th className="py-2.5 px-4 text-center">چک برگشتی</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
                   {abcReport.customers.map((c) => (
-                    <tr key={c.partyId} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
-                      <td className="py-2.5 px-4 font-code text-teal-700 dark:text-teal-400">
+                    <tr key={c.partyId} className="hover:bg-sky-50/60 dark:hover:bg-white/[0.05] transition-colors">
+                      <td className="py-2.5 px-4 font-code text-[#00668A] dark:text-[#67E8F9]">
                         {toPersianDigits(c.code)}
                       </td>
-                      <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">{c.name}</td>
+                      <td className="py-2.5 px-4 font-semibold text-[#141C27] dark:text-[#F8FAFC]">{c.name}</td>
                       <td className="py-2.5 px-4 text-center">
                         <span
-                          className={`inline-block px-2 py-0.5 rounded font-bold ${
+                          className={`inline-block px-2 py-0.5 rounded-lg font-bold ${
                             c.tier === 'gold'
-                              ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300'
+                              ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
                               : c.tier === 'silver'
-                                ? 'bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300'
+                                ? 'bg-sky-500/15 text-[#00668A] dark:text-[#67E8F9]'
                                 : c.tier === 'risk'
-                                  ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300'
-                                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                                  ? 'bg-rose-500/15 text-rose-700 dark:text-[#FB7185]'
+                                  : 'bg-slate-200/70 dark:bg-white/[0.08] text-slate-600 dark:text-[#94A3B8]'
                           }`}
                         >
                           {c.tierLabel}
@@ -3193,7 +3193,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                       <td className="py-2.5 px-4 text-left font-code tabular-nums font-semibold">
                         {formatMoney(c.totalSalesIrr, unit, false)}
                       </td>
-                      <td className="py-2.5 px-4 text-left font-code tabular-nums text-emerald-700 dark:text-emerald-400">
+                      <td className="py-2.5 px-4 text-left font-code tabular-nums text-emerald-700 dark:text-[#34D399]">
                         {formatMoney(c.grossProfitIrr, unit, false)}
                       </td>
                       <td className="py-2.5 px-4 text-left font-code tabular-nums">
@@ -3202,7 +3202,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                       </td>
                       <td className="py-2.5 px-4 text-center font-code">
                         {c.bouncedChequesCount > 0 ? (
-                          <span className="text-rose-600 dark:text-rose-400 font-bold">
+                          <span className="text-rose-700 dark:text-[#FB7185] font-bold">
                             {toPersianDigits(c.bouncedChequesCount)} فقره
                           </span>
                         ) : (
@@ -3243,14 +3243,14 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
       >
         {drillVoucher && (
           <div className="space-y-3 text-xs">
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            <p className="text-[11px] text-slate-600 dark:text-[#94A3B8]">
               تاریخ {toPersianDigits(drillVoucher.date)} · {drillVoucher.description} · وضعیت:{' '}
               {drillVoucher.status === 'permanent' ? 'دائم و قطعی' : 'موقت'}
             </p>
-            <div className="overflow-auto rounded-lg border border-slate-200 dark:border-slate-800">
+            <div className="glass-subcard overflow-auto rounded-2xl">
               <table className="w-full text-right border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500">
+                  <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
                     <th className="py-2.5 px-4">کد معین</th>
                     <th className="py-2.5 px-4">عنوان حساب و تفصیلی</th>
                     <th className="py-2.5 px-4">شرح آرتیکل</th>
@@ -3258,16 +3258,16 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                     <th className="py-2.5 px-4 text-left">بستانکار</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
                   {drillVoucher.lines.map((l, idx) => (
-                    <tr key={idx}>
-                      <td className="py-2.5 px-4 font-code font-semibold text-teal-800 dark:text-teal-400">
+                    <tr key={idx} className="hover:bg-sky-50/60 dark:hover:bg-white/[0.04] transition-colors">
+                      <td className="py-2.5 px-4 font-code font-semibold text-[#00668A] dark:text-[#67E8F9]">
                         {l.accountCode}
                       </td>
                       <td className="py-2.5 px-4">
-                        <div className="font-medium text-slate-900 dark:text-white">{l.accountTitle}</div>
+                        <div className="font-medium text-[#141C27] dark:text-[#F8FAFC]">{l.accountTitle}</div>
                         {l.partyName && (
-                          <div className="text-[11px] text-slate-500">{l.partyName}</div>
+                          <div className="text-[11px] text-slate-500 dark:text-[#94A3B8]">{l.partyName}</div>
                         )}
                       </td>
                       <td className="py-2.5 px-4 text-slate-600 dark:text-slate-300">{l.description}</td>
@@ -3281,7 +3281,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                   ))}
                 </tbody>
                 <tfoot>
-                  <tr className="border-t-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold">
+                  <tr className="border-t-2 border-slate-300/70 dark:border-white/[0.14] bg-slate-100/85 dark:bg-[#0B131E]/90 font-bold text-[#141C27] dark:text-[#F8FAFC]">
                     <td colSpan={3} className="py-2.5 px-4">
                       جمع کل سند (تراز کامل)
                     </td>

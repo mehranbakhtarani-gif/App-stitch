@@ -257,7 +257,7 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
           onClick={onClose}
-          className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center bg-slate-950/60 p-0 sm:p-4"
+          className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center bg-[#0B131E]/75 backdrop-blur-md p-0 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-label="کشوی ثبت سریع موبایلی زیر ۱۵ ثانیه"
@@ -277,26 +277,26 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
               }
             }}
             onClick={(e) => e.stopPropagation()}
-            className="apex-origin-aware w-full max-w-lg rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[92dvh] flex flex-col"
+            className="apex-origin-aware w-full max-w-lg rounded-t-[28px] sm:rounded-[28px] glass-panel border border-slate-300/70 dark:border-cyan-300/35 shadow-[0_-18px_52px_rgba(0,0,0,0.58)] overflow-hidden max-h-[92dvh] flex flex-col"
           >
             {/* Fling & Rubber-banding grab handle */}
             <div
-              className="pt-2 pb-0.5 flex justify-center cursor-grab active:cursor-grabbing select-none bg-slate-50/80 dark:bg-slate-900/70"
+              className="pt-2.5 pb-1 flex justify-center cursor-grab active:cursor-grabbing select-none bg-white/40 dark:bg-[#0B131E]/45"
               title="با یک حرکت سریع به پایین (Fling) بسته می‌شود"
             >
-              <span className="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700" />
+              <span className="w-11 h-1.5 rounded-full bg-slate-400/50 dark:bg-cyan-300/40" />
             </div>
             {/* Top bar */}
-        <div className="px-4 py-3.5 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50/80 dark:bg-slate-900/70">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="w-8 h-8 rounded-xl bg-indigo-600 text-white inline-flex items-center justify-center shrink-0">
+        <div className="px-4 py-3.5 border-b border-slate-200/70 dark:border-white/[0.10] flex items-center justify-between gap-2 bg-white/40 dark:bg-[#0B131E]/45">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="w-9 h-9 rounded-2xl bg-sky-400/20 border border-[#00668A]/35 dark:border-cyan-300/50 text-[#00668A] dark:text-[#67E8F9] cyan-glow inline-flex items-center justify-center shrink-0">
               <Zap className="w-4 h-4" />
             </span>
             <div className="min-w-0">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white truncate">
+              <h3 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] truncate">
                 ثبت سریع موبایلی (زیر ۱۵ ثانیه)
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+              <p className="text-[11px] text-slate-600 dark:text-[#94A3B8] truncate">
                 ۳ گام تا صدور خودکار سند حسابداری دوبل
               </p>
             </div>
@@ -305,7 +305,7 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
             type="button"
             onClick={onClose}
             aria-label="بستن کشوی ثبت سریع"
-            className="w-8 h-8 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white inline-flex items-center justify-center cursor-pointer"
+            className="w-8 h-8 rounded-xl glass-pill text-slate-600 dark:text-slate-300 hover:text-[#00668A] dark:hover:text-[#67E8F9] inline-flex items-center justify-center cursor-pointer transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -330,21 +330,21 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
           <>
         {/* Mode Switcher with Principle 4: Shared Element Transition layoutId */}
         <div className="px-4 pt-3">
-          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl glass-subcard">
             <button
               type="button"
               onClick={() => setMode('sale_invoice')}
               className={`relative z-10 min-h-[42px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                 mode === 'sale_invoice'
-                  ? 'text-[#2563EB] dark:text-blue-400'
-                  : 'text-slate-600 dark:text-slate-400'
+                  ? 'text-[#00668A] dark:text-[#67E8F9]'
+                  : 'text-slate-600 dark:text-[#94A3B8]'
               }`}
             >
               {mode === 'sale_invoice' && (
                 <motion.span
                   layoutId="quick-entry-mode-pill"
                   transition={{ type: 'spring', stiffness: 460, damping: 30 }}
-                  className="absolute inset-0 rounded-xl bg-white dark:bg-slate-800 shadow-sm -z-10"
+                  className="absolute inset-0 rounded-xl bg-white dark:bg-sky-400/20 border border-[#00668A]/30 dark:border-cyan-300/50 shadow-sm -z-10"
                 />
               )}
               <Receipt className="w-3.5 h-3.5 shrink-0" />
@@ -355,15 +355,15 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
               onClick={() => setMode('treasury')}
               className={`relative z-10 min-h-[42px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                 mode === 'treasury'
-                  ? 'text-emerald-700 dark:text-emerald-300'
-                  : 'text-slate-600 dark:text-slate-400'
+                  ? 'text-emerald-700 dark:text-[#34D399]'
+                  : 'text-slate-600 dark:text-[#94A3B8]'
               }`}
             >
               {mode === 'treasury' && (
                 <motion.span
                   layoutId="quick-entry-mode-pill"
                   transition={{ type: 'spring', stiffness: 460, damping: 30 }}
-                  className="absolute inset-0 rounded-xl bg-white dark:bg-slate-800 shadow-sm -z-10"
+                  className="absolute inset-0 rounded-xl bg-white dark:bg-emerald-400/18 border border-emerald-500/35 dark:border-emerald-300/45 shadow-sm -z-10"
                 />
               )}
               <Wallet className="w-3.5 h-3.5 shrink-0" />
@@ -392,12 +392,12 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
           {/* Group 1 (Law of Proximity): Counterparty + Law 15 Parkinson One-Tap Frequent Parties */}
           <div className="apex-law-common-region p-3.5 space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 font-bold text-slate-900 dark:text-white">
-                <UserCheck className="w-3.5 h-3.5 text-[#2563EB] dark:text-blue-400" />
+              <span className="inline-flex items-center gap-1.5 font-bold text-[#141C27] dark:text-[#F8FAFC]">
+                <UserCheck className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
                 <span>گام ۱: طرف‌حساب</span>
               </span>
               {activeParty && (
-                <span className="text-[10.5px] font-code text-slate-500">
+                <span className="text-[10.5px] font-code text-slate-500 dark:text-[#94A3B8]">
                   کد {toPersianDigits(activeParty.code)}
                 </span>
               )}
@@ -405,14 +405,14 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
             <button
               type="button"
               onClick={() => setIsPartyModalOpen(true)}
-              className="w-full min-h-[42px] flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-semibold text-slate-900 dark:text-white hover:border-[#2563EB] transition-colors cursor-pointer"
+              className="w-full min-h-[42px] flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-xs font-semibold text-[#141C27] dark:text-[#F8FAFC] hover:border-[#00668A] dark:hover:border-cyan-300/60 transition-colors cursor-pointer"
             >
               <span className="truncate">
                 {activeParty
                   ? `${activeParty.name} (${activeParty.partyType === 'customer' ? 'مشتری' : activeParty.partyType === 'vendor' ? 'تأمین‌کننده' : 'دوطرفه'})`
                   : 'انتخاب طرف‌حساب...'}
               </span>
-              <span className="text-[11px] text-[#2563EB] dark:text-blue-400 font-bold shrink-0">تغییر</span>
+              <span className="text-[11px] text-[#00668A] dark:text-[#67E8F9] font-bold shrink-0">تغییر</span>
             </button>
 
             {parties.length > 1 && (
@@ -424,10 +424,10 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
                       key={p.id}
                       type="button"
                       onClick={() => setSelectedPartyId(p.id)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-xl text-[11px] font-semibold border transition-colors cursor-pointer ${
                         selected
-                          ? 'bg-blue-50 dark:bg-blue-950/60 border-[#2563EB] text-[#1D4ED8] dark:text-blue-300'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-300'
+                          ? 'bg-sky-100/85 dark:bg-sky-400/20 border-[#00668A]/45 dark:border-cyan-300/55 text-[#00668A] dark:text-[#67E8F9]'
+                          : 'glass-pill text-slate-700 dark:text-slate-300 hover:border-[#00668A]/40 dark:hover:border-cyan-300/45'
                       }`}
                     >
                       {p.name}
@@ -457,12 +457,12 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
               {/* Group 2: Product & Quantity + Parkinson Quick Qty Chips */}
               <div className="apex-law-common-region p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 font-bold text-slate-900 dark:text-white">
-                    <Package className="w-3.5 h-3.5 text-[#2563EB] dark:text-blue-400" />
+                  <span className="inline-flex items-center gap-1.5 font-bold text-[#141C27] dark:text-[#F8FAFC]">
+                    <Package className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
                     <span>گام ۲: کالا و مقدار فروش</span>
                   </span>
                   {activeProduct && (
-                    <span className="text-[10.5px] text-emerald-700 dark:text-emerald-400 font-semibold">
+                    <span className="text-[10.5px] text-emerald-700 dark:text-[#34D399] font-semibold">
                       موجودی: {toPersianDigits(activeProduct.stock)} {activeProduct.unit}
                     </span>
                   )}
@@ -470,14 +470,14 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsProductModalOpen(true)}
-                  className="w-full min-h-[42px] flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-semibold text-slate-900 dark:text-white hover:border-[#2563EB] transition-colors cursor-pointer"
+                  className="w-full min-h-[42px] flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-xs font-semibold text-[#141C27] dark:text-[#F8FAFC] hover:border-[#00668A] dark:hover:border-cyan-300/60 transition-colors cursor-pointer"
                 >
                   <span className="truncate">
                     {activeProduct
                       ? `${activeProduct.name} — فی: ${formatMoney(activeProduct.sellPrice, unit)}`
                       : 'انتخاب کالا...'}
                   </span>
-                  <span className="text-[11px] text-[#2563EB] dark:text-blue-400 font-bold shrink-0">تغییر</span>
+                  <span className="text-[11px] text-[#00668A] dark:text-[#67E8F9] font-bold shrink-0">تغییر</span>
                 </button>
 
                 <SearchableSelectModal
@@ -500,7 +500,7 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block text-[11px] text-slate-500 mb-1">
+                    <label className="block text-[11px] text-slate-600 dark:text-[#94A3B8] mb-1">
                       مقدار ({activeProduct?.unit || 'کیلوگرم'})
                     </label>
                     <input
@@ -509,34 +509,34 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
                       dir="ltr"
                       value={quantityKg}
                       onChange={(e) => setQuantityKg(normalizeDigitsToAscii(e.target.value))}
-                      className="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 font-code font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30"
+                      className="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 font-code font-bold text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-slate-500 mb-1">
+                    <label className="block text-[11px] text-slate-600 dark:text-[#94A3B8] mb-1">
                       فی واحد (ریال)
                     </label>
                     <MoneyInput
                       value={effectiveUnitPrice}
                       onValueChange={(val) => setCustomUnitPrice(val)}
                       unitLabel="ریال"
-                      className="py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                      className="py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75"
                     />
                   </div>
                 </div>
 
                 {/* Law 15: Parkinson's Law — One-tap quick quantity presets */}
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-[10.5px] text-slate-500">مقدار سریع:</span>
+                  <span className="text-[10.5px] text-slate-600 dark:text-[#94A3B8]">مقدار سریع:</span>
                   {['10', '50', '100', '250'].map((preset) => (
                     <button
                       key={preset}
                       type="button"
                       onClick={() => setQuantityKg(preset)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold border transition-colors cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-xl text-[11px] font-mono font-bold border transition-colors cursor-pointer ${
                         quantityKg === preset
-                          ? 'bg-[#2563EB] border-[#2563EB] text-white'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-400'
+                          ? 'bg-[#00668A] dark:bg-sky-400 border-cyan-300 text-white dark:text-[#00354A] cyan-glow'
+                          : 'glass-pill text-slate-700 dark:text-slate-300 hover:border-[#00668A]/50 dark:hover:border-cyan-300/50'
                       }`}
                     >
                       {toPersianDigits(preset)}
@@ -547,7 +547,7 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
 
               {/* Group 3: Law 19 (Default Effect) — Highlighted pre-selected default settlement option */}
               <div className="apex-law-common-region p-3.5 space-y-2.5">
-                <div className="font-bold text-slate-900 dark:text-white">
+                <div className="font-bold text-[#141C27] dark:text-[#F8FAFC]">
                   گام ۳: نحوه تسویه فاکتور
                 </div>
                 <div className="space-y-2">
@@ -579,29 +579,29 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
                         onClick={() => setSettlementType(opt.id)}
                         className={`w-full min-h-[44px] px-3 py-2.5 rounded-xl border flex items-center justify-between gap-2 text-right transition-all cursor-pointer ${
                           active
-                            ? 'bg-blue-50/80 dark:bg-blue-950/40 border-[#2563EB] ring-1 ring-[#2563EB]/30'
-                            : 'bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                            ? 'bg-sky-100/75 dark:bg-sky-400/15 border-[#00668A] dark:border-cyan-300/60 ring-1 ring-cyan-400/30'
+                            : 'bg-white/70 dark:bg-[#0B131E]/65 border-slate-200/80 dark:border-white/[0.10] hover:border-slate-300 dark:hover:border-white/20'
                         }`}
                       >
                         <span className="inline-flex items-center gap-2.5 min-w-0">
                           <span
                             className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                              active ? 'border-[#2563EB]' : 'border-slate-300 dark:border-slate-600'
+                              active ? 'border-[#00668A] dark:border-[#67E8F9]' : 'border-slate-300 dark:border-slate-600'
                             }`}
                           >
-                            {active && <span className="w-2 h-2 rounded-full bg-[#2563EB]" />}
+                            {active && <span className="w-2 h-2 rounded-full bg-[#00668A] dark:bg-[#67E8F9]" />}
                           </span>
                           <span className="min-w-0">
-                            <span className="block text-xs font-bold text-slate-900 dark:text-white">
+                            <span className="block text-xs font-bold text-[#141C27] dark:text-[#F8FAFC]">
                               {opt.label}
                             </span>
-                            <span className="block text-[10.5px] text-slate-500 dark:text-slate-400">
+                            <span className="block text-[10.5px] text-slate-600 dark:text-[#94A3B8]">
                               {opt.hint}
                             </span>
                           </span>
                         </span>
                         {opt.isDefault && (
-                          <span className="text-[10px] font-bold text-[#2563EB] dark:text-blue-400 shrink-0">
+                          <span className="text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9] shrink-0">
                             پیش‌فرض
                           </span>
                         )}
@@ -609,9 +609,9 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
                     );
                   })}
                 </div>
-                <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
-                  <span className="text-slate-500">جمع کل قابل پرداخت (با مالیات):</span>
-                  <span className="text-sm font-extrabold font-code tabular-nums text-[#2563EB] dark:text-blue-400">
+                <div className="pt-2 border-t border-slate-200/70 dark:border-white/[0.10] flex items-center justify-between">
+                  <span className="text-slate-600 dark:text-[#94A3B8]">جمع کل قابل پرداخت (با مالیات):</span>
+                  <span className="text-sm font-extrabold font-code tabular-nums text-[#00668A] dark:text-[#67E8F9]">
                     <AnimatedMetricValue value={formatMoney(grandTotal, unit)} />
                   </span>
                 </div>
@@ -621,17 +621,17 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
             <>
               {/* Treasury Step 2: Direction & Account & Amount + Parkinson Quick Amount Chips */}
               <div className="apex-law-common-region p-3.5 space-y-2.5">
-                <div className="font-bold text-slate-900 dark:text-white">
+                <div className="font-bold text-[#141C27] dark:text-[#F8FAFC]">
                   گام ۲: نوع تراکنش و مبلغ
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setTreasuryDirection('receipt')}
-                    className={`min-h-[42px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold border cursor-pointer ${
+                    className={`min-h-[42px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold border transition-all cursor-pointer ${
                       treasuryDirection === 'receipt'
-                        ? 'bg-emerald-600 border-emerald-600 text-white'
-                        : 'bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                        ? 'bg-emerald-600 dark:bg-emerald-500/25 border-emerald-500/70 text-white dark:text-[#34D399] shadow-xs'
+                        : 'bg-white/75 dark:bg-[#0B131E]/70 border-slate-200/80 dark:border-white/[0.12] text-slate-700 dark:text-slate-300'
                     }`}
                   >
                     <ArrowDownLeft className="w-3.5 h-3.5" />
@@ -640,10 +640,10 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
                   <button
                     type="button"
                     onClick={() => setTreasuryDirection('payment')}
-                    className={`min-h-[42px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold border cursor-pointer ${
+                    className={`min-h-[42px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold border transition-all cursor-pointer ${
                       treasuryDirection === 'payment'
-                        ? 'bg-rose-600 border-rose-600 text-white'
-                        : 'bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                        ? 'bg-rose-600 dark:bg-rose-500/25 border-rose-500/70 text-white dark:text-[#FB7185] shadow-xs'
+                        : 'bg-white/75 dark:bg-[#0B131E]/70 border-slate-200/80 dark:border-white/[0.12] text-slate-700 dark:text-slate-300'
                     }`}
                   >
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -652,18 +652,18 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] text-slate-500 mb-1">
+                  <label className="block text-[11px] text-slate-600 dark:text-[#94A3B8] mb-1">
                     حساب بانک یا صندوق
                   </label>
                   <button
                     type="button"
                     onClick={() => setIsAccountModalOpen(true)}
-                    className="w-full min-h-[42px] flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-semibold text-slate-900 dark:text-white hover:border-[#2563EB] transition-colors cursor-pointer"
+                    className="w-full min-h-[42px] flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-xs font-semibold text-[#141C27] dark:text-[#F8FAFC] hover:border-[#00668A] dark:hover:border-cyan-300/60 transition-colors cursor-pointer"
                   >
                     <span className="truncate">
                       {liquidAccounts.find((a) => a.code === treasuryAccountCode)?.title || treasuryAccountCode}
                     </span>
-                    <span className="text-[11px] text-[#2563EB] dark:text-blue-400 font-bold shrink-0">تغییر</span>
+                    <span className="text-[11px] text-[#00668A] dark:text-[#67E8F9] font-bold shrink-0">تغییر</span>
                   </button>
 
                   <SearchableSelectModal
@@ -682,7 +682,7 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] text-slate-500 mb-1">
+                  <label className="block text-[11px] text-slate-600 dark:text-[#94A3B8] mb-1">
                     مبلغ تراکنش (ریال)
                   </label>
                   <MoneyInput
@@ -690,13 +690,13 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
                     onValueChange={(n) => setTreasuryAmount(n)}
                     placeholder="مبلغ دریافت یا پرداخت..."
                     unitLabel="ریال"
-                    className="py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75"
                   />
                 </div>
 
                 {/* Law 15: Parkinson's Law — One-tap quick amount chips */}
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10.5px] text-slate-500">مبلغ آماده:</span>
+                  <span className="text-[10.5px] text-slate-600 dark:text-[#94A3B8]">مبلغ آماده:</span>
                   {[
                     { label: '۱ میلیون ت', irr: 10_000_000 },
                     { label: '۵ میلیون ت', irr: 50_000_000 },
@@ -707,10 +707,10 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
                       key={chip.irr}
                       type="button"
                       onClick={() => setTreasuryAmount(chip.irr)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-colors cursor-pointer ${
                         treasuryAmount === chip.irr
-                          ? 'bg-[#2563EB] border-[#2563EB] text-white'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-400'
+                          ? 'bg-[#00668A] dark:bg-sky-400 border-cyan-300 text-white dark:text-[#00354A] cyan-glow'
+                          : 'glass-pill text-slate-700 dark:text-slate-300 hover:border-[#00668A]/50 dark:hover:border-cyan-300/50'
                       }`}
                     >
                       {chip.label}
@@ -724,14 +724,14 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
                   openLabel="بستن شرح دلخواه"
                 >
                   <div>
-                    <label className="block text-[11px] text-slate-500 mb-1">
+                    <label className="block text-[11px] text-slate-600 dark:text-[#94A3B8] mb-1">
                       شرح کوتاه (اختیاری)
                     </label>
                     <input
                       value={treasuryNote}
                       onChange={(e) => setTreasuryNote(e.target.value)}
                       placeholder="بابت تسویه فاکتور / علی‌الحساب..."
-                      className="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-slate-900 dark:text-white"
+                      className="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-xs text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
                     />
                   </div>
                 </ProgressiveDisclosurePanel>
@@ -741,11 +741,11 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
         </div>
 
         {/* Footer Submit with Morph, Labour Illusion, Interruptible Motion, Von Restorff & Fly-to-Target */}
-        <div className="px-4 py-3 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 flex items-center justify-end gap-2">
+        <div className="px-4 py-3 border-t border-slate-200/75 dark:border-white/[0.10] bg-white/45 dark:bg-[#0B131E]/60 flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer"
+            className="min-h-[44px] px-4 py-2.5 rounded-xl glass-pill text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-[#141C27] dark:hover:text-white cursor-pointer transition-colors"
           >
             انصراف
           </button>
