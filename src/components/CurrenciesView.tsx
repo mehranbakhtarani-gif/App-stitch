@@ -433,10 +433,10 @@ export const CurrenciesView: React.FC<{
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-xl font-extrabold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
             تعریف ارزها و نرخ برابری روزانه
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-1">
             مدیریت ارز پایه دفاتر (ریال)، ارزهای واردات و صادرات نخ و ثبت نرخ برابری روزانه جهت صدور فاکتور و سند ارزی
           </p>
         </div>
@@ -447,17 +447,17 @@ export const CurrenciesView: React.FC<{
               <button
                 type="button"
                 onClick={() => onNavigate('invoices', 'new-sale', 'inv-sale')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                className="stitch-glass-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer"
               >
-                <FileText className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+                <FileText className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
                 <span>صدور فاکتور ارزی</span>
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('vouchers', 'new-voucher', 'voucher-new')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                className="stitch-glass-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer"
               >
-                <BookOpen className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+                <BookOpen className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
                 <span>ثبت سند ارزی</span>
               </button>
             </>
@@ -467,41 +467,41 @@ export const CurrenciesView: React.FC<{
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <div className="glass-panel rounded-[22px] p-4">
+          <div className="flex items-center justify-between text-xs text-slate-600 dark:text-[#94A3B8]">
             <span>ارز پایه دفاتر قانونی</span>
-            <Coins className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+            <Coins className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-lg font-extrabold text-slate-900 dark:text-white font-code">
+            <span className="text-lg font-extrabold text-[#141C27] dark:text-[#F8FAFC] font-code">
               {baseCurrency?.code || 'IRR'}
             </span>
-            <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+            <span className="text-xs font-medium text-slate-600 dark:text-[#94A3B8]">
               ریال ایران
             </span>
           </div>
-          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-[#94A3B8]">
             تمامی ترازها و دفاتر بر مبنای معادل ریالی قفل می‌شوند
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <div className="glass-panel rounded-[22px] p-4">
+          <div className="flex items-center justify-between text-xs text-slate-600 dark:text-[#94A3B8]">
             <span>ارزهای عملیاتی فعال</span>
-            <span className="font-code text-[11px] text-teal-700 dark:text-teal-400 font-semibold">
+            <span className="font-code text-[11px] text-[#00668A] dark:text-[#67E8F9] font-semibold">
               {activeForeignCurrencies.map((c) => c.code).slice(0, 4).join(' · ')}
             </span>
           </div>
-          <div className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white font-code tabular-nums">
+          <div className="mt-2 text-2xl font-extrabold text-[#141C27] dark:text-[#F8FAFC] font-code tabular-nums">
             {toPersianDigits(activeForeignCurrencies.length)} ارز
           </div>
-          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-[#94A3B8]">
             از مجموع {toPersianDigits(currencies.length)} ارز تعریف‌شده در سیستم
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <div className="glass-panel rounded-[22px] p-4">
+          <div className="flex items-center justify-between text-xs text-slate-600 dark:text-[#94A3B8]">
             <span>
               آخرین نرخ {usdSnapshot ? `${usdSnapshot.currency.name} (${usdSnapshot.currency.code})` : 'دلار'}
             </span>
@@ -509,7 +509,7 @@ export const CurrenciesView: React.FC<{
               <span
                 className={`inline-flex items-center gap-0.5 text-[11px] font-code font-semibold ${
                   usdSnapshot.deltaPercent >= 0
-                    ? 'text-rose-600 dark:text-rose-400'
+                    ? 'text-rose-600 dark:text-[#FB7185]'
                     : 'text-emerald-600 dark:text-emerald-400'
                 }`}
               >
@@ -522,34 +522,34 @@ export const CurrenciesView: React.FC<{
               </span>
             )}
           </div>
-          <div className="mt-2 text-xl font-extrabold text-slate-900 dark:text-white font-code tabular-nums">
+          <div className="mt-2 text-xl font-extrabold text-[#141C27] dark:text-[#F8FAFC] font-code tabular-nums">
             {usdSnapshot
               ? formatMoney(usdSnapshot.latestRateToIrr, profile.currencyUnit)
               : '—'}
           </div>
-          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 font-code tabular-nums">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-[#94A3B8] font-code tabular-nums">
             {usdSnapshot?.latestDate
               ? `به‌روزرسانی ${toPersianDigits(usdSnapshot.latestDate)}`
               : 'نرخ پیش‌فرض'}
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <div className="glass-panel rounded-[22px] p-4">
+          <div className="flex items-center justify-between text-xs text-slate-600 dark:text-[#94A3B8]">
             <span>تراکنش‌های ارزی ثبت‌شده</span>
-            <ArrowLeftRight className="w-4 h-4 text-slate-400" />
+            <ArrowLeftRight className="w-4 h-4 text-[#00668A] dark:text-[#38BDF8]" />
           </div>
-          <div className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white font-code tabular-nums">
+          <div className="mt-2 text-2xl font-extrabold text-[#141C27] dark:text-[#F8FAFC] font-code tabular-nums">
             {toPersianDigits(fxStats.totalFxDocs)} فقره
           </div>
-          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-[#94A3B8]">
             {toPersianDigits(fxStats.fxInvoicesCount)} فاکتور ارزی · {toPersianDigits(fxStats.fxVouchersCount)} سند ارزی
           </div>
         </div>
       </div>
 
       {/* Segmented View Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3 min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 dark:border-white/[0.10] pb-3 min-w-0">
         <div className="min-w-0 flex-1">
           <ScrollableSegmentedStrip
             size="sm"

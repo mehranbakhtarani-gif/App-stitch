@@ -15,22 +15,23 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0B0F17" />
+    <meta name="theme-color" content="#0B131E" />
     <script>
       (() => {
         const root = document.documentElement;
         try {
-          const savedMode = window.localStorage.getItem('holoo_theme_mode');
+          const savedMode = window.localStorage.getItem('billion_spatial_theme_v2');
           const mode = savedMode === 'light' || savedMode === 'paper' || savedMode === 'dark' ? savedMode : 'dark';
           root.classList.toggle('dark', mode === 'dark');
           root.classList.toggle('theme-paper', mode === 'paper');
           root.setAttribute('data-theme', mode === 'dark' ? 'dark' : 'light');
         } catch {
-          root.setAttribute('data-theme', root.classList.contains('dark') ? 'dark' : 'light');
+          root.classList.add('dark');
+          root.setAttribute('data-theme', 'dark');
         }
         const syncStatusBarTheme = () => {
           const color = getComputedStyle(root).getPropertyValue('--apex-canvas').trim()
-            || (root.classList.contains('dark') ? '#0B0F17' : '#F8FAFC');
+            || (root.classList.contains('dark') ? '#0B131E' : '#F8F9FF');
           const meta = document.querySelector('meta[name="theme-color"]');
           if (meta && color && meta.content !== color) meta.content = color;
         };
@@ -259,7 +260,7 @@
       });
     </script>
   </head>
-  <body class="bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0B0F17] dark:text-slate-100 antialiased selection:bg-indigo-500/20 selection:text-indigo-900 dark:selection:text-indigo-200">
+  <body class="bg-[#F8F9FF] text-[#141C27] dark:bg-[#0B131E] dark:text-[#F8FAFC] antialiased selection:bg-sky-400/25 selection:text-sky-900 dark:selection:text-cyan-200">
     <div id="billion-splash" role="status" aria-label="Billion.co" aria-live="polite">
       <div class="billion-stage">
         <div class="billion-trail" aria-hidden="true"></div>

@@ -728,10 +728,10 @@ export const WarehouseCrmOpsView: React.FC<{
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
+        <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
           انبار تخصصی لات/BOM و فروش اقساطی
         </h1>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+        <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-1">
           ردیابی شماره لات و شید رنگ نخ، برگه‌های مستقل انبار و کالای امانی، فرمول تولید (BOM)، دفترچه قسط و تخفیف پلکانی حجمی
         </p>
       </div>
@@ -792,9 +792,9 @@ export const WarehouseCrmOpsView: React.FC<{
         <div className="space-y-5 text-xs">
           <form
             onSubmit={handleAddDyeLot}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3"
+            className="glass-panel rounded-[22px] p-5 space-y-3"
           >
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+            <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
               ثبت پارت / شماره لات و شید رنگ جدید (جلوگیری از اختلاط رنگ در بافت)
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">

@@ -6,7 +6,7 @@
  * WCAG contrast calculation, and resilient localStorage persistence.
  */
 
-export const UI_THEME_STORAGE_KEY = 'holoo_ui_theme_customizer_v1';
+export const UI_THEME_STORAGE_KEY = 'billion_ui_theme_spatial_v2';
 export const UI_THEME_CHANGE_EVENT = 'holoo-ui-theme-changed';
 
 export interface UiThemeConfig {
@@ -28,18 +28,27 @@ export interface UiThemePreset {
 }
 
 export const DEFAULT_UI_THEME: UiThemeConfig = {
-  presetId: 'apex-indigo',
-  primaryColor: '#6366F1',
-  secondaryAccent: '#10B981',
+  presetId: 'spatial-cyan',
+  primaryColor: '#38BDF8',
+  secondaryAccent: '#34D399',
   warningAccent: '#F59E0B',
-  dangerAccent: '#EF4444',
+  dangerAccent: '#FB7185',
 };
 
 export const UI_THEME_PRESETS: UiThemePreset[] = [
   {
+    id: 'spatial-cyan',
+    name: 'آبی فضایی Billion.co (پیش‌فرض)',
+    description: 'پالت شیشه‌ای تاریک اوبسیدین با درخشش فیروزه‌ای یخی و کنتراست مالی دقیق',
+    primaryColor: '#38BDF8',
+    secondaryAccent: '#34D399',
+    warningAccent: '#F59E0B',
+    dangerAccent: '#FB7185',
+  },
+  {
     id: 'apex-indigo',
     name: 'نیلی کلاسیک Billion.co',
-    description: 'پالت پیش‌فرض حسابداری شرکتی با تمرکز بالا',
+    description: 'پالت حسابداری شرکتی نیلی با تمرکز بالا',
     primaryColor: '#6366F1',
     secondaryAccent: '#10B981',
     warningAccent: '#F59E0B',

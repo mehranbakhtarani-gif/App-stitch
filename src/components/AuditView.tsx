@@ -282,10 +282,10 @@ export const AuditView: React.FC<{
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
             مرکز حسابرسی هوشمند و کنترل یکپارچگی دفاتر
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-1">
             بررسی خودکار تراز اسناد، حالت حسابرس مستقل، ردیابی اسناد، محیط آزمایشی، بستن دوره، مهاجرت نسخه ۲.۰.۳ و بایگانی مدارک
           </p>
         </div>
@@ -294,22 +294,24 @@ export const AuditView: React.FC<{
             <button
               type="button"
               onClick={onOpenSystemHealth}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg border border-teal-200 dark:border-teal-800 bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-950 whitespace-nowrap"
+              className="stitch-glass-btn inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl whitespace-nowrap cursor-pointer"
             >
-              <Activity className="w-4 h-4" />
+              <Activity className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
               <span>پایش کامل سلامت سیستم و آفلاین</span>
             </button>
           )}
           <button
+            type="button"
             onClick={() => renumberVouchersChronologically()}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+            className="stitch-glass-btn inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl whitespace-nowrap cursor-pointer"
           >
-            <ListOrdered className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+            <ListOrdered className="w-4 h-4 text-[#00668A] dark:text-[#38BDF8]" />
             <span>مرتب‌سازی و شماره‌گذاری مجدد اسناد</span>
           </button>
           <button
+            type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl whitespace-nowrap transition-colors cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             <span>چاپ گزارش حسابرسی</span>
@@ -318,7 +320,7 @@ export const AuditView: React.FC<{
       </div>
 
       {/* Enterprise Audit & Control Sub-Navigation (Horizontal Scrollable + Sliding Active Pill) */}
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-2 no-print space-y-2">
+      <div className="border-b border-slate-200/70 dark:border-white/[0.10] pb-2 no-print space-y-2">
         <LayoutGroup id="audit-main-tabs">
           <div className="apex-hscroll-strip flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
             {AUDIT_TABS.map((t) => {
@@ -328,10 +330,10 @@ export const AuditView: React.FC<{
                   key={t.id}
                   type="button"
                   onClick={() => setActiveTab(t.id)}
-                  className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`relative px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
-                      ? 'text-white'
-                      : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      ? 'text-white dark:text-[#00354A]'
+                      : 'glass-pill text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
                   }`}
                 >
                   {isActive && (
@@ -339,7 +341,7 @@ export const AuditView: React.FC<{
                       layoutId="audit-active-tab-pill"
                       transition={FILTER_PILL_SPRING}
                       aria-hidden="true"
-                      className="absolute inset-0 rounded-lg bg-teal-700 shadow-2xs"
+                      className="absolute inset-0 rounded-xl bg-[#00668A] dark:bg-sky-400 cyan-glow"
                     />
                   )}
                   <span className="relative z-10">{t.label}</span>
@@ -375,9 +377,9 @@ export const AuditView: React.FC<{
         <>
       {/* Audit Summary KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 print-container">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+        <div className="glass-panel rounded-[22px] p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">امتیاز سلامت حسابداری</span>
+            <span className="text-xs font-medium text-slate-600 dark:text-[#94A3B8]">امتیاز سلامت حسابداری</span>
             <ShieldCheck className="w-4 h-4 text-teal-700 dark:text-teal-400" />
           </div>
           <div className="mt-2.5 text-2xl font-bold font-code tabular-nums text-slate-900 dark:text-white">

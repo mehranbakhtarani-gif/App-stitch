@@ -39,6 +39,7 @@ import {
   ShieldCheck,
   Ship,
   SlidersHorizontal,
+  Sparkles,
   Store,
   Sun,
   TrendingUp,
@@ -48,6 +49,11 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
+import {
+  StitchAtmosphericBackdropModal,
+  useStitchBackdrop,
+} from './components/stitch/StitchAtmosphericBackdropModal';
+import { StitchFloatingAiOrb } from './components/stitch/StitchFloatingAiOrb';
 import { ModuleSkeletonFallback, DrawerSkeletonFallback } from './components/UnifiedSkeletons';
 import { useGlobalTableCrosshairEngine } from './components/TableFocusWrapper';
 import { SmartBreadcrumbBar, VisitedNavEntry } from './components/SmartBreadcrumbBar';
@@ -521,12 +527,12 @@ export default function App() {
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
     try {
-      const saved = window.localStorage.getItem('apex_sidebar_collapsed_v1');
+      const saved = window.localStorage.getItem('billion_rail_collapsed_v2');
       if (saved === 'true') return true;
       if (saved === 'false') return false;
-      return false;
+      return true;
     } catch {
-      return false;
+      return true;
     }
   });
   const [zenTableMode, setZenTableMode] = useState<boolean>(() => {
@@ -544,7 +550,7 @@ export default function App() {
     const next = !sidebarCollapsed;
     setSidebarCollapsed(next);
     try {
-      window.localStorage.setItem('apex_sidebar_collapsed_v1', String(next));
+      window.localStorage.setItem('billion_rail_collapsed_v2', String(next));
     } catch {
       // ignore
     }
@@ -617,9 +623,9 @@ export default function App() {
   const [activeSubKey, setActiveSubKey] = useState<string | null>(null);
   const [themeMode, setThemeMode] = useState<'dark' | 'light' | 'paper'>(() => {
     if (typeof window === 'undefined') return 'dark';
-    const saved = window.localStorage.getItem('holoo_theme_mode');
+    const saved = window.localStorage.getItem('billion_spatial_theme_v2');
     if (saved === 'light' || saved === 'paper' || saved === 'dark') return saved;
-    return 'dark'; // Dark Mode Default matching Zenith reference
+    return 'dark';
   });
   const darkMode = themeMode === 'dark';
   const [appearancePrefs, updateAppearancePrefs] = useAppearancePreferences();
@@ -759,6 +765,8 @@ export default function App() {
   const [showQuickCreateMenu, setShowQuickCreateMenu] = useState(false);
   const [showAccountMenu, setShowAccountMenu] = useState(false);
   const [showCloudPopover, setShowCloudPopover] = useState(false);
+  const [showBackdropModal, setShowBackdropModal] = useState(false);
+  const stitchBackdrop = useStitchBackdrop(themeMode);
   const [sessionLocked, setSessionLocked] = useState(false);
   const [sessionLockReason, setSessionLockReason] = useState<'idle' | 'manual'>('idle');
   const [sessionLockConfig, setSessionLockConfig] = useState(() => loadSessionLockConfig());
@@ -850,7 +858,7 @@ export default function App() {
       updateAppearancePrefs({ palette: 'indigo' });
     }
     try {
-      window.localStorage.setItem('holoo_theme_mode', themeMode);
+      window.localStorage.setItem('billion_spatial_theme_v2', themeMode);
     } catch {
       // ignore storage quota errors
     }
@@ -1350,7 +1358,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion={appearancePrefs.reducedMotion ? 'always' : 'user'}>
-    <div className="h-dvh min-h-0 overflow-hidden flex spatial-canvas-bg text-[#141C27] dark:text-[#F8FAFC] transition-colors">
+    <div
+      style={stitchBackdrop.backdropStyle}
+      className="h-dvh min-h-0 overflow-hidden flex flex-col gap-3 md:gap-4 px-2.5 pt-2.5 md:px-5 md:pt-4 md:pb-4 spatial-canvas-bg text-[#141C27] dark:text-[#F8FAFC] transition-colors"
+    >
       <a
         href="#main-accounting-viewport"
         className={`sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-2 ${Z_LAYER.skipLink} focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#00668A] dark:focus:bg-sky-400 focus:text-white dark:focus:text-[#00354A] focus:text-xs focus:font-semibold`}
@@ -1358,1342 +1369,794 @@ export default function App() {
         پرش به محتوای اصلی
       </a>
 
-      {/* Spatial Glassmorphism Collapsible Navigation Rail (Desktop: Side-by-Side 62px↔256px | Mobile <768px: Floating Bottom Dock + Slide-Over Full Menu Drawer) */}
-      <aside
-        data-sidebar-mode={isSideRailCollapsed ? 'rail' : 'menu'}
-        style={{
-          width: isSideRailCollapsed
-            ? isCompactViewport
-              ? '52px'
-              : isOverlaySidebarViewport
-                ? '60px'
-                : '62px'
-            : `${sidebarWidth}px`,
-          minWidth: isSideRailCollapsed
-            ? isCompactViewport
-              ? '52px'
-              : isOverlaySidebarViewport
-                ? '60px'
-                : '62px'
-            : undefined,
-        }}
-        className={`relative ${Z_LAYER.sidebar} ${
-          zenTableMode ? 'hidden' : 'hidden md:flex flex-col'
-        } shrink-0 flex-shrink-0 h-dvh sticky top-0 glass-panel !border-y-0 !border-r-0 border-l border-slate-300/65 dark:border-white/[0.12] ${
-          isResizingSidebar || isOverlaySidebarViewport
-            ? ''
-            : 'transition-[width,min-width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
-        } no-print overflow-visible`}
+      {/* STITCH FLOATING TOP CAPSULE HEADER (Full-width across Desktop & Mobile PWA) */}
+      <header
+        data-bar-glass={topBarPrefs.glassStyle}
+        className={`relative ${Z_LAYER.topChrome} glass-panel rounded-full px-3 sm:px-5 ${
+          topBarPrefs.compactBar ? 'py-2' : 'py-2.5'
+        } flex items-center justify-between gap-2 sm:gap-4 shrink-0 no-print`}
       >
-        {/* Subtle Ice-Cyan Ambient Top Aura in Dark Mode */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-48 hidden dark:block bg-[radial-gradient(ellipse_at_top_right,rgba(56,189,248,0.16),transparent_70%)]"
-        />
-
-        {!isSideRailCollapsed && !isOverlaySidebarViewport && (
-          <div
-            role="separator"
-            aria-orientation="vertical"
-            aria-label="تغییر عرض نوار کناری"
-            title="کشیدن برای تغییر عرض منوی کناری (دوبار کلیک برای بازنشانی)"
-            onPointerDown={handleSidebarResizeStart}
-            onDoubleClick={() => {
-              setSidebarWidth(244);
-              try {
-                window.localStorage.setItem('apex_sidebar_width_v1', '244');
-              } catch {
-                // ignore
-              }
-            }}
-            className={`apex-pane-resizer absolute top-0 bottom-0 left-0 w-1.5 z-[30] ${
-              isResizingSidebar ? 'is-resizing' : ''
-            }`}
-          />
-        )}
-
-        {/* Brand Lockup + Built-in Mode Switcher (Full Menu <-> Icon Rail) */}
-        <div
-          className={`relative z-10 h-14 flex items-center border-b border-slate-200/75 dark:border-white/[0.10] shrink-0 overflow-hidden ${
-            isSideRailCollapsed
-              ? 'px-1.5 sm:px-2 justify-center'
-              : 'px-2.5 sm:px-3.5 justify-between gap-1.5 sm:gap-2'
-          }`}
-        >
+        {/* Zone 1 (Right / RTL Start): Brand Lockup + Fiscal Year + Zen Exit Trigger */}
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0">
+          {zenTableMode && (
+            <button
+              type="button"
+              data-testid="sidebar-mode-toggle"
+              onClick={toggleZenTableMode}
+              title="خروج از تمام‌عرض و نمایش نوار ناوبری (Alt+F)"
+              aria-label="نمایش نوار ناوبری"
+              className="inline-flex h-8 px-3 items-center justify-center gap-1 rounded-full border border-[#00668A]/35 dark:border-cyan-300/45 bg-sky-100/80 dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9] text-[11px] font-semibold cursor-pointer shrink-0 whitespace-nowrap"
+            >
+              <PanelRightOpen className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">نمایش منو</span>
+            </button>
+          )}
           <button
             type="button"
-            onClick={() => (isSideRailCollapsed ? handleToggleSidebarMode() : navigate('dashboard'))}
-            title={isSideRailCollapsed ? 'باز کردن منوی کامل Billion' : 'داشبورد Billion'}
-            className="flex items-center gap-2 sm:gap-2.5 min-w-0 text-right cursor-pointer group"
+            onClick={() => navigate('dashboard', undefined, 'dashboard')}
+            title="بازگشت به مرکز فرماندهی Billion.co"
+            className="flex items-center gap-2.5 min-w-0 text-right cursor-pointer group"
           >
-            <div className="w-8 h-8 rounded-xl bg-sky-400/20 dark:bg-sky-400/20 border border-[#00668A]/35 dark:border-cyan-300/50 flex items-center justify-center text-[#00668A] dark:text-[#67E8F9] font-black text-sm cyan-glow shrink-0 transition-transform duration-200 group-hover:scale-105">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sky-400/20 border border-[#00668A]/35 dark:border-cyan-300/45 flex items-center justify-center text-[#00668A] dark:text-[#67E8F9] font-black text-base cyan-glow shrink-0 transition-transform duration-200 group-hover:scale-105">
               B
             </div>
-            {!isSideRailCollapsed && (
-              <div className="min-w-0 overflow-hidden">
-                <div className="text-[13.5px] sm:text-[14px] font-extrabold tracking-tight text-[#141C27] dark:text-[#F8FAFC] truncate leading-tight">
-                  Billion
-                </div>
-                <div className="text-[9.5px] sm:text-[10px] font-medium text-slate-500 dark:text-[#94A3B8] tabular-nums font-code truncate">
-                  Billion.co · {toPersianDigits(profile.fiscalYear)}
-                </div>
-              </div>
-            )}
-          </button>
-
-          {!isSideRailCollapsed && (
-            <button
-              type="button"
-              onClick={handleToggleSidebarMode}
-              title="جمع‌کردن سایدبار به حالت فقط آیکون (Alt+B)"
-              aria-label="تبدیل سایدبار به حالت فقط آیکون"
-              className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-500 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] hover:bg-slate-200/70 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
-            >
-              <PanelRightClose className="w-4 h-4" />
-            </button>
-          )}
-        </div>
-
-        {/* Sectioned Flat Navigation or Sleek Icon Rail with Viewport-Positioned Dark Pill Tooltips */}
-        <nav
-          data-tour="sidebar-nav"
-          onScroll={() => {
-            if (hoveredSlimTip) setHoveredSlimTip(null);
-          }}
-          className={`no-scrollbar relative z-10 flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-y-contain ${
-            isSideRailCollapsed ? 'px-1 sm:px-1.5 py-1.5' : 'px-2 sm:px-3 py-3 sm:py-3.5'
-          }`}
-          aria-label="منوی اصلی Billion"
-        >
-          {isSideRailCollapsed ? (
-            <LayoutGroup id="sidebar-slim-rail">
-              <div className="flex flex-col items-center gap-0.5">
-                {/* Dedicated Menu Mode Trigger moved out of top header into Icon Rail */}
-                <button
-                  type="button"
-                  data-testid="sidebar-mode-toggle"
-                  onClick={handleToggleSidebarMode}
-                  title="باز کردن حالت منوی کامل (Alt+B)"
-                  aria-label="باز کردن حالت منو"
-                  aria-pressed={isSidebarMenuExpanded}
-                  className={`w-10 py-1 mb-0.5 rounded-xl border flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${
-                    isSidebarMenuExpanded
-                      ? 'bg-[#00668A] dark:bg-sky-400 border-[#00668A] dark:border-cyan-300 text-white dark:text-[#00354A] shadow-sm'
-                      : 'bg-sky-100/80 dark:bg-sky-400/12 border-[#00668A]/30 dark:border-cyan-300/35 text-[#00668A] dark:text-[#67E8F9] hover:border-cyan-300'
-                  }`}
-                >
-                  <PanelRightOpen className="w-3.5 h-3.5 shrink-0" />
-                  <span className="text-[8.5px] font-bold leading-none">منو</span>
-                </button>
-                <div
-                  aria-hidden="true"
-                  className="w-6 h-px bg-slate-200/90 dark:bg-white/[0.10] my-1"
-                />
-                {VIDEO_SIDEBAR_SECTIONS.map((section, sIdx) => (
-                  <React.Fragment key={section.id}>
-                    {sIdx > 0 && (
-                      <div
-                        aria-hidden="true"
-                        className="w-6 h-px bg-slate-200/90 dark:bg-white/[0.10] my-1"
-                      />
-                    )}
-                    {section.items.map((item) => {
-                      const Icon = item.icon;
-                      const active = isSidebarItemActive(item);
-                      const badge = getSidebarItemBadge(item.id);
-
-                      return (
-                        <div
-                          key={item.id}
-                          className="relative w-full flex justify-center"
-                          onPointerEnter={(e) => {
-                            if (e.pointerType !== 'mouse') return;
-                            if (
-                              typeof window !== 'undefined' &&
-                              window.matchMedia &&
-                              !window.matchMedia('(hover: hover) and (pointer: fine)').matches
-                            ) {
-                              return;
-                            }
-                            const rect = e.currentTarget.getBoundingClientRect();
-                            const vw = document.documentElement.clientWidth || window.innerWidth;
-                            setHoveredSlimTip({
-                              item,
-                              badge,
-                              top: rect.top + rect.height / 2,
-                              right: Math.max(isCompactViewport ? 60 : 70, vw - rect.left + 8),
-                            });
-                            prefetchModule(item.module);
-                          }}
-                          onPointerLeave={() =>
-                            setHoveredSlimTip((cur) => (cur?.item.id === item.id ? null : cur))
-                          }
-                        >
-                          <button
-                            type="button"
-                            onFocus={() => prefetchModule(item.module)}
-                            onClick={() => {
-                              setHoveredSlimTip(null);
-                              navigate(item.module, item.intent, item.subKey);
-                            }}
-                            aria-label={item.label}
-                            className={`relative w-9 h-8 rounded-xl flex items-center justify-center transition-colors cursor-pointer ${
-                              active
-                                ? 'text-[#00668A] dark:text-[#67E8F9]'
-                                : 'text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
-                            }`}
-                          >
-                            {active && (
-                              <motion.div
-                                layoutId="slimRailActiveNav"
-                                transition={{ type: 'spring', stiffness: 360, damping: 30, mass: 0.75 }}
-                                className="absolute inset-0 rounded-xl bg-sky-100/85 dark:bg-sky-400/20 border border-[#00668A]/35 dark:border-cyan-300/55 shadow-[0_0_20px_-4px_rgba(103,232,249,0.55)]"
-                              >
-                                <span
-                                  aria-hidden="true"
-                                  className="absolute right-0 top-1/2 -translate-y-1/2 w-[2.5px] h-3.5 rounded-l-full bg-[#00668A] dark:bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,0.9)]"
-                                />
-                              </motion.div>
-                            )}
-                            <Icon className="w-[16px] h-[16px] relative z-10" />
-                            {badge > 0 && (
-                              <span className="absolute -top-0.5 -left-0.5 z-20 min-w-[15px] h-[15px] px-1 rounded-full bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] font-code text-[9px] font-bold flex items-center justify-center leading-none shadow-sm">
-                                {toPersianDigits(badge)}
-                              </span>
-                            )}
-                            {badge === 0 && item.dotAccent && (
-                              <span
-                                aria-hidden="true"
-                                className="absolute top-1.5 left-1.5 z-20 w-1.5 h-1.5 rounded-full bg-[#00668A] dark:bg-[#67E8F9]"
-                              />
-                            )}
-                          </button>
-                        </div>
-                      );
-                    })}
-                  </React.Fragment>
-                ))}
-              </div>
-            </LayoutGroup>
-          ) : (
-            renderFlatSidebarNav('desktop')
-          )}
-        </nav>
-
-        {/* Viewport-Anchored Floating Spatial Glass Pill Tooltip (unclipped on scroll) */}
-        <AnimatePresence>
-          {isSideRailCollapsed && hoveredSlimTip && (
-            <motion.div
-              key={`rail-tip-${hoveredSlimTip.item.id}`}
-              initial={{ opacity: 0, x: 10, scale: 0.92 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, x: 6, scale: 0.94 }}
-              transition={{ type: 'spring', stiffness: 480, damping: 32, mass: 0.65 }}
-              style={{ top: hoveredSlimTip.top, right: hoveredSlimTip.right }}
-              className="pointer-events-none fixed -translate-y-1/2 z-[65]"
-            >
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0B131E]/95 backdrop-blur-xl text-[#F8FAFC] border border-cyan-300/30 shadow-2xl text-xs font-semibold whitespace-nowrap">
-                <span>{hoveredSlimTip.item.label}</span>
-                {hoveredSlimTip.badge > 0 && (
-                  <span className="font-code text-[10px] px-1.5 py-0.5 rounded-md bg-sky-400 text-[#00354A] leading-none font-bold">
-                    {toPersianDigits(hoveredSlimTip.badge)}
-                  </span>
-                )}
-                {hoveredSlimTip.item.shortcut && (
-                  <span className="font-code text-[10px] text-[#94A3B8]">
-                    {hoveredSlimTip.item.shortcut}
-                  </span>
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Law 7 (Serial Position Effect): Anchor primary CTA at the bottom end of navigation */}
-        <div className="relative z-10 border-t border-slate-200/80 dark:border-white/[0.10] bg-white/40 dark:bg-[#0B131E]/55 shrink-0 p-2.5 space-y-2">
-          {isSideRailCollapsed ? (
-            <div className="flex flex-col items-center gap-2 py-0.5">
-              <button
-                type="button"
-                onClick={() => navigate('invoices', 'new-sale', 'inv-sale')}
-                title="ثبت سریع فاکتور فروش (F2)"
-                aria-label="ثبت سریع فاکتور فروش"
-                className="apex-law-von-restorff w-9 h-9 rounded-xl inline-flex items-center justify-center cursor-pointer shrink-0 active:scale-95"
-              >
-                <Plus className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('settings', 'rbac', 'tool-rbac')}
-                title={`${activeOperator.fullName} — پروفایل و تنظیمات`}
-                aria-label="پروفایل کاربر"
-                className="w-9 h-9 rounded-full overflow-hidden ring-2 ring-[#2563EB]/30 hover:ring-[#2563EB] transition-all cursor-pointer shrink-0"
-              >
-                {profile.profilePhotoData && !avatarError ? (
-                  <img
-                    src={profile.profilePhotoData}
-                    alt={activeOperator.fullName}
-                    className="w-full h-full object-cover"
-                  />
-                ) : !avatarError ? (
-                  <img
-                    src={financeDirectorAvatar}
-                    alt={activeOperator.fullName}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <span className="w-full h-full bg-[#2563EB] text-white flex items-center justify-center text-xs font-bold">
-                    {activeOperator.fullName.slice(0, 1)}
-                  </span>
-                )}
-              </button>
-            </div>
-          ) : (
-            <>
-              <button
-                type="button"
-                onClick={() => navigate('invoices', 'new-sale', 'inv-sale')}
-                className="apex-law-von-restorff w-full min-h-[42px] px-3 py-2 rounded-xl flex items-center justify-between gap-2 text-xs font-bold text-white cursor-pointer active:scale-[0.985]"
-              >
-                <span className="inline-flex items-center gap-2 truncate">
-                  <Plus className="w-4 h-4 shrink-0" />
-                  <span className="truncate">ثبت سریع فاکتور</span>
+            <div className="flex flex-col min-w-0">
+              <div className="flex items-center gap-1.5">
+                <span className="text-sm sm:text-[15px] font-extrabold tracking-tight text-[#141C27] dark:text-[#F8FAFC] leading-none">
+                  Billion.co
                 </span>
-                <span className="font-code text-[10px] px-1.5 py-0.5 rounded bg-white/20 text-white shrink-0">
-                  F2
+                <span className="md:hidden px-2 py-0.5 rounded-full bg-sky-400/15 border border-cyan-300/30 text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9] tabular-nums">
+                  {toPersianDigits(profile.fiscalYear)}
                 </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('settings', 'rbac', 'tool-rbac')}
-                className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-200/60 dark:hover:bg-white/[0.05] transition-colors text-right cursor-pointer"
-              >
-                <span className="block w-8 h-8 rounded-full overflow-hidden ring-2 ring-[#2563EB]/25 shrink-0">
-                  {profile.profilePhotoData && !avatarError ? (
-                    <img
-                      src={profile.profilePhotoData}
-                      alt={activeOperator.fullName}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : !avatarError ? (
-                    <img
-                      src={financeDirectorAvatar}
-                      alt={activeOperator.fullName}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <span className="w-full h-full bg-[#2563EB] text-white flex items-center justify-center text-xs font-bold">
-                      {activeOperator.fullName.slice(0, 1)}
-                    </span>
-                  )}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="text-xs font-bold text-[#0F172A] dark:text-white truncate leading-tight">
-                    {activeOperator.fullName}
-                  </div>
-                  <div className="text-[10.5px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                    {RBAC_ROLE_LABELS[activeOperator.role].split('(')[0].trim()}
-                    {localMesh.connectedPeerCount > 0
-                      ? ` · ${toPersianDigits(localMesh.connectedPeerCount)} همگام`
-                      : ''}
-                  </div>
-                </div>
-              </button>
-            </>
-          )}
-        </div>
-      </aside>
-
-      {/* Slide-Over Full Menu Drawer for Viewports < 768px (Always-mounted GPU CSS transitions + instant touch swipe-to-close) */}
-      <div
-        role="dialog"
-        aria-modal={mobileMenuOpen ? 'true' : undefined}
-        aria-hidden={!mobileMenuOpen}
-        aria-label="منوی ناوبری موبایل"
-        data-open={mobileMenuOpen ? 'true' : 'false'}
-        className={`apex-mobile-drawer-overlay fixed inset-0 ${Z_LAYER.modalOverlay} md:hidden flex no-print`}
-      >
-        <div
-          ref={mobileDrawerPanelRef}
-          onTouchStart={handleMobileDrawerTouchStart}
-          onTouchMove={handleMobileDrawerTouchMove}
-          onTouchEnd={handleMobileDrawerTouchEnd}
-          onTouchCancel={handleMobileDrawerTouchEnd}
-          className="apex-mobile-drawer-panel w-64 sm:w-72 max-w-[78vw] glass-panel !border-y-0 !border-r-0 h-full border-l border-slate-300/65 dark:border-white/[0.14] flex flex-col shadow-2xl"
-        >
-          <div className="h-14 px-3 flex items-center justify-between gap-2 border-b border-slate-200/75 dark:border-white/[0.10] shrink-0">
-            <div className="flex items-center gap-2 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-sky-400/20 border border-[#00668A]/35 dark:border-cyan-300/50 flex items-center justify-center text-[#00668A] dark:text-[#67E8F9] font-black text-sm cyan-glow shrink-0">
-                B
               </div>
-              <div className="min-w-0">
-                <div className="font-extrabold text-sm text-[#141C27] dark:text-[#F8FAFC] leading-tight truncate">
-                  Billion
-                </div>
-                <div className="text-[10px] text-slate-500 dark:text-[#94A3B8] font-code truncate">
-                  Billion.co · {toPersianDigits(profile.fiscalYear)}
-                </div>
-              </div>
-            </div>
-            <button
-              type="button"
-              tabIndex={mobileMenuOpen ? undefined : -1}
-              onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex items-center gap-1 px-2.5 min-h-[34px] py-1 rounded-xl glass-pill text-[11px] font-semibold text-slate-700 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] active:scale-95 transition-transform cursor-pointer shrink-0 touch-manipulation"
-              aria-label="بستن منو"
-            >
-              <X className="w-3.5 h-3.5 shrink-0" />
-              <span>بستن</span>
-            </button>
-          </div>
-          <nav className="apex-mobile-drawer-scroll flex-1 min-h-0 overflow-y-auto p-2.5">
-            {renderMobileDrawerNav()}
-          </nav>
-          <div className="p-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] border-t border-slate-200/80 dark:border-white/[0.10] bg-white/45 dark:bg-[#0B131E]/65 space-y-2 shrink-0">
-            <button
-              type="button"
-              tabIndex={mobileMenuOpen ? undefined : -1}
-              onClick={() => {
-                setMobileMenuOpen(false);
-                navigate('invoices', 'new-sale', 'inv-sale');
-              }}
-              className="apex-law-von-restorff w-full min-h-[44px] px-3 py-2 rounded-xl flex items-center justify-center gap-2 text-xs font-bold active:scale-[0.985] cursor-pointer touch-manipulation"
-            >
-              <Plus className="w-4 h-4 shrink-0" />
-              <span>ثبت سریع فاکتور جدید</span>
-            </button>
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                tabIndex={mobileMenuOpen ? undefined : -1}
-                onClick={cycleThemeMode}
-                className="flex-1 min-w-0 min-h-[36px] inline-flex items-center justify-center gap-1 py-1.5 px-1.5 text-[11px] font-semibold rounded-xl border border-slate-200 dark:border-[#1E2E54] bg-white dark:bg-[#0D1630] text-slate-700 dark:text-slate-200 active:scale-95 transition-transform cursor-pointer whitespace-nowrap touch-manipulation"
-                aria-label="تغییر پوسته"
-              >
-                {themeMode === 'dark' ? (
-                  <Moon className="w-3.5 h-3.5 text-[#7FA2FF] shrink-0" />
-                ) : themeMode === 'paper' ? (
-                  <BookOpen className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-                ) : (
-                  <Sun className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                )}
-                <span className="truncate">
-                  {themeMode === 'dark' ? 'تاریک' : themeMode === 'paper' ? 'کاغذی' : 'روشن'}
-                </span>
-              </button>
-              <button
-                type="button"
-                tabIndex={mobileMenuOpen ? undefined : -1}
-                onClick={() => setCurrencyUnit(profile.currencyUnit === 'IRT' ? 'IRR' : 'IRT')}
-                className="flex-1 min-w-0 min-h-[36px] inline-flex items-center justify-center gap-1 py-1.5 px-1.5 text-[11px] font-semibold rounded-xl border border-slate-200 dark:border-[#1E2E54] bg-white dark:bg-[#0D1630] text-slate-700 dark:text-slate-200 active:scale-95 transition-transform cursor-pointer whitespace-nowrap touch-manipulation"
-              >
-                <span className="truncate">واحد: {profile.currencyUnit === 'IRT' ? 'تومان' : 'ریال'}</span>
-              </button>
-              <button
-                type="button"
-                tabIndex={mobileMenuOpen ? undefined : -1}
-                onClick={() => setAudioEnabled(!audioEnabled)}
-                className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 dark:border-[#1E2E54] bg-white dark:bg-[#0D1630] text-slate-600 dark:text-slate-300 active:scale-95 transition-transform cursor-pointer touch-manipulation"
-                aria-label={audioEnabled ? 'قطع صدای برنامه' : 'وصل صدای برنامه'}
-              >
-                {audioEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-              </button>
-            </div>
-            <button
-              type="button"
-              tabIndex={mobileMenuOpen ? undefined : -1}
-              onClick={() => {
-                setMobileMenuOpen(false);
-                navigate('settings', 'rbac', 'tool-rbac');
-              }}
-              className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-200/60 dark:hover:bg-white/[0.05] active:scale-[0.985] transition-transform text-right cursor-pointer touch-manipulation"
-            >
-              <span className="block w-8 h-8 rounded-full overflow-hidden ring-2 ring-[#3B66F5]/25 shrink-0">
-                {profile.profilePhotoData && !avatarError ? (
-                  <img
-                    src={profile.profilePhotoData}
-                    alt={activeOperator.fullName}
-                    className="w-full h-full object-cover"
-                  />
-                ) : !avatarError ? (
-                  <img
-                    src={financeDirectorAvatar}
-                    alt={activeOperator.fullName}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <span className="w-full h-full bg-[#3B66F5] text-white flex items-center justify-center text-xs font-bold">
-                    {activeOperator.fullName.slice(0, 1)}
-                  </span>
-                )}
+              <span className="hidden sm:inline text-[10.5px] font-medium text-slate-500 dark:text-[#94A3B8] truncate mt-0.5 max-w-[190px]">
+                {activeModule === 'dashboard' ? 'هسته مالی و ERP سازمانی' : breadcrumbText}
               </span>
-              <div className="min-w-0 flex-1">
-                <div className="text-xs font-bold text-[#0F172A] dark:text-white truncate leading-tight">
-                  {activeOperator.fullName}
-                </div>
-                <div className="text-[10.5px] text-slate-500 dark:text-[#667AA3] truncate mt-0.5">
-                  {RBAC_ROLE_LABELS[activeOperator.role].split('(')[0].trim()}
-                </div>
-              </div>
-            </button>
-          </div>
+            </div>
+          </button>
         </div>
-        <div
-          aria-hidden="true"
-          className="apex-mobile-drawer-backdrop flex-1 bg-slate-950/55"
-          onPointerDown={() => setMobileMenuOpen(false)}
-        />
-      </div>
 
-      {/* Main Content Shell */}
-      <div className="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden relative">
-        {/* Floating Spatial Glass Top Header Stack */}
-        <div
-          data-bar-glass={topBarPrefs.glassStyle}
-          className={`${
-            topBarPrefs.stickyHeader
-              ? `sticky top-2 sm:top-2.5 ${Z_LAYER.topChrome}`
-              : `relative ${Z_LAYER.topChrome}`
-          } mx-2.5 sm:mx-4 lg:mx-6 mt-2 sm:mt-2.5 rounded-[24px] sm:rounded-[28px] flex flex-col gap-0 glass-panel`}
-        >
-        {/* Crisp Floating Top Utility Bar */}
-        <header
-          data-bar-glass={topBarPrefs.glassStyle}
-          className={`relative ${Z_LAYER.headerBar} mt-0 min-w-0 ${
-            topBarPrefs.compactBar ? 'h-12' : 'h-14'
-          } px-2.5 sm:px-5 ${
-            topBarPrefs.showTabsBar || topBarPrefs.showBreadcrumbBar
-              ? 'border-b border-slate-200/70 dark:border-white/[0.10]'
-              : ''
-          } flex items-center justify-between gap-1.5 sm:gap-4 no-print transition-[height] duration-150`}
-        >
-          {/* Zone 1 (Start): Clean Page Title (plus Zen exit trigger only when Zen full-width hides sidebar) */}
-          <div className="flex items-center gap-2 min-w-0 flex-1 lg:flex-initial lg:max-w-[300px] xl:max-w-[350px]">
-            {zenTableMode && (
-              <button
-                type="button"
-                data-testid="sidebar-mode-toggle"
-                onClick={toggleZenTableMode}
-                title="خروج از تمام‌عرض و نمایش سایدبار (Alt+F)"
-                aria-label="نمایش سایدبار"
-                className="inline-flex h-8 px-3 items-center justify-center gap-1 rounded-full border border-[#00668A]/35 dark:border-cyan-300/45 bg-sky-100/80 dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9] text-[11px] font-semibold cursor-pointer shrink-0 whitespace-nowrap"
-              >
-                <PanelRightOpen className="w-3.5 h-3.5 shrink-0" />
-                <span>نمایش منو</span>
-              </button>
-            )}
-            <h1 className="min-w-0 text-[13px] sm:text-[15px] font-bold text-[#141C27] dark:text-[#F8FAFC] tracking-tight truncate">
-              {breadcrumbText}
-            </h1>
-          </div>
+        {/* Zone 2 (Center): Wide Pill-Shaped Ctrl+K Global Command Search Bar */}
+        {topBarPrefs.showSearch && (
+          <button
+            type="button"
+            data-tour="global-search"
+            onClick={() => setShowCommandPalette(true)}
+            className="hidden lg:flex flex-1 max-w-xl min-w-0 h-10 items-center justify-between gap-3 px-4 rounded-full bg-white/75 dark:bg-[#0B131E]/65 border border-slate-300/60 dark:border-white/12 hover:border-[#00668A]/50 dark:hover:border-cyan-300/50 text-xs text-slate-600 dark:text-[#94A3B8] transition-all cursor-pointer"
+          >
+            <span className="flex items-center gap-2.5 min-w-0 truncate">
+              <Search className="w-4 h-4 shrink-0 text-[#00668A] dark:text-[#67E8F9]" />
+              <span className="truncate">جستجوی سند، فاکتور، طرف‌حساب یا دستور سریع...</span>
+            </span>
+            <span className="flex items-center gap-1.5 shrink-0">
+              <kbd className="font-code text-[10px] px-2 py-0.5 rounded-full bg-slate-100/90 dark:bg-[#132030]/90 border border-slate-200 dark:border-white/12 text-slate-600 dark:text-[#67E8F9]">
+                Ctrl+K
+              </kbd>
+            </span>
+          </button>
+        )}
 
-          {/* Zone 2 (Center): Frosted Spatial Global Search Trigger (Ctrl+K) */}
+        {/* Zone 3 (Left / RTL End): Mesh Status Pill + Notifications + Controls + Profile/Fiscal Pill */}
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
+          {/* Compact Search Pill for Mobile & Tablet (< lg) */}
           {topBarPrefs.showSearch && (
             <button
               type="button"
-              data-tour="global-search"
               onClick={() => setShowCommandPalette(true)}
-              className="hidden lg:flex flex-1 max-w-[360px] min-w-0 h-9 items-center justify-between gap-3 px-3.5 text-xs text-slate-600 dark:text-[#94A3B8] glass-pill hover:border-[#00668A]/45 dark:hover:border-cyan-300/45 rounded-full transition-colors cursor-pointer"
+              title="جستجوی هوشمند منوها، اسناد و حساب‌ها (Ctrl+K)"
+              aria-label="جستجوی هوشمند منوها، اسناد و حساب‌ها"
+              className="inline-flex lg:hidden h-9 px-2.5 sm:w-9 sm:px-0 items-center justify-center gap-1.5 rounded-full bg-white/70 dark:bg-[#0B131E]/65 border border-slate-300/60 dark:border-white/12 text-slate-600 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] transition-colors cursor-pointer shrink-0"
             >
-              <span className="flex items-center gap-2 min-w-0 truncate">
-                <Search className="w-3.5 h-3.5 shrink-0 text-[#00668A] dark:text-[#67E8F9]" />
-                <span className="truncate">جستجو در منوها، اسناد و حساب‌ها...</span>
-              </span>
-              <kbd className="font-code text-[10px] px-2 py-0.5 rounded-full bg-white/80 dark:bg-[#0B131E]/80 border border-slate-200 dark:border-white/15 text-slate-500 dark:text-[#94A3B8] shrink-0">
-                Ctrl+K
-              </kbd>
+              <Search className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
+              <span className="md:hidden text-[11px] font-medium">جستجو</span>
+              <span
+                aria-hidden="true"
+                className={`md:hidden w-2 h-2 rounded-full ${
+                  isOnline ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]' : 'bg-amber-400'
+                }`}
+              />
             </button>
           )}
 
-          {/* Zone 3 (End): Uniform h-9 Action Cluster + Luminous Cyan CTA + Account Menu */}
-          <div className="flex items-center gap-1 sm:gap-1.5 min-w-0 shrink-0">
-            {/* Compact Search Icon for Tablet (< lg, >= 480px) */}
-            {topBarPrefs.showSearch && (
-              <button
-                type="button"
-                onClick={() => setShowCommandPalette(true)}
-                title="جستجوی هوشمند منوها، اسناد و حساب‌ها (Ctrl+K)"
-                aria-label="جستجوی هوشمند منوها، اسناد و حساب‌ها"
-                className="hidden min-[480px]:inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
-              >
-                <Search className="w-[18px] h-[18px]" />
-              </button>
-            )}
-
-            {/* Primary Luminous Sky-Accent Quick Create (+ جدید) Launcher */}
-            {topBarPrefs.showQuickCreate && (
-              <div className="relative min-w-0 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    window.dispatchEvent(new Event('apex:close-topbar-popovers'));
-                    setShowCloudPopover(false);
-                    setShowToolsMenu(false);
-                    setShowAccountMenu(false);
-                    setShowQuickCreateMenu((p) => !p);
-                  }}
-                  title="ثبت سریع فاکتور، سند حسابداری یا چک جدید"
-                  aria-label="ثبت سریع سند یا فاکتور جدید"
-                  aria-expanded={showQuickCreateMenu}
-                  className="h-8 w-8 sm:h-9 sm:w-auto sm:px-3.5 min-w-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] text-xs font-bold cyan-glow transition-all cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <Plus className="w-3.5 h-3.5 shrink-0" />
-                  <span className="hidden md:inline truncate">جدید</span>
-                </button>
-
-                {showQuickCreateMenu && (
-                  <div
-                    className={`fixed inset-0 ${Z_LAYER.popoverBackdrop}`}
-                    onClick={() => setShowQuickCreateMenu(false)}
-                    aria-hidden="true"
-                  />
-                )}
-                <AnimatePresence>
-                  {showQuickCreateMenu && (
-                    <motion.div
-                      key="quick-create-popover"
-                      initial={{ opacity: 0, y: -8, scale: 0.96 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -6, scale: 0.97 }}
-                        transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                        className={`fixed inset-x-3 top-20 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-56 ${Z_LAYER.popoverSurface} rounded-2xl apex-glass-popover p-1.5 text-right space-y-0.5`}
-                      >
-                        <div className="px-2.5 py-1 text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-200/60 dark:border-white/[0.08] mb-1">
-                          ثبت فوری عملیات مالی
-                        </div>
-                        {[
-                          {
-                            label: 'فاکتور فروش جدید',
-                            icon: FileText,
-                            accent: 'text-emerald-600 dark:text-emerald-400',
-                            onClick: () => navigate('invoices', 'new-sale', 'inv-sale'),
-                          },
-                          {
-                            label: 'فاکتور خرید جدید',
-                            icon: FileSpreadsheet,
-                            accent: 'text-sky-600 dark:text-sky-400',
-                            onClick: () => navigate('invoices', 'new-purchase', 'inv-purchase'),
-                          },
-                          {
-                            label: 'سند حسابداری جدید',
-                            icon: BookOpen,
-                            accent: 'text-[#3B66F5] dark:text-[#7C9BFF]',
-                            onClick: () => navigate('vouchers', 'new-voucher', 'voucher-new'),
-                          },
-                          {
-                            label: 'ثبت چک و خزانه',
-                            icon: Landmark,
-                            accent: 'text-amber-600 dark:text-amber-400',
-                            onClick: () => navigate('treasury', 'cheques', 'tr-cheques'),
-                          },
-                        ].map((action) => {
-                          const Icon = action.icon;
-                          return (
-                            <button
-                              key={action.label}
-                              type="button"
-                              onClick={() => {
-                                setShowQuickCreateMenu(false);
-                                action.onClick();
-                              }}
-                              className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-100/80 dark:hover:bg-white/[0.08] transition-colors cursor-pointer text-right"
-                            >
-                              <Icon className={`w-4 h-4 shrink-0 ${action.accent}`} />
-                              <span className="truncate">{action.label}</span>
-                            </button>
-                          );
-                        })}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            )}
-
-            {/* Optional Pinned Action Palette Trigger (Alt+P) */}
-            {topBarPrefs.showActionPalette && (
-              <button
-                type="button"
-                onClick={() => setShowActionPalette(true)}
-                title="پالت دستورات فوری حسابداری (Alt+P)"
-                aria-label="پالت دستورات فوری حسابداری"
-                className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-600 dark:text-slate-300 hover:bg-white/55 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
-              >
-                <Command className="w-[17px] h-[17px] text-indigo-600 dark:text-indigo-400" />
-              </button>
-            )}
-
-            {/* Optional Pinned Table Density Toggle (Alt+D) */}
-            {topBarPrefs.showTableDensity && (
-              <div className="hidden md:flex shrink-0">
-                <TableDensityToggle variant="header-button" className="h-9 !rounded-full" />
-              </div>
-            )}
-
-            {/* Floating Paper-Tape Calculator Toggle (Alt+C) */}
-            {topBarPrefs.showCalculator && (
-              <button
-                type="button"
-                onClick={() => setShowCalculator((prev) => !prev)}
-                title="ماشین‌حساب حسابداری شناور با نوار کاغذی و تزریق به فیلد مبلغ (Alt+C)"
-                aria-label="باز کردن ماشین‌حساب حسابداری"
-                className={`hidden md:inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors cursor-pointer shrink-0 ${
-                  showCalculator
-                    ? 'bg-teal-600 text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-white/55 dark:hover:bg-white/[0.08]'
-                }`}
-              >
-                <Calculator className="w-[17px] h-[17px]" />
-              </button>
-            )}
-
-            {/* Single Unified Smart Financial Alerts & Activity Bell */}
-            {topBarPrefs.showAlerts && (
-              <button
-                type="button"
-                data-fly-target="notifications"
-                onClick={() => {
+          {/* Offline-First 3-Device Live P2P Mesh Status Pill */}
+          {topBarPrefs.showCloudSync && (
+            <div className="hidden sm:block shrink-0">
+              <HeaderMeshStatusWidget
+                localMesh={localMesh}
+                isOnline={isOnline}
+                deviceLabel={deviceLabel}
+                combinedPendingQueueCount={combinedPendingQueueCount}
+                conflictDefaultMode={conflictDefaultMode}
+                onUpdateConflictMode={updateConflictDefaultMode}
+                lastLocalBackupAt={lastLocalBackupAt}
+                localSnapshotCount={localSnapshots.length}
+                onTriggerLocalBackup={() => void triggerLocalBackupNow(false)}
+                open={showCloudPopover}
+                onToggle={() => {
                   window.dispatchEvent(new Event('apex:close-topbar-popovers'));
-                  setShowCloudPopover(false);
                   setShowQuickCreateMenu(false);
                   setShowToolsMenu(false);
                   setShowAccountMenu(false);
-                  setShowAlertsDrawer(true);
+                  setShowCloudPopover((p) => !p);
                 }}
-                title="مرکز اعلان‌های هوشمند (چک‌ها، تراز و ردپای آخرین اسناد)"
-                aria-label="مرکز اعلان‌های مالی و اقدامات اخیر"
-                className="relative h-8 w-8 sm:h-9 sm:w-9 inline-flex items-center justify-center rounded-full text-slate-600 dark:text-slate-300 hover:bg-white/55 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
-              >
-                <Bell className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
-                {chequeAlertSummary.urgentAlerts.length + auditReport.errorCount > 0 && (
-                  <span className="absolute top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-rose-600 text-white text-[9.5px] font-bold font-code tabular-nums flex items-center justify-center leading-none shadow-xs">
-                    {toPersianDigits(chequeAlertSummary.urgentAlerts.length + auditReport.errorCount)}
-                  </span>
-                )}
-              </button>
-            )}
+                onClose={() => setShowCloudPopover(false)}
+                onOpenP2PSettings={() => navigate('settings', 'local-folder-mesh', 'tool-settings')}
+                onOpenLocalBackupSettings={() => navigate('settings', 'local-backup', 'tool-local-backup')}
+                onOpenQueueMonitor={() => setShowQueueMonitor(true)}
+                onOpenAuditLog={() => navigate('audit', 'p2p_mesh_log', 'audit-center')}
+              />
+            </div>
+          )}
 
-            {/* Offline-First 3-Device Live P2P Mesh Status Indicator & Popover */}
-            {topBarPrefs.showCloudSync && (
-              <div className="hidden sm:block shrink-0">
-                <HeaderMeshStatusWidget
-                  localMesh={localMesh}
-                  isOnline={isOnline}
-                  deviceLabel={deviceLabel}
-                  combinedPendingQueueCount={combinedPendingQueueCount}
-                  conflictDefaultMode={conflictDefaultMode}
-                  onUpdateConflictMode={updateConflictDefaultMode}
-                  lastLocalBackupAt={lastLocalBackupAt}
-                  localSnapshotCount={localSnapshots.length}
-                  onTriggerLocalBackup={() => void triggerLocalBackupNow(false)}
-                  open={showCloudPopover}
-                  onToggle={() => {
-                    window.dispatchEvent(new Event('apex:close-topbar-popovers'));
-                    setShowQuickCreateMenu(false);
-                    setShowToolsMenu(false);
-                    setShowAccountMenu(false);
-                    setShowCloudPopover((p) => !p);
-                  }}
-                  onClose={() => setShowCloudPopover(false)}
-                  onOpenP2PSettings={() => navigate('settings', 'local-folder-mesh', 'tool-settings')}
-                  onOpenLocalBackupSettings={() => navigate('settings', 'local-backup', 'tool-local-backup')}
-                  onOpenQueueMonitor={() => setShowQueueMonitor(true)}
-                  onOpenAuditLog={() => navigate('audit', 'p2p_mesh_log', 'audit-center')}
-                />
-              </div>
-            )}
+          {/* Currency Unit Quick Pill (Desktop) */}
+          <button
+            type="button"
+            onClick={() => {
+              const nextUnit = profile.currencyUnit === 'IRT' ? 'IRR' : 'IRT';
+              setCurrencyUnit(nextUnit);
+              showToast(
+                nextUnit === 'IRT'
+                  ? 'واحد نمایش به «تومان» تغییر یافت.'
+                  : 'واحد نمایش به «ریال» تغییر یافت.'
+              );
+            }}
+            title="تغییر سریع واحد پول نمایش (تومان / ریال)"
+            aria-label="تغییر واحد پول نمایش"
+            className="hidden xl:inline-flex h-9 px-3 items-center gap-1.5 rounded-full glass-pill text-[11px] font-bold text-[#00668A] dark:text-[#67E8F9] hover:border-cyan-300/50 transition-colors cursor-pointer shrink-0"
+          >
+            <Coins className="w-3.5 h-3.5 shrink-0" />
+            <span>{profile.currencyUnit === 'IRT' ? 'تومان' : 'ریال'}</span>
+          </button>
 
-            {/* Optional Pinned 1-Click Privacy Blur Button (Alt+H) */}
-            {topBarPrefs.showQuickPrivacy && (
-              <button
-                type="button"
-                onClick={() => togglePrivacyBlur()}
-                title={
-                  privacyBlur
-                    ? 'حالت حریم خصوصی فعال است — کلیک برای نمایش مبالغ (Alt+H)'
-                    : 'مخفی‌سازی سریع مبالغ مالی (Alt+H)'
-                }
-                aria-label="مخفی‌سازی سریع مبالغ مالی"
-                aria-pressed={privacyBlur}
-                className={`inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full transition-colors cursor-pointer shrink-0 ${
-                  privacyBlur
-                    ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-400/50'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-white/55 dark:hover:bg-white/[0.08]'
-                }`}
-              >
-                {privacyBlur ? (
-                  <EyeOff className="w-[17px] h-[17px]" />
-                ) : (
-                  <Eye className="w-[17px] h-[17px]" />
-                )}
-              </button>
-            )}
-
-            {/* Animated 1-Click Theme Switch (Dark / Light / Paper — Video 00:13 -> 00:14 morph) */}
-            {topBarPrefs.showQuickTheme && (
-              <button
-                type="button"
-                onClick={cycleThemeMode}
-                title={
-                  themeMode === 'dark'
-                    ? 'پوسته تاریک — کلیک برای حالت روشن'
-                    : themeMode === 'light'
-                      ? 'پوسته روشن — کلیک برای حالت کاغذی'
-                      : 'پوسته کاغذی — کلیک برای حالت تاریک'
-                }
-                aria-label="تغییر سریع پوسته نمایش"
-                className={`h-8 w-8 sm:h-9 sm:w-9 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer shrink-0 overflow-hidden ${
-                  themeMode === 'paper'
-                    ? 'bg-amber-100/80 text-amber-900 border border-amber-300/70'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08]'
-                }`}
-              >
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={themeMode}
-                    initial={{ rotate: -40, scale: 0.65, opacity: 0 }}
-                    animate={{ rotate: 0, scale: 1, opacity: 1 }}
-                    exit={{ rotate: 40, scale: 0.65, opacity: 0 }}
-                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                    className="inline-flex items-center justify-center"
-                  >
-                    {themeMode === 'dark' ? (
-                      <Sun className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px] text-amber-400" />
-                    ) : themeMode === 'paper' ? (
-                      <BookOpen className="w-[16px] h-[16px] sm:w-[17px] sm:h-[17px] text-amber-800" />
-                    ) : (
-                      <Moon className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px] text-[#3B66F5]" />
-                    )}
-                  </motion.span>
-                </AnimatePresence>
-              </button>
-            )}
-
-            {/* Appearance Studio (Theme Mode + Privacy Blur + Palettes + Glass + Glow) */}
-            {topBarPrefs.showAppearance && (
-              <div className="shrink-0">
-                <AppearanceStudioPopover
-                  themeMode={themeMode}
-                  onSelectThemeMode={(mode) => applyThemeMode(mode)}
-                  onSwitchToDark={() => applyThemeMode('dark')}
-                  onOpenAdvancedTheme={() => navigate('settings', 'ui-theme', 'tool-ui-theme')}
-                  onOpenChange={(isOpen) => {
-                    if (isOpen) {
-                      setShowCloudPopover(false);
-                      setShowQuickCreateMenu(false);
-                      setShowToolsMenu(false);
-                      setShowAccountMenu(false);
-                    }
-                  }}
-                />
-              </div>
-            )}
-
-            {/* Quick Workspace Tools & Top Bar Customization Menu */}
-            <div className="relative" data-tour="action-palette">
+          {/* Primary Luminous Cyan Quick Create (+ جدید) Launcher */}
+          {topBarPrefs.showQuickCreate && (
+            <div className="relative min-w-0 shrink-0 hidden sm:block">
               <button
                 type="button"
                 onClick={() => {
                   window.dispatchEvent(new Event('apex:close-topbar-popovers'));
                   setShowCloudPopover(false);
-                  setShowQuickCreateMenu(false);
+                  setShowToolsMenu(false);
                   setShowAccountMenu(false);
-                  setShowToolsMenu((p) => !p);
+                  setShowQuickCreateMenu((p) => !p);
                 }}
-                title="ابزارهای سریع و شخصی‌سازی دکمه‌های نوار بالا"
-                aria-label="ابزارهای سریع و شخصی‌سازی نوار بالا"
-                aria-expanded={showToolsMenu}
-                className={`relative h-8 w-8 sm:h-9 sm:w-9 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer shrink-0 ${
-                  showToolsMenu
-                    ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-400/40'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-white/55 dark:hover:bg-white/[0.08]'
-                }`}
+                title="ثبت سریع فاکتور، سند حسابداری یا چک جدید"
+                aria-label="ثبت سریع سند یا فاکتور جدید"
+                aria-expanded={showQuickCreateMenu}
+                className="h-9 px-3.5 min-w-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] text-xs font-extrabold cyan-glow transition-all cursor-pointer whitespace-nowrap shrink-0"
               >
-                <LayoutGrid className="w-[17px] h-[17px]" />
+                <Plus className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden md:inline truncate">جدید</span>
               </button>
 
-              {showToolsMenu && (
+              {showQuickCreateMenu && (
                 <div
                   className={`fixed inset-0 ${Z_LAYER.popoverBackdrop}`}
-                  onClick={() => setShowToolsMenu(false)}
+                  onClick={() => setShowQuickCreateMenu(false)}
                   aria-hidden="true"
                 />
               )}
               <AnimatePresence>
-                {showToolsMenu && (
+                {showQuickCreateMenu && (
                   <motion.div
-                    key="tools-popover"
-                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                    key="quick-create-popover"
+                    initial={{ opacity: 0, y: -8, scale: 0.96 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.97 }}
-                    transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.7 }}
-                    className={`fixed inset-x-3 top-20 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-[348px] max-h-[calc(100dvh-10.5rem)] sm:max-h-[82dvh] overflow-y-auto overscroll-y-contain ${Z_LAYER.popoverSurface} rounded-2xl apex-glass-popover p-2.5 text-right space-y-2`}
+                    exit={{ opacity: 0, y: -6, scale: 0.97 }}
+                    transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                    className={`fixed inset-x-3 top-20 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-56 ${Z_LAYER.popoverSurface} rounded-2xl apex-glass-popover p-1.5 text-right space-y-0.5`}
                   >
-                    {/* 2-Tab Segmented Switch: Quick Tools | Customize Top Bar */}
-                    <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-200/70 dark:border-white/[0.08] min-w-0">
-                      <div className="grid grid-cols-2 gap-1 p-0.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] flex-1 min-w-0">
+                    <div className="px-2.5 py-1 text-[10.5px] font-semibold text-slate-500 dark:text-[#94A3B8] border-b border-slate-200/60 dark:border-white/[0.08] mb-1">
+                      ثبت فوری عملیات مالی
+                    </div>
+                    {[
+                      {
+                        label: 'فاکتور فروش جدید',
+                        icon: FileText,
+                        accent: 'text-emerald-600 dark:text-emerald-400',
+                        onClick: () => navigate('invoices', 'new-sale', 'inv-sale'),
+                      },
+                      {
+                        label: 'فاکتور خرید جدید',
+                        icon: FileSpreadsheet,
+                        accent: 'text-sky-600 dark:text-sky-400',
+                        onClick: () => navigate('invoices', 'new-purchase', 'inv-purchase'),
+                      },
+                      {
+                        label: 'سند حسابداری جدید',
+                        icon: BookOpen,
+                        accent: 'text-[#00668A] dark:text-[#67E8F9]',
+                        onClick: () => navigate('vouchers', 'new-voucher', 'voucher-new'),
+                      },
+                      {
+                        label: 'ثبت چک و خزانه',
+                        icon: Landmark,
+                        accent: 'text-amber-600 dark:text-amber-400',
+                        onClick: () => navigate('treasury', 'cheques', 'tr-cheques'),
+                      },
+                    ].map((action) => {
+                      const Icon = action.icon;
+                      return (
                         <button
+                          key={action.label}
                           type="button"
-                          onClick={() => setToolsPopoverTab('tools')}
-                          className={`min-w-0 inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                            toolsPopoverTab === 'tools'
-                              ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
-                              : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-                          }`}
+                          onClick={() => {
+                            setShowQuickCreateMenu(false);
+                            action.onClick();
+                          }}
+                          className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-800 dark:text-[#F8FAFC] hover:bg-slate-100/80 dark:hover:bg-white/[0.08] transition-colors cursor-pointer text-right"
                         >
-                          <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
-                          <span className="truncate">ابزارهای سریع</span>
+                          <Icon className={`w-4 h-4 shrink-0 ${action.accent}`} />
+                          <span className="truncate">{action.label}</span>
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => setToolsPopoverTab('customize')}
-                          className={`min-w-0 inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                            toolsPopoverTab === 'customize'
-                              ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-xs'
-                              : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-                          }`}
-                        >
-                          <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
-                          <span className="truncate">شخصی‌سازی نوار بالا</span>
-                        </button>
-                      </div>
+                      );
+                    })}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          )}
+
+          {/* Optional Pinned Action Palette Trigger (Alt+P) */}
+          {topBarPrefs.showActionPalette && (
+            <button
+              type="button"
+              onClick={() => setShowActionPalette(true)}
+              title="پالت دستورات فوری حسابداری (Alt+P)"
+              aria-label="پالت دستورات فوری حسابداری"
+              className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full glass-pill text-slate-600 dark:text-[#67E8F9] hover:border-cyan-300/50 transition-colors cursor-pointer shrink-0"
+            >
+              <Command className="w-[17px] h-[17px]" />
+            </button>
+          )}
+
+          {/* Optional Pinned Table Density Toggle (Alt+D) */}
+          {topBarPrefs.showTableDensity && (
+            <div className="hidden md:flex shrink-0">
+              <TableDensityToggle variant="header-button" className="h-9 !rounded-full" />
+            </div>
+          )}
+
+          {/* Floating Paper-Tape Calculator Toggle (Alt+C) */}
+          {topBarPrefs.showCalculator && (
+            <button
+              type="button"
+              onClick={() => setShowCalculator((prev) => !prev)}
+              title="ماشین‌حساب حسابداری شناور با نوار کاغذی و تزریق به فیلد مبلغ (Alt+C)"
+              aria-label="باز کردن ماشین‌حساب حسابداری"
+              className={`hidden md:inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors cursor-pointer shrink-0 ${
+                showCalculator
+                  ? 'bg-sky-400 text-[#00354A] cyan-glow'
+                  : 'glass-pill text-slate-600 dark:text-slate-300 hover:border-cyan-300/45'
+              }`}
+            >
+              <Calculator className="w-[17px] h-[17px]" />
+            </button>
+          )}
+
+          {/* Unified Smart Financial Alerts & Activity Bell */}
+          {topBarPrefs.showAlerts && (
+            <button
+              type="button"
+              data-fly-target="notifications"
+              onClick={() => {
+                window.dispatchEvent(new Event('apex:close-topbar-popovers'));
+                setShowCloudPopover(false);
+                setShowQuickCreateMenu(false);
+                setShowToolsMenu(false);
+                setShowAccountMenu(false);
+                setShowAlertsDrawer(true);
+              }}
+              title="مرکز اعلان‌های هوشمند (چک‌ها، تراز و ردپای آخرین اسناد)"
+              aria-label="مرکز اعلان‌های مالی و اقدامات اخیر"
+              className="relative h-9 w-9 inline-flex items-center justify-center rounded-full glass-pill text-slate-600 dark:text-slate-200 hover:border-cyan-300/45 transition-colors cursor-pointer shrink-0"
+            >
+              <Bell className="w-[17px] h-[17px]" />
+              {chequeAlertSummary.urgentAlerts.length + auditReport.errorCount > 0 ? (
+                <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-500 text-white text-[9.5px] font-bold font-code tabular-nums flex items-center justify-center leading-none shadow-sm">
+                  {toPersianDigits(chequeAlertSummary.urgentAlerts.length + auditReport.errorCount)}
+                </span>
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-2 right-2 w-2 h-2 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,0.9)]"
+                />
+              )}
+            </button>
+          )}
+
+          {/* Optional Pinned 1-Click Privacy Blur Button (Alt+H) */}
+          {topBarPrefs.showQuickPrivacy && (
+            <button
+              type="button"
+              onClick={() => togglePrivacyBlur()}
+              title={
+                privacyBlur
+                  ? 'حالت حریم خصوصی فعال است — کلیک برای نمایش مبالغ (Alt+H)'
+                  : 'مخفی‌سازی سریع مبالغ مالی (Alt+H)'
+              }
+              aria-label="مخفی‌سازی سریع مبالغ مالی"
+              aria-pressed={privacyBlur}
+              className={`hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors cursor-pointer shrink-0 ${
+                privacyBlur
+                  ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-400/50'
+                  : 'glass-pill text-slate-600 dark:text-slate-300 hover:border-cyan-300/45'
+              }`}
+            >
+              {privacyBlur ? <EyeOff className="w-[17px] h-[17px]" /> : <Eye className="w-[17px] h-[17px]" />}
+            </button>
+          )}
+
+          {/* Animated 1-Click Theme Switch (Dark / Light / Paper) */}
+          {topBarPrefs.showQuickTheme && (
+            <button
+              type="button"
+              onClick={cycleThemeMode}
+              title={
+                themeMode === 'dark'
+                  ? 'پوسته تاریک فضایی — کلیک برای حالت روشن'
+                  : themeMode === 'light'
+                    ? 'پوسته روشن — کلیک برای حالت کاغذی'
+                    : 'پوسته کاغذی — کلیک برای حالت تاریک فضایی'
+              }
+              aria-label="تغییر سریع پوسته نمایش"
+              className={`hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors cursor-pointer shrink-0 overflow-hidden ${
+                themeMode === 'paper'
+                  ? 'bg-amber-100/80 text-amber-900 border border-amber-300/70'
+                  : 'glass-pill text-slate-600 dark:text-slate-200 hover:border-cyan-300/45'
+              }`}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={themeMode}
+                  initial={{ rotate: -40, scale: 0.65, opacity: 0 }}
+                  animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                  exit={{ rotate: 40, scale: 0.65, opacity: 0 }}
+                  transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                  className="inline-flex items-center justify-center"
+                >
+                  {themeMode === 'dark' ? (
+                    <Sun className="w-[17px] h-[17px] text-[#67E8F9]" />
+                  ) : themeMode === 'paper' ? (
+                    <BookOpen className="w-[16px] h-[16px] text-amber-800" />
+                  ) : (
+                    <Moon className="w-[17px] h-[17px] text-[#00668A]" />
+                  )}
+                </motion.span>
+              </AnimatePresence>
+            </button>
+          )}
+
+          {/* Stitch Atmospheric Backdrop Studio Trigger */}
+          <button
+            type="button"
+            onClick={() => setShowBackdropModal(true)}
+            title="استودیو پس‌زمینه فضایی و اتمسفر نوری"
+            aria-label="تنظیمات پس‌زمینه فضایی"
+            className="hidden lg:inline-flex h-9 w-9 items-center justify-center rounded-full stitch-glass-btn text-light-primary dark:text-ice-cyan cursor-pointer shrink-0"
+          >
+            <Sparkles className="w-[16px] h-[16px]" />
+          </button>
+
+          {/* Appearance Studio */}
+          {topBarPrefs.showAppearance && (
+            <div className="hidden md:block shrink-0">
+              <AppearanceStudioPopover
+                themeMode={themeMode}
+                onSelectThemeMode={(mode) => applyThemeMode(mode)}
+                onSwitchToDark={() => applyThemeMode('dark')}
+                onOpenAdvancedTheme={() => navigate('settings', 'ui-theme', 'tool-ui-theme')}
+                onOpenChange={(isOpen) => {
+                  if (isOpen) {
+                    setShowCloudPopover(false);
+                    setShowQuickCreateMenu(false);
+                    setShowToolsMenu(false);
+                    setShowAccountMenu(false);
+                  }
+                }}
+              />
+            </div>
+          )}
+
+          {/* Quick Workspace Tools & Top Bar Customization Menu */}
+          <div className="relative hidden sm:block" data-tour="action-palette">
+            <button
+              type="button"
+              onClick={() => {
+                window.dispatchEvent(new Event('apex:close-topbar-popovers'));
+                setShowCloudPopover(false);
+                setShowQuickCreateMenu(false);
+                setShowAccountMenu(false);
+                setShowToolsMenu((p) => !p);
+              }}
+              title="ابزارهای سریع و شخصی‌سازی دکمه‌های نوار بالا"
+              aria-label="ابزارهای سریع و شخصی‌سازی نوار بالا"
+              aria-expanded={showToolsMenu}
+              className={`relative h-9 w-9 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer shrink-0 ${
+                showToolsMenu
+                  ? 'bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9] border border-cyan-300/50'
+                  : 'glass-pill text-slate-600 dark:text-slate-300 hover:border-cyan-300/45'
+              }`}
+            >
+              <LayoutGrid className="w-[17px] h-[17px]" />
+            </button>
+
+            {showToolsMenu && (
+              <div
+                className={`fixed inset-0 ${Z_LAYER.popoverBackdrop}`}
+                onClick={() => setShowToolsMenu(false)}
+                aria-hidden="true"
+              />
+            )}
+            <AnimatePresence>
+              {showToolsMenu && (
+                <motion.div
+                  key="tools-popover"
+                  initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                  transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.7 }}
+                  className={`fixed inset-x-3 top-20 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-[348px] max-h-[calc(100dvh-10.5rem)] sm:max-h-[82dvh] overflow-y-auto overscroll-y-contain ${Z_LAYER.popoverSurface} rounded-2xl apex-glass-popover p-2.5 text-right space-y-2`}
+                >
+                  <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-200/70 dark:border-white/[0.08] min-w-0">
+                    <div className="grid grid-cols-2 gap-1 p-0.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.06] flex-1 min-w-0">
                       <button
                         type="button"
-                        onClick={() => setShowToolsMenu(false)}
-                        className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer shrink-0"
-                        aria-label="بستن منو"
+                        onClick={() => setToolsPopoverTab('tools')}
+                        className={`min-w-0 inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                          toolsPopoverTab === 'tools'
+                            ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                        }`}
                       >
-                        <X className="w-3.5 h-3.5" />
+                        <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate">ابزارهای سریع</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setToolsPopoverTab('customize')}
+                        className={`min-w-0 inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                          toolsPopoverTab === 'customize'
+                            ? 'bg-white dark:bg-slate-800 text-[#00668A] dark:text-[#67E8F9] shadow-xs'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                        }`}
+                      >
+                        <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate">شخصی‌سازی نوار بالا</span>
                       </button>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowToolsMenu(false)}
+                      className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer shrink-0"
+                      aria-label="بستن منو"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
 
-                    {toolsPopoverTab === 'tools' ? (
-                      <div className="space-y-1.5">
-                        {/* Always-reachable Search if user hid it from Top Bar */}
-                        {!topBarPrefs.showSearch && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setShowToolsMenu(false);
-                              setShowCommandPalette(true);
-                            }}
-                            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
-                          >
-                            <span className="inline-flex items-center gap-2">
-                              <Search className="w-4 h-4 text-indigo-500 shrink-0" />
-                              <span>جستجوی هوشمند سراسری</span>
-                            </span>
-                            <kbd className="font-code text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400">
-                              Ctrl+K
-                            </kbd>
-                          </button>
-                        )}
-
-                        {/* Action Palette (Alt+P) */}
+                  {toolsPopoverTab === 'tools' ? (
+                    <div className="space-y-1.5">
+                      {!topBarPrefs.showSearch && (
                         <button
                           type="button"
                           onClick={() => {
                             setShowToolsMenu(false);
-                            setShowActionPalette(true);
+                            setShowCommandPalette(true);
                           }}
                           className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
                         >
                           <span className="inline-flex items-center gap-2">
-                            <Command className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                            <span>پالت دستورات فوری حسابداری</span>
+                            <Search className="w-4 h-4 text-sky-400 shrink-0" />
+                            <span>جستجوی هوشمند سراسری</span>
                           </span>
                           <kbd className="font-code text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400">
-                            Alt+P
+                            Ctrl+K
                           </kbd>
                         </button>
+                      )}
 
-                        {/* Calculator */}
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setShowToolsMenu(false);
-                            setShowCalculator((prev) => !prev);
-                          }}
-                          className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
-                        >
-                          <span className="inline-flex items-center gap-2">
-                            <Calculator className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
-                            <span>ماشین‌حساب حسابداری شناور</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowToolsMenu(false);
+                          setShowActionPalette(true);
+                        }}
+                        className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <Command className="w-4 h-4 text-sky-400 shrink-0" />
+                          <span>پالت دستورات فوری حسابداری</span>
+                        </span>
+                        <kbd className="font-code text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400">
+                          Alt+P
+                        </kbd>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowToolsMenu(false);
+                          setShowCalculator((prev) => !prev);
+                        }}
+                        className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <Calculator className="w-4 h-4 text-emerald-400 shrink-0" />
+                          <span>ماشین‌حساب حسابداری شناور</span>
+                        </span>
+                        <kbd className="font-code text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400">
+                          Alt+C
+                        </kbd>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowToolsMenu(false);
+                          setShowUniversalExcelImport(true);
+                        }}
+                        className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <FileSpreadsheet className="w-4 h-4 text-sky-accent shrink-0" />
+                          <span>ورود گروهی اکسل (کالا، طرف‌حساب، سند)</span>
+                        </span>
+                        <span className="text-[10px] font-bold text-light-primary dark:text-ice-cyan">
+                          Excel
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowToolsMenu(false);
+                          setShowBackdropModal(true);
+                        }}
+                        className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <Sparkles className="w-4 h-4 text-ice-cyan shrink-0" />
+                          <span>پس‌زمینه فضایی و اتمسفر نوری</span>
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowToolsMenu(false);
+                          setShowOfflineGuide(true);
+                        }}
+                        className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <BookOpen className="w-4 h-4 text-amber-warn shrink-0" />
+                          <span>راهنمای هوشمند آفلاین (Alt+G)</span>
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const nextUnit = profile.currencyUnit === 'IRT' ? 'IRR' : 'IRT';
+                          setCurrencyUnit(nextUnit);
+                          showToast(
+                            nextUnit === 'IRT'
+                              ? 'واحد نمایش به «تومان» تغییر یافت.'
+                              : 'واحد نمایش به «ریال» تغییر یافت.'
+                          );
+                        }}
+                        className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <Wallet className="w-4 h-4 text-cyan-400 shrink-0" />
+                          <span>واحد پول نمایش برنامه</span>
+                        </span>
+                        <span className="text-[11px] font-bold text-[#00668A] dark:text-[#67E8F9]">
+                          {profile.currencyUnit === 'IRT' ? 'تومان' : 'ریال'}
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowToolsMenu(false);
+                          toggleZenTableMode();
+                        }}
+                        className="hidden lg:flex w-full items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          {zenTableMode ? (
+                            <Minimize2 className="w-4 h-4 text-cyan-400 shrink-0" />
+                          ) : (
+                            <Maximize2 className="w-4 h-4 text-slate-400 shrink-0" />
+                          )}
+                          <span>نمای تمام‌عرض جداول (بدون منوی کناری)</span>
+                        </span>
+                        <kbd className="font-code text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400">
+                          Alt+F
+                        </kbd>
+                      </button>
+
+                      <div className="px-2.5 py-2 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                          تراکم جداول مالی
+                        </span>
+                        <TableDensityToggle variant="segmented" />
+                      </div>
+
+                      <div className="px-2.5 py-2 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] space-y-2">
+                        <div className="flex items-center justify-between gap-2 text-[11px]">
+                          <span className="inline-flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200">
+                            <ShieldCheck
+                              className={`w-3.5 h-3.5 shrink-0 ${
+                                auditReport.errorCount > 0 ? 'text-rose-400' : 'text-emerald-400'
+                              }`}
+                            />
+                            <span>
+                              {auditReport.errorCount > 0
+                                ? `${toPersianDigits(auditReport.errorCount)} خطای تراز شناسایی شد`
+                                : 'سلامت و تراز دفاتر مطلوب'}
+                            </span>
                           </span>
-                          <kbd className="font-code text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400">
-                            Alt+C
-                          </kbd>
-                        </button>
-
-                        {/* Alerts Center Shortcut (always reachable even if Bell hidden) */}
-                        {!topBarPrefs.showAlerts && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setShowToolsMenu(false);
-                              setShowAlertsDrawer(true);
-                            }}
-                            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
-                          >
-                            <span className="inline-flex items-center gap-2">
-                              <Bell className="w-4 h-4 text-rose-500 shrink-0" />
-                              <span>مرکز اعلان‌های مالی و فعالیت‌ها</span>
-                            </span>
-                            {chequeAlertSummary.urgentAlerts.length + auditReport.errorCount > 0 && (
-                              <span className="font-code text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-600 text-white">
-                                {toPersianDigits(
-                                  chequeAlertSummary.urgentAlerts.length + auditReport.errorCount
-                                )}
-                              </span>
-                            )}
-                          </button>
-                        )}
-
-                        {/* Currency switch remains available in the tools menu */}
-                        <button
-                            type="button"
-                            onClick={() => {
-                              const nextUnit = profile.currencyUnit === 'IRT' ? 'IRR' : 'IRT';
-                              setCurrencyUnit(nextUnit);
-                              showToast(
-                                nextUnit === 'IRT'
-                                  ? 'واحد نمایش به «تومان» تغییر یافت.'
-                                  : 'واحد نمایش به «ریال» تغییر یافت.'
-                              );
-                            }}
-                            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
-                          >
-                            <span className="inline-flex items-center gap-2">
-                              <Wallet className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
-                              <span>واحد پول نمایش برنامه</span>
-                            </span>
-                            <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">
-                              {profile.currencyUnit === 'IRT' ? 'تومان' : 'ریال'}
-                            </span>
-                        </button>
-
-                        {/* Fallback Theme & Privacy Controls if Appearance & Quick buttons hidden */}
-                        {!topBarPrefs.showAppearance && !topBarPrefs.showQuickTheme && (
-                          <button
-                            type="button"
-                            onClick={cycleThemeMode}
-                            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
-                          >
-                            <span className="inline-flex items-center gap-2">
-                              {themeMode === 'dark' ? (
-                                <Sun className="w-4 h-4 text-amber-400 shrink-0" />
-                              ) : themeMode === 'paper' ? (
-                                <BookOpen className="w-4 h-4 text-amber-700 shrink-0" />
-                              ) : (
-                                <Moon className="w-4 h-4 text-indigo-500 shrink-0" />
-                              )}
-                              <span>تغییر پوسته نمایش</span>
-                            </span>
-                            <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                              {themeMode === 'dark' ? 'تاریک' : themeMode === 'paper' ? 'کاغذی' : 'روشن'}
-                            </span>
-                          </button>
-                        )}
-
-                        {!topBarPrefs.showAppearance && !topBarPrefs.showQuickPrivacy && (
-                          <button
-                            type="button"
-                            onClick={() => togglePrivacyBlur()}
-                            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
-                          >
-                            <span className="inline-flex items-center gap-2">
-                              {privacyBlur ? (
-                                <EyeOff className="w-4 h-4 text-amber-600 shrink-0" />
-                              ) : (
-                                <Eye className="w-4 h-4 text-slate-500 shrink-0" />
-                              )}
-                              <span>حالت حریم خصوصی (تارکردن مبالغ)</span>
-                            </span>
-                            <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                              {privacyBlur ? 'فعال' : 'خاموش'}
-                            </span>
-                          </button>
-                        )}
-
-                        {!topBarPrefs.showCloudSync && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setShowToolsMenu(false);
-                              navigate('settings', 'local-folder-mesh', 'tool-settings');
-                            }}
-                            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
-                          >
-                            <span className="inline-flex items-center gap-2">
-                              <Network className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
-                              <span>همگام‌سازی P2P و بکاپ محلی</span>
-                            </span>
-                            <span className="text-[10.5px] text-slate-500 dark:text-slate-400">
-                              {localMesh.connectedPeerCount > 0
-                                ? `${toPersianDigits(localMesh.connectedPeerCount)} همتا`
-                                : 'محلی'}
-                            </span>
-                          </button>
-                        )}
-
-                        {/* Full-Width Zen Table Mode */}
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setShowToolsMenu(false);
-                            toggleZenTableMode();
-                          }}
-                          className="hidden lg:flex w-full items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
-                        >
-                          <span className="inline-flex items-center gap-2">
-                            {zenTableMode ? (
-                              <Minimize2 className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
-                            ) : (
-                              <Maximize2 className="w-4 h-4 text-slate-500 shrink-0" />
-                            )}
-                            <span>نمای تمام‌عرض جداول (بدون منوی کناری)</span>
+                          <span className="font-code text-[10px] text-slate-500 dark:text-slate-400">
+                            {lastLocalBackupAt ? toPersianDigits(lastLocalBackupAt) : 'بکاپ محلی'}
                           </span>
-                          <kbd className="font-code text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400">
-                            Alt+F
-                          </kbd>
-                        </button>
-
-                        {/* Table Density Switch */}
-                        <div className="px-2.5 py-2 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-                            تراکم جداول مالی
-                          </span>
-                          <TableDensityToggle variant="segmented" />
                         </div>
-
-                        {/* Ledger Health & Instant Local Backup */}
-                        <div className="px-2.5 py-2 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] space-y-2">
-                          <div className="flex items-center justify-between gap-2 text-[11px]">
-                            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200">
-                              <ShieldCheck
-                                className={`w-3.5 h-3.5 shrink-0 ${
-                                  auditReport.errorCount > 0
-                                    ? 'text-rose-600 dark:text-rose-400'
-                                    : 'text-emerald-600 dark:text-emerald-400'
-                                }`}
-                              />
-                              <span>
-                                {auditReport.errorCount > 0
-                                  ? `${toPersianDigits(auditReport.errorCount)} خطای تراز شناسایی شد`
-                                  : 'سلامت و تراز دفاتر مطلوب'}
-                              </span>
-                            </span>
-                            <span className="font-code text-[10px] text-slate-500 dark:text-slate-400">
-                              {lastLocalBackupAt ? toPersianDigits(lastLocalBackupAt) : 'بکاپ محلی'}
-                            </span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setShowToolsMenu(false);
-                              void triggerLocalBackupNow(false);
-                            }}
-                            className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-950/80 text-[11px] font-semibold transition-colors cursor-pointer"
-                          >
-                            <HardDrive className="w-3.5 h-3.5 shrink-0" />
-                            <span>ثبت پشتیبان فوری روی دستگاه</span>
-                          </button>
-                        </div>
-
-                        {/* Native PWA Notifications Quick Control */}
-                        {nativeNotifications.isSupported && (
-                          <div className="px-2.5 py-2 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2 text-[11px]">
-                            <span className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-200 font-medium truncate">
-                              {nativeNotifications.permission === 'granted' &&
-                              nativeNotifications.prefs.enabled ? (
-                                <BellRing className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                              ) : (
-                                <BellOff className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                              )}
-                              <span className="truncate">اعلان بومی سررسید چک</span>
-                            </span>
-                            {nativeNotifications.permission === 'default' ? (
-                              <button
-                                type="button"
-                                onClick={() => void nativeNotifications.requestPermission()}
-                                className="px-2 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold cursor-pointer whitespace-nowrap"
-                              >
-                                فعال‌سازی
-                              </button>
-                            ) : nativeNotifications.permission === 'granted' ? (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  nativeNotifications.updatePrefs({
-                                    enabled: !nativeNotifications.prefs.enabled,
-                                  })
-                                }
-                                className="px-2 py-1 rounded-lg border border-slate-200 dark:border-white/15 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-medium cursor-pointer whitespace-nowrap"
-                              >
-                                {nativeNotifications.prefs.enabled ? 'فعال' : 'متوقف'}
-                              </button>
-                            ) : (
-                              <span className="text-[10px] text-slate-500 dark:text-slate-400 whitespace-nowrap">مسدود</span>
-                            )}
-                          </div>
-                        )}
-
-                        {/* System Settings Link */}
                         <button
                           type="button"
                           onClick={() => {
                             setShowToolsMenu(false);
-                            navigate('settings', undefined, 'tool-settings');
+                            void triggerLocalBackupNow(false);
                           }}
-                          className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                          className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg bg-sky-400/15 border border-cyan-300/30 text-[#00668A] dark:text-[#67E8F9] hover:bg-sky-400/25 text-[11px] font-semibold transition-colors cursor-pointer"
                         >
-                          <span className="inline-flex items-center gap-2">
-                            <Settings className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />
-                            <span>تنظیمات سیستم و راهنما</span>
-                          </span>
+                          <HardDrive className="w-3.5 h-3.5 shrink-0" />
+                          <span>ثبت پشتیبان فوری روی دستگاه</span>
                         </button>
                       </div>
-                    ) : (
-                      /* TAB 2: TOP BAR CUSTOMIZATION */
-                      (() => {
-                        const activePreset = detectActiveTopBarPreset(topBarPrefs);
-                        const activeBtnCount = countVisibleTopBarButtons(topBarPrefs);
-                        return (
-                          <div className="space-y-2.5 px-0.5">
-                            {/* Quick Presets */}
-                            <div className="space-y-1.5">
-                              <div className="flex items-center justify-between">
-                                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                                  چیدمان آماده · {toPersianDigits(activeBtnCount)} از{' '}
-                                  {toPersianDigits(TOPBAR_BUTTON_KEYS.length)} دکمه فعال
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    resetTopBarPrefs();
-                                    showToast('چیدمان نوار بالا به حالت پیش‌فرض بازنشانی شد.');
-                                  }}
-                                  className="inline-flex items-center gap-1 text-[10.5px] font-medium text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
-                                >
-                                  <RotateCcw className="w-3 h-3" />
-                                  <span>بازنشانی</span>
-                                </button>
-                              </div>
-                              <div className="grid grid-cols-3 gap-1">
-                                {(['minimal', 'balanced', 'full'] as TopBarPresetId[]).map((presetId) => {
-                                  const isSelected = activePreset === presetId;
-                                  return (
-                                    <button
-                                      key={presetId}
-                                      type="button"
-                                      onClick={() => {
-                                        applyTopBarPreset(presetId);
-                                        showToast(`چیدمان نوار بالا روی «${TOPBAR_PRESETS[presetId].label}» تنظیم شد.`);
-                                      }}
-                                      className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
-                                        isSelected
-                                          ? 'border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
-                                          : 'border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.04] hover:border-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 text-slate-700 dark:text-slate-200'
-                                      }`}
-                                    >
-                                      {TOPBAR_PRESETS[presetId].label}
-                                    </button>
-                                  );
-                                })}
-                              </div>
-                            </div>
 
-                            {/* Glass Translucency Selector for Top Bar & Tabs Strip */}
-                            <div className="space-y-1.5 pt-1 border-t border-slate-200/70 dark:border-white/[0.08]">
-                              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                                میزان شیشه‌ای بودن نوار بالا و نوار تب‌ها
-                              </div>
-                              <div className="grid grid-cols-3 gap-1 p-0.5 rounded-xl bg-slate-100/80 dark:bg-white/[0.05]">
-                                {TOPBAR_GLASS_OPTIONS.map((opt) => {
-                                  const active = topBarPrefs.glassStyle === opt.id;
-                                  return (
-                                    <button
-                                      key={opt.id}
-                                      type="button"
-                                      onClick={() => updateTopBarPrefs({ glassStyle: opt.id })}
-                                      className={`py-1 px-2 rounded-lg text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                                        active
-                                          ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-xs'
-                                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                                      }`}
-                                    >
-                                      {opt.label}
-                                    </button>
-                                  );
-                                })}
-                              </div>
-                            </div>
+                      {nativeNotifications.isSupported && (
+                        <div className="px-2.5 py-2 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between gap-2 text-[11px]">
+                          <span className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-200 font-medium truncate">
+                            {nativeNotifications.permission === 'granted' && nativeNotifications.prefs.enabled ? (
+                              <BellRing className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                            ) : (
+                              <BellOff className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                            )}
+                            <span className="truncate">اعلان بومی سررسید چک</span>
+                          </span>
+                          {nativeNotifications.permission === 'default' ? (
+                            <button
+                              type="button"
+                              onClick={() => void nativeNotifications.requestPermission()}
+                              className="px-2 py-1 rounded-lg bg-sky-400 text-[#00354A] font-bold cursor-pointer whitespace-nowrap"
+                            >
+                              فعال‌سازی
+                            </button>
+                          ) : nativeNotifications.permission === 'granted' ? (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                nativeNotifications.updatePrefs({
+                                  enabled: !nativeNotifications.prefs.enabled,
+                                })
+                              }
+                              className="px-2 py-1 rounded-lg border border-slate-200 dark:border-white/15 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-medium cursor-pointer whitespace-nowrap"
+                            >
+                              {nativeNotifications.prefs.enabled ? 'فعال' : 'متوقف'}
+                            </button>
+                          ) : (
+                            <span className="text-[10px] text-slate-400 whitespace-nowrap">مسدود</span>
+                          )}
+                        </div>
+                      )}
 
-                            {/* Individual Top Bar Button Toggles */}
-                            <div className="space-y-1 pt-1 border-t border-slate-200/70 dark:border-white/[0.08]">
-                              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                                دکمه‌های قابل نمایش در نوار بالا
-                              </div>
-                              <div className="grid grid-cols-1 gap-0.5">
-                                {(
-                                  [
-                                    { key: 'showSearch', label: 'نوار جستجوی هوشمند (Ctrl+K)' },
-                                    { key: 'showQuickCreate', label: 'دکمه ثبت سریع سند و فاکتور (+ جدید)' },
-                                    { key: 'showCalculator', label: 'ماشین‌حساب شناور (Alt+C)' },
-                                    { key: 'showAlerts', label: 'زنگوله مرکز اعلان‌های مالی' },
-                                    { key: 'showCloudSync', label: 'دکمه وضعیت همگام‌سازی P2P و آفلاین' },
-                                    { key: 'showAppearance', label: 'استودیو ظاهر و پالت رنگی' },
-                                    { key: 'showQuickTheme', label: 'تغییر تک‌کلیک پوسته (روشن/تاریک/کاغذی)' },
-                                    { key: 'showQuickPrivacy', label: 'مخفی‌سازی تک‌کلیک مبالغ (Alt+H)' },
-                                    { key: 'showTableDensity', label: 'تغییر سریع تراکم جداول (Alt+D)' },
-                                    { key: 'showActionPalette', label: 'پالت دستورات فوری (Alt+P)' },
-                                  ] as Array<{ key: (typeof TOPBAR_BUTTON_KEYS)[number]; label: string }>
-                                ).map((item) => {
-                                  const enabled = topBarPrefs[item.key];
-                                  return (
-                                    <button
-                                      key={item.key}
-                                      type="button"
-                                      role="switch"
-                                      aria-checked={enabled}
-                                      onClick={() => updateTopBarPrefs({ [item.key]: !enabled })}
-                                      className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl hover:bg-white/60 dark:hover:bg-white/[0.06] text-[11.5px] transition-colors cursor-pointer"
-                                    >
-                                      <span className="text-slate-700 dark:text-slate-200 font-medium truncate">
-                                        {item.label}
-                                      </span>
-                                      <span
-                                        className={`w-8 h-4.5 rounded-full p-0.5 transition-colors flex items-center shrink-0 ${
-                                          enabled
-                                            ? 'bg-indigo-600 justify-start'
-                                            : 'bg-slate-300 dark:bg-slate-700 justify-end'
-                                        }`}
-                                      >
-                                        <span className="w-3.5 h-3.5 rounded-full bg-white shadow-xs" />
-                                      </span>
-                                    </button>
-                                  );
-                                })}
-                              </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowToolsMenu(false);
+                          navigate('settings', undefined, 'tool-settings');
+                        }}
+                        className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <Settings className="w-4 h-4 text-slate-400 shrink-0" />
+                          <span>تنظیمات سیستم و راهنما</span>
+                        </span>
+                      </button>
+                    </div>
+                  ) : (
+                    (() => {
+                      const activePreset = detectActiveTopBarPreset(topBarPrefs);
+                      const activeBtnCount = countVisibleTopBarButtons(topBarPrefs);
+                      return (
+                        <div className="space-y-2.5 px-0.5">
+                          <div className="space-y-1.5">
+                            <div className="flex items-center justify-between">
+                              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                                چیدمان آماده · {toPersianDigits(activeBtnCount)} از{' '}
+                                {toPersianDigits(TOPBAR_BUTTON_KEYS.length)} دکمه فعال
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  resetTopBarPrefs();
+                                  showToast('چیدمان نوار بالا به حالت پیش‌فرض بازنشانی شد.');
+                                }}
+                                className="inline-flex items-center gap-1 text-[10.5px] font-medium text-slate-500 hover:text-cyan-400 cursor-pointer"
+                              >
+                                <RotateCcw className="w-3 h-3" />
+                                <span>بازنشانی</span>
+                              </button>
                             </div>
+                            <div className="grid grid-cols-3 gap-1">
+                              {(['minimal', 'balanced', 'full'] as TopBarPresetId[]).map((presetId) => {
+                                const isSelected = activePreset === presetId;
+                                return (
+                                  <button
+                                    key={presetId}
+                                    type="button"
+                                    onClick={() => {
+                                      applyTopBarPreset(presetId);
+                                      showToast(`چیدمان نوار بالا روی «${TOPBAR_PRESETS[presetId].label}» تنظیم شد.`);
+                                    }}
+                                    className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                                      isSelected
+                                        ? 'border-cyan-400 bg-sky-400/15 text-[#00668A] dark:text-[#67E8F9]'
+                                        : 'border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.04] hover:border-cyan-400 text-slate-700 dark:text-slate-200'
+                                    }`}
+                                  >
+                                    {TOPBAR_PRESETS[presetId].label}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
 
-                            {/* Lower Bars, Height & Sticky Behavior */}
-                            <div className="pt-1.5 border-t border-slate-200/70 dark:border-white/[0.08] space-y-0.5">
-                              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                                نوارهای کمکی و چیدمان هدر
-                              </div>
+                          <div className="space-y-1.5 pt-1 border-t border-slate-200/70 dark:border-white/[0.08]">
+                            <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                              میزان شیشه‌ای بودن نوار بالا
+                            </div>
+                            <div className="grid grid-cols-3 gap-1 p-0.5 rounded-xl bg-slate-100/80 dark:bg-white/[0.05]">
+                              {TOPBAR_GLASS_OPTIONS.map((opt) => {
+                                const active = topBarPrefs.glassStyle === opt.id;
+                                return (
+                                  <button
+                                    key={opt.id}
+                                    type="button"
+                                    onClick={() => updateTopBarPrefs({ glassStyle: opt.id })}
+                                    className={`py-1 px-2 rounded-lg text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                                      active
+                                        ? 'bg-white dark:bg-slate-800 text-[#00668A] dark:text-[#67E8F9] shadow-xs'
+                                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                                    }`}
+                                  >
+                                    {opt.label}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+
+                          <div className="space-y-1 pt-1 border-t border-slate-200/70 dark:border-white/[0.08]">
+                            <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                              دکمه‌های قابل نمایش در نوار بالا
+                            </div>
+                            <div className="grid grid-cols-1 gap-0.5">
                               {(
                                 [
-                                  { key: 'showTabsBar', label: 'نمایش نوار تب‌های باز زیر هدر' },
-                                  { key: 'showBreadcrumbBar', label: 'نمایش نوار مسیر صفحه (Breadcrumb)' },
-                                  { key: 'stickyHeader', label: 'ثابت ماندن نوار بالا هنگام اسکرول' },
-                                  { key: 'compactBar', label: 'حالت فشرده نوار بالا (فضای کاری بیشتر)' },
-                                ] as Array<{
-                                  key: 'showTabsBar' | 'showBreadcrumbBar' | 'stickyHeader' | 'compactBar';
-                                  label: string;
-                                }>
+                                  { key: 'showSearch', label: 'نوار جستجوی هوشمند (Ctrl+K)' },
+                                  { key: 'showQuickCreate', label: 'دکمه ثبت سریع سند و فاکتور (+ جدید)' },
+                                  { key: 'showCalculator', label: 'ماشین‌حساب شناور (Alt+C)' },
+                                  { key: 'showAlerts', label: 'زنگوله مرکز اعلان‌های مالی' },
+                                  { key: 'showCloudSync', label: 'دکمه وضعیت همگام‌سازی P2P و آفلاین' },
+                                  { key: 'showAppearance', label: 'استودیو ظاهر و پالت رنگی' },
+                                  { key: 'showQuickTheme', label: 'تغییر تک‌کلیک پوسته (روشن/تاریک/کاغذی)' },
+                                  { key: 'showQuickPrivacy', label: 'مخفی‌سازی تک‌کلیک مبالغ (Alt+H)' },
+                                  { key: 'showTableDensity', label: 'تغییر سریع تراکم جداول (Alt+D)' },
+                                  { key: 'showActionPalette', label: 'پالت دستورات فوری (Alt+P)' },
+                                ] as Array<{ key: (typeof TOPBAR_BUTTON_KEYS)[number]; label: string }>
                               ).map((item) => {
                                 const enabled = topBarPrefs[item.key];
                                 return (
@@ -2711,7 +2174,7 @@ export default function App() {
                                     <span
                                       className={`w-8 h-4.5 rounded-full p-0.5 transition-colors flex items-center shrink-0 ${
                                         enabled
-                                          ? 'bg-teal-600 justify-start'
+                                          ? 'bg-sky-400 justify-start'
                                           : 'bg-slate-300 dark:bg-slate-700 justify-end'
                                       }`}
                                     >
@@ -2722,187 +2185,617 @@ export default function App() {
                               })}
                             </div>
                           </div>
-                        );
-                      })()
-                    )}
-                  </motion.div>
+
+                          <div className="pt-1.5 border-t border-slate-200/70 dark:border-white/[0.08] space-y-0.5">
+                            <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                              نوارهای کمکی و چیدمان هدر
+                            </div>
+                            {(
+                              [
+                                { key: 'showTabsBar', label: 'نمایش نوار تب‌های باز زیر هدر' },
+                                { key: 'showBreadcrumbBar', label: 'نمایش نوار مسیر صفحه (Breadcrumb)' },
+                                { key: 'stickyHeader', label: 'ثابت ماندن نوار بالا هنگام اسکرول' },
+                                { key: 'compactBar', label: 'حالت فشرده نوار بالا (فضای کاری بیشتر)' },
+                              ] as Array<{
+                                key: 'showTabsBar' | 'showBreadcrumbBar' | 'stickyHeader' | 'compactBar';
+                                label: string;
+                              }>
+                            ).map((item) => {
+                              const enabled = topBarPrefs[item.key];
+                              return (
+                                <button
+                                  key={item.key}
+                                  type="button"
+                                  role="switch"
+                                  aria-checked={enabled}
+                                  onClick={() => updateTopBarPrefs({ [item.key]: !enabled })}
+                                  className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl hover:bg-white/60 dark:hover:bg-white/[0.06] text-[11.5px] transition-colors cursor-pointer"
+                                >
+                                  <span className="text-slate-700 dark:text-slate-200 font-medium truncate">
+                                    {item.label}
+                                  </span>
+                                  <span
+                                    className={`w-8 h-4.5 rounded-full p-0.5 transition-colors flex items-center shrink-0 ${
+                                      enabled
+                                        ? 'bg-emerald-400 justify-start'
+                                        : 'bg-slate-300 dark:bg-slate-700 justify-end'
+                                    }`}
+                                  >
+                                    <span className="w-3.5 h-3.5 rounded-full bg-white shadow-xs" />
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      );
+                    })()
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Hidden Avatar File Input */}
+          <input
+            ref={avatarInputRef}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            aria-label="انتخاب عکس پروفایل"
+            onChange={handleAvatarFileChange}
+          />
+
+          {/* Stitch Profile & Fiscal Year Pill Dropdown */}
+          <div className="relative min-w-0 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                window.dispatchEvent(new Event('apex:close-topbar-popovers'));
+                setShowCloudPopover(false);
+                setShowQuickCreateMenu(false);
+                setShowToolsMenu(false);
+                setShowAccountMenu((p) => !p);
+              }}
+              title={`${activeOperator.fullName} — حساب کاربری و سال مالی ${toPersianDigits(profile.fiscalYear)}`}
+              aria-label="منوی حساب کاربری"
+              aria-expanded={showAccountMenu}
+              className="h-9 pl-1.5 sm:pl-3 pr-1 min-w-0 inline-flex items-center gap-2 rounded-full glass-pill hover:border-cyan-300/45 transition-colors cursor-pointer"
+            >
+              <span className="block w-7 h-7 shrink-0">
+                {profile.profilePhotoData && !avatarError ? (
+                  <img
+                    src={profile.profilePhotoData}
+                    alt={`عکس پروفایل ${profile.displayName || activeOperator.fullName}`}
+                    onError={() => setAvatarError(true)}
+                    className="w-7 h-7 rounded-full object-cover border border-cyan-300/50"
+                  />
+                ) : !avatarError ? (
+                  <img
+                    src={financeDirectorAvatar}
+                    alt={activeOperator.fullName}
+                    referrerPolicy="no-referrer"
+                    onError={() => setAvatarError(true)}
+                    className="w-7 h-7 rounded-full object-cover border border-cyan-300/50"
+                  />
+                ) : (
+                  <span className="w-7 h-7 rounded-full bg-sky-400 text-[#00354A] flex items-center justify-center text-[11px] font-extrabold">
+                    {(profile.displayName || activeOperator.fullName).slice(0, 1)}
+                  </span>
                 )}
-              </AnimatePresence>
-            </div>
+              </span>
+              <span className="hidden lg:flex flex-col text-right leading-tight max-w-[118px]">
+                <span className="text-[11.5px] font-bold text-[#141C27] dark:text-[#F8FAFC] truncate">
+                  {activeOperator.fullName}
+                </span>
+                <span className="text-[10px] font-medium text-[#00668A] dark:text-[#67E8F9] tabular-nums truncate">
+                  سال مالی {toPersianDigits(profile.fiscalYear)}
+                </span>
+              </span>
+              <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0 hidden sm:block" />
+            </button>
 
-            <span className="h-5 w-px bg-slate-200 dark:bg-white/10 mx-0.5 shrink-0" aria-hidden="true" />
+            {showAccountMenu && (
+              <div
+                className={`fixed inset-0 ${Z_LAYER.popoverBackdrop}`}
+                onClick={() => setShowAccountMenu(false)}
+                aria-hidden="true"
+              />
+            )}
+            <AnimatePresence>
+              {showAccountMenu && (
+                <motion.div
+                  key="account-popover"
+                  initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                  transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.7 }}
+                  className={`fixed inset-x-3 top-20 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-64 max-h-[calc(100dvh-10.5rem)] sm:max-h-[82dvh] overflow-y-auto overscroll-y-contain ${Z_LAYER.popoverSurface} rounded-2xl apex-glass-popover p-2 text-right space-y-1`}
+                >
+                  <div className="px-2.5 py-2 border-b border-slate-100 dark:border-white/[0.08]">
+                    <div className="text-xs font-bold text-slate-900 dark:text-[#F8FAFC] truncate">
+                      {activeOperator.fullName}
+                    </div>
+                    <div className="text-[11px] text-slate-500 dark:text-[#94A3B8] mt-0.5 truncate">
+                      {RBAC_ROLE_LABELS[activeOperator.role].split('(')[0].trim()}
+                      {localMesh.selectedDeviceProfile
+                        ? ` · ${localMesh.selectedDeviceProfile.shortLabel}`
+                        : ' · حالت محلی PWA'}
+                    </div>
+                  </div>
 
-            {/* Hidden Avatar File Input */}
-            <input
-              ref={avatarInputRef}
-              type="file"
-              accept="image/*"
-              className="hidden"
-              aria-label="انتخاب عکس پروفایل"
-              onChange={handleAvatarFileChange}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowAccountMenu(false);
+                      avatarInputRef.current?.click();
+                    }}
+                    className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                  >
+                    <Camera className="w-4 h-4 text-slate-400 shrink-0" />
+                    <span>تغییر عکس پروفایل</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowAccountMenu(false);
+                      navigate('settings', 'rbac', 'tool-rbac');
+                    }}
+                    className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                  >
+                    <Users className="w-4 h-4 text-slate-400 shrink-0" />
+                    <span>پروفایل و دسترسی‌ها (RBAC)</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowAccountMenu(false);
+                      navigate('settings', undefined, 'tool-settings');
+                    }}
+                    className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                  >
+                    <Settings className="w-4 h-4 text-slate-400 shrink-0" />
+                    <span>تنظیمات سیستم</span>
+                  </button>
+
+                  <div className="pt-1 border-t border-slate-100 dark:border-white/[0.08]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowAccountMenu(false);
+                        navigate('settings', 'local-folder-mesh', 'tool-settings');
+                      }}
+                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-[#00668A] dark:text-[#67E8F9] hover:bg-sky-400/15 transition-colors cursor-pointer"
+                    >
+                      <Network className="w-4 h-4 shrink-0" />
+                      <span>تنظیمات شبکه ۳ دستگاه (P2P)</span>
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+      </header>
+
+      {/* Optional Workspace Tabs & Breadcrumb Strip when enabled */}
+      {(topBarPrefs.showTabsBar || topBarPrefs.showBreadcrumbBar) && (
+        <div
+          data-bar-glass={topBarPrefs.glassStyle}
+          className="glass-panel rounded-2xl overflow-hidden shrink-0 no-print"
+        >
+          {topBarPrefs.showTabsBar && (
+            <WorkspaceTabsBar
+              activeModule={activeModule}
+              activeSubKey={activeSubKey}
+              moduleIntent={moduleIntent}
+              barGlassStyle={topBarPrefs.glassStyle}
+              hasBelowBar={topBarPrefs.showBreadcrumbBar}
+              onNavigate={navigate}
             />
+          )}
+          {topBarPrefs.showBreadcrumbBar && (
+            <SmartBreadcrumbBar
+              activeModule={activeModule}
+              activeSubKey={activeSubKey}
+              moduleIntent={moduleIntent}
+              history={navHistory}
+              barGlassStyle={topBarPrefs.glassStyle}
+              onNavigate={navigate}
+              onGoBack={handleGoBack}
+              canGoBack={navHistory.length > 1}
+              zenTableMode={zenTableMode}
+              onToggleZenTableMode={toggleZenTableMode}
+            />
+          )}
+        </div>
+      )}
 
-            {/* Clean Unified User Account Dropdown */}
-            <div className="relative min-w-0 shrink-0">
+      {/* MAIN SPATIAL WORKSPACE ROW: Far-Right Detached Floating Glass Navigation Rail + Main Viewport */}
+      <div className="flex-1 flex min-w-0 min-h-0 gap-4 overflow-hidden relative">
+        {/* Detached Floating Rounded Glass Navigation Rail (Desktop >= md, docked on far right in RTL) */}
+        <aside
+          data-sidebar-mode={isSideRailCollapsed ? 'rail' : 'menu'}
+          style={{
+            width: isSideRailCollapsed
+              ? isCompactViewport
+                ? '64px'
+                : '78px'
+              : `${sidebarWidth}px`,
+            minWidth: isSideRailCollapsed
+              ? isCompactViewport
+                ? '64px'
+                : '78px'
+              : undefined,
+          }}
+          className={`relative ${Z_LAYER.sidebar} ${
+            zenTableMode ? 'hidden' : 'hidden md:flex flex-col'
+          } shrink-0 flex-shrink-0 h-full glass-panel ${
+            isSideRailCollapsed ? 'rounded-[36px]' : 'rounded-[28px]'
+          } ${
+            isResizingSidebar || isOverlaySidebarViewport
+              ? ''
+              : 'transition-[width,min-width,border-radius] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
+          } no-print overflow-visible`}
+        >
+          {!isSideRailCollapsed && !isOverlaySidebarViewport && (
+            <div
+              role="separator"
+              aria-orientation="vertical"
+              aria-label="تغییر عرض نوار ناوبری"
+              title="کشیدن برای تغییر عرض نوار ناوبری (دوبار کلیک برای بازنشانی)"
+              onPointerDown={handleSidebarResizeStart}
+              onDoubleClick={() => {
+                setSidebarWidth(244);
+                try {
+                  window.localStorage.setItem('apex_sidebar_width_v1', '244');
+                } catch {
+                  // ignore
+                }
+              }}
+              className={`apex-pane-resizer absolute top-4 bottom-4 left-0 w-1.5 z-[30] ${
+                isResizingSidebar ? 'is-resizing' : ''
+              }`}
+            />
+          )}
+
+          {/* Rail Expand / Collapse Header */}
+          <div
+            className={`relative z-10 flex items-center shrink-0 pt-3 pb-2 border-b border-slate-200/60 dark:border-white/[0.08] ${
+              isSideRailCollapsed ? 'px-2 justify-center' : 'px-3.5 justify-between gap-2'
+            }`}
+          >
+            {!isSideRailCollapsed && (
+              <span className="text-[11px] font-bold text-[#00668A] dark:text-[#67E8F9] tracking-wide truncate">
+                ماژول‌های مالی
+              </span>
+            )}
+            <button
+              type="button"
+              data-testid="sidebar-mode-toggle"
+              onClick={handleToggleSidebarMode}
+              title={isSideRailCollapsed ? 'گسترش نوار ناوبری (Alt+B)' : 'جمع‌کردن نوار ناوبری به کپسول (Alt+B)'}
+              aria-label={isSideRailCollapsed ? 'گسترش نوار ناوبری' : 'جمع‌کردن نوار ناوبری'}
+              aria-pressed={isSidebarMenuExpanded}
+              className={`h-9 ${
+                isSideRailCollapsed ? 'w-11' : 'w-8'
+              } rounded-full glass-pill border border-[#00668A]/30 dark:border-cyan-300/35 flex items-center justify-center text-[#00668A] dark:text-[#67E8F9] hover:border-cyan-300 hover:bg-sky-400/15 transition-all cursor-pointer shrink-0`}
+            >
+              {isSideRailCollapsed ? (
+                <PanelRightOpen className="w-4 h-4" />
+              ) : (
+                <PanelRightClose className="w-4 h-4" />
+              )}
+            </button>
+          </div>
+
+          {/* Scrollable Capsule Rail / Expanded Menu Tree */}
+          <nav
+            data-tour="sidebar-nav"
+            onScroll={() => {
+              if (hoveredSlimTip) setHoveredSlimTip(null);
+            }}
+            className={`no-scrollbar relative z-10 flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-y-contain ${
+              isSideRailCollapsed ? 'px-1.5 py-2.5' : 'px-2.5 py-2.5'
+            }`}
+            aria-label="منوی اصلی Billion"
+          >
+            {isSideRailCollapsed ? (
+              <LayoutGroup id="sidebar-slim-rail">
+                <div className="flex flex-col items-center gap-1">
+                  {VIDEO_SIDEBAR_SECTIONS.map((section, sIdx) => (
+                    <React.Fragment key={section.id}>
+                      {sIdx > 0 && (
+                        <div
+                          aria-hidden="true"
+                          className="w-7 h-px bg-slate-200/80 dark:bg-white/[0.10] my-1"
+                        />
+                      )}
+                      {section.items.map((item) => {
+                        const Icon = item.icon;
+                        const active = isSidebarItemActive(item);
+                        const badge = getSidebarItemBadge(item.id);
+
+                        return (
+                          <div
+                            key={item.id}
+                            className="relative w-full flex justify-center"
+                            onPointerEnter={(e) => {
+                              if (e.pointerType !== 'mouse') return;
+                              if (
+                                typeof window !== 'undefined' &&
+                                window.matchMedia &&
+                                !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+                              ) {
+                                return;
+                              }
+                              const rect = e.currentTarget.getBoundingClientRect();
+                              const vw = document.documentElement.clientWidth || window.innerWidth;
+                              setHoveredSlimTip({
+                                item,
+                                badge,
+                                top: rect.top + rect.height / 2,
+                                right: Math.max(84, vw - rect.left + 12),
+                              });
+                              prefetchModule(item.module);
+                            }}
+                            onPointerLeave={() =>
+                              setHoveredSlimTip((cur) => (cur?.item.id === item.id ? null : cur))
+                            }
+                          >
+                            <button
+                              type="button"
+                              onFocus={() => prefetchModule(item.module)}
+                              onClick={() => {
+                                setHoveredSlimTip(null);
+                                navigate(item.module, item.intent, item.subKey);
+                              }}
+                              aria-label={item.label}
+                              className={`relative w-12 py-2 rounded-2xl flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
+                                active
+                                  ? 'text-[#00668A] dark:text-[#67E8F9]'
+                                  : 'text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
+                              }`}
+                            >
+                              {active && (
+                                <motion.div
+                                  layoutId="slimRailActiveNav"
+                                  transition={{ type: 'spring', stiffness: 360, damping: 30, mass: 0.75 }}
+                                  className="absolute inset-0 rounded-2xl bg-sky-100/90 dark:bg-sky-400/20 border border-[#00668A]/40 dark:border-cyan-300/60 active-card-glow"
+                                />
+                              )}
+                              <Icon className="w-[18px] h-[18px] relative z-10" />
+                              <span className="relative z-10 text-[9px] font-bold leading-none max-w-[54px] truncate">
+                                {item.label.split(' ')[0]}
+                              </span>
+                              {badge > 0 && (
+                                <span className="absolute -top-0.5 -left-0.5 z-20 min-w-[16px] h-[16px] px-1 rounded-full bg-rose-500 text-white font-code text-[9px] font-bold flex items-center justify-center leading-none shadow-sm">
+                                  {toPersianDigits(badge)}
+                                </span>
+                              )}
+                              {badge === 0 && item.dotAccent && (
+                                <span
+                                  aria-hidden="true"
+                                  className="absolute top-1.5 left-1.5 z-20 w-1.5 h-1.5 rounded-full bg-[#38BDF8] shadow-[0_0_8px_rgba(56,189,248,0.9)]"
+                                />
+                              )}
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </React.Fragment>
+                  ))}
+                </div>
+              </LayoutGroup>
+            ) : (
+              renderFlatSidebarNav('desktop')
+            )}
+          </nav>
+
+          {/* Viewport-Anchored Floating Spatial Glass Pill Tooltip */}
+          <AnimatePresence>
+            {isSideRailCollapsed && hoveredSlimTip && (
+              <motion.div
+                key={`rail-tip-${hoveredSlimTip.item.id}`}
+                initial={{ opacity: 0, x: 10, scale: 0.92 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: 6, scale: 0.94 }}
+                transition={{ type: 'spring', stiffness: 480, damping: 32, mass: 0.65 }}
+                style={{ top: hoveredSlimTip.top, right: hoveredSlimTip.right }}
+                className="pointer-events-none fixed -translate-y-1/2 z-[65]"
+              >
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0B131E]/95 backdrop-blur-xl text-[#F8FAFC] border border-cyan-300/40 shadow-2xl text-xs font-semibold whitespace-nowrap cyan-glow">
+                  <span>{hoveredSlimTip.item.label}</span>
+                  {hoveredSlimTip.badge > 0 && (
+                    <span className="font-code text-[10px] px-1.5 py-0.5 rounded-full bg-sky-400 text-[#00354A] leading-none font-bold">
+                      {toPersianDigits(hoveredSlimTip.badge)}
+                    </span>
+                  )}
+                  {hoveredSlimTip.item.shortcut && (
+                    <span className="font-code text-[10px] text-[#94A3B8]">
+                      {hoveredSlimTip.item.shortcut}
+                    </span>
+                  )}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Bottom Luminous Quick Invoice CTA */}
+          <div className="relative z-10 border-t border-slate-200/60 dark:border-white/[0.08] shrink-0 p-2.5 flex flex-col items-center gap-2">
+            {isSideRailCollapsed ? (
               <button
                 type="button"
-                onClick={() => {
-                  window.dispatchEvent(new Event('apex:close-topbar-popovers'));
-                  setShowCloudPopover(false);
-                  setShowQuickCreateMenu(false);
-                  setShowToolsMenu(false);
-                  setShowAccountMenu((p) => !p);
-                }}
-                title={`${activeOperator.fullName} — حساب کاربری و تنظیمات`}
-                aria-label="منوی حساب کاربری"
-                aria-expanded={showAccountMenu}
-                className="h-8 sm:h-9 pl-1.5 sm:pl-2 pr-1 min-w-0 inline-flex items-center gap-2 rounded-full hover:bg-white/55 dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
+                onClick={() => navigate('invoices', 'new-sale', 'inv-sale')}
+                title="ثبت سریع فاکتور فروش (F2)"
+                aria-label="ثبت سریع فاکتور فروش"
+                className="w-11 h-11 rounded-full bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] border border-cyan-300/75 cyan-glow inline-flex items-center justify-center cursor-pointer shrink-0 hover:scale-105 active:scale-95 transition-transform"
               >
-                <span className="block w-7 h-7 shrink-0">
+                <Plus className="w-5 h-5 stroke-[2.5]" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => navigate('invoices', 'new-sale', 'inv-sale')}
+                className="apex-law-von-restorff w-full min-h-[42px] px-3 py-2 rounded-full flex items-center justify-between gap-2 text-xs font-extrabold cursor-pointer active:scale-[0.985]"
+              >
+                <span className="inline-flex items-center gap-2 truncate">
+                  <Plus className="w-4 h-4 shrink-0" />
+                  <span className="truncate">ثبت سریع فاکتور</span>
+                </span>
+                <span className="font-code text-[10px] px-1.5 py-0.5 rounded-full bg-black/15 shrink-0">
+                  F2
+                </span>
+              </button>
+            )}
+          </div>
+        </aside>
+
+        {/* Slide-Over Full Menu Drawer for Viewports < 768px */}
+        <div
+          role="dialog"
+          aria-modal={mobileMenuOpen ? 'true' : undefined}
+          aria-hidden={!mobileMenuOpen}
+          aria-label="منوی ناوبری موبایل"
+          data-open={mobileMenuOpen ? 'true' : 'false'}
+          className={`apex-mobile-drawer-overlay fixed inset-0 ${Z_LAYER.modalOverlay} md:hidden flex no-print`}
+        >
+          <div
+            ref={mobileDrawerPanelRef}
+            onTouchStart={handleMobileDrawerTouchStart}
+            onTouchMove={handleMobileDrawerTouchMove}
+            onTouchEnd={handleMobileDrawerTouchEnd}
+            onTouchCancel={handleMobileDrawerTouchEnd}
+            className="apex-mobile-drawer-panel w-64 sm:w-72 max-w-[78vw] glass-panel !border-y-0 !border-r-0 h-full border-l border-slate-300/65 dark:border-white/[0.14] flex flex-col shadow-2xl"
+          >
+            <div className="h-14 px-3 flex items-center justify-between gap-2 border-b border-slate-200/75 dark:border-white/[0.10] shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-8 h-8 rounded-xl bg-sky-400/20 border border-[#00668A]/35 dark:border-cyan-300/50 flex items-center justify-center text-[#00668A] dark:text-[#67E8F9] font-black text-sm cyan-glow shrink-0">
+                  B
+                </div>
+                <div className="min-w-0">
+                  <div className="font-extrabold text-sm text-[#141C27] dark:text-[#F8FAFC] leading-tight truncate">
+                    Billion.co
+                  </div>
+                  <div className="text-[10px] text-slate-500 dark:text-[#94A3B8] font-code truncate">
+                    سال مالی {toPersianDigits(profile.fiscalYear)}
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                tabIndex={mobileMenuOpen ? undefined : -1}
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex items-center gap-1 px-2.5 min-h-[34px] py-1 rounded-full glass-pill text-[11px] font-semibold text-slate-700 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] active:scale-95 transition-transform cursor-pointer shrink-0 touch-manipulation"
+                aria-label="بستن منو"
+              >
+                <X className="w-3.5 h-3.5 shrink-0" />
+                <span>بستن</span>
+              </button>
+            </div>
+            <nav className="apex-mobile-drawer-scroll flex-1 min-h-0 overflow-y-auto p-2.5">
+              {renderMobileDrawerNav()}
+            </nav>
+            <div className="p-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] border-t border-slate-200/80 dark:border-white/[0.10] bg-white/45 dark:bg-[#0B131E]/65 space-y-2 shrink-0">
+              <button
+                type="button"
+                tabIndex={mobileMenuOpen ? undefined : -1}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  navigate('invoices', 'new-sale', 'inv-sale');
+                }}
+                className="apex-law-von-restorff w-full min-h-[44px] px-3 py-2 rounded-full flex items-center justify-center gap-2 text-xs font-extrabold active:scale-[0.985] cursor-pointer touch-manipulation"
+              >
+                <Plus className="w-4 h-4 shrink-0" />
+                <span>ثبت سریع فاکتور جدید</span>
+              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  tabIndex={mobileMenuOpen ? undefined : -1}
+                  onClick={cycleThemeMode}
+                  className="flex-1 min-w-0 min-h-[36px] inline-flex items-center justify-center gap-1 py-1.5 px-1.5 text-[11px] font-semibold rounded-full glass-pill text-slate-700 dark:text-slate-200 active:scale-95 transition-transform cursor-pointer whitespace-nowrap touch-manipulation"
+                  aria-label="تغییر پوسته"
+                >
+                  {themeMode === 'dark' ? (
+                    <Moon className="w-3.5 h-3.5 text-[#67E8F9] shrink-0" />
+                  ) : themeMode === 'paper' ? (
+                    <BookOpen className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+                  ) : (
+                    <Sun className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                  )}
+                  <span className="truncate">
+                    {themeMode === 'dark' ? 'تاریک' : themeMode === 'paper' ? 'کاغذی' : 'روشن'}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  tabIndex={mobileMenuOpen ? undefined : -1}
+                  onClick={() => setCurrencyUnit(profile.currencyUnit === 'IRT' ? 'IRR' : 'IRT')}
+                  className="flex-1 min-w-0 min-h-[36px] inline-flex items-center justify-center gap-1 py-1.5 px-1.5 text-[11px] font-semibold rounded-full glass-pill text-slate-700 dark:text-slate-200 active:scale-95 transition-transform cursor-pointer whitespace-nowrap touch-manipulation"
+                >
+                  <span className="truncate">واحد: {profile.currencyUnit === 'IRT' ? 'تومان' : 'ریال'}</span>
+                </button>
+                <button
+                  type="button"
+                  tabIndex={mobileMenuOpen ? undefined : -1}
+                  onClick={() => setAudioEnabled(!audioEnabled)}
+                  className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center p-2 rounded-full glass-pill text-slate-600 dark:text-slate-300 active:scale-95 transition-transform cursor-pointer touch-manipulation"
+                  aria-label={audioEnabled ? 'قطع صدای برنامه' : 'وصل صدای برنامه'}
+                >
+                  {audioEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+                </button>
+              </div>
+              <button
+                type="button"
+                tabIndex={mobileMenuOpen ? undefined : -1}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  navigate('settings', 'rbac', 'tool-rbac');
+                }}
+                className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-200/60 dark:hover:bg-white/[0.05] active:scale-[0.985] transition-transform text-right cursor-pointer touch-manipulation"
+              >
+                <span className="block w-8 h-8 rounded-full overflow-hidden ring-2 ring-cyan-300/35 shrink-0">
                   {profile.profilePhotoData && !avatarError ? (
                     <img
                       src={profile.profilePhotoData}
-                      alt={`عکس پروفایل ${profile.displayName || activeOperator.fullName}`}
-                      onError={() => setAvatarError(true)}
-                      className="w-7 h-7 rounded-full object-cover border border-slate-200 dark:border-white/15"
+                      alt={activeOperator.fullName}
+                      className="w-full h-full object-cover"
                     />
                   ) : !avatarError ? (
                     <img
                       src={financeDirectorAvatar}
                       alt={activeOperator.fullName}
                       referrerPolicy="no-referrer"
-                      onError={() => setAvatarError(true)}
-                      className="w-7 h-7 rounded-full object-cover border border-slate-200 dark:border-white/15"
+                      className="w-full h-full object-cover"
                     />
                   ) : (
-                    <span className="w-7 h-7 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[11px] font-bold">
-                      {(profile.displayName || activeOperator.fullName).slice(0, 1)}
+                    <span className="w-full h-full bg-sky-400 text-[#00354A] flex items-center justify-center text-xs font-extrabold">
+                      {activeOperator.fullName.slice(0, 1)}
                     </span>
                   )}
                 </span>
-                <span className="hidden 2xl:inline text-xs font-semibold text-[#0F172A] dark:text-white whitespace-nowrap max-w-[110px] truncate">
-                  {activeOperator.fullName}
-                </span>
-                <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0 hidden sm:block" />
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs font-bold text-[#141C27] dark:text-white truncate leading-tight">
+                    {activeOperator.fullName}
+                  </div>
+                  <div className="text-[10.5px] text-slate-500 dark:text-[#94A3B8] truncate mt-0.5">
+                    {RBAC_ROLE_LABELS[activeOperator.role].split('(')[0].trim()}
+                  </div>
+                </div>
               </button>
-
-              {showAccountMenu && (
-                <div
-                  className={`fixed inset-0 ${Z_LAYER.popoverBackdrop}`}
-                  onClick={() => setShowAccountMenu(false)}
-                  aria-hidden="true"
-                />
-              )}
-              <AnimatePresence>
-                {showAccountMenu && (
-                  <motion.div
-                    key="account-popover"
-                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.97 }}
-                    transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.7 }}
-                    className={`fixed inset-x-3 top-20 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-64 max-h-[calc(100dvh-10.5rem)] sm:max-h-[82dvh] overflow-y-auto overscroll-y-contain ${Z_LAYER.popoverSurface} rounded-2xl apex-glass-popover p-2 text-right space-y-1`}
-                  >
-                    {/* User Summary */}
-                    <div className="px-2.5 py-2 border-b border-slate-100 dark:border-white/[0.06]">
-                      <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                        {activeOperator.fullName}
-                      </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
-                        {RBAC_ROLE_LABELS[activeOperator.role].split('(')[0].trim()}
-                        {localMesh.selectedDeviceProfile
-                          ? ` · ${localMesh.selectedDeviceProfile.shortLabel}`
-                          : ' · حالت محلی PWA'}
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShowAccountMenu(false);
-                        avatarInputRef.current?.click();
-                      }}
-                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
-                    >
-                      <Camera className="w-4 h-4 text-slate-500 shrink-0" />
-                      <span>تغییر عکس پروفایل</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShowAccountMenu(false);
-                        navigate('settings', 'rbac', 'tool-rbac');
-                      }}
-                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
-                    >
-                      <Users className="w-4 h-4 text-slate-500 shrink-0" />
-                      <span>پروفایل و دسترسی‌ها (RBAC)</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShowAccountMenu(false);
-                        navigate('settings', undefined, 'tool-settings');
-                      }}
-                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
-                    >
-                      <Settings className="w-4 h-4 text-slate-500 shrink-0" />
-                      <span>تنظیمات سیستم</span>
-                    </button>
-
-                    <div className="pt-1 border-t border-slate-100 dark:border-white/[0.06]">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setShowAccountMenu(false);
-                          navigate('settings', 'local-folder-mesh', 'tool-settings');
-                        }}
-                        className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-950/35 transition-colors cursor-pointer"
-                      >
-                        <Network className="w-4 h-4 shrink-0" />
-                        <span>تنظیمات شبکه ۳ دستگاه (P2P)</span>
-                      </button>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
             </div>
           </div>
-        </header>
-
-        {/* Browser-style Open Workspace Tabs Strip (customizable visibility) */}
-        {topBarPrefs.showTabsBar && (
-          <WorkspaceTabsBar
-            activeModule={activeModule}
-            activeSubKey={activeSubKey}
-            moduleIntent={moduleIntent}
-            barGlassStyle={topBarPrefs.glassStyle}
-            hasBelowBar={topBarPrefs.showBreadcrumbBar}
-            onNavigate={navigate}
+          <div
+            aria-hidden="true"
+            className="apex-mobile-drawer-backdrop flex-1 bg-slate-950/60 backdrop-blur-xs"
+            onPointerDown={() => setMobileMenuOpen(false)}
           />
-        )}
-
-        {/* Clickable Smart Breadcrumb & Quick-Jump Bar (customizable visibility) */}
-        {topBarPrefs.showBreadcrumbBar && (
-          <SmartBreadcrumbBar
-            activeModule={activeModule}
-            activeSubKey={activeSubKey}
-            moduleIntent={moduleIntent}
-            history={navHistory}
-            barGlassStyle={topBarPrefs.glassStyle}
-            onNavigate={navigate}
-            onGoBack={handleGoBack}
-            canGoBack={navHistory.length > 1}
-            zenTableMode={zenTableMode}
-            onToggleZenTableMode={toggleZenTableMode}
-          />
-        )}
-
         </div>
 
-        {/* Active Module Viewport — instant non-blocking switch (no exit waterfall delay) */}
+        {/* Active Module Viewport */}
         <main
           id="main-accounting-viewport"
           data-tour="main-viewport"
@@ -2910,8 +2803,8 @@ export default function App() {
           onScroll={() => {
             if (hoveredSlimTip) setHoveredSlimTip(null);
           }}
-          className={`apex-autohide-scroll flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-clip overscroll-y-contain px-3 sm:px-4 lg:px-6 pt-3.5 scroll-pt-4 pb-[calc(7.5rem+env(safe-area-inset-bottom,0px))] sm:pb-36 md:pb-6 ${
-            zenTableMode ? 'max-w-none' : 'max-w-[1440px]'
+          className={`apex-autohide-scroll flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-clip overscroll-y-contain px-0.5 sm:px-1 pt-0.5 scroll-pt-4 pb-[calc(7.5rem+env(safe-area-inset-bottom,0px))] md:pb-4 ${
+            zenTableMode ? 'max-w-none' : 'max-w-[1600px]'
           } w-full mx-auto focus:outline-none`}
         >
           <div
@@ -3306,6 +3199,17 @@ export default function App() {
         onConfirmWithBackup={handleExitWithBackup}
         onConfirmWithoutBackup={performCleanExit}
         onCancel={handleCancelExit}
+      />
+      <StitchFloatingAiOrb
+        onClick={() => setShowCopilot((prev) => !prev)}
+        isOpen={showCopilot}
+      />
+      <StitchAtmosphericBackdropModal
+        open={showBackdropModal}
+        onClose={() => setShowBackdropModal(false)}
+        config={stitchBackdrop.config}
+        onUpdate={stitchBackdrop.updateConfig}
+        onReset={stitchBackdrop.resetConfig}
       />
       <FlyToTargetOverlay />
     </div>

@@ -205,6 +205,10 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
     if (initialIntent === 'new-party') {
       openCreate();
       clearIntent?.();
+    } else if (initialIntent === 'brokers') {
+      setFilter('intermediary');
+      setShowCommissionModal(true);
+      clearIntent?.();
     }
   }, [initialIntent, clearIntent]);
 
