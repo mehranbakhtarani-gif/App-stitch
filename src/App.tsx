@@ -303,7 +303,7 @@ export default function App() {
   useGlobalTableCrosshairEngine();
   const [isOverlaySidebarViewport, setIsOverlaySidebarViewport] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    return window.innerWidth < 768;
+    return window.innerWidth < 1024;
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileQuickEntryOpen, setMobileQuickEntryOpen] = useState(false);
@@ -384,7 +384,7 @@ export default function App() {
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    const mqOverlay = window.matchMedia('(max-width: 767px)');
+    const mqOverlay = window.matchMedia('(max-width: 1023px)');
     const syncOverlay = () => setIsOverlaySidebarViewport(mqOverlay.matches);
     const onOverlayChange = (ev: MediaQueryListEvent) => {
       setIsOverlaySidebarViewport(ev.matches);
