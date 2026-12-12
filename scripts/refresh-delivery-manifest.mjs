@@ -40,6 +40,8 @@ const files = included.map((filePath) => {
 });
 
 const manifest = JSON.parse(fs.readFileSync('MANIFEST.json', 'utf8'));
+manifest.repository = 'https://github.com/mehranbakhtarani-gif/App-stitch';
+manifest.repositoryIdentity = 'mehranbakhtarani-gif/App-stitch';
 const changed =
   manifest.fileCount !== files.length ||
   JSON.stringify(manifest.files) !== JSON.stringify(files);
