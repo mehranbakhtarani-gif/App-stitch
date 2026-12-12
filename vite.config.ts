@@ -11,7 +11,7 @@ const __dirname = path.dirname(__filename);
 
 export default defineConfig(() => {
   return {
-    base: '/Billion.co/',
+    base: process.env.GITHUB_PAGES === 'true' ? '/App-stitch/' : '/',
     plugins: [
       react(),
       tailwindcss(),
