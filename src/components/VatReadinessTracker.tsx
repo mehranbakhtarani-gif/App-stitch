@@ -247,9 +247,9 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
                 return (
                   <div
                     key={inv.id}
-                    className="px-3 py-1.5 flex items-center justify-between gap-2 bg-slate-50/40 dark:bg-slate-950/40"
+                    className="px-3 py-2 flex flex-wrap items-start justify-between gap-2 bg-slate-50/40 dark:bg-slate-950/40"
                   >
-                    <div className="truncate">
+                    <div className="min-w-0 flex-1 truncate">
                       <span className="font-code font-bold text-slate-900 dark:text-white ml-1.5">
                         {inv.invoiceNumber}
                       </span>
@@ -258,7 +258,7 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
                         · {toPersianDigits(inv.date)}
                       </span>
                     </div>
-                    <div className="text-amber-700 dark:text-amber-400 font-medium shrink-0">
+                    <div className="text-amber-700 dark:text-amber-400 font-medium shrink-0 max-w-[44%] text-right break-words">
                       {[missEcon ? 'کد اقتصادی ناقص' : '', missMoad ? 'ارسال‌نشده به مودیان' : '']
                         .filter(Boolean)
                         .join(' · ')}
