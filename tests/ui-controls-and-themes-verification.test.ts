@@ -1273,3 +1273,16 @@ testCase('6v. Mobile invoice attention badge reflects live action-needed records
   assert.ok(invoicesSrc.includes('aria-label="کارپوشه سامانه مودیان"') && invoicesSrc.includes('ثبت ارسال در برنامه'), 'The Moadian workspace and honest local submission status labels must remain available');
   assert.ok(invoicesSrc.includes('openComposerWithType(\'sale\')') && invoicesSrc.includes('setOnlyNeedsAction(true)'), 'Invoice creation and action-queue navigation must remain connected');
 });
+
+
+testCase('6w. Invoice mobile workspace remains complete through the tablet breakpoint', () => {
+  const invoicesSrc = readRel('src/components/InvoicesView.tsx');
+  const appSrc = readRel('src/App.tsx');
+  assert.ok(invoicesSrc.includes('aria-label="خلاصه فروش و وضعیت مودیان" className="lg:hidden'), 'Invoice mobile hero must remain visible below the 1024px desktop breakpoint');
+  assert.ok(invoicesSrc.includes('aria-label="کارپوشه سامانه مودیان" className="lg:hidden'), 'The mobile Moadian workspace must remain visible on tablets');
+  assert.ok(invoicesSrc.includes('aria-label="پیش‌بینی جریان نقدینگی فاکتورها" className="lg:hidden'), 'The mobile invoice cashflow panel must remain visible on tablets');
+  assert.ok(invoicesSrc.includes('className="hidden lg:flex flex-col sm:flex-row'), 'The desktop invoice heading must begin at the same 1024px breakpoint as the application shell');
+  assert.ok(appSrc.includes('apex-spatial-mobile-dock lg:hidden'), 'The mobile shell dock must remain available throughout the invoice tablet layout');
+  assert.ok(invoicesSrc.includes('aria-label="فیلتر نوع فاکتورها"') && invoicesSrc.includes('aria-label="نوع صورتحساب مودیان"') && invoicesSrc.includes('aria-label="محاسبه ۱۰٪ مالیات ارزش افزوده"'), 'Invoice type, tax pattern, and VAT controls must remain present');
+  assert.ok(invoicesSrc.includes('handleSaveInvoice') && invoicesSrc.includes('handleExportSelectedCsv') && invoicesSrc.includes('setShowPrintPreviewModal(true)'), 'Invoice save, selected export, and print-preview actions must remain wired');
+});
