@@ -566,6 +566,19 @@ testCase('6b. Mobile inventory summary follows Stitch hierarchy and uses live st
   assert.ok(inventorySrc.includes('معرفی کالای جدید'), 'Mobile inventory create-item action must remain available');
 });
 
+testCase('6c. Mobile party cards follow Stitch identity and credit hierarchy without losing financial actions', () => {
+  const partiesSrc = readRel('src/components/PartiesView.tsx');
+  assert.ok(partiesSrc.includes('h-10 w-10 shrink-0 items-center justify-center rounded-full'), 'Party cards must show the compact initials avatar from the mobile reference');
+  assert.ok(partiesSrc.includes('{p.name.trim().slice(0, 2)}'), 'Party avatar must derive from the real party name');
+  assert.ok(partiesSrc.includes('مصرف سقف اعتبار:'), 'Party cards must expose live credit utilization');
+  assert.ok(partiesSrc.includes('بدون سقف اعتبار تعریف‌شده'), 'Party cards must handle parties without a configured credit limit');
+  assert.ok(partiesSrc.includes('setStatementParty(p)'), 'Party statement action must remain available');
+  assert.ok(partiesSrc.includes('setConsolidatedPartyId(p.id)'), 'Consolidated statement action must remain available');
+  assert.ok(partiesSrc.includes('setQuickDrawerParty(p)'), 'Quick ledger preview action must remain available');
+  assert.ok(partiesSrc.includes('openEdit(p)'), 'Party edit action must remain available');
+  assert.ok(partiesSrc.includes('deleteParty(p.id)'), 'Party delete flow must remain available');
+});
+
 testCase('7. Full JSX control audit across all .tsx files: zero dead buttons, unlinked switches/sliders/tabs, or orphan forms', () => {
   const tsxFiles = collectTsxFiles(SRC_DIR);
   const targetTags = new Set([
