@@ -140,34 +140,6 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
     showToast,
   } = useAccounting();
   const unit = profile.currencyUnit;
-  const todayShamsi = useMemo(() => getTodayShamsi(), []);
-  const totalCashBankIrr = useMemo(
-    () => treasuryAccounts.reduce((sum, acc) => addIrr(sum, accountBalanceMap.get(acc.code) ?? 0), 0),
-    [treasuryAccounts, accountBalanceMap]
-  );
-  const nearDueChequeCount = useMemo(
-    () => cheques.filter((cheque) => {
-      if (cheque.status === 'cleared' || cheque.status === 'cancelled') return false;
-      const days = diffShamsiDays(todayShamsi, cheque.dueDate);
-      return typeof days === 'number' && days >= 0 && days <= 7;
-    }).length,
-    [cheques, todayShamsi]
-  );
-  const treasuryForecast = useMemo(
-    () => computeFinancialForecast({ trialBalance, vouchers, invoices, cheques, products }),
-    [trialBalance, vouchers, invoices, cheques, products]
-  );
-  const treasuryForecast30 = treasuryForecast.horizons[0];
-  const treasuryForecastInflow = addIrr(
-    treasuryForecast30.scheduledChequeInflowIrr,
-    treasuryForecast30.expectedArCollectionIrr,
-    Math.round(treasuryForecast30.projectedSalesIrr * 0.35)
-  );
-  const treasuryForecastOutflow = addIrr(
-    treasuryForecast30.scheduledChequeOutflowIrr,
-    treasuryForecast30.expectedApPaymentIrr,
-    Math.round(treasuryForecast30.projectedPurchasesIrr * 0.35)
-  );
   const { prefs: alertPrefs } = useChequeAlertPreferences();
 
   const [tab, setTab] = useState<
@@ -294,6 +266,35 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
     trialBalance.forEach((r) => map.set(r.accountCode, r.balanceDebit - r.balanceCredit));
     return map;
   }, [trialBalance]);
+
+  const todayShamsi = useMemo(() => getTodayShamsi(), []);
+  const totalCashBankIrr = useMemo(
+    () => treasuryAccounts.reduce((sum, acc) => addIrr(sum, accountBalanceMap.get(acc.code) ?? 0), 0),
+    [treasuryAccounts, accountBalanceMap]
+  );
+  const nearDueChequeCount = useMemo(
+    () => cheques.filter((cheque) => {
+      if (cheque.status === 'cleared' || cheque.status === 'cancelled') return false;
+      const days = diffShamsiDays(todayShamsi, cheque.dueDate);
+      return typeof days === 'number' && days >= 0 && days <= 7;
+    }).length,
+    [cheques, todayShamsi]
+  );
+  const treasuryForecast = useMemo(
+    () => computeFinancialForecast({ trialBalance, vouchers, invoices, cheques, products }),
+    [trialBalance, vouchers, invoices, cheques, products]
+  );
+  const treasuryForecast30 = treasuryForecast.horizons[0];
+  const treasuryForecastInflow = addIrr(
+    treasuryForecast30.scheduledChequeInflowIrr,
+    treasuryForecast30.expectedArCollectionIrr,
+    Math.round(treasuryForecast30.projectedSalesIrr * 0.35)
+  );
+  const treasuryForecastOutflow = addIrr(
+    treasuryForecast30.scheduledChequeOutflowIrr,
+    treasuryForecast30.expectedApPaymentIrr,
+    Math.round(treasuryForecast30.projectedPurchasesIrr * 0.35)
+  );
 
   // Global Fuzzy Search options for Cheques
   const chequeSearchOptions: FuzzyTableOption[] = useMemo(
