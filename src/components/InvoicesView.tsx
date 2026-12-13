@@ -1181,6 +1181,27 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
     [typeScopedInvoices, attentionMap]
   );
 
+  const mobileMoadianQueue = useMemo(
+    () =>
+      invoices
+        .filter((inv) => inv.invoiceType === 'sale' && inv.status !== 'cancelled')
+        .sort((a, b) => b.date.localeCompare(a.date) || b.invoiceNumber.localeCompare(a.invoiceNumber))
+        .slice(0, 3),
+    [invoices]
+  );
+
+  const mobileMoadianCounts = useMemo(() => {
+    const sales = invoices.filter((inv) => inv.invoiceType === 'sale' && inv.status !== 'cancelled');
+    return {
+      total: sales.length,
+      locallyRecorded: sales.filter((inv) => moadianLinks[inv.id]?.submissionStatus === 'sent').length,
+      ready: sales.filter((inv) => moadianLinks[inv.id]?.submissionStatus === 'ready').length,
+      notSubmitted: sales.filter((inv) => !moadianLinks[inv.id] || moadianLinks[inv.id]?.submissionStatus === 'not_submitted').length,
+    };
+  }, [invoices, moadianLinks]);
+
+
+
   const inspectedInvoice = useMemo(
     () => (inspectedInvoiceId ? invoices.find((i) => i.id === inspectedInvoiceId) ?? null : null),
     [invoices, inspectedInvoiceId]
@@ -1928,6 +1949,64 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
           <GlisseButton type="button" size="md" variant="filled" tint="#0284c7" icon={<Plus className="w-4 h-4" />} className="min-h-[44px] whitespace-nowrap" onClick={() => openComposerWithType('sale')}>صدور فاکتور جدید</GlisseButton>
           <GlisseButton type="button" size="md" variant="glass" icon={<FileCheck2 className="w-4 h-4" />} className="min-h-[44px] whitespace-nowrap" onClick={() => { setOnlyNeedsAction(true); setFilterType('sale'); setSearch(''); }}>پیگیری مودیان</GlisseButton>
         </div>
+      </section>
+
+      <section aria-label="کارپوشه سامانه مودیان" className="md:hidden glass-panel rounded-[22px] border border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <span className="block text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9]">کارپوشه سامانه مودیان</span>
+            <h2 className="mt-1 text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">پیگیری صورتحساب‌های فروش</h2>
+            <p className="mt-0.5 text-[9px] text-slate-500 dark:text-[#94A3B8]">وضعیت‌های زیر، ثبت داخلی برنامه‌اند و به‌معنای تأیید سازمان امور مالیاتی نیستند.</p>
+          </div>
+          <span className="shrink-0 rounded-full border border-sky-400/30 bg-sky-400/10 px-2 py-1 text-[9px] font-bold text-sky-700 dark:text-sky-300">{toPersianDigits(mobileMoadianCounts.total)} صورتحساب</span>
+        </div>
+        <div className="grid grid-cols-3 gap-1.5">
+          <div className="glass-subcard min-w-0 rounded-xl p-2">
+            <span className="block text-[8px] text-slate-500 dark:text-[#94A3B8]">ثبت ارسال محلی</span>
+            <strong className="mt-1 block text-base font-black tabular-nums text-emerald-700 dark:text-emerald-300">{toPersianDigits(mobileMoadianCounts.locallyRecorded)}</strong>
+          </div>
+          <div className="glass-subcard min-w-0 rounded-xl p-2">
+            <span className="block text-[8px] text-slate-500 dark:text-[#94A3B8]">آماده ارسال</span>
+            <strong className="mt-1 block text-base font-black tabular-nums text-amber-700 dark:text-amber-300">{toPersianDigits(mobileMoadianCounts.ready)}</strong>
+          </div>
+          <div className="glass-subcard min-w-0 rounded-xl p-2">
+            <span className="block text-[8px] text-slate-500 dark:text-[#94A3B8]">ارسال‌نشده</span>
+            <strong className="mt-1 block text-base font-black tabular-nums text-[#00668A] dark:text-[#67E8F9]">{toPersianDigits(mobileMoadianCounts.notSubmitted)}</strong>
+          </div>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          {mobileMoadianQueue.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-slate-300/70 p-3 text-center text-[10px] text-slate-500 dark:border-white/10 dark:text-[#94A3B8]">هنوز صورتحساب فروش فعالی برای پیگیری ثبت نشده است.</p>
+          ) : mobileMoadianQueue.map((inv) => {
+            const localStatus = moadianLinks[inv.id]?.submissionStatus;
+            const statusLabel = localStatus === 'sent'
+              ? 'ثبت ارسال در برنامه'
+              : localStatus === 'ready'
+                ? 'آماده ارسال'
+                : localStatus === 'corrected'
+                  ? 'اصلاح‌شده در ثبت محلی'
+                  : localStatus === 'cancelled'
+                    ? 'ابطال‌شده در ثبت محلی'
+                    : 'ارسال‌نشده';
+            const statusTone = localStatus === 'sent' ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border-emerald-400/25' : 'text-amber-700 dark:text-amber-300 bg-amber-500/10 border-amber-400/25';
+            return (
+              <article key={inv.id} className="glass-subcard rounded-xl border border-white/10 p-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="truncate font-code text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9]">{inv.invoiceNumber}</span>
+                  <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-bold ${statusTone}`}>{statusLabel}</span>
+                </div>
+                <div className="mt-1 truncate text-xs font-bold text-[#141C27] dark:text-[#F8FAFC]">{inv.partyName || 'طرف‌حساب ثبت‌نشده'}</div>
+                <div className="mt-1 flex items-center justify-between gap-2 text-[9px] text-slate-500 dark:text-[#94A3B8]">
+                  <span>{toPersianDigits(inv.date)}</span>
+                  <span className="truncate">{inv.taxSerial ? `شناسه مالیاتی: ${inv.taxSerial}` : 'شناسه مالیاتی ثبت نشده'}</span>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <GlisseButton type="button" size="md" variant="filled" tint="#0284c7" icon={<FileCheck2 className="w-4 h-4" />} className="min-h-[44px] whitespace-nowrap" onClick={() => { setOnlyNeedsAction(true); setFilterType('sale'); setSearch(''); }}>
+          مشاهده صورتحساب‌های نیازمند اقدام
+        </GlisseButton>
       </section>
 
       <section aria-label="پیش‌بینی جریان نقدینگی فاکتورها" className="md:hidden glass-panel rounded-[22px] p-3 flex flex-col gap-2 no-print">
