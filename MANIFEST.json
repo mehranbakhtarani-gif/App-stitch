@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T13:39:14.422Z",
+  "generatedAt": "2026-12-13T13:40:06.597Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -640,8 +640,8 @@
     },
     {
       "path": "src/components/PartiesView.tsx",
-      "bytes": 82927,
-      "sha256": "f9c032e7bec20150c2d64c2e5e736f3eab61a0bbf6423e6969e54cc4046edfa0"
+      "bytes": 83056,
+      "sha256": "a860e962cbfb5d952d5a225aebf20e5f1602d58fcb9b6e6ddce04f70a4b26680"
     },
     {
       "path": "src/components/PartyLedgerDrawer.tsx",
@@ -1845,8 +1845,8 @@
     },
     {
       "path": "tests/ui-controls-and-themes-verification.test.ts",
-      "bytes": 67605,
-      "sha256": "28f5250f71b07754f9ddce9ea872ff943f6939d23e8e854dc59a0e2ffee2df63"
+      "bytes": 67799,
+      "sha256": "bbeded60b2ece5c8658986e3f7472ce2ae59e0726bff6d777b024e0d63f580e4"
     },
     {
       "path": "tests/ui-theme-customizer.test.ts",
