@@ -125,6 +125,7 @@ export const CurrenciesView: React.FC<{
   const [rateType, setRateType] = useState<ExchangeRateType>('exchange_center');
   const [rateNotes, setRateNotes] = useState<string>('');
   const [historyFilterCode, setHistoryFilterCode] = useState<string>('all');
+  const [mobileRateFilter, setMobileRateFilter] = useState<'all' | 'priced' | 'missing'>('all');
 
   const [selectedFxSource, setSelectedFxSource] = useState<'chand_app' | 'nerkhara' | 'chand' | 'tgju'>('chand_app');
   const [isFetchingLiveRates, setIsFetchingLiveRates] = useState(false);
@@ -198,6 +199,15 @@ export const CurrenciesView: React.FC<{
   const snapshots = useMemo(
     () => foreignCurrencies.map((c) => getCurrencyRateSnapshot(c, exchangeRates)),
     [foreignCurrencies, exchangeRates]
+  );
+
+  const mobileRateSnapshots = useMemo(
+    () => snapshots.filter((snapshot) => {
+      if (mobileRateFilter === 'priced') return snapshot.latestRateToIrr > 0;
+      if (mobileRateFilter === 'missing') return snapshot.latestRateToIrr <= 0;
+      return true;
+    }),
+    [snapshots, mobileRateFilter]
   );
 
   const usdSnapshot = useMemo(
@@ -460,6 +470,25 @@ export const CurrenciesView: React.FC<{
         </div>
       </section>
 
+      {/* Stitch mobile market strip: values are the latest locally recorded rates, never simulated live quotes. */}
+      <section aria-label="نوار آخرین نرخ‌های ثبت‌شده" className="md:hidden glass-panel rounded-xl px-3 py-2 flex items-center gap-3 overflow-x-auto no-print">
+        <span className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-sky-400/25 bg-sky-500/10 px-2 py-1 text-[9px] font-bold text-sky-700 dark:text-sky-300">
+          <span className="w-1.5 h-1.5 rounded-full bg-sky-400" /> آخرین ثبت
+        </span>
+        {snapshots.filter((snapshot) => snapshot.currency.active && snapshot.latestRateToIrr > 0).map((snapshot) => (
+          <div key={snapshot.currency.code} className="shrink-0 flex items-center gap-1.5 text-[10px]">
+            <span className="font-black text-[#00668A] dark:text-[#67E8F9]">{snapshot.currency.code}</span>
+            <span className="font-bold tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(snapshot.latestRateToIrr, profile.currencyUnit, false)}</span>
+            {snapshot.deltaPercent !== null && snapshot.deltaPercent !== undefined && (
+              <span className={snapshot.deltaPercent >= 0 ? 'text-rose-600 dark:text-rose-300' : 'text-emerald-700 dark:text-emerald-300'}>{snapshot.deltaPercent >= 0 ? '+' : ''}{toPersianDigits(snapshot.deltaPercent.toFixed(2))}٪</span>
+            )}
+          </div>
+        ))}
+        {snapshots.every((snapshot) => !snapshot.currency.active || snapshot.latestRateToIrr <= 0) && (
+          <span className="text-[10px] text-slate-500 dark:text-[#94A3B8]">هنوز نرخ روزی ثبت نشده است</span>
+        )}
+      </section>
+
       {/* Page Header */}
       <div className="hidden md:flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -496,6 +525,18 @@ export const CurrenciesView: React.FC<{
       </div>
 
       {tab === 'rates' && (
+        <>
+        <div className="md:hidden flex items-center gap-2 overflow-x-auto no-print" aria-label="فیلتر کارت‌های نرخ">
+          {([
+            { value: 'all', label: 'همه ارزها' },
+            { value: 'priced', label: 'دارای نرخ ثبت‌شده' },
+            { value: 'missing', label: 'بدون نرخ' },
+          ] as const).map((filter) => (
+            <button key={filter.value} type="button" aria-pressed={mobileRateFilter === filter.value} onClick={() => setMobileRateFilter(filter.value)} className={`shrink-0 min-h-[36px] rounded-full border px-3 text-[10px] font-bold transition-colors ${mobileRateFilter === filter.value ? 'border-cyan-300/60 bg-cyan-400/15 text-[#00668A] dark:text-[#67E8F9]' : 'border-slate-300/70 dark:border-white/10 bg-white/50 dark:bg-white/[0.03] text-slate-600 dark:text-[#94A3B8]'}`}>
+              {filter.label}
+            </button>
+          ))}
+        </div>
         <div className="md:hidden grid grid-cols-2 gap-3 no-print">
           {activeForeignCurrencies.length === 0 ? (
             <div className="col-span-2 glass-panel rounded-[20px] p-4 flex flex-col items-center text-center gap-2">
@@ -504,7 +545,7 @@ export const CurrenciesView: React.FC<{
               <p className="text-[10px] text-slate-500 dark:text-[#94A3B8]">برای نمایش کارت‌های نرخ، ابتدا ارزهای موردنیاز را در سیستم تعریف کنید.</p>
               <button type="button" onClick={() => setTab('definitions')} className="min-h-[40px] px-3 rounded-xl glass-pill text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9]">تعریف ارز عملیاتی</button>
             </div>
-          ) : snapshots.filter((snapshot) => snapshot.currency.active).map((snapshot) => {
+          ) : mobileRateSnapshots.filter((snapshot) => snapshot.currency.active).map((snapshot) => {
             const historyValues = sortedHistory
               .filter((entry) => normalizeCurrencyCode(entry.currencyCode) === normalizeCurrencyCode(snapshot.currency.code))
               .slice(0, 6)
@@ -535,6 +576,7 @@ export const CurrenciesView: React.FC<{
             );
           })}
         </div>
+        </>
       )}
 
       {/* KPI Strip */}
