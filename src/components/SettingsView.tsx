@@ -1434,7 +1434,7 @@ export const SettingsView: React.FC<{
               value={auditSearch}
               onValueChange={(v) => setAuditSearch(v)}
               placeholder="جستجو در اپراتور، بخش یا شرح..."
-              className="w-full sm:w-56 min-w-0"
+              className="w-full sm:w-56"
             />
             <button
               type="button"
