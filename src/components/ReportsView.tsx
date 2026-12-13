@@ -1099,7 +1099,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                   value={fromDate}
                   onChange={(e) => setFromDate(e.target.value)}
                   placeholder="1404/01/01"
-                  className="w-28 px-2.5 py-1.5 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
+                  className="w-full sm:w-28 min-w-0 min-h-[44px] px-2.5 py-2 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
                 />
               </div>
               <div className="flex items-center gap-1.5">
@@ -1966,7 +1966,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs no-print">
-              <div className="w-64">
+              <div className="w-full sm:w-64 min-w-0">
                 <SmartSearchCombobox
                   mode="picker"
                   compact
@@ -1984,7 +1984,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 value={fromDate}
                 onChange={(e) => setFromDate(e.target.value)}
                 placeholder="از تاریخ 1404/01/01"
-                className="w-32 px-2.5 py-1.5 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
+                className="w-full sm:w-32 min-w-0 min-h-[44px] px-2.5 py-2 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
               />
               <input
                 dir="ltr"
