@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T08:58:41.016Z",
+  "generatedAt": "2026-12-13T09:00:52.792Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -955,8 +955,8 @@
     },
     {
       "path": "src/components/stitch/StitchMobileDashboard.tsx",
-      "bytes": 95863,
-      "sha256": "c310737e202e20d3b8baf6038739974c384adb615e04bb215a7e5133a6452550"
+      "bytes": 96036,
+      "sha256": "99f6071ba097dced1c0cc18b243e4308a29b8dce62592597ca239b8817a4af4f"
     },
     {
       "path": "src/components/ui/AnimatedFilterPanel.tsx",
@@ -1095,8 +1095,8 @@
     },
     {
       "path": "src/index.css",
-      "bytes": 166619,
-      "sha256": "e8ba98a9c90e5e0b495c5a3724b3272b31b8c1d144d1cae35272c2f82540d90d"
+      "bytes": 166641,
+      "sha256": "30a979a55017484b2d89afc86c867856b7058779ac4c72c3b650060d588295ee"
     },
     {
       "path": "src/lib/accountingEngine.ts",
