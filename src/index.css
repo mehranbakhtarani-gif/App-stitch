@@ -3500,3 +3500,322 @@ html.dark select:focus {
 }
 
 
+
+
+/* --------------------------------------------------------------------------
+   Billion.co Spatial Dark Glass — cohesive application surfaces (RTL)
+   Presentation-only overrides. Accounting, Dexie and mesh layers are untouched.
+   -------------------------------------------------------------------------- */
+:root {
+  --spatial-radius-card: 24px;
+  --spatial-radius-control: 12px;
+  --spatial-glass-blur: 24px;
+  --spatial-motion: cubic-bezier(0.2, 0, 0, 1);
+  --spatial-cyan: #67e8f9;
+  --spatial-sky: #38bdf8;
+  --spatial-emerald: #34d399;
+  --spatial-amber: #f59e0b;
+  --spatial-coral: #fb7185;
+}
+html, body, #root {
+  min-height: 100%;
+}
+html[dir="rtl"] body {
+  direction: rtl;
+  font-family: "Vazirmatn", system-ui, sans-serif;
+  font-feature-settings: "ss01" 1, "tnum" 1;
+}
+html.dark:not(.theme-paper) body {
+  background-color: #0b131e;
+  color: #f8fafc;
+}
+html.dark:not(.theme-paper) .spatial-canvas-bg {
+  background-color: #0b131e;
+  background-image:
+    radial-gradient(ellipse 72% 46% at 82% 12%, rgba(6,182,212,.22), transparent 68%),
+    radial-gradient(ellipse 64% 52% at 12% 34%, rgba(109,40,217,.20), transparent 70%),
+    radial-gradient(ellipse 58% 46% at 72% 82%, rgba(56,189,248,.12), transparent 68%),
+    linear-gradient(155deg,#070f19 0%,#0b131e 48%,#132030 100%);
+}
+html.dark:not(.theme-paper) .glass-panel,
+html.dark:not(.theme-paper) .apex-glass-bar,
+html.dark:not(.theme-paper) .apex-glass-popover {
+  background: linear-gradient(155deg,rgba(18,28,42,.78),rgba(9,17,28,.70));
+  border-color: rgba(103,232,249,.20);
+  box-shadow: 0 22px 54px rgba(0,0,0,.40),
+    inset 0 1px 0 rgba(186,230,253,.16),
+    inset 0 -1px 0 rgba(103,232,249,.06);
+}
+html.dark:not(.theme-paper) .glass-subcard,
+html.dark:not(.theme-paper) .glass-pill {
+  background: linear-gradient(155deg,rgba(22,34,51,.74),rgba(11,19,30,.66));
+  border-color: rgba(103,232,249,.17);
+  box-shadow: 0 10px 28px rgba(0,0,0,.24),inset 0 1px 0 rgba(186,230,253,.12);
+}
+html:not(.dark) .glass-panel,
+html:not(.dark) .apex-glass-bar,
+html:not(.dark) .apex-glass-popover {
+  background: linear-gradient(155deg,rgba(255,255,255,.86),rgba(239,243,255,.76));
+  border-color: rgba(255,255,255,.92);
+  box-shadow: 0 20px 48px rgba(0,102,138,.09),inset 0 1px 0 rgba(255,255,255,.98);
+}
+html.dark:not(.theme-paper) .spatial-dashboard-view [class*="bg-white"],
+html.dark:not(.theme-paper) .spatial-dashboard-view [class*="dark:bg-slate-900"] {
+  border-color: rgba(103,232,249,.15);
+}
+.spatial-dashboard-view {
+  min-width: 0;
+  color: var(--apex-ink);
+}
+.spatial-dashboard-view > .spatial-dashboard-mobile,
+.spatial-dashboard-view > .spatial-dashboard-desktop {
+  min-width: 0;
+}
+.spatial-dashboard-view .glass-panel,
+.spatial-dashboard-view .glass-subcard {
+  border-radius: var(--spatial-radius-card);
+}
+.apex-spatial-mobile-dock {
+  isolation: isolate;
+  background: linear-gradient(145deg,rgba(18,28,42,.88),rgba(7,15,25,.86));
+  border: 1px solid rgba(103,232,249,.28);
+  box-shadow: 0 18px 48px rgba(0,0,0,.48),0 0 24px rgba(56,189,248,.10),
+    inset 0 1px 0 rgba(186,230,253,.18);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+html:not(.dark) .apex-spatial-mobile-dock {
+  background: linear-gradient(145deg,rgba(255,255,255,.94),rgba(231,238,254,.88));
+  border-color: rgba(255,255,255,.96);
+  box-shadow: 0 16px 38px rgba(0,102,138,.14),inset 0 1px 0 #fff;
+}
+.apex-spatial-mobile-dock .apex-mobile-dock-item--active {
+  background: linear-gradient(145deg,rgba(103,232,249,.18),rgba(56,189,248,.08));
+  border: 1px solid rgba(103,232,249,.30);
+  box-shadow: 0 0 22px rgba(103,232,249,.10),inset 0 1px 0 rgba(255,255,255,.10);
+}
+.apex-spatial-mobile-dock button,
+.apex-spatial-mobile-dock a,
+.apex-spatial-mobile-drawer button {
+  transition: transform 160ms var(--spatial-motion),color 160ms ease,
+    background-color 160ms ease,border-color 160ms ease,box-shadow 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.apex-spatial-mobile-dock button:active,
+.apex-spatial-mobile-drawer button:active {
+  transform: scale(.975);
+}
+.apex-spatial-mobile-dock button:focus-visible,
+.apex-spatial-mobile-drawer button:focus-visible,
+.spatial-quick-entry-sheet button:focus-visible,
+.spatial-quick-entry-sheet input:focus-visible,
+.spatial-quick-entry-sheet select:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 2px;
+}
+.apex-spatial-mobile-drawer {
+  background: linear-gradient(165deg,rgba(18,28,42,.94),rgba(7,15,25,.96));
+  border-color: rgba(103,232,249,.22);
+  box-shadow: -24px 0 64px rgba(0,0,0,.42),inset 1px 0 0 rgba(186,230,253,.10);
+  -webkit-backdrop-filter: blur(30px) saturate(175%);
+  backdrop-filter: blur(30px) saturate(175%);
+}
+html:not(.dark) .apex-spatial-mobile-drawer {
+  background: linear-gradient(165deg,rgba(255,255,255,.97),rgba(231,238,254,.96));
+  border-color: rgba(255,255,255,.95);
+}
+.spatial-quick-entry-sheet {
+  border-color: rgba(103,232,249,.30) !important;
+  background: linear-gradient(155deg,rgba(18,30,46,.96),rgba(7,15,25,.98));
+  box-shadow: 0 -24px 72px rgba(0,0,0,.58),0 0 28px rgba(56,189,248,.10),
+    inset 0 1px 0 rgba(186,230,253,.20);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  backdrop-filter: blur(32px) saturate(180%);
+}
+html:not(.dark) .spatial-quick-entry-sheet {
+  background: linear-gradient(155deg,rgba(255,255,255,.98),rgba(231,238,254,.98));
+  border-color: rgba(255,255,255,.98) !important;
+}
+.spatial-quick-entry-sheet > div:first-child,
+.spatial-quick-entry-sheet > div:nth-child(2) {
+  background: rgba(255,255,255,.035);
+  border-color: rgba(103,232,249,.12);
+}
+html:not(.dark) .spatial-quick-entry-sheet > div:first-child,
+html:not(.dark) .spatial-quick-entry-sheet > div:nth-child(2) {
+  background: rgba(255,255,255,.55);
+  border-color: rgba(0,102,138,.10);
+}
+@media (max-width: 1023px) {
+  .spatial-dashboard-view { padding-inline: 0; }
+  .apex-spatial-mobile-dock { padding: 6px; }
+  .spatial-quick-entry-sheet {
+    border-radius: 26px 26px 0 0;
+    padding-bottom: env(safe-area-inset-bottom,0px);
+    max-height: min(94dvh,900px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apex-spatial-mobile-dock *,
+  .apex-spatial-mobile-drawer *,
+  .spatial-quick-entry-sheet * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* Billion.co Spatial Dark Glass — finance workspaces (reference pages 2–15).
+   Styling only: React owns all form values, event handlers and accounting logic. */
+.spatial-vouchers-view,.spatial-accounts-view,.spatial-invoices-view,
+.spatial-invoice-inspector,.spatial-invoice-template-designer,.spatial-print-preview {
+  --spatial-cyan:#67e8f9; --spatial-muted:#94a3b8; --spatial-line:rgba(103,232,249,.20);
+  min-width:0; font-family:"Vazirmatn",system-ui,sans-serif; font-feature-settings:"ss01" 1,"tnum" 1;
+}
+.spatial-vouchers-view,.spatial-accounts-view,.spatial-invoices-view,.spatial-invoice-template-designer,.spatial-print-preview {direction:rtl;text-align:right;}
+html.dark .spatial-vouchers-view .glass-panel,html.dark .spatial-accounts-view .glass-panel,
+html.dark .spatial-invoices-view .glass-panel,html.dark .spatial-invoice-inspector-panel,
+html.dark .spatial-invoice-template-designer .glass-panel,html.dark .spatial-print-controls {
+  background:linear-gradient(155deg,rgba(18,28,42,.78),rgba(9,17,28,.70));border-color:rgba(103,232,249,.25);
+  box-shadow:0 24px 56px rgba(0,0,0,.42),0 0 22px rgba(56,189,248,.07),inset 0 1px 0 rgba(186,230,253,.14),inset 0 0 24px rgba(103,232,249,.025);
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+}
+html.dark .spatial-vouchers-view .glass-subcard,html.dark .spatial-accounts-view .glass-subcard,
+html.dark .spatial-invoices-view .glass-subcard,html.dark .spatial-invoice-inspector .glass-subcard,
+html.dark .spatial-invoice-template-designer .glass-subcard,html.dark .spatial-print-controls .glass-subcard {
+  background:linear-gradient(160deg,rgba(14,24,38,.72),rgba(9,16,26,.66));border-color:rgba(103,232,249,.18);
+  box-shadow:0 10px 28px rgba(0,0,0,.26),inset 0 1px 0 rgba(103,232,249,.10);
+}
+html:not(.dark) .spatial-vouchers-view .glass-panel,html:not(.dark) .spatial-accounts-view .glass-panel,
+html:not(.dark) .spatial-invoices-view .glass-panel,html:not(.dark) .spatial-invoice-inspector-panel,
+html:not(.dark) .spatial-invoice-template-designer .glass-panel,html:not(.dark) .spatial-print-controls {
+  background:linear-gradient(155deg,rgba(255,255,255,.88),rgba(239,243,255,.78));border-color:rgba(255,255,255,.94);
+  box-shadow:0 20px 48px rgba(0,102,138,.09),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(24px) saturate(165%);backdrop-filter:blur(24px) saturate(165%);
+}
+html:not(.dark) .spatial-vouchers-view .glass-subcard,html:not(.dark) .spatial-accounts-view .glass-subcard,
+html:not(.dark) .spatial-invoices-view .glass-subcard,html:not(.dark) .spatial-invoice-inspector .glass-subcard,
+html:not(.dark) .spatial-invoice-template-designer .glass-subcard,html:not(.dark) .spatial-print-controls .glass-subcard {
+  background:linear-gradient(160deg,rgba(255,255,255,.80),rgba(231,238,254,.72));border-color:rgba(0,102,138,.12);
+}
+.spatial-vouchers-view :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+.spatial-accounts-view :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+.spatial-invoices-view :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+.spatial-invoice-inspector :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+.spatial-invoice-template-designer :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+.spatial-print-controls :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {border-radius:12px;transition:border-color 180ms ease,box-shadow 180ms ease,background-color 180ms ease;}
+html.dark .spatial-vouchers-view :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+html.dark .spatial-accounts-view :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+html.dark .spatial-invoices-view :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+html.dark .spatial-invoice-inspector :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+html.dark .spatial-invoice-template-designer :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+html.dark .spatial-print-controls :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {color:#f8fafc;background-color:rgba(7,15,25,.72);border-color:rgba(148,163,184,.24);color-scheme:dark;}
+html.dark .spatial-vouchers-view :is(input,select,textarea)::placeholder,html.dark .spatial-accounts-view :is(input,select,textarea)::placeholder,
+html.dark .spatial-invoices-view :is(input,select,textarea)::placeholder,html.dark .spatial-invoice-inspector :is(input,select,textarea)::placeholder,
+html.dark .spatial-invoice-template-designer :is(input,select,textarea)::placeholder,html.dark .spatial-print-controls :is(input,select,textarea)::placeholder {color:#94a3b8;opacity:.82;}
+.spatial-vouchers-view :is(input,select,textarea):focus-visible,.spatial-accounts-view :is(input,select,textarea):focus-visible,
+.spatial-invoices-view :is(input,select,textarea):focus-visible,.spatial-invoice-inspector :is(input,select,textarea):focus-visible,
+.spatial-invoice-template-designer :is(input,select,textarea):focus-visible,.spatial-print-controls :is(input,select,textarea):focus-visible {
+  outline:2px solid rgba(103,232,249,.78);outline-offset:2px;border-color:rgba(103,232,249,.72);box-shadow:0 0 0 3px rgba(56,189,248,.12),0 0 18px rgba(103,232,249,.10);
+}
+.spatial-vouchers-view :is(button,a[href],[role=button]),.spatial-accounts-view :is(button,a[href],[role=button]),
+.spatial-invoices-view :is(button,a[href],[role=button]),.spatial-invoice-inspector :is(button,a[href],[role=button]),
+.spatial-invoice-template-designer :is(button,a[href],[role=button]),.spatial-print-preview :is(button,a[href],[role=button]) {
+  -webkit-tap-highlight-color:transparent;transition:transform 160ms cubic-bezier(.2,0,0,1),box-shadow 180ms ease,border-color 180ms ease,filter 180ms ease;
+}
+.spatial-vouchers-view :is(button,a[href],[role=button]):active,.spatial-accounts-view :is(button,a[href],[role=button]):active,
+.spatial-invoices-view :is(button,a[href],[role=button]):active,.spatial-invoice-inspector :is(button,a[href],[role=button]):active,
+.spatial-invoice-template-designer :is(button,a[href],[role=button]):active,.spatial-print-preview :is(button,a[href],[role=button]):active {transform:scale(.982);}
+.spatial-vouchers-view :is(button,a[href],[role=button]):focus-visible,.spatial-accounts-view :is(button,a[href],[role=button]):focus-visible,
+.spatial-invoices-view :is(button,a[href],[role=button]):focus-visible,.spatial-invoice-inspector :is(button,a[href],[role=button]):focus-visible,
+.spatial-invoice-template-designer :is(button,a[href],[role=button]):focus-visible,.spatial-print-preview :is(button,a[href],[role=button]):focus-visible {outline:2px solid rgba(103,232,249,.82);outline-offset:2px;}
+html.dark .spatial-vouchers-view table th,html.dark .spatial-accounts-view table th,html.dark .spatial-invoices-view table th,html.dark .spatial-invoice-inspector table th {background:rgba(18,35,52,.84);border-color:rgba(103,232,249,.17);}
+html.dark .spatial-vouchers-view table td,html.dark .spatial-accounts-view table td,html.dark .spatial-invoices-view table td,html.dark .spatial-invoice-inspector table td {border-color:rgba(148,163,184,.13);}
+html.dark .spatial-vouchers-view table tr:hover td,html.dark .spatial-accounts-view table tr:hover td,html.dark .spatial-invoices-view table tr:hover td,html.dark .spatial-invoice-inspector table tr:hover td {background-color:rgba(103,232,249,.045);}
+.spatial-invoice-inspector-panel {border-color:rgba(103,232,249,.28);box-shadow:-24px 0 72px rgba(0,0,0,.42),inset 1px 0 0 rgba(186,230,253,.12);}
+.spatial-print-toolbar {background:linear-gradient(145deg,rgba(18,30,48,.94),rgba(7,15,25,.96));border-color:rgba(103,232,249,.20);box-shadow:0 14px 36px rgba(0,0,0,.24),inset 0 1px 0 rgba(186,230,253,.12);}
+.spatial-print-controls {border-color:rgba(103,232,249,.20);box-shadow:12px 0 38px rgba(0,0,0,.22);}
+@media(max-width:767px){.spatial-vouchers-view,.spatial-accounts-view,.spatial-invoices-view{padding-inline:0;}.spatial-invoice-inspector-panel{max-width:100vw;}.spatial-print-controls{max-height:48dvh;overscroll-behavior:contain;}}
+@media(prefers-reduced-motion:reduce){.spatial-vouchers-view *,.spatial-accounts-view *,.spatial-invoices-view *,.spatial-invoice-inspector *,.spatial-invoice-template-designer *,.spatial-print-preview *{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;}}
+
+/* Spatial Dark Glass — remaining workspaces (reference screens 16–35).
+   All selectors are presentational; forms, import/export, reconciliation and backup
+   actions remain owned by the existing React components and their handlers. */
+.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+.spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view {
+  --spatial-cyan:#67e8f9;--spatial-sky:#38bdf8;--spatial-emerald:#34d399;
+  --spatial-amber:#f59e0b;--spatial-coral:#fb7185;--spatial-muted:#94a3b8;
+  min-width:0;max-width:100%;font-family:"Vazirmatn",system-ui,sans-serif;
+  font-feature-settings:"ss01" 1,"tnum" 1;text-align:right;direction:rtl;
+}
+:is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+.spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) :is(.glass-panel,.glass-subcard) {
+  border-radius:20px;transition:border-color 180ms ease,box-shadow 180ms ease,background-color 180ms ease;
+}
+html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+.spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) .glass-panel {
+  background:linear-gradient(155deg,rgba(18,30,46,.80),rgba(8,16,27,.76));
+  border-color:rgba(103,232,249,.24);
+  box-shadow:0 22px 54px rgba(0,0,0,.38),0 0 22px rgba(56,189,248,.07),inset 0 1px 0 rgba(186,230,253,.14);
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+}
+html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+.spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) .glass-subcard {
+  background:linear-gradient(160deg,rgba(14,25,40,.76),rgba(8,16,27,.68));
+  border-color:rgba(103,232,249,.17);
+  box-shadow:0 10px 28px rgba(0,0,0,.24),inset 0 1px 0 rgba(103,232,249,.09);
+}
+html:not(.dark) :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+.spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) .glass-panel {
+  background:linear-gradient(150deg,rgba(255,255,255,.90),rgba(231,238,254,.78));
+  border-color:rgba(255,255,255,.92);box-shadow:0 20px 48px rgba(0,102,138,.08),inset 0 1px 0 #fff;
+  -webkit-backdrop-filter:blur(24px) saturate(165%);backdrop-filter:blur(24px) saturate(165%);
+}
+html:not(.dark) :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+.spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) .glass-subcard {
+  background:linear-gradient(160deg,rgba(255,255,255,.84),rgba(231,238,254,.74));
+  border-color:rgba(0,102,138,.13);
+}
+:is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+.spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  min-height:38px;border-radius:12px;transition:border-color 180ms ease,box-shadow 180ms ease,background-color 180ms ease;
+}
+html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+.spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  color:#f8fafc;background-color:rgba(7,15,25,.72);border-color:rgba(148,163,184,.24);color-scheme:dark;
+}
+html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+.spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) :is(input,textarea)::placeholder {color:#94a3b8;opacity:.82;}
+:is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+.spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) :is(input,select,textarea,button,a,[role=button]):focus-visible {
+  outline:2px solid rgba(103,232,249,.78);outline-offset:2px;
+}
+:is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+.spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) :is(button,a[href],[role=button]) {
+  -webkit-tap-highlight-color:transparent;transition:transform 160ms cubic-bezier(.2,0,0,1),box-shadow 180ms ease,border-color 180ms ease,filter 180ms ease;
+}
+:is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+.spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) :is(button,a[href],[role=button]):active {transform:scale(.982);}
+html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+.spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) table :is(th,td) {border-color:rgba(148,163,184,.14);}
+html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+.spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) table th {background:rgba(18,35,52,.86);}
+html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+.spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) table tr:hover td {background-color:rgba(103,232,249,.045);}
+:is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+.spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) :is(.overflow-x-auto,.overflow-y-auto) {overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(103,232,249,.28) transparent;}
+:is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+.spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) :is(.glass-panel,.glass-subcard):hover {border-color:rgba(103,232,249,.28);}
+@media(max-width:767px) {
+  :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+  .spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) {padding-inline:0;min-width:0;}
+  :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+  .spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) :is(.overflow-x-auto,table) {max-width:100%;}
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventory-view,.spatial-parties-view,
+  .spatial-corporate-view,.spatial-import-subcontract-view,.spatial-reports-view,.spatial-settings-view) * {
+    transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;
+  }
+}

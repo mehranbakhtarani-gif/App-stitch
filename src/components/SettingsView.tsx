@@ -577,7 +577,7 @@ export const SettingsView: React.FC<{
 
 
   return (
-    <div className="space-y-6 max-w-5xl">
+    <div className="space-y-6 max-w-5xl spatial-settings-view" dir="rtl">
       <div>
         <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
           تنظیمات شرکتی، طراحی قالب فاکتور، پشتیبان‌گیری و نصب اپلیکیشن

@@ -472,13 +472,13 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
           animate={MODAL_DIALOG_ANIMATE}
           exit={MODAL_DIALOG_EXIT}
           transition={MODAL_SPRING_TRANSITION}
-          className="apex-print-preview-portal fixed inset-0 z-[80] bg-[#0B131E]/80 backdrop-blur-md flex flex-col overflow-hidden"
+          className="spatial-print-preview apex-print-preview-portal fixed inset-0 z-[80] bg-[#0B131E]/80 backdrop-blur-md flex flex-col overflow-hidden"
         >
           {/* Dynamic @page rule for A4 Portrait / A4 Landscape / A5 Invoice size */}
           <style media="print">{pageCssRule}</style>
 
           {/* Top Toolbar (Screen Only) */}
-          <div className="no-print px-4 sm:px-6 py-3 bg-[#0B131E]/95 text-[#F8FAFC] border-b border-white/[0.12] flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div className="spatial-print-toolbar no-print px-4 sm:px-6 py-3 bg-[#0B131E]/95 text-[#F8FAFC] border-b border-white/[0.12] flex flex-wrap items-center justify-between gap-3 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-8 h-8 rounded-xl bg-sky-400/15 border border-cyan-300/35 flex items-center justify-center shrink-0">
                 <Printer className="w-4 h-4 text-[#67E8F9]" />
@@ -567,7 +567,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
             <aside
               className={`no-print ${
                 showMobileControls || orderedPages.length === 0 ? 'block' : 'hidden sm:block'
-              } w-full sm:w-80 max-h-[48dvh] sm:max-h-none shrink-0 glass-panel rounded-none border-y-0 border-r-0 border-b sm:border-b-0 sm:border-l border-slate-200/70 dark:border-white/[0.12] overflow-y-auto p-4 space-y-5 text-xs`}
+              } w-full sm:w-80 max-h-[48dvh] sm:max-h-none shrink-0 glass-panel spatial-print-controls rounded-none border-y-0 border-r-0 border-b sm:border-b-0 sm:border-l border-slate-200/70 dark:border-white/[0.12] overflow-y-auto p-4 space-y-5 text-xs`}
             >
               {/* Paper Format & Official/Compact Layout Density */}
               <div className="space-y-2">

@@ -1897,7 +1897,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
   };
 
   return (
-    <div ref={viewContainerRef} className="space-y-6">
+    <div ref={viewContainerRef} className="spatial-invoices-view space-y-6" dir="rtl">
       <ResourcePressureBanner
         assessment={memoryAssessment}
         visible={showMemoryAlert}

@@ -513,9 +513,9 @@ export const DashboardView: React.FC<{
   );
 
   return (
-    <div className="space-y-4 pb-2" dir="rtl">
+    <div className="spatial-dashboard-view space-y-4 pb-2" dir="rtl">
       {/* MOBILE PWA DASHBOARD (< lg) — StitchMobileDashboard (billion.co_pwa.html) */}
-      <div className="lg:hidden">
+      <div className="spatial-dashboard-mobile lg:hidden">
         <span className="sr-only">
           <span className="sm:hidden">داشبورد مالی</span>
         </span>
@@ -562,7 +562,7 @@ export const DashboardView: React.FC<{
       </div>
 
       {/* DESKTOP DASHBOARD (>= md) — Renders StitchDesktopView directly instead of legacy desktop layout */}
-      <div className="hidden lg:block">
+      <div className="spatial-dashboard-desktop hidden lg:block">
         <StitchDesktopView
           showShell={false}
           onNavigate={onNavigate}

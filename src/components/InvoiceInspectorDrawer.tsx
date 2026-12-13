@@ -896,7 +896,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
         closeButton
         fullWidth
         title={invoice ? `${TYPE_LABELS[invoice.invoiceType]} · ${invoice.invoiceNumber}` : 'بازرسی فاکتور'}
-        className="no-print"
+        className="spatial-invoice-inspector no-print"
       >
         {invoice && (
           <div dir="rtl" className="flex flex-col h-full min-h-0 text-right">
@@ -954,7 +954,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
             onClick={(e) => e.stopPropagation()}
             aria-label="پنل بازرسی سریع فاکتور"
             style={{ width: `min(100vw, ${drawerWidth}px)` }}
-            className="relative h-full glass-panel rounded-none border-y-0 border-l-0 border-r border-slate-300/70 dark:border-cyan-300/30 shadow-[0_24px_64px_rgba(0,0,0,0.55)] flex flex-col overflow-hidden"
+            className="spatial-invoice-inspector-panel relative h-full glass-panel rounded-none border-y-0 border-l-0 border-r border-slate-300/70 dark:border-cyan-300/30 shadow-[0_24px_64px_rgba(0,0,0,0.55)] flex flex-col overflow-hidden"
           >
             {/* Drag-to-resize inner edge handle (double-click resets to default 576px) */}
             <div

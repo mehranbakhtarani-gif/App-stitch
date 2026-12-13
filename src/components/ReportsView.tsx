@@ -844,7 +844,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
   };
 
   return (
-    <div ref={viewContainerRef} className="space-y-6">
+    <div ref={viewContainerRef} className="space-y-6 spatial-reports-view" dir="rtl">
       <ResourcePressureBanner
         assessment={memoryAssessment}
         visible={showMemoryAlert}

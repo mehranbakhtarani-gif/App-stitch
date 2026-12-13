@@ -277,7 +277,7 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
               }
             }}
             onClick={(e) => e.stopPropagation()}
-            className="apex-origin-aware stitch-floating-chrome w-full max-w-lg rounded-t-[28px] sm:rounded-[28px] glass-panel border border-slate-300/70 dark:border-cyan-300/35 shadow-[0_-18px_52px_rgba(0,0,0,0.58)] overflow-hidden max-h-[92dvh] flex flex-col"
+            className="spatial-quick-entry-sheet apex-origin-aware stitch-floating-chrome w-full max-w-lg rounded-t-[28px] sm:rounded-[28px] glass-panel border border-slate-300/70 dark:border-cyan-300/35 shadow-[0_-18px_52px_rgba(0,0,0,0.58)] overflow-hidden max-h-[92dvh] flex flex-col"
           >
             {/* Fling & Rubber-banding grab handle */}
             <div
