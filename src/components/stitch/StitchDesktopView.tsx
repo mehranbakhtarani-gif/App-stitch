@@ -1374,39 +1374,76 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
     [vouchers]
   );
 
+  const monthlyLedgerMovement = useMemo(() => {
+    const fiscalYear = String(profile.fiscalYear);
+    const months = Array.from({ length: 12 }, () => ({
+      cashIn: 0,
+      cashOut: 0,
+      revenue: 0,
+      expense: 0,
+    }));
+
+    for (const voucher of vouchers) {
+      if (voucher.status !== 'permanent' || voucher.voucherType === 'opening' || voucher.voucherType === 'closing') {
+        continue;
+      }
+      const voucherYear = voucher.fiscalYear ? String(voucher.fiscalYear) : voucher.date?.split('/')[0];
+      if (voucherYear !== fiscalYear) continue;
+      const monthIndex = Number(voucher.date?.split('/')[1]) - 1;
+      if (!Number.isInteger(monthIndex) || monthIndex < 0 || monthIndex >= 12) continue;
+
+      for (const line of voucher.lines) {
+        const debit = Math.max(0, Number(line.debit) || 0);
+        const credit = Math.max(0, Number(line.credit) || 0);
+        if (line.accountCode.startsWith('101') || line.accountCode.startsWith('102')) {
+          months[monthIndex].cashIn += debit;
+          months[monthIndex].cashOut += credit;
+        }
+        if (line.accountCode.startsWith('4')) {
+          months[monthIndex].revenue += Math.max(0, credit - debit);
+        } else if (line.accountCode.startsWith('5') || line.accountCode.startsWith('6')) {
+          months[monthIndex].expense += Math.max(0, debit - credit);
+        }
+      }
+    }
+    return months;
+  }, [vouchers, profile.fiscalYear]);
+
+  const visibleLedgerMonths = useMemo(() => {
+    const currentMonth = Math.max(0, Math.min(11, Number(getTodayShamsi().split('/')[1]) - 1));
+    return SHAMSI_MONTHS.slice(Math.max(0, currentMonth - 5), currentMonth + 1);
+  }, []);
+
   const cashFlowChartData: CashFlowDatum[] = useMemo(() => {
     const div = unit === 'IRT' ? 10 : 1;
-    let running = Math.round(financialSnapshot.totalLiquidityIrr / div);
-    return monthlyRevenueBars.slice(-6).map((m) => {
-      const inflow = Math.round(m.amountIrr / div);
-      const outflow = Math.round((m.amountIrr * 0.62) / div);
-      running = Math.max(0, running + inflow - outflow);
+    const yearNetMovement = monthlyLedgerMovement.reduce((sum, month) => sum + month.cashIn - month.cashOut, 0);
+    let running = financialSnapshot.totalLiquidityIrr - yearNetMovement;
+    return visibleLedgerMonths.map((month) => {
+      const movement = monthlyLedgerMovement[Number(month.key) - 1];
+      running += movement.cashIn - movement.cashOut;
       return {
-        month: m.full,
-        ورودی: inflow,
-        خروجی: outflow,
-        مانده: running,
+        month: month.full,
+        ورودی: Math.round(movement.cashIn / div),
+        خروجی: Math.round(movement.cashOut / div),
+        مانده: Math.round(running / div),
       };
     });
-  }, [monthlyRevenueBars, financialSnapshot.totalLiquidityIrr, unit]);
+  }, [monthlyLedgerMovement, visibleLedgerMonths, financialSnapshot.totalLiquidityIrr, unit]);
 
   const pnlBarData: PnlBarDatum[] = useMemo(() => {
     const div = unit === 'IRT' ? 10 : 1;
-    const costRatio =
-      incomeStatement.netSales > 0
-        ? Math.max(0.25, Math.min(0.95, 1 - incomeStatement.netProfit / incomeStatement.netSales))
-        : 0.72;
-    return monthlyRevenueBars.slice(-6).map((m) => {
-      const rev = Math.round(m.amountIrr / div);
-      const exp = Math.round(rev * costRatio);
+    return visibleLedgerMonths.map((month) => {
+      const movement = monthlyLedgerMovement[Number(month.key) - 1];
+      const revenue = Math.round(movement.revenue / div);
+      const expense = Math.round(movement.expense / div);
       return {
-        month: m.full,
-        درآمد: rev,
-        هزینه: exp,
-        سود: Math.max(0, rev - exp),
+        month: month.full,
+        درآمد: revenue,
+        هزینه: expense,
+        سود: revenue - expense,
       };
     });
-  }, [monthlyRevenueBars, incomeStatement.netSales, incomeStatement.netProfit, unit]);
+  }, [monthlyLedgerMovement, visibleLedgerMonths, unit]);
 
   const expensePieData: ExpensePieDatum[] = useMemo(() => {
     const colors = ['#38BDF8', '#34D399', '#F59E0B', '#FB7185', '#A78BFA'];
