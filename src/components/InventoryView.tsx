@@ -890,7 +890,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             </span>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full flex-col sm:w-auto sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
           <TableDensityToggle variant="segmented" rowCount={products.length} />
           <TableColumnCustomizer
             columns={INVENTORY_TABLE_COLUMNS}
@@ -903,14 +903,14 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
           />
           <button
             onClick={() => setShowImportModal(true)}
-            className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl text-[#141C27] dark:text-[#F8FAFC] hover:bg-slate-100/80 dark:hover:bg-white/[0.10] whitespace-nowrap cursor-pointer"
+            className="glass-pill inline-flex w-full sm:w-auto min-h-[44px] justify-center items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl text-[#141C27] dark:text-[#F8FAFC] hover:bg-slate-100/80 dark:hover:bg-white/[0.10] whitespace-nowrap cursor-pointer"
           >
             <FileSpreadsheet className="w-4 h-4 text-emerald-700 dark:text-[#34D399]" />
             <span>ورود گروهی Excel / CSV</span>
           </button>
           <button
             onClick={() => (bulkMode ? setBulkMode(false) : enterBulkMode())}
-            className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl whitespace-nowrap transition-colors cursor-pointer ${
+            className={`inline-flex w-full sm:w-auto min-h-[44px] justify-center items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl whitespace-nowrap transition-colors cursor-pointer ${
               bulkMode
                 ? 'bg-amber-600 hover:bg-amber-500 text-white border border-amber-500/60 shadow-sm'
                 : 'glass-pill text-[#141C27] dark:text-[#F8FAFC] hover:bg-slate-100/80 dark:hover:bg-white/[0.10]'
@@ -921,21 +921,21 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
           </button>
           <button
             onClick={() => setShowPriceListBuilder(true)}
-            className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl text-[#00668A] dark:text-[#67E8F9] hover:bg-sky-50/80 dark:hover:bg-sky-400/15 whitespace-nowrap cursor-pointer"
+            className="glass-pill inline-flex w-full sm:w-auto min-h-[44px] justify-center items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl text-[#00668A] dark:text-[#67E8F9] hover:bg-sky-50/80 dark:hover:bg-sky-400/15 whitespace-nowrap cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             <span>لیست قیمت رسمی</span>
           </button>
           <button
             onClick={() => setShowPriceModal(true)}
-            className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl text-[#141C27] dark:text-[#F8FAFC] hover:bg-slate-100/80 dark:hover:bg-white/[0.10] whitespace-nowrap cursor-pointer"
+            className="glass-pill inline-flex w-full sm:w-auto min-h-[44px] justify-center items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl text-[#141C27] dark:text-[#F8FAFC] hover:bg-slate-100/80 dark:hover:bg-white/[0.10] whitespace-nowrap cursor-pointer"
           >
             <Percent className="w-4 h-4" />
             <span>تغییر گروهی نرخ</span>
           </button>
           <button
             onClick={openCreate}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl whitespace-nowrap transition-colors cursor-pointer"
+            className="inline-flex w-full sm:w-auto min-h-[44px] justify-center items-center gap-2 px-4 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl whitespace-nowrap transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>معرفی کالای جدید</span>
@@ -1023,7 +1023,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               <button
                 type="button"
                 onClick={() => setWarehouseFilter('all')}
-                className={`relative px-3 py-1.5 text-xs font-medium rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`relative min-h-[40px] px-3 py-2 text-xs font-medium rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   warehouseFilter === 'all'
                     ? 'text-[#00668A] dark:text-[#00354A] font-bold'
                     : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
@@ -1045,7 +1045,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     key={w}
                     type="button"
                     onClick={() => setWarehouseFilter(w)}
-                    className={`relative px-3 py-1.5 text-xs font-medium rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    className={`relative min-h-[40px] px-3 py-2 text-xs font-medium rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       isActive
                         ? 'text-[#00668A] dark:text-[#00354A] font-bold'
                         : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
@@ -1088,7 +1088,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               </span>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-col sm:w-auto sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
             <input
               value={bulkReason}
               onChange={(e) => setBulkReason(e.target.value)}
