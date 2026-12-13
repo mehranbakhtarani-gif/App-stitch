@@ -266,7 +266,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
         </div>
         <button
           onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-white dark:text-[#00354A] bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 rounded-xl cyan-glow whitespace-nowrap cursor-pointer transition-colors"
+          className="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-4 py-3 sm:py-2.5 text-xs font-bold text-white dark:text-[#00354A] bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 rounded-xl cyan-glow whitespace-nowrap cursor-pointer transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span>تعریف حساب / بانک جدید</span>
@@ -295,9 +295,9 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="glass-panel active-card-glow rounded-[22px] p-5 space-y-4"
+          className="glass-panel active-card-glow rounded-[22px] p-3 sm:p-5 space-y-4"
         >
-          <div className="flex items-center justify-between border-b border-slate-200/70 dark:border-white/[0.10] pb-3">
+          <div className="flex items-start sm:items-center justify-between gap-3 border-b border-slate-200/70 dark:border-white/[0.10] pb-3">
             <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
               {editingAccount
                 ? `ویرایش سرفصل کد ${editingAccount.code}`
@@ -378,15 +378,15 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
               </select>
             </div>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200/60 dark:border-white/[0.08]">
-            <div className="flex items-center gap-2 text-xs">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-slate-200/60 dark:border-white/[0.08]">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-xs min-w-0">
               <label className="text-slate-600 dark:text-[#94A3B8]" htmlFor="account-parent-code">حساب والد:</label>
               <select
                 id="account-parent-code"
                 value={parentCode}
                 disabled={!requiredParentLevel}
                 onChange={(e) => setParentCode(e.target.value)}
-                className="w-52 max-w-full px-2.5 py-1.5 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] disabled:opacity-60"
+                className="w-full sm:w-52 max-w-full px-2.5 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] disabled:opacity-60"
               >
                 <option value="">{requiredParentLevel ? 'انتخاب حساب والد' : 'بدون والد (حساب گروه)'}</option>
                 {parentOptions.map((parent) => (
@@ -396,7 +396,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
             </div>
             <button
               type="submit"
-              className="px-5 py-2 text-xs font-bold text-white dark:text-[#00354A] bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 rounded-xl cyan-glow cursor-pointer transition-colors"
+              className="w-full sm:w-auto px-5 py-3 sm:py-2 text-xs font-bold text-white dark:text-[#00354A] bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 rounded-xl cyan-glow cursor-pointer transition-colors"
             >
               {editingAccount ? 'ذخیره تغییرات' : 'ذخیره در کدینگ'}
             </button>
