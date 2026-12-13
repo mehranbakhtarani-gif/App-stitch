@@ -291,7 +291,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowInlinePinSetup(true)}
-                    className="w-full text-center text-[11.5px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline py-1 cursor-pointer"
+                    className="w-full min-h-[44px] text-center text-[11.5px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline py-2 cursor-pointer touch-manipulation"
                   >
                     تنظیم پین قفل شخصی برای دفعات بعد
                   </button>
@@ -319,7 +319,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
                         {setupError}
                       </div>
                     )}
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-col sm:flex-row items-stretch gap-2">
                       <GlisseButton
                         type="submit"
                         size="sm"
@@ -333,7 +333,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setShowInlinePinSetup(false)}
-                        className="px-3 py-1.5 rounded-xl text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
+                        className="min-h-[44px] px-3 py-2 rounded-xl text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer touch-manipulation"
                       >
                         انصراف
                       </button>
@@ -354,7 +354,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
                     key={op.id}
                     type="button"
                     onClick={() => handleRequestSwitch(op.id)}
-                    className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl border text-right transition-colors cursor-pointer ${
+                    className={`w-full min-h-[56px] flex items-center justify-between gap-2 px-3 py-3 rounded-2xl border text-right transition-colors cursor-pointer touch-manipulation ${
                       isCurrent
                         ? 'border-teal-500/70 bg-teal-50/70 dark:bg-teal-950/35'
                         : 'border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-white/[0.04] hover:bg-white/90 dark:hover:bg-white/[0.09]'
@@ -411,7 +411,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
                     dir="ltr"
                     autoFocus
                     placeholder="پین RBAC"
-                    className="flex-1 px-3 py-1.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 font-code text-xs"
+                    className="w-full sm:flex-1 min-h-[44px] px-3 py-2 rounded-xl border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 font-code text-xs"
                   />
                   <GlisseButton type="submit" size="sm" variant="filled" tint="#d97706">
                     تأیید
