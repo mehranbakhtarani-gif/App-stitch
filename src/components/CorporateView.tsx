@@ -413,7 +413,42 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
             </form>
           )}
 
-          <div className="glass-panel rounded-[24px] overflow-hidden">
+          <div className="sm:hidden grid grid-cols-1 gap-3">
+            {payrollCalcs.map((c) => (
+              <article key={'mobile-payroll-' + c.employee.id} className="glass-panel rounded-2xl p-3.5 space-y-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="font-bold text-sm text-[#141C27] dark:text-[#F8FAFC] truncate">{c.employee.fullName}</div>
+                    <div className="text-[11px] text-slate-500 dark:text-[#94A3B8] mt-0.5">{c.employee.department} · کد {c.employee.personnelCode}</div>
+                  </div>
+                  <div className="text-left shrink-0">
+                    <div className="text-[10px] text-slate-500 dark:text-[#94A3B8]">خالص پرداختی</div>
+                    <div className="font-code tabular-nums font-bold text-emerald-700 dark:text-[#34D399]">{formatMoney(c.netPay, unit, false)}</div>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-2 text-[11px]">
+                  <div className="rounded-xl bg-slate-50/80 dark:bg-white/[0.04] p-2"><div className="text-slate-500 dark:text-[#94A3B8]">ناخالص حقوق</div><div className="font-code tabular-nums font-semibold mt-1">{formatMoney(c.grossPay, unit, false)}</div></div>
+                  <div className="rounded-xl bg-slate-50/80 dark:bg-white/[0.04] p-2"><div className="text-slate-500 dark:text-[#94A3B8]">مالیات حقوق</div><div className="font-code tabular-nums font-semibold text-rose-700 dark:text-[#FB7185] mt-1">{formatMoney(c.incomeTax, unit, false)}</div></div>
+                  <div className="rounded-xl bg-slate-50/80 dark:bg-white/[0.04] p-2"><div className="text-slate-500 dark:text-[#94A3B8]">بیمه کارمند</div><div className="font-code tabular-nums mt-1">{formatMoney(c.employeeInsurance, unit, false)}</div></div>
+                  <div className="rounded-xl bg-slate-50/80 dark:bg-white/[0.04] p-2"><div className="text-slate-500 dark:text-[#94A3B8]">بیمه کارفرما</div><div className="font-code tabular-nums mt-1">{formatMoney(c.employerInsurance, unit, false)}</div></div>
+                </div>
+                <div className="flex items-center gap-2 border-t border-slate-200/70 dark:border-white/[0.08] pt-2">
+                  <button type="button" onClick={() => setPayslipEmployeeId(c.employee.id)} className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#00668A]/10 dark:bg-sky-400/10 text-[#00668A] dark:text-[#67E8F9] text-xs font-semibold"><FileText className="w-4 h-4" /> فیش حقوقی</button>
+                  <button type="button" aria-label="ویرایش پرسنل" onClick={() => setEditingEmp({ ...c.employee })} className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10"><Edit3 className="w-4 h-4" /></button>
+                  <button type="button" aria-label="حذف پرسنل" onClick={() => deleteEmployee(c.employee.id)} className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30"><Trash2 className="w-4 h-4" /></button>
+                </div>
+              </article>
+            ))}
+            <div className="glass-subcard rounded-2xl p-3 text-xs space-y-2">
+              <div className="font-bold">جمع کل لیست حقوق ({toPersianDigits(payrollCalcs.length)} نفر)</div>
+              <div className="flex justify-between"><span>ناخالص</span><strong className="font-code">{formatMoney(payrollTotals.gross, unit, false)}</strong></div>
+              <div className="flex justify-between"><span>بیمه کارمند</span><strong className="font-code">{formatMoney(payrollTotals.empIns, unit, false)}</strong></div>
+              <div className="flex justify-between"><span>بیمه کارفرما</span><strong className="font-code">{formatMoney(payrollTotals.erIns, unit, false)}</strong></div>
+              <div className="flex justify-between"><span>مالیات</span><strong className="font-code">{formatMoney(payrollTotals.tax, unit, false)}</strong></div>
+              <div className="flex justify-between border-t border-slate-200/70 dark:border-white/[0.08] pt-2"><span className="font-bold">خالص پرداختی</span><strong className="font-code text-emerald-700 dark:text-[#34D399]">{formatMoney(payrollTotals.net, unit, false)}</strong></div>
+            </div>
+          </div>
+          <div className="hidden sm:block glass-panel rounded-[24px] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[980px] text-right text-xs border-collapse">
                 <thead className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
@@ -465,7 +500,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                           <button
                             onClick={() => setPayslipEmployeeId(c.employee.id)}
                             title="مشاهده و چاپ فیش حقوقی"
-                            className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] hover:bg-slate-100/80 dark:hover:bg-white/10 cursor-pointer"
+                            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] hover:bg-slate-100/80 dark:hover:bg-white/10 cursor-pointer"
                           >
                             <FileText className="w-3.5 h-3.5" />
                           </button>
@@ -479,7 +514,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                           <button
                             onClick={() => deleteEmployee(c.employee.id)}
                             title="حذف پرسنل"
-                            className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-rose-600 dark:hover:text-[#FB7185] hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
+                            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-rose-600 dark:hover:text-[#FB7185] hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -611,7 +646,37 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
             </button>
           </div>
 
-          <div className="glass-panel rounded-[24px] overflow-hidden">
+          <div className="sm:hidden grid grid-cols-1 gap-3">
+            {assets.map((a) => {
+              const monthly = calculateMonthlyDepreciation(a);
+              const bookVal = Math.max(0, a.purchaseCost - a.accumulatedDepreciation);
+              return (
+                <article key={'mobile-asset-' + a.id} className="glass-panel rounded-2xl p-3.5 space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="font-bold text-sm text-[#141C27] dark:text-[#F8FAFC]">{a.title}</div>
+                      <div className="text-[11px] text-slate-500 dark:text-[#94A3B8] mt-0.5">{a.assetCode} · خرید {toPersianDigits(a.purchaseDate)}</div>
+                    </div>
+                    <div className="text-left shrink-0">
+                      <div className="text-[10px] text-slate-500 dark:text-[#94A3B8]">ارزش دفتری</div>
+                      <div className="font-code tabular-nums font-bold">{formatMoney(bookVal, unit, false)}</div>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 text-[11px]">
+                    <div className="rounded-xl bg-slate-50/80 dark:bg-white/[0.04] p-2"><div className="text-slate-500 dark:text-[#94A3B8]">بهای تمام‌شده</div><div className="font-code tabular-nums mt-1">{formatMoney(a.purchaseCost, unit, false)}</div></div>
+                    <div className="rounded-xl bg-slate-50/80 dark:bg-white/[0.04] p-2"><div className="text-slate-500 dark:text-[#94A3B8]">عمر مفید</div><div className="font-code mt-1">{toPersianDigits(a.usefulLifeYears)} سال</div></div>
+                    <div className="rounded-xl bg-slate-50/80 dark:bg-white/[0.04] p-2"><div className="text-slate-500 dark:text-[#94A3B8]">استهلاک انباشته</div><div className="font-code tabular-nums text-amber-700 dark:text-amber-400 mt-1">{formatMoney(a.accumulatedDepreciation, unit, false)}</div></div>
+                    <div className="rounded-xl bg-slate-50/80 dark:bg-white/[0.04] p-2"><div className="text-slate-500 dark:text-[#94A3B8]">استهلاک ماهانه</div><div className="font-code tabular-nums mt-1">{formatMoney(monthly, unit, false)}</div></div>
+                  </div>
+                  <div className="flex items-center justify-end gap-2 border-t border-slate-200/70 dark:border-white/[0.08] pt-2">
+                    <button type="button" onClick={() => setEditingAsset({ ...a })} className="min-h-[44px] flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#00668A]/10 dark:bg-sky-400/10 text-[#00668A] dark:text-[#67E8F9] text-xs font-semibold"><Edit3 className="w-4 h-4" /> ویرایش دارایی</button>
+                    <button type="button" aria-label="حذف دارایی" onClick={() => deleteFixedAsset(a.id)} className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30"><Trash2 className="w-4 h-4" /></button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          <div className="hidden sm:block glass-panel rounded-[24px] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[980px] text-right text-xs border-collapse">
                 <thead className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
@@ -1106,7 +1171,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               <div>تعداد فرزندان: {toPersianDigits(selectedPayslip.employee.childrenCount)}</div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <div className="space-y-2 glass-subcard rounded-2xl p-3">
                 <div className="font-bold text-emerald-700 dark:text-[#34D399] border-b border-slate-200/60 dark:border-white/[0.08] pb-1.5">
                   مزایا و کارکرد
