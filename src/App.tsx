@@ -2756,7 +2756,7 @@ export default function App() {
         <nav
           aria-label="دسترسی سریع موبایل"
           data-bar-glass={topBarPrefs.glassStyle}
-          className={`apex-spatial-mobile-dock md:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+18px)] sm:bottom-[calc(env(safe-area-inset-bottom,0px)+22px)] left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[420px] ${Z_LAYER.mobileDock} rounded-[28px] apex-glass-bar apex-floating-mobile-dock p-1.5 no-print`}
+          className={`apex-spatial-mobile-dock md:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+12px)] left-3 right-3 w-auto max-w-none ${Z_LAYER.mobileDock} rounded-xl apex-glass-bar apex-floating-mobile-dock p-1.5 no-print`}
         >
           <LayoutGroup id="mobile-bottom-dock">
             <div className="grid grid-cols-5 items-center gap-1 min-w-0">
