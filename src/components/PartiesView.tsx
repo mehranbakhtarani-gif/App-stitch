@@ -464,7 +464,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
             align="end"
             items={[
               { label: 'مقایسه دوتایی', icon: <Columns2 className="w-4 h-4" />, onSelect: () => setShowSplitCompare(true) },
-              { label: 'خروجی CSV', icon: <Download className="w-4 h-4" />, onSelect: () => exportToCsv('billion-parties.csv', ['کد', 'نام طرف‌حساب', 'نوع', 'شناسه ملی', 'کد اقتصادی', 'تلفن', 'سقف اعتبار (ریال)', 'مانده جاری (ریال)'], filtered.map((p) => [p.code, p.name, PARTY_LABELS[p.partyType], p.nationalId || '-', p.economicCode || '-', p.phone || '-', p.creditLimit, partyBalances.get(p.id) ?? 0])) },
+              { label: 'خروجی CSV', icon: <Download className="w-4 h-4" />, onSelect: () => exportToCsv('billion-parties.csv', ['کد', 'نام طرف‌حساب', 'نوع', 'شناسه ملی', 'کد اقتصادی', 'تلفن', 'کد پستی', 'نشانی', 'سقف اعتبار (ریال)', 'مانده اول دوره (ریال)', 'مانده جاری (ریال)'], filtered.map((p) => [p.code, p.name, PARTY_LABELS[p.partyType], p.nationalId || '-', p.economicCode || '-', p.phone || '-', p.postalCode || '-', p.address || '-', p.creditLimit, p.openingBalance, partyBalances.get(p.id) ?? 0])) },
               { label: 'تسویه پورسانت بازاریاب‌ها', icon: <Percent className="w-4 h-4" />, onSelect: () => setShowCommissionModal(true) },
               { label: 'صورتحساب تجمیعی', icon: <FileSpreadsheet className="w-4 h-4" />, onSelect: () => setConsolidatedPartyId('') },
             ]}
