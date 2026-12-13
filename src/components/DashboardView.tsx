@@ -345,7 +345,7 @@ export const DashboardView: React.FC<{
       totalLiabilitiesIrr > 0
         ? Math.round(((totalLiquidityIrr + receivablesIrr) / totalLiabilitiesIrr) * 100)
         : 0;
-    const budgetCoveragePct = Math.max(0, Math.min(100, coverageRatioRaw));
+    const liabilityCoveragePct = Math.max(0, Math.min(100, coverageRatioRaw));
 
     const totalRevenueIrr = Math.max(0, incomeStatement.netSales + incomeStatement.otherRevenue);
     const netMarginPct =
@@ -367,7 +367,7 @@ export const DashboardView: React.FC<{
       moadianPct,
       moadianStep,
       lowStockCount: lowStockProducts.length,
-      budgetCoveragePct,
+      liabilityCoveragePct,
       netMarginPct,
     };
   }, [trialBalance, balanceSheet.totalLiabilities, products, cheques, invoices, vouchers.length, incomeStatement]);
