@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T09:46:51.887Z",
+  "generatedAt": "2026-12-13T09:47:47.392Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -865,8 +865,8 @@
     },
     {
       "path": "src/components/VouchersView.tsx",
-      "bytes": 208313,
-      "sha256": "6c229eae53700e58787395fea724cf109a85dd58e5bca580b3f70bb25f57bfc4"
+      "bytes": 208435,
+      "sha256": "6b320684bf6786c3c4a1a075aa3432133e9215bffac178a6599028372d509c77"
     },
     {
       "path": "src/components/WarehouseCrmOpsView.tsx",
