@@ -1242,7 +1242,9 @@ testCase('6t. Mobile PWA dock matches the Stitch five-item floating navigation c
 
   const appDockStart = appSrc.indexOf('apex-spatial-mobile-dock');
   assert.ok(appDockStart >= 0, 'The application shell must render the Stitch mobile dock');
-  const appDock = appSrc.slice(appDockStart, appDockStart + 1800);
+  const appDockEnd = appSrc.indexOf('</nav>', appDockStart);
+  assert.ok(appDockEnd > appDockStart, 'The application dock must have a complete navigation boundary');
+  const appDock = appSrc.slice(appDockStart, appDockEnd);
   assert.ok(appDock.includes('lg:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+12px)] left-3 right-3'), 'The app dock must preserve the reference floating geometry and account for device safe-area insets');
   assert.ok(appDock.includes('grid grid-cols-5 items-center'), 'The app dock must retain all five equal navigation slots');
   for (const label of ['داشبورد', 'فاکتورها', 'انبار و کالا', 'خزانه و چک', 'منو و ماژول‌ها']) {
