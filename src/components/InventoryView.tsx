@@ -855,7 +855,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
   const formBobbinPreview = computeBobbins(stock, kgPerCarton, bobbinsPerCarton);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 spatial-inventory-view" dir="rtl">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
