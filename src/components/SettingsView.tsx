@@ -1427,14 +1427,14 @@ export const SettingsView: React.FC<{
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex w-full flex-col sm:w-auto sm:flex-row items-stretch sm:items-center gap-2 min-w-0">
             <SearchField
               size="sm"
               aria-label="جستجو در گزارش ممیزی"
               value={auditSearch}
               onValueChange={(v) => setAuditSearch(v)}
               placeholder="جستجو در اپراتور، بخش یا شرح..."
-              className="w-full sm:w-56"
+              className="w-full sm:w-56 min-w-0"
             />
             <button
               type="button"
@@ -1452,7 +1452,7 @@ export const SettingsView: React.FC<{
                   ])
                 )
               }
-              className="glass-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[#141C27] dark:text-[#F8FAFC] font-semibold whitespace-nowrap cursor-pointer"
+              className="glass-pill inline-flex w-full sm:w-auto justify-center items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl text-[#141C27] dark:text-[#F8FAFC] font-semibold whitespace-nowrap cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
               <span>خروجی CSV</span>
