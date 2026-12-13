@@ -852,8 +852,38 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
         optimizeLabel="بازگشت به نمای خلاصه تراز"
         onDismiss={dismissMemoryAlert}
       />
+      <section aria-label="خلاصه گزارشات جامع مدیریتی و مالی" className="md:hidden glass-panel rounded-[24px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">گزارشات جامع مدیریتی و مالی</h1>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">حاشیه سود خالص دوره مالی {toPersianDigits(profile.fiscalYear)}</p>
+          </div>
+          <span className="shrink-0 px-2 py-1 rounded-full border border-cyan-300/30 bg-cyan-500/10 text-[9px] font-bold text-[#00668A] dark:text-[#67E8F9]">{includeDraftsInReports ? 'شامل اسناد موقت' : 'فقط اسناد قطعی'}</span>
+        </div>
+        <div className="text-center py-1">
+          <strong className="block text-[27px] leading-tight font-black tabular-nums text-[#141C27] dark:text-[#F8FAFC]">
+            {toPersianDigits(incomeStatement.netMarginPct.toFixed(1))}٪
+          </strong>
+          <span className="text-[9px] text-slate-500 dark:text-[#94A3B8]">سود خالص ÷ فروش خالص</span>
+        </div>
+        <button type="button" onClick={() => setTab('balance')} className="min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5">مشاهده جداول کامل ترازنامه</button>
+      </section>
+      <div className="md:hidden flex flex-col gap-2 no-print">
+        <button type="button" onClick={() => setTab('pnl')} className="glass-panel rounded-[18px] border border-white/10 p-3 flex items-center justify-between gap-3 text-right">
+          <div className="flex items-center gap-3 min-w-0"><span className="w-9 h-9 rounded-xl bg-sky-400/15 text-sky-600 dark:text-sky-300 flex items-center justify-center shrink-0"><BarChart3 className="w-4 h-4" /></span><span className="min-w-0"><strong className="block text-xs font-extrabold text-[#141C27] dark:text-[#F8FAFC]">صورت سود و زیان دوره</strong><small className="block text-[9px] text-slate-500 dark:text-[#94A3B8] mt-0.5">فروش خالص، بهای تمام‌شده و هزینه‌ها</small></span></div>
+          <ChevronLeft className="w-4 h-4 text-slate-400 shrink-0" />
+        </button>
+        <button type="button" onClick={() => setTab('balance')} className="glass-panel rounded-[18px] border border-white/10 p-3 flex items-center justify-between gap-3 text-right">
+          <div className="flex items-center gap-3 min-w-0"><span className="w-9 h-9 rounded-xl bg-cyan-400/15 text-cyan-600 dark:text-cyan-300 flex items-center justify-center shrink-0"><CheckCircle2 className="w-4 h-4" /></span><span className="min-w-0"><strong className="block text-xs font-extrabold text-[#141C27] dark:text-[#F8FAFC]">ترازنامه کل</strong><small className="block text-[9px] text-slate-500 dark:text-[#94A3B8] mt-0.5">دارایی‌ها = بدهی‌ها + حقوق صاحبان سهام</small></span></div>
+          <ChevronLeft className="w-4 h-4 text-slate-400 shrink-0" />
+        </button>
+        <button type="button" onClick={() => setTab('vat')} className="glass-panel rounded-[18px] border border-white/10 p-3 flex items-center justify-between gap-3 text-right">
+          <div className="flex items-center gap-3 min-w-0"><span className="w-9 h-9 rounded-xl bg-amber-400/15 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0"><FileText className="w-4 h-4" /></span><span className="min-w-0"><strong className="block text-xs font-extrabold text-[#141C27] dark:text-[#F8FAFC]">گزارش ارزش افزوده</strong><small className="block text-[9px] text-slate-500 dark:text-[#94A3B8] mt-0.5">گزارش داخلی و بررسی وضعیت اسناد مودیان</small></span></div>
+          <ChevronLeft className="w-4 h-4 text-slate-400 shrink-0" />
+        </button>
+      </div>
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
-        <div>
+        <div className="hidden md:block">
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
             گزارش‌گیری مالی پیشرفته و دفاتر قانونی (F9)
           </h1>
