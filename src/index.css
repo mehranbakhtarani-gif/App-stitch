@@ -4636,3 +4636,59 @@ html.dark .stitch-cashflow-simulator > div > div:first-child {
   .stitch-cashflow-simulator > div { border-radius: 20px; }
   .stitch-cashflow-simulator > div > div:first-child { padding: 12px; }
 }
+
+
+/* STITCH MODULE PORT: unified dark controls, table chrome and action pills */
+html.dark [class*="spatial-"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea) {
+  color: #F8FAFC !important;
+  background-color: rgba(7, 15, 25, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+html.dark [class*="spatial-"] :is(input, select, textarea)::placeholder {
+  color: #64748B !important;
+  opacity: 1;
+}
+html.dark [class*="spatial-"] :is(input, select, textarea):focus-visible {
+  outline: none !important;
+  border-color: #38BDF8 !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16) !important;
+}
+html.dark [class*="spatial-"] select option {
+  color: #F8FAFC;
+  background: #0B131E;
+}
+html.dark [class*="spatial-"] :is(.bg-white, .bg-slate-50, .bg-gray-50) {
+  background-color: var(--stitch-glass-surface) !important;
+  border-color: var(--stitch-glass-border) !important;
+}
+html.dark [class*="spatial-"] table {
+  color: #F8FAFC;
+  border-color: rgba(255, 255, 255, 0.10);
+  font-variant-numeric: tabular-nums;
+}
+html.dark [class*="spatial-"] table thead {
+  background: rgba(7, 15, 25, 0.68);
+}
+html.dark [class*="spatial-"] table :is(th, td) {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  font-variant-numeric: tabular-nums;
+}
+html.dark [class*="spatial-"] table th {
+  color: #94A3B8;
+}
+html.dark [class*="spatial-"] table tbody tr:hover {
+  background: rgba(56, 189, 248, 0.055);
+}
+html.dark .stitch-glass-btn {
+  color: #F8FAFC;
+  background: rgba(18, 28, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+html.dark .stitch-glass-btn:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.10);
+  border-color: rgba(56, 189, 248, 0.42);
+}
+html.dark .stitch-glass-btn:active:not(:disabled) { transform: translateY(1px); }
