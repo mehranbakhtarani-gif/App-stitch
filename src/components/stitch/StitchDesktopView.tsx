@@ -6,6 +6,7 @@ import {
   BarChart3,
   BookOpen,
   Briefcase,
+  CalendarDays,
   Calculator,
   Camera,
   ChevronDown,
@@ -26,6 +27,7 @@ import {
   LayoutGrid,
   Maximize2,
   Minimize2,
+  MessageSquareText,
   Moon,
   Network,
   Package,
@@ -87,6 +89,9 @@ import { Z_LAYER } from '../../lib/zIndex';
 import type { Account, ActiveModule, CurrencyUnit } from '../../types/accounting';
 import type { LocalFirstMeshController } from '../../hooks/useLocalFirstMeshSync';
 import { SmartVisionScannerModal } from '../dashboard/SmartVisionScannerModal';
+import { CashflowSimulatorCard } from '../CashflowSimulatorCard';
+import { ChequeCashflowCalendar } from '../ChequeCashflowCalendar';
+import { BankSmsParserModal } from '../BankSmsParserModal';
 import { MobileQuickEntrySheet } from '../MobileQuickEntrySheet';
 import {
   getBalanceGlowClass,
@@ -135,7 +140,7 @@ type SpatialLayerId = 'overview' | 'cashflow' | 'cheques' | 'inventory';
 type SpatialPinId = 'invoice' | 'treasury' | 'cheques' | 'moadian' | 'inventory';
 type ScenarioMode = 'conservative' | 'normal' | 'aggressive';
 type PeriodFilter = 'all' | 'month' | 'week';
-type BentoWidgetId = 'command-center' | 'financial-overview' | 'asset-donut' | 'monthly-bars' | 'moadian-alerts';
+type BentoWidgetId = 'command-center' | 'monthly-bars' | 'moadian-alerts' | 'cashflow-forecast' | 'financial-overview' | 'asset-donut' | 'bank-sms-alerts' | 'financial-calendar';
 type BentoColSpan = 4 | 6 | 8 | 12;
 
 interface BentoWidgetPref {
@@ -148,11 +153,14 @@ interface BentoWidgetPref {
 const BENTO_LAYOUT_STORAGE_KEY = 'billion_bento_layout_v1';
 
 const DEFAULT_BENTO_LAYOUT: BentoWidgetPref[] = [
-  { id: 'command-center', label: 'مرکز فرماندهی مالی', span: 8, hidden: false },
+  { id: 'command-center', label: 'مرکز فرماندهی مالی و عملیات', span: 8, hidden: false },
+  { id: 'monthly-bars', label: 'روند درآمد و فروش ماهانه', span: 4, hidden: false },
+  { id: 'moadian-alerts', label: 'ارسال به سامانه مودیان', span: 4, hidden: false },
+  { id: 'cashflow-forecast', label: 'پیش‌بینی هوشمند جریان نقدینگی', span: 4, hidden: false },
   { id: 'financial-overview', label: 'نمای کلی مالی', span: 4, hidden: false },
   { id: 'asset-donut', label: 'ترکیب دارایی و نقدینگی', span: 4, hidden: false },
-  { id: 'monthly-bars', label: 'روند فروش ماهانه', span: 4, hidden: false },
-  { id: 'moadian-alerts', label: 'مودیان، چک‌ها و عملیات روزانه', span: 4, hidden: false },
+  { id: 'bank-sms-alerts', label: 'اعلان‌ها و پیامک‌های بانکی', span: 4, hidden: false },
+  { id: 'financial-calendar', label: 'تقویم هوشمند مالی و رویدادها', span: 4, hidden: false },
 ];
 
 function loadBentoLayout(): BentoWidgetPref[] {
@@ -161,16 +169,19 @@ function loadBentoLayout(): BentoWidgetPref[] {
     const raw = window.localStorage.getItem(BENTO_LAYOUT_STORAGE_KEY);
     if (!raw) return DEFAULT_BENTO_LAYOUT;
     const parsed = JSON.parse(raw) as Partial<BentoWidgetPref>[];
-    if (!Array.isArray(parsed) || parsed.length !== DEFAULT_BENTO_LAYOUT.length) {
-      return DEFAULT_BENTO_LAYOUT;
-    }
+    if (!Array.isArray(parsed)) return DEFAULT_BENTO_LAYOUT;
+
     const validIds = new Set(DEFAULT_BENTO_LAYOUT.map((w) => w.id));
     const seen = new Set<string>();
     const hydrated: BentoWidgetPref[] = [];
+
     for (const item of parsed) {
-      if (!item || typeof item.id !== 'string' || !validIds.has(item.id as BentoWidgetId) || seen.has(item.id)) {
-        return DEFAULT_BENTO_LAYOUT;
-      }
+      if (
+        !item ||
+        typeof item.id !== 'string' ||
+        !validIds.has(item.id as BentoWidgetId) ||
+        seen.has(item.id)
+      ) continue;
       seen.add(item.id);
       const fallback = DEFAULT_BENTO_LAYOUT.find((w) => w.id === item.id)!;
       const span: BentoColSpan =
@@ -184,7 +195,11 @@ function loadBentoLayout(): BentoWidgetPref[] {
         hidden: Boolean(item.hidden),
       });
     }
-    return hydrated;
+
+    for (const fallback of DEFAULT_BENTO_LAYOUT) {
+      if (!seen.has(fallback.id)) hydrated.push(fallback);
+    }
+    return hydrated.length ? hydrated : DEFAULT_BENTO_LAYOUT;
   } catch {
     return DEFAULT_BENTO_LAYOUT;
   }
@@ -537,7 +552,8 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
   );
   const [visionScannerOpen, setVisionScannerOpen] = useState(false);
   const [quickSheetOpen, setQuickSheetOpen] = useState(false);
-  const [bentoEditMode, setBentoEditMode] = useState(false);
+  const [bentoEditMode, setBentoEditMode] = useState(true);
+  const [bankSmsParserOpen, setBankSmsParserOpen] = useState(false);
   const [bentoLayout, setBentoLayout] = useState<BentoWidgetPref[]>(loadBentoLayout);
   const [viewMode, setViewMode] = useState<DashboardViewMode>(loadDashboardViewMode);
   const [dashboardLayout, setDashboardLayout] = useState(loadDashboardLayout);
@@ -1796,6 +1812,40 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
         </div>
       </div>
 
+      {bentoEditMode && (
+        <section aria-label="پنل مدیریت پویای ویجت‌ها و نمودارها" className={`${STITCH_CARD_SURFACE} rounded-[24px] p-3 sm:p-4 flex flex-col gap-3`}>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <SlidersHorizontal className="w-4 h-4 text-[#38BDF8] shrink-0" />
+              <h2 className="text-xs font-extrabold text-[#141C27] dark:text-[#F8FAFC] truncate">پنل مدیریت پویای ویجت‌ها و نمودارها</h2>
+            </div>
+            <span className="text-[10px] text-slate-500 dark:text-[#94A3B8] shrink-0 tabular-nums">{toPersianDigits(bentoLayout.filter((w) => !w.hidden).length)} از {toPersianDigits(bentoLayout.length)} ویجت فعال</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2">
+            {bentoLayout.map((widget, idx) => (
+              <div key={widget.id} className={`${STITCH_SUBCARD_SURFACE} rounded-xl px-2.5 py-2 flex items-center justify-between gap-2 min-w-0 ${widget.hidden ? 'opacity-55' : ''}`}>
+                <div className="min-w-0">
+                  <div className="text-[10.5px] font-bold text-slate-800 dark:text-slate-100 truncate">{widget.label}</div>
+                  <div className="text-[9px] text-slate-500 dark:text-slate-400 mt-0.5">{widget.hidden ? 'مخفی' : 'نمایش'} · {toPersianDigits(widget.span)} ستون</div>
+                </div>
+                <div className="flex items-center gap-0.5 shrink-0">
+                  <button type="button" onClick={() => toggleWidgetHidden(widget.id)} aria-label={widget.hidden ? `نمایش ${widget.label}` : `مخفی کردن ${widget.label}`} title={widget.hidden ? 'نمایش ویجت' : 'مخفی کردن ویجت'} className="w-7 h-7 rounded-lg stitch-glass-btn inline-flex items-center justify-center">
+                    {widget.hidden ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                  </button>
+                  <button type="button" onClick={() => moveWidget(widget.id, -1)} disabled={idx === 0} aria-label={`جابجایی ${widget.label} به قبل`} className="w-7 h-7 rounded-lg stitch-glass-btn inline-flex items-center justify-center disabled:opacity-30">
+                    <ArrowRight className="w-3 h-3" />
+                  </button>
+                  <button type="button" onClick={() => moveWidget(widget.id, 1)} disabled={idx === bentoLayout.length - 1} aria-label={`جابجایی ${widget.label} به بعد`} className="w-7 h-7 rounded-lg stitch-glass-btn inline-flex items-center justify-center disabled:opacity-30">
+                    <ArrowLeft className="w-3 h-3" />
+                  </button>
+                  <button type="button" onClick={() => cycleWidgetSpan(widget.id)} aria-label={`تغییر عرض ${widget.label}`} title="تغییر عرض ویجت" className="min-w-7 h-7 px-1 rounded-lg stitch-glass-btn text-[9px] font-bold tabular-nums">{toPersianDigits(widget.span)}</button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* ASYMMETRIC TWO-ZONE BENTO GRID (Matches stitch-reference/billion.co_1.html) */}
       <div className="grid grid-cols-12 gap-4 items-stretch">
         {/* ZONE A (8 cols): INTERACTIVE SPATIAL COMMAND CENTER */}
@@ -2541,6 +2591,37 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
             </section>
           </div>
         )}
+      {!getWidgetMeta('cashflow-forecast').hidden && (
+        <section style={getWidgetOrderStyle('cashflow-forecast')} className={`${getBentoSpanClass(getWidgetMeta('cashflow-forecast').span)} ${STITCH_CARD_SURFACE} rounded-[24px] p-3 sm:p-4 flex flex-col gap-3 ${bentoEditMode ? 'ring-1 ring-cyan-300/50' : ''}`}>
+          {renderWidgetEditBar('cashflow-forecast')}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2"><Activity className="w-4 h-4 text-[#38BDF8]" /><h3 className="text-xs font-extrabold text-slate-900 dark:text-white">پیش‌بینی هوشمند جریان نقدینگی</h3></div>
+            <span className="text-[10px] font-bold text-sky-700 dark:text-sky-300">What-If</span>
+          </div>
+          <div className="stitch-cashflow-simulator"><CashflowSimulatorCard /></div>
+        </section>
+      )}
+
+      {!getWidgetMeta('bank-sms-alerts').hidden && (
+        <section style={getWidgetOrderStyle('bank-sms-alerts')} aria-label="اعلان‌ها و پیامک‌های بانکی" className={`${getBentoSpanClass(getWidgetMeta('bank-sms-alerts').span)} ${STITCH_CARD_SURFACE} rounded-[24px] p-4 flex flex-col justify-between gap-3 ${bentoEditMode ? 'ring-1 ring-cyan-300/50' : ''}`}>
+          {renderWidgetEditBar('bank-sms-alerts')}
+          <div className="flex items-center gap-2">
+            <div className="w-9 h-9 rounded-xl bg-sky-400/15 border border-sky-300/30 text-sky-600 dark:text-sky-300 flex items-center justify-center"><MessageSquareText className="w-4 h-4" /></div>
+            <div className="min-w-0"><h3 className="text-xs font-extrabold text-slate-900 dark:text-white">اعلان‌ها و پیامک‌های بانکی</h3><p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">تبدیل پیامک واقعی بانک به گردش خزانه</p></div>
+          </div>
+          <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">برای جلوگیری از نمایش تراکنش ساختگی، فقط پیامک واردشده توسط کاربر پردازش می‌شود.</p>
+          <button type="button" onClick={() => setBankSmsParserOpen(true)} className="stitch-glass-btn min-h-[44px] rounded-xl px-3 text-xs font-bold text-sky-700 dark:text-sky-300 inline-flex items-center justify-center gap-2"><MessageSquareText className="w-4 h-4" /> تحلیل پیامک بانکی</button>
+        </section>
+      )}
+
+      {!getWidgetMeta('financial-calendar').hidden && (
+        <section style={getWidgetOrderStyle('financial-calendar')} aria-label="تقویم هوشمند مالی و رویدادها" className={`${getBentoSpanClass(getWidgetMeta('financial-calendar').span)} ${STITCH_CARD_SURFACE} rounded-[24px] p-3 sm:p-4 flex flex-col gap-3 ${bentoEditMode ? 'ring-1 ring-cyan-300/50' : ''}`}>
+          {renderWidgetEditBar('financial-calendar')}
+          <div className="flex items-center gap-2"><CalendarDays className="w-4 h-4 text-[#38BDF8]" /><h3 className="text-xs font-extrabold text-slate-900 dark:text-white">تقویم هوشمند مالی و رویدادها</h3></div>
+          <div className="max-h-[520px] overflow-y-auto overscroll-contain"><ChequeCashflowCalendar /></div>
+        </section>
+      )}
+
       </div>
 
       {/* QUICK-ACCESS MODULE CAPSULE BAR */}
@@ -2803,6 +2884,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
         onClose={() => setVisionScannerOpen(false)}
         onCommitted={(msg) => showToast(msg)}
       />
+      <BankSmsParserModal open={bankSmsParserOpen} onClose={() => setBankSmsParserOpen(false)} />
       <MobileQuickEntrySheet
         isOpen={quickSheetOpen}
         onClose={() => setQuickSheetOpen(false)}
