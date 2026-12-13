@@ -2640,7 +2640,19 @@ export default function App() {
                 <span>بستن</span>
               </button>
             </div>
-            <nav className="no-scrollbar relative z-10 apex-mobile-drawer-scroll flex-1 min-h-0 overflow-y-auto p-2.5">
+            <div className="mx-3 mt-3 mb-1 rounded-2xl border border-slate-200/75 dark:border-white/[0.10] bg-white/65 dark:bg-white/[0.035] p-3 shrink-0">
+  <div className="flex items-center justify-between gap-3">
+    <div className="min-w-0">
+      <div className="text-[11px] font-medium text-slate-500 dark:text-[#94A3B8]">فضای کاری فعال</div>
+      <div className="mt-1 text-sm font-bold text-slate-900 dark:text-[#F8FAFC] truncate">{profile.companyName || 'شرکت انتخاب‌شده'}</div>
+      <div className="mt-1 text-[11px] text-slate-500 dark:text-[#94A3B8] truncate">{profile.displayName || activeOperator.fullName}</div>
+    </div>
+    <div className="w-10 h-10 rounded-xl bg-sky-400/15 border border-cyan-300/30 flex items-center justify-center text-[#00668A] dark:text-[#67E8F9] font-bold shrink-0">
+      {(profile.displayName || activeOperator.fullName || 'B').trim().slice(0, 1)}
+    </div>
+  </div>
+</div>
+<nav className="no-scrollbar relative z-10 apex-mobile-drawer-scroll flex-1 min-h-0 overflow-y-auto p-2.5">
               {renderMobileDrawerNav()}
             </nav>
             <div className="p-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] border-t border-slate-200/80 dark:border-white/[0.10] bg-white/45 dark:bg-[#0B131E]/65 space-y-2 shrink-0">
