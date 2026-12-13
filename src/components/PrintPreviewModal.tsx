@@ -897,7 +897,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setSelectedVoucherIds([])}
-                      className="text-[11px] text-rose-600 dark:text-[#FB7185] hover:underline font-semibold cursor-pointer"
+                      className="min-h-[44px] inline-flex items-center px-2 text-[11px] text-rose-600 dark:text-[#FB7185] hover:underline font-semibold cursor-pointer touch-manipulation"
                     >
                       پاک کردن
                     </button>
@@ -917,7 +917,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                           key={v.id}
                           type="button"
                           onClick={() => toggleVoucherPage(v.id)}
-                          className={`w-full text-right px-2 py-1.5 rounded-xl flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                          className={`w-full min-h-[48px] text-right px-2 py-2 rounded-xl flex items-center justify-between gap-2 transition-colors cursor-pointer touch-manipulation ${
                             checked
                               ? 'bg-emerald-100/80 dark:bg-emerald-400/15 text-emerald-800 dark:text-[#34D399]'
                               : 'hover:bg-white/60 dark:hover:bg-white/[0.06] text-slate-700 dark:text-[#F8FAFC]'
