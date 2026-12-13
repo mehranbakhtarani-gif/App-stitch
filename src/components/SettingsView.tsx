@@ -584,7 +584,8 @@ export const SettingsView: React.FC<{
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">تنظیمات هسته موبایل</h1>
-            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1 truncate">{profile.companyName || 'شرکت ثبت‌نشده'}</p>
+            <p className="text-[10px] font-semibold text-slate-700 dark:text-slate-200 mt-1 truncate">{profile.displayName || 'کاربر فعال'}</p>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-0.5 truncate">{profile.companyName || 'شرکت ثبت‌نشده'}</p>
           </div>
           <span className="shrink-0 w-9 h-9 rounded-xl bg-sky-400/15 border border-cyan-300/25 text-[#00668A] dark:text-[#67E8F9] flex items-center justify-center"><Smartphone className="w-4 h-4" /></span>
         </div>
