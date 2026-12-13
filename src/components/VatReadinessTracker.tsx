@@ -214,7 +214,7 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
                     chk.id === 'moadian-sent' ? 'filter-needs-action' : undefined
                   )
                 }
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-[11px] font-semibold cursor-pointer whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center gap-1 px-2.5 py-2 rounded-md border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-[11px] font-semibold cursor-pointer whitespace-nowrap"
               >
                 <span>رفع نقص</span>
                 <ArrowLeft className="w-3 h-3" />
