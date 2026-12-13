@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T00:25:45.492Z",
+  "generatedAt": "2026-12-13T02:56:24.278Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -11,7 +11,7 @@
     "ciNode": "v24.12.0"
   },
   "verificationScript": "scripts/verify-delivery-manifest.mjs",
-  "fileCount": 373,
+  "fileCount": 335,
   "files": [
     {
       "path": ".agents/skills/ai-development-toolkit/SKILL.md",
@@ -1447,196 +1447,6 @@
       "path": "src/types/accounting.ts",
       "bytes": 17949,
       "sha256": "df207d9cc95f72a13869d01895b1d263bc36006956a2d6ecb1830eede8ce735c"
-    },
-    {
-      "path": "stitch-reference/billion.co_1.html",
-      "bytes": 142001,
-      "sha256": "342ab726c94500dd2d3deb93cf60daf640bf489da3f26a8db59c8305b4918bcc"
-    },
-    {
-      "path": "stitch-reference/billion.co_10.html",
-      "bytes": 52146,
-      "sha256": "c9e0862e186f5cefff850bfc6761395b54b1ffc17758f5cf0a8eda9d88eb4d9b"
-    },
-    {
-      "path": "stitch-reference/billion.co_11.html",
-      "bytes": 52901,
-      "sha256": "f3b9ea12bab92d78b8430b9de4327f2d5f3b0c028bb4b9bbe7085b30788bd16c"
-    },
-    {
-      "path": "stitch-reference/billion.co_12.html",
-      "bytes": 52514,
-      "sha256": "e78721834746ab179f200b505eb2393efcf2fade54f97aea0dd88ed00b095a64"
-    },
-    {
-      "path": "stitch-reference/billion.co_13.html",
-      "bytes": 52550,
-      "sha256": "2790319951dda4146423629a9a22669a11c1dd2445672283128a5f545f9472c6"
-    },
-    {
-      "path": "stitch-reference/billion.co_14.html",
-      "bytes": 20060,
-      "sha256": "712df49c44f113b7b8bf184e62079151f492ee38dd1e5480af92d1b279984efe"
-    },
-    {
-      "path": "stitch-reference/billion.co_15.html",
-      "bytes": 32851,
-      "sha256": "f09cd3671107020baa1a92c9fbddfeaad9f20c2897606080c7490c83787dffad"
-    },
-    {
-      "path": "stitch-reference/billion.co_16.html",
-      "bytes": 39224,
-      "sha256": "d12fa851a3c76d4a64d1c479f68d7023d9928ccee16ddbc2b45f392c611c1efd"
-    },
-    {
-      "path": "stitch-reference/billion.co_17.html",
-      "bytes": 36898,
-      "sha256": "15d2f4f37e7c54644d293f23d8a6d7c09e5f68577dc8808a5057b866b0243b55"
-    },
-    {
-      "path": "stitch-reference/billion.co_18.html",
-      "bytes": 35324,
-      "sha256": "1f4cfbd7b1a80302b5160c9128a7258b5d9622156793f79dc6ed23b9f8a13c4c"
-    },
-    {
-      "path": "stitch-reference/billion.co_19.html",
-      "bytes": 36317,
-      "sha256": "008b900c28366f6075fb3c883673791de1d9b732182a44f403a1694a17053e92"
-    },
-    {
-      "path": "stitch-reference/billion.co_2.html",
-      "bytes": 57011,
-      "sha256": "53521517951eb629de8d65d54eceeee6cbbd2acc52cd9b6581a2515a1fbf9a69"
-    },
-    {
-      "path": "stitch-reference/billion.co_20.html",
-      "bytes": 31654,
-      "sha256": "ba788f5b077a72e6c473445b37ba3d1a73e46d5c279fa4b4bb6315a03c29fcc9"
-    },
-    {
-      "path": "stitch-reference/billion.co_21.html",
-      "bytes": 30925,
-      "sha256": "54e7f2fe64557326c4b1ebd3a19642fbc1fb843328b6a79de520c78492e421fa"
-    },
-    {
-      "path": "stitch-reference/billion.co_22.html",
-      "bytes": 30921,
-      "sha256": "feee97805149319c3c3b24d1c62ee2eca6a3f93a5e25fc363e218359d47c2ab2"
-    },
-    {
-      "path": "stitch-reference/billion.co_23.html",
-      "bytes": 18278,
-      "sha256": "88a9e04ad82deb8e99729f5178edfc0fe11868c37257aba6aaa98d414fb3b892"
-    },
-    {
-      "path": "stitch-reference/billion.co_24.html",
-      "bytes": 29618,
-      "sha256": "af62a01fe88073b09908c091dee4e0687b68bfe8efa2db501b30ddf5726a72b3"
-    },
-    {
-      "path": "stitch-reference/billion.co_25.html",
-      "bytes": 29708,
-      "sha256": "72a46347d6a769804e5623767a5aa867d083a811f8a569bc1f5cd101973ce895"
-    },
-    {
-      "path": "stitch-reference/billion.co_26.html",
-      "bytes": 29270,
-      "sha256": "0cae488d3e814452ff66b6afb34e06fee51027277221287f99cb30b40da42792"
-    },
-    {
-      "path": "stitch-reference/billion.co_27.html",
-      "bytes": 29299,
-      "sha256": "e6e3c5ebddab50925bf89c47029afab5f410f7c32600b6fff9394c337aaf2263"
-    },
-    {
-      "path": "stitch-reference/billion.co_28.html",
-      "bytes": 29431,
-      "sha256": "80394196bcef9e7338f6d56c79f64441edb1846b792c304d6a87f8da6a387198"
-    },
-    {
-      "path": "stitch-reference/billion.co_29.html",
-      "bytes": 29687,
-      "sha256": "2cff52d73955e5a92702d02059c9a50ff3d38d18d82c829ec321263abb5f0ca9"
-    },
-    {
-      "path": "stitch-reference/billion.co_3.html",
-      "bytes": 52001,
-      "sha256": "e91dec6f61ebb7287785db98b3241e5240af9efdd6988cab4bb9278360664f5b"
-    },
-    {
-      "path": "stitch-reference/billion.co_30.html",
-      "bytes": 25950,
-      "sha256": "bcbb9eab9aab7a10a42f7c90da1755f83cc543ea9cb44622229e86414ee147ec"
-    },
-    {
-      "path": "stitch-reference/billion.co_31.html",
-      "bytes": 30230,
-      "sha256": "db487020d3316d405ce4bc89da79ec648fea4a9da85e2f43707936c52a13fba9"
-    },
-    {
-      "path": "stitch-reference/billion.co_32.html",
-      "bytes": 38186,
-      "sha256": "1c0b2436b5d95e822fa27d1d524e34de24df22d8ff8c94eb74f896600fe1211b"
-    },
-    {
-      "path": "stitch-reference/billion.co_33.html",
-      "bytes": 24302,
-      "sha256": "5ccab017e1955169939f53a2686062136f143b93b4e1c1e1c6a3f24a0d68c5c9"
-    },
-    {
-      "path": "stitch-reference/billion.co_34.html",
-      "bytes": 22479,
-      "sha256": "60d4da032d4521e31f6102518071c6cf045bf18b6f97a48803d41c4163951643"
-    },
-    {
-      "path": "stitch-reference/billion.co_35.html",
-      "bytes": 20510,
-      "sha256": "2f6cacc54760d2194dc9bdb7c2667fc4938f2da34da3b8c04b03beb86148809b"
-    },
-    {
-      "path": "stitch-reference/billion.co_4.html",
-      "bytes": 55154,
-      "sha256": "edd1029f8b072efa8837d3668ad8758a27fa14e9f6091f46779c6362332b9b32"
-    },
-    {
-      "path": "stitch-reference/billion.co_5.html",
-      "bytes": 53058,
-      "sha256": "49c6137a924aa939f2231fffc6e87fa2dcd94bdd21dbc63eb1c46f2b13ce4972"
-    },
-    {
-      "path": "stitch-reference/billion.co_6.html",
-      "bytes": 52365,
-      "sha256": "68fb3994ba4ea7a246f92f07849e1c26d746192658745f4ef291dcc04e8fbe6c"
-    },
-    {
-      "path": "stitch-reference/billion.co_7.html",
-      "bytes": 48990,
-      "sha256": "cf0233a15970fb0d89f71a40498772e01a4820336b7670b9ccb426a87df652c8"
-    },
-    {
-      "path": "stitch-reference/billion.co_8.html",
-      "bytes": 51224,
-      "sha256": "f04c78bd267c861cf37f0f7bfbe0218e18ad740b2958c44bc112e2b79527e489"
-    },
-    {
-      "path": "stitch-reference/billion.co_9.html",
-      "bytes": 47435,
-      "sha256": "40f4c1a542a74423419f1ad07a30e1d618a9be4e7c1a4dbc05ce00794c1ed28f"
-    },
-    {
-      "path": "stitch-reference/billion.co_design_system.md",
-      "bytes": 9313,
-      "sha256": "a4e20a725999eeeadb5213a0f7fe28279b3d360d8f31ec759a76b45eed7973b0"
-    },
-    {
-      "path": "stitch-reference/billion.co_midnight_obsidian_canvas_backdrop.html",
-      "bytes": 6980,
-      "sha256": "34d6df8c250b3ada6ffbcbba5ffb17a57898ee3ac7dedf7ab52bbb0336cf1544"
-    },
-    {
-      "path": "stitch-reference/billion.co_pwa.html",
-      "bytes": 49447,
-      "sha256": "ddac7d07fd66850bda61f58954f30a166eae7b81fc5dbd1cb4764a0268bca146"
     },
     {
       "path": "tests/accounting-security-recovery.test.ts",
