@@ -170,8 +170,8 @@ export const VouchersView: React.FC<{
   const { setEditingLock, getConflictingDevices } = useWorkspaceExtensions();
   const unit = profile.currencyUnit;
   const voucherJournalTotals = useMemo(() => {
-    const totalDebit = vouchers.reduce((sum, voucher) => sumIrr(sum, voucher.totalDebit), 0);
-    const totalCredit = vouchers.reduce((sum, voucher) => sumIrr(sum, voucher.totalCredit), 0);
+    const totalDebit = sumIrr(vouchers.map((voucher) => voucher.totalDebit));
+    const totalCredit = sumIrr(vouchers.map((voucher) => voucher.totalCredit));
     return { totalDebit, totalCredit, difference: totalDebit - totalCredit };
   }, [vouchers]);
 
