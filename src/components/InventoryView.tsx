@@ -1093,7 +1093,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               value={bulkReason}
               onChange={(e) => setBulkReason(e.target.value)}
               placeholder="شرح سند انبارگردانی..."
-              className="w-56 px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+              className="w-full sm:w-56 min-w-0 min-h-[44px] px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
             />
             <button
               onClick={handleCommitBulkStocktaking}
