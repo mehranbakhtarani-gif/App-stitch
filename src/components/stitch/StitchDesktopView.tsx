@@ -1687,7 +1687,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
   const breadcrumbText = getBreadcrumbLabel(activeModule, activeSubKey ?? null);
 
   const dashboardBody = (
-    <div className={className ? `${className} space-y-4 pb-2` : 'space-y-4 pb-2'} dir="rtl">
+    <div className={className ? `${className} spatial-stitch-dashboard space-y-4 pb-2` : 'spatial-stitch-dashboard space-y-4 pb-2'} dir="rtl">
       {/* MODULAR LAYOUT CONTROL BAR & PRESERVED BILLION.CO FROSTED TOOLS */}
       <div className={`${STITCH_CARD_SURFACE} rounded-full px-4 py-2 flex flex-wrap items-center justify-between gap-2`}>
         <div className="flex items-center gap-2 min-w-0">
@@ -1802,7 +1802,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
         {!getWidgetMeta('command-center').hidden && (
           <section
             style={getWidgetOrderStyle('command-center')}
-            className={`${getBentoSpanClass(getWidgetMeta('command-center').span, false, true)} ${STITCH_CARD_SURFACE} rounded-[26px] p-5 relative overflow-hidden flex flex-col justify-between gap-4 min-h-[455px] ${
+            className={`${getBentoSpanClass(getWidgetMeta('command-center').span, false, true)} spatial-command-center-card ${STITCH_CARD_SURFACE} rounded-[26px] p-5 relative overflow-hidden flex flex-col justify-between gap-4 min-h-[455px] ${
               bentoEditMode ? 'ring-1 ring-cyan-300/50' : ''
             }`}
           >
