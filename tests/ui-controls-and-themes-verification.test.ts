@@ -590,6 +590,17 @@ testCase('6d. Mobile Moadian workspace uses real invoice metadata and labels loc
   assert.ok(invoiceSrc.includes('setOnlyNeedsAction(true)'), 'The Moadian action button must preserve the existing needs-action filter flow');
 });
 
+testCase('6e. Mobile session lock presents the real active operator and workspace without fake biometrics', () => {
+  const lockSrc = readRel('src/components/SessionLockModal.tsx');
+  assert.ok(lockSrc.includes('aria-label="هویت فضای کاری فعال"'), 'Session lock must expose the active workspace identity card');
+  assert.ok(lockSrc.includes('{activeOperator.fullName.trim().slice(0, 2)}'), 'Avatar must derive from the real active operator');
+  assert.ok(lockSrc.includes('{activeOperator.fullName}'), 'Welcome identity must use the active operator');
+  assert.ok(lockSrc.includes('{profile.companyName}'), 'Workspace identity must use the active company profile');
+  assert.ok(lockSrc.includes('قفل نشست را با پین امنیتی باز کنید'), 'Unlock must remain PIN-based and accurately described');
+  assert.ok(lockSrc.includes('handleConfirmOperatorSwitch'), 'Operator switching and its existing authorization flow must remain available');
+  assert.ok(!lockSrc.includes('FaceID') && !lockSrc.includes('اثر انگشت'), 'The UI must not imply biometric authentication is implemented');
+});
+
 testCase('7. Full JSX control audit across all .tsx files: zero dead buttons, unlinked switches/sliders/tabs, or orphan forms', () => {
   const tsxFiles = collectTsxFiles(SRC_DIR);
   const targetTags = new Set([
