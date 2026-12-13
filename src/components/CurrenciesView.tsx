@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { GlisseMenu } from 'glisse';
+import { Menu as GlisseMenu } from 'glisse';
 import { AnimatedTabPanel } from './ui/AnimatedTabPanel';
 import { ScrollableSegmentedStrip } from './ui/ScrollableSegmentedStrip';
 import { SearchableSelectModal } from './ui/SearchableSelectModal';
