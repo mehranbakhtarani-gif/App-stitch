@@ -3969,7 +3969,7 @@ export const VouchersView: React.FC<{
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={MODAL_BACKDROP_TRANSITION}
-            className="fixed inset-0 z-[80] bg-[#0B131E]/75 backdrop-blur-md flex items-center justify-center p-4 no-print"
+            className="fixed inset-0 z-[80] bg-[#0B131E]/75 backdrop-blur-md flex items-start sm:items-center justify-center overflow-y-auto overscroll-y-contain p-2 sm:p-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] no-print"
             onClick={() => !bulkDeleting && setShowBulkDeleteConfirm(false)}
           >
             <motion.div
@@ -3981,7 +3981,7 @@ export const VouchersView: React.FC<{
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-[24px] glass-panel active-card-glow shadow-2xl p-5 space-y-4 text-right"
+              className="w-full max-w-md max-h-[calc(100dvh-1rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain touch-pan-y rounded-[24px] glass-panel active-card-glow shadow-2xl p-3 sm:p-5 space-y-4 text-right"
             >
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-400/35 flex items-center justify-center text-rose-600 dark:text-[#FB7185] shrink-0">
@@ -4024,12 +4024,12 @@ export const VouchersView: React.FC<{
                 )}
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-1">
+              <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-1">
                 <button
                   type="button"
                   disabled={bulkDeleting}
                   onClick={() => setShowBulkDeleteConfirm(false)}
-                  className="px-3.5 py-2 rounded-xl glass-pill text-xs font-medium text-slate-700 dark:text-[#F8FAFC] cursor-pointer"
+                  className="w-full sm:w-auto px-3.5 py-3 sm:py-2 rounded-xl glass-pill text-xs font-medium text-slate-700 dark:text-[#F8FAFC] cursor-pointer"
                 >
                   انصراف
                 </button>
@@ -4037,7 +4037,7 @@ export const VouchersView: React.FC<{
                   type="button"
                   disabled={bulkDeleting || selectedVouchersBulkSummary.draftIds.length === 0}
                   onClick={() => void handleConfirmBulkDeleteSelected()}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-bold cursor-pointer"
+                  className="inline-flex w-full sm:w-auto justify-center items-center gap-1.5 px-4 py-3 sm:py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-bold cursor-pointer"
                 >
                   {bulkDeleting ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
