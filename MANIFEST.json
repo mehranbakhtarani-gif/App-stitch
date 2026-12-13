@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T04:28:53.947Z",
+  "generatedAt": "2026-12-13T04:33:04.480Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -435,8 +435,8 @@
     },
     {
       "path": "src/components/CorporateView.tsx",
-      "bytes": 76722,
-      "sha256": "063fdb35984bd0fdf9fa62070bace71a6d6279799d2704bd3f5d440454d57cdf"
+      "bytes": 77007,
+      "sha256": "8596ee497b8b987232112d943ce6f007c97348b4a92fac218c1c6cd446e69eae"
     },
     {
       "path": "src/components/CostCenterBudgetVarianceStrip.tsx",
@@ -545,8 +545,8 @@
     },
     {
       "path": "src/components/InventoryView.tsx",
-      "bytes": 149851,
-      "sha256": "56eae61d08c4caea8b4a94975ee577c73eddaee887662df655231f995a3e57ce"
+      "bytes": 151033,
+      "sha256": "3e895b0110fbcf21ac5f5567f1ba7d91e064779e77b3a69a03dc0f936be6cb15"
     },
     {
       "path": "src/components/InvoiceInspectorDrawer.tsx",
@@ -635,8 +635,8 @@
     },
     {
       "path": "src/components/PartiesView.tsx",
-      "bytes": 73952,
-      "sha256": "18222636628b142eec7ca067e565fd9cbea102f97017c1041114028875f5ea29"
+      "bytes": 74553,
+      "sha256": "95b8533e72657215de0db1d54fbf11378f8e307d0cc3bf3a3eaba70e566c08e6"
     },
     {
       "path": "src/components/PartyLedgerDrawer.tsx",
@@ -810,8 +810,8 @@
     },
     {
       "path": "src/components/TreasuryView.tsx",
-      "bytes": 152299,
-      "sha256": "a3f1a1c320453a60d8acd0f28f128d629d9cbaadeb9719e00c21f4c46239005b"
+      "bytes": 153085,
+      "sha256": "3a663f0b8f058f1715e1ff62b09a4917fdb3687b1dc3b29c61912943d6400929"
     },
     {
       "path": "src/components/UiAuditTab.tsx",
