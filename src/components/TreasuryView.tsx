@@ -1145,7 +1145,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
           {showAddCheque && (
             <form
               onSubmit={handleCreateCheque}
-              className="glass-panel active-card-glow rounded-[24px] p-5 space-y-4 text-xs"
+              className="glass-panel active-card-glow rounded-[24px] p-3 sm:p-5 space-y-4 text-xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
                 <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
@@ -1258,11 +1258,11 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                   />
                 </div>
               </div>
-              <div className="flex justify-end">
+              <div className="flex flex-col sm:flex-row justify-end">
                 <button
                   type="submit"
                   disabled={savingCheque}
-                  className="px-5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
+                  className="w-full sm:w-auto px-5 py-3 sm:py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
                 >
                   {savingCheque ? 'در حال ثبت چک...' : 'ثبت چک و صدور سند خزانه'}
                 </button>
@@ -2054,7 +2054,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
       {tab === 'quick' && (
         <form
           onSubmit={handleQuickTx}
-          className="max-w-2xl glass-panel rounded-[24px] p-6 space-y-4 text-xs"
+          className="w-full max-w-2xl glass-panel rounded-[24px] p-3 sm:p-6 space-y-4 text-xs"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
             <h2 className="text-base font-bold text-[#141C27] dark:text-[#F8FAFC]">
@@ -2122,11 +2122,11 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               />
             </div>
           </div>
-          <div className="flex justify-end pt-2">
+          <div className="flex flex-col sm:flex-row justify-end pt-2">
             <button
               type="submit"
               disabled={savingQuickTx}
-              className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
+              className="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-5 py-3 sm:py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>{savingQuickTx ? 'در حال ثبت...' : 'ثبت در خزانه و صدور سند دوبل'}</span>
@@ -2138,7 +2138,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
       {tab === 'transfer' && (
         <form
           onSubmit={handleTransfer}
-          className="max-w-2xl glass-panel rounded-[24px] p-6 space-y-4 text-xs"
+          className="w-full max-w-2xl glass-panel rounded-[24px] p-3 sm:p-6 space-y-4 text-xs"
         >
           <div className="flex items-center gap-2 border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
             <ArrowLeftRight className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
@@ -2828,7 +2828,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 />
               </div>
             </div>
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setEditingCheque(null)}
