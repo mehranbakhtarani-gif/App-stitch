@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T03:14:27.756Z",
+  "generatedAt": "2026-12-13T03:28:59.758Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -340,8 +340,8 @@
     },
     {
       "path": "src/App.tsx",
-      "bytes": 141922,
-      "sha256": "8b1ac86a5be21c7747518d58db7b884547921986af5338fa6b3fb51c4d2a154d"
+      "bytes": 141974,
+      "sha256": "f0374cce7ccecfad88600f121759a73f17cf43703a20e8b6a9799d756ddfd0dc"
     },
     {
       "path": "src/assets/images/avatar_finance_director_1795265732394.jpg",
@@ -365,8 +365,8 @@
     },
     {
       "path": "src/components/AccountsView.tsx",
-      "bytes": 30193,
-      "sha256": "ab10d1a2d0520e471371bdc3ed8c0ca98532a2879c1548361ec44307e0e3b1f5"
+      "bytes": 30225,
+      "sha256": "8190cff93d9ada3b26406ab3ca5a80df1bb89b24cc33a37cae60382e2e4562b9"
     },
     {
       "path": "src/components/AgingDrilldownBar.tsx",
@@ -435,8 +435,8 @@
     },
     {
       "path": "src/components/CorporateView.tsx",
-      "bytes": 76661,
-      "sha256": "7d482fb934d5d891e8e906d82bc35b4d93251d220c5a2ce00f4f34719b3048bb"
+      "bytes": 76694,
+      "sha256": "f73a59db29626a4e7bc125bdc703777af120e5472bff352f8e5b2fe7411cf1b8"
     },
     {
       "path": "src/components/CostCenterBudgetVarianceStrip.tsx",
@@ -460,8 +460,8 @@
     },
     {
       "path": "src/components/DashboardView.tsx",
-      "bytes": 23663,
-      "sha256": "536b887e983910b46cefde182450bebb5a438d127b2cc9f38a654e315e3e3339"
+      "bytes": 23737,
+      "sha256": "eb79e78a24e9cfc9ad4af785d503c7c6be20e37bc509ba89cee2966074250353"
     },
     {
       "path": "src/components/DashboardWidget.tsx",
@@ -495,8 +495,8 @@
     },
     {
       "path": "src/components/FinanceOpsView.tsx",
-      "bytes": 78180,
-      "sha256": "c7de65f4a1c174d2551788616f58675f85a9352e3b1e8f4b14960c525c075328"
+      "bytes": 78215,
+      "sha256": "3226ab6c52b91771511c302e0f46d8822045dd75a331d147c83d8eae066c9efd"
     },
     {
       "path": "src/components/FinancialHeatmapCalendar.tsx",
@@ -525,8 +525,8 @@
     },
     {
       "path": "src/components/ImportAndSubcontractView.tsx",
-      "bytes": 85653,
-      "sha256": "c315c585a6cd896e1b0d8f5afc46b6dcb861f399b77ffeef6ec0973f24a137e5"
+      "bytes": 85695,
+      "sha256": "adc1556d52ceefa2ebcafd2d7159e47bb93845d82c7763844cc3e36038139f75"
     },
     {
       "path": "src/components/InlineQuickEditCell.tsx",
@@ -545,23 +545,23 @@
     },
     {
       "path": "src/components/InventoryView.tsx",
-      "bytes": 149584,
-      "sha256": "935ae878a581441e3f8c90624790949624a9ffd1f25755b92fc48215ff1c4f06"
+      "bytes": 149617,
+      "sha256": "2d2432ff0c3dbfe16d1410a01e5a6ad201f21fc3c6d272defbd151e61f8e6bbf"
     },
     {
       "path": "src/components/InvoiceInspectorDrawer.tsx",
-      "bytes": 43735,
-      "sha256": "ac45811342e732e8838a5fb87c4d2ba23126c5e1495964545feac0dd6284db01"
+      "bytes": 43793,
+      "sha256": "06c5fa05cdc28c951b6c2858bc1ed8d735c9d4aa85f6e696c9c7c0713d863238"
     },
     {
       "path": "src/components/InvoiceTemplateDesigner.tsx",
-      "bytes": 48524,
-      "sha256": "92efb7786e9543588f4334b59a5f2efedbdb1a2e95c484ec413fe6714846c302"
+      "bytes": 48568,
+      "sha256": "49b6ddef5d60044d35c6d7ac8d40685e57172ecc4dd256e7755f8eac52aacc40"
     },
     {
       "path": "src/components/InvoicesView.tsx",
-      "bytes": 305518,
-      "sha256": "9856db2df108e0cd1d698690333f2954e3688e81eb9ebf39cdfea58310d120e8"
+      "bytes": 305550,
+      "sha256": "1c5f2cc89332fde89ef84844447ad4f4353073722854480724d886364fcbdb90"
     },
     {
       "path": "src/components/LiveFxTickerCard.tsx",
@@ -595,8 +595,8 @@
     },
     {
       "path": "src/components/MobileQuickEntrySheet.tsx",
-      "bytes": 37323,
-      "sha256": "6f8931472934b0126ba6966fc278fb1157976924853e7246ea5c4b2266697024"
+      "bytes": 37349,
+      "sha256": "2b4031cbb256f4b5228d6f5cb66961a6126ca72c07ee850e40e99204f91b5906"
     },
     {
       "path": "src/components/MonthEndCloseModal.tsx",
@@ -635,8 +635,8 @@
     },
     {
       "path": "src/components/PartiesView.tsx",
-      "bytes": 73687,
-      "sha256": "cfa456c54ce0e64cb7fd8010bb9df1df330e874aa1d237a896a34f077c76eb39"
+      "bytes": 73718,
+      "sha256": "afb3caf6c1bc965639151324243884a1b8e66c61a86f755d3f9bcacd4d01c6e8"
     },
     {
       "path": "src/components/PartyLedgerDrawer.tsx",
@@ -670,8 +670,8 @@
     },
     {
       "path": "src/components/PrintPreviewModal.tsx",
-      "bytes": 85262,
-      "sha256": "6e5a47d7fd1bddc575ec1824eb4b56eb321f909c9b4b0356a6e58365ac00fd04"
+      "bytes": 85329,
+      "sha256": "28aa0cbea411f6c291cb879e08888de95f49702c270dc45468cde67f646da60f"
     },
     {
       "path": "src/components/QuickPeekPopover.tsx",
@@ -695,8 +695,8 @@
     },
     {
       "path": "src/components/ReportsView.tsx",
-      "bytes": 165649,
-      "sha256": "620d9d3bf5d2cacd377497036aca9e2ac00cf63f3c2d70b697c36447b3cc126e"
+      "bytes": 165680,
+      "sha256": "c5318ce8ee9e9e234947c9bda1730197b683bd81b250fccfcb657028e2463f32"
     },
     {
       "path": "src/components/ResourcePressureBanner.tsx",
@@ -730,8 +730,8 @@
     },
     {
       "path": "src/components/SettingsView.tsx",
-      "bytes": 93482,
-      "sha256": "9d373d21f895d3c9d634102247e46a43672c17fb66607480ecbeef9534ff192f"
+      "bytes": 93514,
+      "sha256": "65a756f8882c6e1faff206069ec51914c0a64f82dc9540fba9bf384a217d3c90"
     },
     {
       "path": "src/components/ShortcutHelpModal.tsx",
@@ -810,8 +810,8 @@
     },
     {
       "path": "src/components/TreasuryView.tsx",
-      "bytes": 151875,
-      "sha256": "ae7156455b1e6f4128ff2b4a92bef2e592144a6e25cc0cf6789f4ec7d18d11d1"
+      "bytes": 151907,
+      "sha256": "6debcfd67078a471bc41b35f6b801233859b7caad614e12a5933c06236b4e091"
     },
     {
       "path": "src/components/UiAuditTab.tsx",
@@ -860,8 +860,8 @@
     },
     {
       "path": "src/components/VouchersView.tsx",
-      "bytes": 201340,
-      "sha256": "84ea90171003c5408ab0a2269870130b41ac22df1ac8311b124c1f5ad00b3f1e"
+      "bytes": 201372,
+      "sha256": "a433a8db6be5f6edf5b1a05fa7dc257a05ae543ce1a49b6b2839b1548a447eb4"
     },
     {
       "path": "src/components/WarehouseCrmOpsView.tsx",
@@ -1090,8 +1090,8 @@
     },
     {
       "path": "src/index.css",
-      "bytes": 120678,
-      "sha256": "8f25627c74a5abf55512ce739ad08157778efe38fda8e705381bd84d9bdebf1e"
+      "bytes": 142847,
+      "sha256": "ba16492532cbc4334fc6d59ba570459608c70a22eea4f6c0f362643e05f4c418"
     },
     {
       "path": "src/lib/accountingEngine.ts",
