@@ -669,7 +669,7 @@ export const ImportAndSubcontractView: React.FC<{
                   </div>
                 </div>
 
-                <div className="overflow-x-auto overscroll-x-contain [ -webkit-overflow-scrolling:touch ]">
+                <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
                   <table className="w-full min-w-[820px] text-right text-xs border-collapse">
                     <thead>
                       <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/80 dark:bg-[#0B131E]/85 text-slate-600 dark:text-[#94A3B8]">
