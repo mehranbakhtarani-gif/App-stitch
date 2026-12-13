@@ -472,9 +472,9 @@ export const UniversalExcelImportModal: React.FC<UniversalExcelImportModalProps>
           <span>موتور جامع ورود داده از اکسل (Excel / CSV)</span>
         </span>
       }
-      className="max-w-4xl w-full text-xs no-print"
+      className="w-[calc(100vw-1rem)] max-w-4xl max-h-[calc(100dvh-1rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain touch-pan-y pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-xs no-print"
       footer={
-        <div className="flex flex-wrap items-center justify-between gap-2 w-full">
+        <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2 w-full">
           <GlisseButton
             type="button"
             variant="glass"
@@ -484,7 +484,7 @@ export const UniversalExcelImportModal: React.FC<UniversalExcelImportModalProps>
             {step > 1 ? 'مرحله قبل' : 'بستن'}
           </GlisseButton>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             {step === 2 && (
               <GlisseButton
                 type="button"
