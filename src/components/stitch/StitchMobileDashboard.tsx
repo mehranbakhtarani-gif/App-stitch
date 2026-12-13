@@ -73,7 +73,7 @@ export interface StitchMobileDashboardProps {
     moadianPct: number;
     moadianStep: number;
     lowStockCount: number;
-    budgetCoveragePct: number;
+    liabilityCoveragePct: number;
     netMarginPct: number;
   };
   periodRevenueIrr: number;
@@ -198,11 +198,11 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
 
   // 1) Budget Coverage Semi-Circular Arc
   const activeMonthBar = monthlyRevenueBars[hoveredMonthIdx] || monthlyRevenueBars[0];
-  const pctFrac = Math.max(0.05, Math.min(1, financialSnapshot.budgetCoveragePct / 100));
+  const pctFrac = Math.max(0.05, Math.min(1, financialSnapshot.liabilityCoveragePct / 100));
   const arcAngle = Math.PI * (1 - pctFrac);
   const arcEndX = (60 + 46 * Math.cos(arcAngle)).toFixed(1);
   const arcEndY = (60 - 46 * Math.sin(arcAngle)).toFixed(1);
-  const budgetArcPath = `M 14 60 A 46 46 0 0 1 ${arcEndX} ${arcEndY}`;
+  const liabilityCoverageArcPath = `M 14 60 A 46 46 0 0 1 ${arcEndX} ${arcEndY}`;
 
   // 2) Sayad Cheque Alerts & Urgency Summary
   const chequeAlertSummary = useMemo(
@@ -728,7 +728,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
           <span className="text-[11px] text-slate-600 dark:text-cool-gray truncate">پوشش نقدینگی</span>
           <div className="flex items-center justify-between gap-2">
             <span className="text-lg font-black text-light-primary dark:text-ice-cyan tabular-nums">
-              {toPersianDigits(financialSnapshot.budgetCoveragePct)}٪
+              {toPersianDigits(financialSnapshot.liabilityCoveragePct)}٪
             </span>
             <svg className="w-16 h-9 shrink-0" viewBox="0 0 120 68" aria-hidden="true">
               <path
@@ -740,7 +740,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
                 strokeDasharray="3 5"
               />
               <path
-                d={budgetArcPath}
+                d={liabilityCoverageArcPath}
                 fill="none"
                 stroke="#67E8F9"
                 strokeWidth="9"
