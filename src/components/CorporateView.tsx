@@ -600,7 +600,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               <input
                 value={depPeriod}
                 onChange={(e) => setDepPeriod(e.target.value)}
-                className="w-36 px-3 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                className="w-full sm:w-36 min-w-0 min-h-[44px] px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
             <button
