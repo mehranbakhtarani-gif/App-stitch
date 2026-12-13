@@ -584,7 +584,7 @@ export const SettingsView: React.FC<{
 
   return (
     <div className="space-y-6 max-w-5xl spatial-settings-view" dir="rtl">
-      <section aria-label="خلاصه تنظیمات هسته موبایل" className="md:hidden glass-panel rounded-[24px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
+      <section aria-label="خلاصه تنظیمات هسته موبایل" className="lg:hidden glass-panel rounded-[24px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">تنظیمات هسته موبایل</h1>
@@ -600,7 +600,7 @@ export const SettingsView: React.FC<{
         </div>
         <button type="button" onClick={() => jumpToSettingsSection('company')} className="min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5">تنظیمات پیشرفته شرکت و کلیدهای مودیان</button>
       </section>
-      <div className="hidden md:block">
+      <div className="hidden lg:block">
         <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
           تنظیمات شرکتی، طراحی قالب فاکتور، پشتیبان‌گیری و نصب اپلیکیشن
         </h1>
