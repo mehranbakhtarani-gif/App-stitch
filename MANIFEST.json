@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T05:06:58.598Z",
+  "generatedAt": "2026-12-13T05:11:03.225Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -340,8 +340,8 @@
     },
     {
       "path": "src/App.tsx",
-      "bytes": 142010,
-      "sha256": "957852898e5f016ed651553bb4ef12accd3403dc82b1fe6ce8009d40d9bba01f"
+      "bytes": 142079,
+      "sha256": "5bed07b36f7c696629249ed781e0207ceaae7aef6f96a3acb3eee2c8eca47b17"
     },
     {
       "path": "src/assets/images/avatar_finance_director_1795265732394.jpg",
@@ -1090,8 +1090,8 @@
     },
     {
       "path": "src/index.css",
-      "bytes": 156680,
-      "sha256": "a91abf3b4f7e561c6acf8b18ad15d2ecb408fb8f2b0a4d29d0a0fed71cd23d31"
+      "bytes": 158876,
+      "sha256": "280360c9cddad49111454d337a6fe6db09b5aeb50493036d3988629bd3b01682"
     },
     {
       "path": "src/lib/accountingEngine.ts",
