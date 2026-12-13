@@ -46,6 +46,7 @@ import {
   shamsiToDayIndex,
   toPersianDigits,
 } from '../shared/format';
+import { addIrr } from '../shared/moneyMath';
 import { fuzzyFilterAndRank } from '../lib/fuzzySearch';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { useVirtualList } from '../hooks/useVirtualList';
@@ -98,6 +99,20 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
     showToast,
   } = useAccounting();
   const unit = profile.currencyUnit;
+  const partyExposureTotals = useMemo(() => {
+    let receivablesIrr = 0;
+    let payablesIrr = 0;
+    for (const party of parties) {
+      const balance = partyBalances.get(party.id) ?? 0;
+      if (party.partyType === 'customer' || party.partyType === 'both') {
+        receivablesIrr = addIrr(receivablesIrr, Math.max(0, balance));
+      }
+      if (party.partyType === 'vendor' || party.partyType === 'both') {
+        payablesIrr = addIrr(payablesIrr, Math.max(0, -balance));
+      }
+    }
+    return { receivablesIrr, payablesIrr };
+  }, [parties, partyBalances]);
 
   const customerTierMap = useMemo(() => {
     const report = computeAbcIntelligence({
@@ -409,8 +424,29 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
 
   return (
     <div className="space-y-6 spatial-parties-view" dir="rtl">
+      <section aria-label="خلاصه مدیریت طرف‌حساب‌ها و اعتبار مشتریان" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-4 flex flex-col gap-3 no-print">
+        <div className="flex items-center justify-between gap-2">
+          <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">مدیریت طرف‌حساب‌ها و اعتبار مشتریان</h1>
+          <span className="text-[9px] font-bold text-slate-500 dark:text-[#94A3B8]">{toPersianDigits(parties.length)} طرف‌حساب</span>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <div className="glass-subcard rounded-xl p-3 min-w-0">
+            <span className="block text-[10px] text-slate-500 dark:text-[#94A3B8]">مطالبات از مشتریان</span>
+            <strong className="block mt-1 text-[15px] font-black tabular-nums text-emerald-700 dark:text-emerald-300 truncate">{formatMoney(partyExposureTotals.receivablesIrr, unit)}</strong>
+          </div>
+          <div className="glass-subcard rounded-xl p-3 min-w-0">
+            <span className="block text-[10px] text-slate-500 dark:text-[#94A3B8]">بدهی به تأمین‌کنندگان</span>
+            <strong className="block mt-1 text-[15px] font-black tabular-nums text-amber-700 dark:text-amber-300 truncate">{formatMoney(partyExposureTotals.payablesIrr, unit)}</strong>
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[10px] text-slate-500 dark:text-[#94A3B8]">پیگیری مطالبات: {toPersianDigits(dueFollowupsCount)} مورد</span>
+          <button type="button" onClick={openCreate} className="min-h-[44px] px-4 rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> افزودن طرف‌حساب جدید</button>
+        </div>
+      </section>
+
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
-        <div>
+        <div className="hidden md:block">
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
             مدیریت طرف‌حساب‌ها و اشخاص (F5)
           </h1>
@@ -494,7 +530,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
           </button>
           <button
             onClick={openCreate}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl whitespace-nowrap transition-colors cursor-pointer"
+            className="hidden md:inline-flex items-center gap-2 px-4 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl whitespace-nowrap transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>طرف‌حساب جدید</span>
