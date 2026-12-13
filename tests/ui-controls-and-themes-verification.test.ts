@@ -1184,3 +1184,15 @@ await runComprehensivePillarAuditTests();
 
 
 
+
+
+testCase('6r. Responsive application shell keeps the Stitch mobile dock and its scroll clearance through tablet widths', () => {
+  const appSrc = readRel('src/App.tsx');
+  assert.ok(appSrc.includes('apex-spatial-mobile-dock lg:hidden fixed bottom-'), 'The five-item mobile dock must remain visible below the 1024px desktop breakpoint');
+  assert.ok(appSrc.includes('pb-[calc(7.5rem+env(safe-area-inset-bottom,0px))] lg:pb-4'), 'Module content must reserve dock clearance through tablet widths and release it on desktop');
+  assert.ok(appSrc.includes('grid grid-cols-5 items-center gap-1 min-w-0'), 'The mobile dock must retain its five-column navigation structure');
+  for (const label of ['داشبورد', 'فاکتورها', 'انبار و کالا', 'خزانه و چک', 'منو و ماژول‌ها']) {
+    assert.ok(appSrc.includes(`label: '${label}'`), `The mobile dock must retain the ${label} destination`);
+  }
+  assert.ok(appSrc.includes('apex-spatial-mobile-drawer') && appSrc.includes('handleMobileDrawerTouchMove'), 'The mobile module drawer and swipe interaction must remain available');
+});
