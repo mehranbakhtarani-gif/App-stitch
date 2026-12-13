@@ -235,21 +235,21 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
             <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={() => postMonthlyPayrollVoucher(payrollMonth)}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl whitespace-nowrap transition-colors cursor-pointer"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl whitespace-nowrap transition-colors cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>صدور سند حقوق {payrollMonth}</span>
               </button>
               <button
                 onClick={() => setShowStatutoryEditor((v) => !v)}
-                className="glass-pill inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-[#141C27] dark:text-[#F8FAFC] hover:bg-slate-100/80 dark:hover:bg-white/[0.10] rounded-xl whitespace-nowrap cursor-pointer"
+                className="min-h-[44px] glass-pill inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-medium text-[#141C27] dark:text-[#F8FAFC] hover:bg-slate-100/80 dark:hover:bg-white/[0.10] rounded-xl whitespace-nowrap cursor-pointer"
               >
                 <Wrench className="w-3.5 h-3.5" />
                 <span>تنظیم پارامترهای قانونی سال {toPersianDigits(profile.fiscalYear)}</span>
               </button>
               <button
                 onClick={() => setShowPaySalaryModal(true)}
-                className="glass-pill inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#00668A] dark:text-[#67E8F9] hover:bg-sky-50/80 dark:hover:bg-sky-400/15 rounded-xl whitespace-nowrap cursor-pointer"
+                className="min-h-[44px] glass-pill inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold text-[#00668A] dark:text-[#67E8F9] hover:bg-sky-50/80 dark:hover:bg-sky-400/15 rounded-xl whitespace-nowrap cursor-pointer"
               >
                 <Banknote className="w-4 h-4" />
                 <span>پرداخت حقوق از بانک</span>
@@ -830,14 +830,14 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                       <button
                         onClick={() => setEditingCC({ ...cc })}
                         title="ویرایش مرکز هزینه"
-                        className="p-1 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] cursor-pointer"
+                        className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] cursor-pointer"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
                       </button>
                       <button
                         onClick={() => deleteCostCenter(cc.id)}
                         title="حذف مرکز هزینه"
-                        className="p-1 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-rose-600 dark:hover:text-[#FB7185] cursor-pointer"
+                        className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-rose-600 dark:hover:text-[#FB7185] cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
