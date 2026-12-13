@@ -338,7 +338,8 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
 
   useEffect(() => {
     if (!initialIntent) return;
-    if (initialIntent === 'new-product') openCreate();
+    if (initialIntent === 'inv-products') setInventoryMode('catalog');
+    else if (initialIntent === 'new-product') openCreate();
     else if (initialIntent === 'stocktaking') {
       setPanelTab('stocktake');
       enterBulkMode();
