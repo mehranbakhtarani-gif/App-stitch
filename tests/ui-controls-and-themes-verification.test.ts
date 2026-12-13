@@ -579,6 +579,17 @@ testCase('6c. Mobile party cards follow Stitch identity and credit hierarchy wit
   assert.ok(partiesSrc.includes('deleteParty(p.id)'), 'Party delete flow must remain available');
 });
 
+testCase('6d. Mobile Moadian workspace uses real invoice metadata and labels local tracking honestly', () => {
+  const invoiceSrc = readRel('src/components/InvoicesView.tsx');
+  assert.ok(invoiceSrc.includes('aria-label="کارپوشه سامانه مودیان"'), 'Mobile invoice view must expose the Moadian workspace');
+  assert.ok(invoiceSrc.includes("inv.invoiceType === 'sale' && inv.status !== 'cancelled'"), 'Moadian queue must use active real sales invoices only');
+  assert.ok(invoiceSrc.includes('mobileMoadianCounts.locallyRecorded'), 'Moadian summary must derive locally recorded submissions from extension metadata');
+  assert.ok(invoiceSrc.includes('ثبت ارسال در برنامه'), 'A local sent marker must not be presented as tax-authority approval');
+  assert.ok(invoiceSrc.includes('به‌معنای تأیید سازمان امور مالیاتی نیستند'), 'The UI must explicitly distinguish local tracking from authority confirmation');
+  assert.ok(invoiceSrc.includes('inv.taxSerial ?'), 'Tax serial must be shown only when it exists on the real invoice');
+  assert.ok(invoiceSrc.includes('setOnlyNeedsAction(true)'), 'The Moadian action button must preserve the existing needs-action filter flow');
+});
+
 testCase('7. Full JSX control audit across all .tsx files: zero dead buttons, unlinked switches/sliders/tabs, or orphan forms', () => {
   const tsxFiles = collectTsxFiles(SRC_DIR);
   const targetTags = new Set([
