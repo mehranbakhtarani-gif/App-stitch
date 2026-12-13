@@ -1685,7 +1685,7 @@ export const VouchersView: React.FC<{
             }
           >
           {/* Spatial Title Bar */}
-          <div className="px-5 py-3.5 bg-[#0B131E]/95 dark:bg-[#070F19]/95 border-b border-cyan-300/25 text-[#F8FAFC] flex flex-wrap items-center justify-between gap-3">
+          <div className="px-3 sm:px-5 py-3.5 bg-[#0B131E]/95 dark:bg-[#070F19]/95 border-b border-cyan-300/25 text-[#F8FAFC] flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-xs">
               <ClipboardList className="w-4 h-4 text-[#67E8F9]" />
               <span className="font-bold text-sm">
@@ -1807,7 +1807,7 @@ export const VouchersView: React.FC<{
             );
           })()}
 
-          <div className="p-5 space-y-4">
+          <div className="p-3 sm:p-5 space-y-4">
             {/* Multi-Device Concurrent Edit Warning Banner */}
             {conflictingDevices.length > 0 && (
               <div className="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
