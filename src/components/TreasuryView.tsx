@@ -1154,7 +1154,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 <button
                   type="button"
                   onClick={() => setShowAddCheque(false)}
-                  className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer"
+                  className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1554,7 +1554,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                             type="button"
                             onClick={() => openEditCheque(ch)}
                             title="ویرایش مشخصات چک"
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-teal-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-500 hover:text-teal-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                           </button>
@@ -2789,7 +2789,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 type="button"
                 aria-label="بستن"
                 onClick={() => setEditingCheque(null)}
-                className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer"
+                className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2885,7 +2885,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 type="button"
                 aria-label="بستن"
                 onClick={() => setPendingTransition(null)}
-                className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer"
+                className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
