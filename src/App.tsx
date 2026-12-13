@@ -1227,7 +1227,7 @@ export default function App() {
               aria-expanded={isOpen}
               aria-controls={`mobile-menu-group-${group.id}`}
               onClick={() => toggleMobileSectionGroup(group.id)}
-              className="w-full min-h-[32px] px-2 py-1 rounded-lg flex items-center justify-between text-[10px] font-bold tracking-[0.03em] text-slate-500 dark:text-[#788DB8] hover:text-slate-700 dark:hover:text-[#A5BCFF] active:bg-slate-200/60 dark:active:bg-white/[0.06] transition-colors cursor-pointer select-none touch-manipulation"
+              className="w-full min-h-[40px] px-2 py-1.5 rounded-lg flex items-center justify-between text-[10px] font-bold tracking-[0.03em] text-slate-500 dark:text-[#788DB8] hover:text-slate-700 dark:hover:text-[#A5BCFF] active:bg-slate-200/60 dark:active:bg-white/[0.06] transition-colors cursor-pointer select-none touch-manipulation"
             >
               <span>{group.title}</span>
               <ChevronDown
@@ -1256,7 +1256,7 @@ export default function App() {
                       onMouseEnter={() => prefetchModule(item.module)}
                       onFocus={() => prefetchModule(item.module)}
                       onClick={() => navigate(item.module, item.intent, item.subKey)}
-                      className={`group relative w-full min-h-[36px] flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-[11.5px] transition-transform duration-100 active:scale-[0.985] cursor-pointer touch-manipulation ${
+                      className={`group relative w-full min-h-[44px] flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-[11.5px] transition-transform duration-100 active:scale-[0.985] cursor-pointer touch-manipulation ${
                         active
                           ? 'bg-sky-100/85 dark:bg-sky-400/20 border border-[#00668A]/30 dark:border-cyan-300/50 text-[#00668A] dark:text-[#67E8F9] font-semibold'
                           : 'border border-transparent text-slate-600 dark:text-[#94A3B8] active:bg-slate-200/70 dark:active:bg-white/[0.08] hover:bg-slate-200/55 dark:hover:bg-white/[0.06] hover:text-[#141C27] dark:hover:text-[#F8FAFC] font-medium'
@@ -2615,7 +2615,7 @@ export default function App() {
             onTouchMove={handleMobileDrawerTouchMove}
             onTouchEnd={handleMobileDrawerTouchEnd}
             onTouchCancel={handleMobileDrawerTouchEnd}
-            className="apex-spatial-mobile-drawer apex-mobile-drawer-panel w-64 sm:w-72 max-w-[78vw] glass-panel !border-y-0 !border-r-0 h-full border-l border-slate-300/65 dark:border-white/[0.14] flex flex-col shadow-2xl"
+            className="apex-spatial-mobile-drawer apex-mobile-drawer-panel w-64 sm:w-72 max-w-[78vw] glass-panel !border-y-0 !border-r-0 h-full pt-[env(safe-area-inset-top,0px)] border-l border-slate-300/65 dark:border-white/[0.14] flex flex-col shadow-2xl"
           >
             <div className="h-14 px-3 flex items-center justify-between gap-2 border-b border-slate-200/75 dark:border-white/[0.10] shrink-0">
               <div className="flex items-center gap-2 min-w-0">
@@ -2635,7 +2635,7 @@ export default function App() {
                 type="button"
                 tabIndex={mobileMenuOpen ? undefined : -1}
                 onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex items-center gap-1 px-2.5 min-h-[34px] py-1 rounded-full glass-pill text-[11px] font-semibold text-slate-700 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] active:scale-95 transition-transform cursor-pointer shrink-0 touch-manipulation"
+                className="inline-flex items-center gap-1 px-2.5 min-h-[44px] py-1 rounded-full glass-pill text-[11px] font-semibold text-slate-700 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] active:scale-95 transition-transform cursor-pointer shrink-0 touch-manipulation"
                 aria-label="بستن منو"
               >
                 <X className="w-3.5 h-3.5 shrink-0" />
@@ -2663,7 +2663,7 @@ export default function App() {
                   type="button"
                   tabIndex={mobileMenuOpen ? undefined : -1}
                   onClick={cycleThemeMode}
-                  className="flex-1 min-w-0 min-h-[36px] inline-flex items-center justify-center gap-1 py-1.5 px-1.5 text-[11px] font-semibold rounded-full glass-pill text-slate-700 dark:text-slate-200 active:scale-95 transition-transform cursor-pointer whitespace-nowrap touch-manipulation"
+                  className="flex-1 min-w-0 min-h-[44px] inline-flex items-center justify-center gap-1 py-1.5 px-1.5 text-[11px] font-semibold rounded-full glass-pill text-slate-700 dark:text-slate-200 active:scale-95 transition-transform cursor-pointer whitespace-nowrap touch-manipulation"
                   aria-label="تغییر پوسته"
                 >
                   {themeMode === 'dark' ? (
@@ -2689,7 +2689,7 @@ export default function App() {
                   type="button"
                   tabIndex={mobileMenuOpen ? undefined : -1}
                   onClick={() => setAudioEnabled(!audioEnabled)}
-                  className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center p-2 rounded-full glass-pill text-slate-600 dark:text-slate-300 active:scale-95 transition-transform cursor-pointer touch-manipulation"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 rounded-full glass-pill text-slate-600 dark:text-slate-300 active:scale-95 transition-transform cursor-pointer touch-manipulation"
                   aria-label={audioEnabled ? 'قطع صدای برنامه' : 'وصل صدای برنامه'}
                 >
                   {audioEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
