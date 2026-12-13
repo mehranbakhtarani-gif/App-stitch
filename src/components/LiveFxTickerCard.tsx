@@ -993,6 +993,11 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = React.memo(({
           >
             مدیریت ارزها
           </button>
+          {compact && (
+            <button type="button" onClick={() => setCompactExpanded(false)} className="text-xs font-semibold text-sky-700 dark:text-sky-300 hover:underline px-1 whitespace-nowrap cursor-pointer">
+              نمایش فشرده
+            </button>
+          )}
         </div>
       </div>
 
