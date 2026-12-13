@@ -861,8 +861,8 @@ testCase('8. Auto-hiding scrollbars & unified rounded-2xl ScrollableSegmentedStr
 
 testCase('9. Mobile navigation unification, KPI-first dashboard ordering, compact header, and Invoices/Vouchers card views hold', () => {
   const appSrc = readRel('src/App.tsx');
-  assert.ok(appSrc.includes("zenTableMode ? 'hidden' : 'hidden md:flex flex-col'"), 'Sidebar must stay hidden below md where mobile dock & drawer operate');
-  assert.ok(appSrc.includes('md:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+12px)] left-3 right-3 w-auto max-w-none'), 'Mobile dock must match the full-width reference position below md so tablet/desktop use sidebar cleanly');
+  assert.ok(appSrc.includes("zenTableMode ? 'hidden' : 'hidden lg:flex flex-col'"), 'Desktop sidebar must only appear at the 1024px desktop breakpoint');
+  assert.ok(appSrc.includes('lg:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+12px)] left-3 right-3 w-auto max-w-none'), 'Mobile dock must remain available through tablet widths and yield to the desktop sidebar at 1024px');
   assert.ok(appSrc.includes('apex-mobile-drawer-panel w-full max-w-none glass-panel !border-0'), 'Mobile module navigation must use the full-screen Stitch menu canvas');
   assert.ok(appSrc.includes('فضای کاری فعال') && appSrc.includes('profile.companyName ||'), 'Mobile Stitch menu must show the live workspace identity without static sample data');
 
