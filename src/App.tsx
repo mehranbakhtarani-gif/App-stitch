@@ -2589,6 +2589,13 @@ export default function App() {
         </div>
       )}
 
+      {/* Stitch PWA market strip is present only on the finance, treasury, inventory and currency reference screens. */}
+      {['dashboard', 'invoices', 'treasury', 'inventory', 'currencies'].includes(activeModule) && (
+        <div className="md:hidden px-2.5 sm:px-4 shrink-0 no-print">
+          <LiveFxTickerCard compact onNavigate={navigate} customTitle="نرخ زنده بازار ارز و طلا" />
+        </div>
+      )}
+
       {/* MAIN MOBILE WORKSPACE ROW: Slide-Over Menu Drawer + Main Viewport */}
       <div className="flex-1 flex min-w-0 min-h-0 gap-4 overflow-hidden relative">
         {/* Slide-Over Full Menu Drawer for Viewports < 768px */}
@@ -2732,13 +2739,6 @@ export default function App() {
             onPointerDown={() => setMobileMenuOpen(false)}
           />
         </div>
-
-        {/* Stitch PWA market strip is present only on the finance, treasury, inventory and currency reference screens. */}
-        {['dashboard', 'invoices', 'treasury', 'inventory', 'currencies'].includes(activeModule) && (
-          <div className="md:hidden px-2.5 sm:px-4 shrink-0 no-print">
-            <LiveFxTickerCard compact onNavigate={navigate} customTitle="نرخ زنده بازار ارز و طلا" />
-          </div>
-        )}
 
         {/* Active Module Viewport (Mobile) */}
         <main
