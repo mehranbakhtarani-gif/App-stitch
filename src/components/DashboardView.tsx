@@ -566,7 +566,7 @@ export const DashboardView: React.FC<{
         />
       </div>
 
-      {/* DESKTOP DASHBOARD (>= md) — Renders StitchDesktopView directly instead of legacy desktop layout */}
+      {/* DESKTOP DASHBOARD (>= lg / 1024px) — Renders StitchDesktopView directly instead of legacy desktop layout */}
       <div className="spatial-dashboard-desktop hidden lg:block">
         <StitchDesktopView
           showShell={false}
