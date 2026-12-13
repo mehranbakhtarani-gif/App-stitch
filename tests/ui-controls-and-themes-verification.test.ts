@@ -1262,3 +1262,14 @@ testCase('6u. Treasury Stitch mobile quick-entry action opens the shared operati
   assert.ok(treasurySrc.includes("onClick={() => (onOpenQuickEntry ? onOpenQuickEntry() : setTab('quick'))}"), 'The treasury mobile hero CTA must open the shared quick-entry sheet and retain a safe local-tab fallback');
   assert.ok(appSrc.includes('<MobileQuickEntrySheet') && appSrc.includes('isOpen={mobileQuickEntryOpen}'), 'The callback must target the existing MobileQuickEntrySheet rather than a duplicate form');
 });
+
+
+testCase('6v. Mobile invoice attention badge reflects live action-needed records', () => {
+  const invoicesSrc = readRel('src/components/InvoicesView.tsx');
+  assert.ok(invoicesSrc.includes('needsActionCount > 0 ?'), 'The mobile invoice badge must distinguish actionable records from a clear queue');
+  assert.ok(invoicesSrc.includes('toPersianDigits(needsActionCount)'), 'The badge must display the actual action-needed count');
+  assert.ok(invoicesSrc.includes("'بدون مورد نیازمند اقدام'"), 'The badge must provide an explicit empty state');
+  assert.ok(!invoicesSrc.includes('>نیازمند بررسی مودیان</span>'), 'The mobile badge must not claim action is needed unconditionally');
+  assert.ok(invoicesSrc.includes('aria-label="کارپوشه سامانه مودیان"') && invoicesSrc.includes('ثبت ارسال در برنامه'), 'The Moadian workspace and honest local submission status labels must remain available');
+  assert.ok(invoicesSrc.includes('openComposerWithType(\'sale\')') && invoicesSrc.includes('setOnlyNeedsAction(true)'), 'Invoice creation and action-queue navigation must remain connected');
+});
