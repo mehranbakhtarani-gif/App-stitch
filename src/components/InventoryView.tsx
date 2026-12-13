@@ -1509,24 +1509,24 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               </div>
             )}
 
-            <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-200/70 dark:border-white/[0.10]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-200/70 dark:border-white/[0.10]">
               <div className="text-[11px] text-slate-600 dark:text-[#94A3B8] font-code">
                 بارکد: {barcode || '—'} · فروش پایه: {formatMoney(sellPrice, unit)}
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     setShowForm(false);
                     setEditingProduct(null);
                   }}
-                  className="glass-pill px-4 py-2 text-xs rounded-xl text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
+                  className="w-full sm:w-auto glass-pill px-4 py-3 sm:py-2 text-xs rounded-xl text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
                 >
                   انصراف
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
+                  className="w-full sm:w-auto px-5 py-3 sm:py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
                 >
                   {editingProduct ? 'ذخیره تغییرات کالا' : 'ثبت کالا در انبار'}
                 </button>
@@ -2473,17 +2473,17 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                 />
               </div>
             </div>
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setShowPriceModal(false)}
-                className="glass-pill px-4 py-2 rounded-xl text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
+                className="w-full sm:w-auto glass-pill px-4 py-3 sm:py-2 rounded-xl text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
               >
                 انصراف
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-5 py-3 sm:py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
               >
                 اعمال تغییر نرخ گروهی
               </button>
