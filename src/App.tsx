@@ -1095,10 +1095,10 @@ export default function App() {
   });
 
   const [mobileOpenSectionGroups, setMobileOpenSectionGroups] = useState<Record<string, boolean>>({
-    analytics: false,
-    finance: false,
-    commerce: false,
-    workspace: false,
+    analytics: true,
+    finance: true,
+    commerce: true,
+    workspace: true,
   });
 
   const toggleSectionGroup = useCallback((groupId: string) => {
@@ -1242,7 +1242,7 @@ export default function App() {
               aria-hidden={!isOpen}
               className="apex-mobile-accordion"
             >
-              <div className="apex-mobile-accordion-inner space-y-0.5">
+              <div className="apex-mobile-accordion-inner grid grid-cols-2 gap-2 pb-2">
                 {group.items.map((item) => {
                   const Icon = item.icon;
                   const active = isSidebarItemActive(item);
@@ -1256,46 +1256,36 @@ export default function App() {
                       onMouseEnter={() => prefetchModule(item.module)}
                       onFocus={() => prefetchModule(item.module)}
                       onClick={() => navigate(item.module, item.intent, item.subKey)}
-                      className={`group relative w-full min-h-[44px] flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-[11.5px] transition-transform duration-100 active:scale-[0.985] cursor-pointer touch-manipulation ${
+                      aria-current={active ? 'page' : undefined}
+                      className={`group relative min-w-0 min-h-[84px] flex flex-col items-center justify-center gap-2 px-2 py-2 rounded-2xl border text-center transition-transform duration-100 active:scale-[0.975] cursor-pointer touch-manipulation ${
                         active
-                          ? 'bg-sky-100/85 dark:bg-sky-400/20 border border-[#00668A]/30 dark:border-cyan-300/50 text-[#00668A] dark:text-[#67E8F9] font-semibold'
-                          : 'border border-transparent text-slate-600 dark:text-[#94A3B8] active:bg-slate-200/70 dark:active:bg-white/[0.08] hover:bg-slate-200/55 dark:hover:bg-white/[0.06] hover:text-[#141C27] dark:hover:text-[#F8FAFC] font-medium'
+                          ? 'bg-sky-100/90 dark:bg-sky-400/20 border-[#00668A]/35 dark:border-cyan-300/55 text-[#00668A] dark:text-[#67E8F9] shadow-sm'
+                          : 'border-slate-200/70 dark:border-white/[0.08] bg-white/55 dark:bg-white/[0.035] text-slate-600 dark:text-[#94A3B8] active:bg-slate-200/70 dark:active:bg-white/[0.08] hover:bg-slate-100/80 dark:hover:bg-white/[0.07]'
                       }`}
                     >
                       {active && (
                         <span
                           aria-hidden="true"
-                          className="absolute right-0 top-1/2 -translate-y-1/2 w-[2.5px] h-3.5 rounded-l-full bg-[#00668A] dark:bg-cyan-300"
+                          className="absolute right-0 top-3 bottom-3 w-[2.5px] rounded-l-full bg-[#00668A] dark:bg-cyan-300"
                         />
                       )}
-                      <span className="flex items-center gap-2 min-w-0">
+                      <span className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100/90 dark:bg-white/[0.06]">
                         <Icon
-                          className={`w-3.5 h-3.5 shrink-0 ${
+                          className={`w-[18px] h-[18px] shrink-0 ${
                             active
                               ? 'text-[#00668A] dark:text-[#67E8F9]'
-                              : 'text-slate-500 dark:text-[#64748B]'
+                              : 'text-slate-500 dark:text-[#94A3B8]'
                           }`}
                         />
-                        <span className="truncate">{item.label}</span>
-                      </span>
-                      <span className="flex items-center gap-1 shrink-0">
                         {badge > 0 ? (
-                          <span
-                            className={`font-code tabular-nums text-[9.5px] font-bold px-1.5 py-0.5 rounded-md leading-none ${
-                              active
-                                ? 'bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A]'
-                                : 'bg-sky-100 dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9]'
-                            }`}
-                          >
+                          <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 inline-flex items-center justify-center rounded-full bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] font-code text-[9px] font-bold tabular-nums ring-2 ring-white dark:ring-[#0B131E]">
                             {toPersianDigits(badge)}
                           </span>
                         ) : item.dotAccent ? (
-                          <span
-                            aria-hidden="true"
-                            className="w-1.5 h-1.5 rounded-full bg-[#00668A] dark:bg-[#67E8F9]"
-                          />
+                          <span aria-hidden="true" className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#00668A] dark:bg-[#67E8F9] ring-2 ring-white dark:ring-[#0B131E]" />
                         ) : null}
                       </span>
+                      <span className="w-full text-[10.5px] leading-4 font-semibold line-clamp-2 break-words">{item.label}</span>
                     </button>
                   );
                 })}
