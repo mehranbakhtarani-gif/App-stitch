@@ -1405,7 +1405,7 @@ export const CurrenciesView: React.FC<{
                     dir="ltr"
                     value={revalDate}
                     onChange={(e) => setRevalDate(e.target.value)}
-                    className="w-28 px-2.5 py-1.5 text-xs font-code rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full sm:w-28 min-w-0 min-h-[44px] px-2.5 py-2 text-xs font-code rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
                   />
 
               {!isValidJalaliDate(revalDate) && <p className="mt-1 text-[11px] text-rose-600 dark:text-rose-400">تاریخ تسعیر معتبر نیست؛ گزارش تا اصلاح تاریخ محاسبه نمی‌شود.</p>}
@@ -1420,7 +1420,7 @@ export const CurrenciesView: React.FC<{
                 void postFxRevaluationVoucher(revaluationRows, revalDate);
               }}
                   disabled={revaluationRows.every((r) => Math.abs(r.revaluationDiffIrr) < 1)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 transition-colors"
+                  className="inline-flex w-full sm:w-auto min-h-[44px] justify-center items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 transition-colors"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>صدور سند تسعیر ارز پایان دوره</span>
