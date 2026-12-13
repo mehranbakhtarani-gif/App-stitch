@@ -861,8 +861,28 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
 
   return (
     <div className="space-y-6 spatial-inventory-view" dir="rtl">
+      <section aria-label="خلاصه انبار و کنترل موجودی FIFO" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-4 flex flex-col gap-3 no-print">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">انبار و کنترل موجودی (FIFO)</h1>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">{toPersianDigits(products.length)} قلم کالا · {formatWeight(inventoryStats.totalKg)} کیلوگرم موجودی</p>
+          </div>
+          <span className={`shrink-0 px-2.5 py-1 rounded-full border text-[9px] font-bold ${filteredTotals.belowMin > 0 ? 'bg-amber-500/10 border-amber-400/30 text-amber-700 dark:text-amber-300' : 'bg-emerald-500/10 border-emerald-400/30 text-emerald-700 dark:text-emerald-300'}`}>
+            {filteredTotals.belowMin > 0 ? `کمبود موجودی ${toPersianDigits(filteredTotals.belowMin)} قلم` : 'موجودی در محدوده سفارش'}
+          </span>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <div className="glass-subcard rounded-xl p-2.5"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">معادل کارتن / عدل</span><strong className="block mt-1 text-sm font-extrabold tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatWeight(inventoryStats.totalCartons)}</strong></div>
+          <div className="glass-subcard rounded-xl p-2.5"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">ارزش موجودی</span><strong className="block mt-1 text-sm font-extrabold tabular-nums text-[#00668A] dark:text-[#67E8F9]">{formatMoney(inventoryStats.totalValue, unit)}</strong></div>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={openCreate} className="min-h-[46px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> معرفی کالای جدید</button>
+          <button type="button" onClick={enterBulkMode} className="min-h-[46px] rounded-xl glass-pill text-[#00668A] dark:text-[#67E8F9] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><CheckSquare className="w-4 h-4" /> انبارگردانی گروهی</button>
+        </div>
+      </section>
+
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div>
+        <div className="hidden md:block">
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
             انبارداری چندواحدی نخ نساجی، کاردکس و انبارگردانی (F6)
           </h1>
