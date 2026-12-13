@@ -878,7 +878,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
 
   return (
     <div className="space-y-6 spatial-treasury-view" dir="rtl">
-      <section aria-label="خلاصه خزانه‌داری و مدیریت چک صیادی" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-4 flex flex-col gap-3 no-print">
+      <section aria-label="خلاصه خزانه‌داری و مدیریت چک صیادی" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">خزانه‌داری و مدیریت چک صیادی</h1>
@@ -890,15 +890,15 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
         </div>
         <div className="text-center py-1">
           <span className="block text-[10px] text-slate-500 dark:text-[#94A3B8]">موجودی کل خزانه</span>
-          <strong className="block mt-1 text-[25px] leading-tight font-black tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(totalCashBankIrr, unit)}</strong>
+          <strong className="block mt-1 text-[22px] leading-tight font-black tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(totalCashBankIrr, unit)}</strong>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <button type="button" onClick={() => setTab('quick')} className="min-h-[46px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> ثبت دریافت / پرداخت</button>
-          <button type="button" onClick={() => setTab('cheques')} className="min-h-[46px] rounded-xl glass-pill text-[#00668A] dark:text-[#67E8F9] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Landmark className="w-4 h-4" /> مدیریت چک صیادی</button>
+          <button type="button" onClick={() => setTab('quick')} className="min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> ثبت دریافت / پرداخت</button>
+          <button type="button" onClick={() => setTab('cheques')} className="min-h-[44px] rounded-xl glass-pill text-[#00668A] dark:text-[#67E8F9] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Landmark className="w-4 h-4" /> مدیریت چک صیادی</button>
         </div>
       </section>
 
-      <section aria-label="پیش‌بینی جریان نقدینگی خزانه" className="md:hidden glass-panel rounded-[22px] p-3.5 flex flex-col gap-3 no-print">
+      <section aria-label="پیش‌بینی جریان نقدینگی خزانه" className="md:hidden glass-panel rounded-[22px] p-3 flex flex-col gap-2 no-print">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <h2 className="text-xs font-extrabold text-[#141C27] dark:text-[#F8FAFC]">پیش‌بینی جریان نقدینگی</h2>
