@@ -167,7 +167,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
             animate={MODAL_DIALOG_ANIMATE}
             exit={MODAL_DIALOG_EXIT}
             transition={MODAL_SPRING_TRANSITION}
-            className="w-full max-w-md rounded-3xl apex-glass-popover border border-white/25 dark:border-white/10 p-5 sm:p-6 shadow-2xl space-y-4 text-right"
+            className="spatial-session-lock-dialog w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-3xl apex-glass-popover border border-white/25 dark:border-white/10 p-4 sm:p-6 shadow-2xl space-y-4 text-right"
           >
             {/* Header */}
         <div className="flex items-start justify-between gap-3">
