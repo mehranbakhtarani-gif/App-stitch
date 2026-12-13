@@ -55,6 +55,8 @@ import type { LocalFirstMeshController } from '../../hooks/useLocalFirstMeshSync
 import type { ActiveModule, Cheque, CurrencyUnit } from '../../types/accounting';
 import { LiveFxTickerCard } from '../LiveFxTickerCard';
 import { AccountWatchlistCard } from '../dashboard/AccountWatchlistCard';
+import { CashflowSimulatorCard } from '../CashflowSimulatorCard';
+import { BankSmsParserModal } from '../BankSmsParserModal';
 
 export interface StitchMobileDashboardProps {
   companyName: string;
@@ -183,6 +185,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
 
   // Interactive local mobile controls
   const [recentSearch, setRecentSearch] = useState('');
+  const [bankSmsParserOpen, setBankSmsParserOpen] = useState(false);
   const [feedTab, setFeedTab] = useState<'invoices' | 'vouchers'>('invoices');
   const [treasuryQuickKind, setTreasuryQuickKind] = useState<'receive' | 'pay'>('receive');
   const [treasuryQuickAmount, setTreasuryQuickAmount] = useState('');
@@ -675,6 +678,11 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
         </div>
       </section>
 
+      {/* Stitch PWA widget 2: cashflow forecast, calculated from current ledger and open cheques. */}
+      <section aria-label="پیش‌بینی جریان نقدینگی" className={`${MOBILE_CARD_SURFACE} stitch-cashflow-simulator rounded-[22px] p-3`}>
+        <CashflowSimulatorCard />
+      </section>
+
       {/* 3. Mobile 2x2 Compact KPI Glass Grid */}
       <section className="grid grid-cols-2 gap-3 min-w-0">
         <button
@@ -771,6 +779,196 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
               : 'موجودی انبار کامل'}
           </div>
         </button>
+      </section>
+
+      {/* 6. Mobile 4-Step Moadian Progress Strip + Expanded VAT & Tax Readiness Tracker */}
+      <section className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <FileCheck2 className="w-4 h-4 text-light-primary dark:text-ice-cyan shrink-0" />
+            <h2 className="text-xs font-extrabold text-light-on-surface dark:text-crisp-white truncate">
+              سامانه مودیان و آمادگی ارزش‌افزوده
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('reports', 'vat', 'rep-vat')}
+            className="text-[11px] font-bold text-light-primary dark:text-ice-cyan tabular-nums cursor-pointer shrink-0"
+          >
+            مرحله {toPersianDigits(financialSnapshot.moadianStep)} از ۴ ·{' '}
+            {toPersianDigits(financialSnapshot.moadianPct)}٪
+          </button>
+        </div>
+
+        <div className="grid grid-cols-4 gap-1.5">
+          {[1, 2, 3, 4].map((step) => (
+            <div
+              key={step}
+              className={`h-2 rounded-full ${
+                step <= financialSnapshot.moadianStep
+                  ? 'bg-light-primary dark:bg-sky-accent cyan-glow'
+                  : 'bg-slate-200 dark:bg-white/10'
+              }`}
+            />
+          ))}
+        </div>
+
+        <div className="grid grid-cols-3 gap-2">
+          <div className={`${MOBILE_SUBCARD_SURFACE} rounded-xl p-2.5 text-center`}>
+            <div className="text-[10px] text-slate-500 dark:text-cool-gray">دارای شناسه مالیاتی</div>
+            <div className="text-xs font-extrabold text-emerald-600 dark:text-emerald-300 tabular-nums mt-0.5">
+              {toPersianDigits(moadianStats.confirmedCount)} از{' '}
+              {toPersianDigits(moadianStats.totalSaleInvoices)}
+            </div>
+          </div>
+          <div className={`${MOBILE_SUBCARD_SURFACE} rounded-xl p-2.5 text-center`}>
+            <div className="text-[10px] text-slate-500 dark:text-cool-gray">در انتظار ارسال</div>
+            <div className="text-xs font-extrabold text-amber-600 dark:text-amber-300 tabular-nums mt-0.5">
+              {toPersianDigits(moadianStats.pendingSendCount)} فاکتور
+            </div>
+          </div>
+          <div className={`${MOBILE_SUBCARD_SURFACE} rounded-xl p-2.5 text-center`}>
+            <div className="text-[10px] text-slate-500 dark:text-cool-gray">جمع مالیات</div>
+            <div className="text-xs font-extrabold text-light-on-surface dark:text-crisp-white tabular-nums mt-0.5 truncate">
+              {formatCompactMoney(moadianStats.totalVatIrr, unit)}
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => onNavigate('reports', 'vat', 'rep-vat')}
+            className="stitch-glass-btn min-h-[44px] rounded-xl px-3 py-2 text-[11px] font-bold text-light-primary dark:text-ice-cyan cursor-pointer"
+          >
+            کارتابل ارزش‌افزوده و QR
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('reports', 'seasonal-169', 'rep-169')}
+            className="stitch-glass-btn min-h-[44px] rounded-xl px-3 py-2 text-[11px] font-bold text-light-on-surface dark:text-crisp-white cursor-pointer"
+          >
+            گزارش فصلی ماده ۱۶۹
+          </button>
+        </div>
+      </section>
+
+      {/* 7. Mobile Analytics Switcher Card (Monthly Revenue vs Asset Mix) */}
+      <section className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-xs font-extrabold text-light-on-surface dark:text-crisp-white">
+            روند فروش و ترکیب دارایی
+          </h2>
+          <div className={`inline-flex p-0.5 rounded-full ${MOBILE_SUBCARD_SURFACE}`}>
+            <button
+              type="button"
+              onClick={() => setMobileAnalyticsTab('monthly')}
+              className={`px-2.5 py-1 rounded-full text-[10.5px] font-bold cursor-pointer ${
+                mobileAnalyticsTab === 'monthly'
+                  ? 'bg-light-primary dark:bg-sky-accent text-white dark:text-dark-on-primary'
+                  : 'text-slate-500 dark:text-cool-gray'
+              }`}
+            >
+              روند ماهانه
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileAnalyticsTab('mix')}
+              className={`px-2.5 py-1 rounded-full text-[10.5px] font-bold cursor-pointer ${
+                mobileAnalyticsTab === 'mix'
+                  ? 'bg-light-primary dark:bg-sky-accent text-white dark:text-dark-on-primary'
+                  : 'text-slate-500 dark:text-cool-gray'
+              }`}
+            >
+              ترکیب دارایی
+            </button>
+          </div>
+        </div>
+
+        {mobileAnalyticsTab === 'monthly' ? (
+          <div className="space-y-2.5">
+            <div className={`flex items-center justify-between text-[11px] ${MOBILE_SUBCARD_SURFACE} rounded-full px-3 py-1.5`}>
+              <span className="font-bold text-light-primary dark:text-ice-cyan">
+                {activeMonthBar.full}
+              </span>
+              <span className="font-bold text-light-on-surface dark:text-crisp-white tabular-nums">
+                {formatMoney(activeMonthBar.amountIrr, currencyUnit)}
+              </span>
+            </div>
+            <div className="grid grid-cols-12 gap-1 items-end h-28 pt-2">
+              {monthlyRevenueBars.map((bar, idx) => {
+                const isActive = idx === hoveredMonthIdx;
+                return (
+                  <button
+                    key={bar.key}
+                    type="button"
+                    onClick={() => setHoveredMonthIdx(idx)}
+                    aria-label={`فروش ${bar.full}`}
+                    className="flex flex-col items-center justify-end gap-1 h-full cursor-pointer"
+                  >
+                    <span
+                      style={{ height: `${bar.pct}%` }}
+                      className={`w-full max-w-[10px] rounded-t-full transition-all ${
+                        isActive
+                          ? 'bg-light-primary dark:bg-sky-accent cyan-glow'
+                          : 'bg-slate-300/80 dark:bg-white/15'
+                      }`}
+                    />
+                    <span
+                      className={`text-[9px] font-bold ${
+                        isActive
+                          ? 'text-light-primary dark:text-ice-cyan'
+                          : 'text-slate-500 dark:text-cool-gray'
+                      }`}
+                    >
+                      {bar.short}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-2.5">
+            {[
+              { label: 'موجودی بانک‌ها', pct: assetMix.bankPct, val: assetMix.bankIrr, color: 'bg-sky-accent' },
+              { label: 'حساب‌ها و اسناد دریافتنی', pct: assetMix.recPct, val: assetMix.recIrr, color: 'bg-emerald-400' },
+              { label: 'صندوق و موجودی کالا', pct: assetMix.cashInvPct, val: assetMix.cashInvIrr, color: 'bg-amber-warn' },
+            ].map((seg) => (
+              <div key={seg.label} className="space-y-1">
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="text-slate-600 dark:text-cool-gray">{seg.label}</span>
+                  <span className="font-bold text-light-on-surface dark:text-crisp-white tabular-nums">
+                    {toPersianDigits(seg.pct)}٪ · {formatCompactMoney(seg.val, currencyUnit)}
+                  </span>
+                </div>
+                <div className="h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+                  <div className={`h-full rounded-full ${seg.color}`} style={{ width: `${seg.pct}%` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Stitch PWA widget 6: bank SMS and alerts. No fabricated SMS records are shown. */}
+      <section aria-label="پیامک‌های بانکی و هشدارها" className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-sky-400/15 border border-sky-300/30 flex items-center justify-center text-light-primary dark:text-ice-cyan shrink-0"><MessageSquare className="w-4 h-4" /></div>
+            <div className="min-w-0">
+              <h2 className="text-xs font-extrabold text-light-on-surface dark:text-crisp-white">پیامک‌های بانکی و هشدارها</h2>
+              <p className="text-[10.5px] text-slate-500 dark:text-cool-gray mt-0.5">استخراج مبلغ، تاریخ و شرح تراکنش از متن پیامک بانکی</p>
+            </div>
+          </div>
+          <span className="px-2 py-1 rounded-full bg-sky-400/15 border border-sky-300/30 text-[10px] font-bold text-light-primary dark:text-ice-cyan shrink-0">پردازش محلی</span>
+        </div>
+        <div className={`${MOBILE_SUBCARD_SURFACE} rounded-xl px-3 py-3 flex items-center justify-between gap-3`}>
+          <span className="text-[11px] leading-5 text-slate-600 dark:text-cool-gray">برای مشاهده و تبدیل پیامک واقعی بانک به سند خزانه، متن پیامک را وارد کنید.</span>
+          <button type="button" onClick={() => setBankSmsParserOpen(true)} className="min-h-[44px] px-3 rounded-xl bg-sky-accent text-[#00354A] text-[11px] font-extrabold inline-flex items-center gap-1.5 shrink-0 cursor-pointer">
+            <MessageSquare className="w-3.5 h-3.5" /> تحلیل پیامک
+          </button>
+        </div>
       </section>
 
       {/* 4. RESTORED: Morning Smart Briefing & GL Health Bar */}
@@ -1034,176 +1232,6 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
             </button>
           ))}
         </div>
-      </section>
-
-      {/* 6. Mobile 4-Step Moadian Progress Strip + Expanded VAT & Tax Readiness Tracker */}
-      <section className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <FileCheck2 className="w-4 h-4 text-light-primary dark:text-ice-cyan shrink-0" />
-            <h2 className="text-xs font-extrabold text-light-on-surface dark:text-crisp-white truncate">
-              سامانه مودیان و آمادگی ارزش‌افزوده
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('reports', 'vat', 'rep-vat')}
-            className="text-[11px] font-bold text-light-primary dark:text-ice-cyan tabular-nums cursor-pointer shrink-0"
-          >
-            مرحله {toPersianDigits(financialSnapshot.moadianStep)} از ۴ ·{' '}
-            {toPersianDigits(financialSnapshot.moadianPct)}٪
-          </button>
-        </div>
-
-        <div className="grid grid-cols-4 gap-1.5">
-          {[1, 2, 3, 4].map((step) => (
-            <div
-              key={step}
-              className={`h-2 rounded-full ${
-                step <= financialSnapshot.moadianStep
-                  ? 'bg-light-primary dark:bg-sky-accent cyan-glow'
-                  : 'bg-slate-200 dark:bg-white/10'
-              }`}
-            />
-          ))}
-        </div>
-
-        <div className="grid grid-cols-3 gap-2">
-          <div className={`${MOBILE_SUBCARD_SURFACE} rounded-xl p-2.5 text-center`}>
-            <div className="text-[10px] text-slate-500 dark:text-cool-gray">دارای شناسه مالیاتی</div>
-            <div className="text-xs font-extrabold text-emerald-600 dark:text-emerald-300 tabular-nums mt-0.5">
-              {toPersianDigits(moadianStats.confirmedCount)} از{' '}
-              {toPersianDigits(moadianStats.totalSaleInvoices)}
-            </div>
-          </div>
-          <div className={`${MOBILE_SUBCARD_SURFACE} rounded-xl p-2.5 text-center`}>
-            <div className="text-[10px] text-slate-500 dark:text-cool-gray">در انتظار ارسال</div>
-            <div className="text-xs font-extrabold text-amber-600 dark:text-amber-300 tabular-nums mt-0.5">
-              {toPersianDigits(moadianStats.pendingSendCount)} فاکتور
-            </div>
-          </div>
-          <div className={`${MOBILE_SUBCARD_SURFACE} rounded-xl p-2.5 text-center`}>
-            <div className="text-[10px] text-slate-500 dark:text-cool-gray">جمع مالیات</div>
-            <div className="text-xs font-extrabold text-light-on-surface dark:text-crisp-white tabular-nums mt-0.5 truncate">
-              {formatCompactMoney(moadianStats.totalVatIrr, unit)}
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => onNavigate('reports', 'vat', 'rep-vat')}
-            className="stitch-glass-btn min-h-[44px] rounded-xl px-3 py-2 text-[11px] font-bold text-light-primary dark:text-ice-cyan cursor-pointer"
-          >
-            کارتابل ارزش‌افزوده و QR
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('reports', 'seasonal-169', 'rep-169')}
-            className="stitch-glass-btn min-h-[44px] rounded-xl px-3 py-2 text-[11px] font-bold text-light-on-surface dark:text-crisp-white cursor-pointer"
-          >
-            گزارش فصلی ماده ۱۶۹
-          </button>
-        </div>
-      </section>
-
-      {/* 7. Mobile Analytics Switcher Card (Monthly Revenue vs Asset Mix) */}
-      <section className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-xs font-extrabold text-light-on-surface dark:text-crisp-white">
-            روند فروش و ترکیب دارایی
-          </h2>
-          <div className={`inline-flex p-0.5 rounded-full ${MOBILE_SUBCARD_SURFACE}`}>
-            <button
-              type="button"
-              onClick={() => setMobileAnalyticsTab('monthly')}
-              className={`px-2.5 py-1 rounded-full text-[10.5px] font-bold cursor-pointer ${
-                mobileAnalyticsTab === 'monthly'
-                  ? 'bg-light-primary dark:bg-sky-accent text-white dark:text-dark-on-primary'
-                  : 'text-slate-500 dark:text-cool-gray'
-              }`}
-            >
-              روند ماهانه
-            </button>
-            <button
-              type="button"
-              onClick={() => setMobileAnalyticsTab('mix')}
-              className={`px-2.5 py-1 rounded-full text-[10.5px] font-bold cursor-pointer ${
-                mobileAnalyticsTab === 'mix'
-                  ? 'bg-light-primary dark:bg-sky-accent text-white dark:text-dark-on-primary'
-                  : 'text-slate-500 dark:text-cool-gray'
-              }`}
-            >
-              ترکیب دارایی
-            </button>
-          </div>
-        </div>
-
-        {mobileAnalyticsTab === 'monthly' ? (
-          <div className="space-y-2.5">
-            <div className={`flex items-center justify-between text-[11px] ${MOBILE_SUBCARD_SURFACE} rounded-full px-3 py-1.5`}>
-              <span className="font-bold text-light-primary dark:text-ice-cyan">
-                {activeMonthBar.full}
-              </span>
-              <span className="font-bold text-light-on-surface dark:text-crisp-white tabular-nums">
-                {formatMoney(activeMonthBar.amountIrr, currencyUnit)}
-              </span>
-            </div>
-            <div className="grid grid-cols-12 gap-1 items-end h-28 pt-2">
-              {monthlyRevenueBars.map((bar, idx) => {
-                const isActive = idx === hoveredMonthIdx;
-                return (
-                  <button
-                    key={bar.key}
-                    type="button"
-                    onClick={() => setHoveredMonthIdx(idx)}
-                    aria-label={`فروش ${bar.full}`}
-                    className="flex flex-col items-center justify-end gap-1 h-full cursor-pointer"
-                  >
-                    <span
-                      style={{ height: `${bar.pct}%` }}
-                      className={`w-full max-w-[10px] rounded-t-full transition-all ${
-                        isActive
-                          ? 'bg-light-primary dark:bg-sky-accent cyan-glow'
-                          : 'bg-slate-300/80 dark:bg-white/15'
-                      }`}
-                    />
-                    <span
-                      className={`text-[9px] font-bold ${
-                        isActive
-                          ? 'text-light-primary dark:text-ice-cyan'
-                          : 'text-slate-500 dark:text-cool-gray'
-                      }`}
-                    >
-                      {bar.short}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ) : (
-          <div className="space-y-2.5">
-            {[
-              { label: 'موجودی بانک‌ها', pct: assetMix.bankPct, val: assetMix.bankIrr, color: 'bg-sky-accent' },
-              { label: 'حساب‌ها و اسناد دریافتنی', pct: assetMix.recPct, val: assetMix.recIrr, color: 'bg-emerald-400' },
-              { label: 'صندوق و موجودی کالا', pct: assetMix.cashInvPct, val: assetMix.cashInvIrr, color: 'bg-amber-warn' },
-            ].map((seg) => (
-              <div key={seg.label} className="space-y-1">
-                <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-slate-600 dark:text-cool-gray">{seg.label}</span>
-                  <span className="font-bold text-light-on-surface dark:text-crisp-white tabular-nums">
-                    {toPersianDigits(seg.pct)}٪ · {formatCompactMoney(seg.val, currencyUnit)}
-                  </span>
-                </div>
-                <div className="h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
-                  <div className={`h-full rounded-full ${seg.color}`} style={{ width: `${seg.pct}%` }} />
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
       </section>
 
       {/* 8. RESTORED: Cash & Bank Accounts Breakdown + Quick 1-Tap Treasury */}
@@ -1999,6 +2027,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
           </button>
         </div>
       </section>
+      <BankSmsParserModal open={bankSmsParserOpen} onClose={() => setBankSmsParserOpen(false)} />
     </div>
   );
 };
