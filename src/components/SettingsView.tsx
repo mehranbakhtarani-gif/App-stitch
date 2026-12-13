@@ -1210,7 +1210,7 @@ export const SettingsView: React.FC<{
                   onChange={(e) => setSessionCurrentPin(e.target.value)}
                   placeholder="پین قفل فعلی"
                   dir="ltr"
-                  className="px-2.5 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code w-28 focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                  className="w-full sm:w-28 min-h-[44px] px-2.5 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               )}
               <input
@@ -1219,7 +1219,7 @@ export const SettingsView: React.FC<{
                 onChange={(e) => setSessionNewPin(e.target.value)}
                 placeholder="پین قفل جدید (۴ تا ۲۴)"
                 dir="ltr"
-                className="px-2.5 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code w-36 focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                className="w-full sm:w-36 min-h-[44px] px-2.5 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
               <button
                 type="button"
