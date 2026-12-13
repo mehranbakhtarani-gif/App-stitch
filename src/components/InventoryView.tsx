@@ -861,7 +861,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
 
   return (
     <div className="space-y-6 spatial-inventory-view" dir="rtl">
-      <section aria-label="خلاصه انبار و کنترل موجودی FIFO" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-4 flex flex-col gap-3 no-print">
+      <section aria-label="خلاصه انبار و کنترل موجودی FIFO" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">انبار و کنترل موجودی (FIFO)</h1>
@@ -876,8 +876,8 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
           <div className="glass-subcard rounded-xl p-2.5"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">ارزش موجودی</span><strong className="block mt-1 text-sm font-extrabold tabular-nums text-[#00668A] dark:text-[#67E8F9]">{formatMoney(inventoryStats.totalValue, unit)}</strong></div>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <button type="button" onClick={openCreate} className="min-h-[46px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> معرفی کالای جدید</button>
-          <button type="button" onClick={enterBulkMode} className="min-h-[46px] rounded-xl glass-pill text-[#00668A] dark:text-[#67E8F9] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><CheckSquare className="w-4 h-4" /> انبارگردانی گروهی</button>
+          <button type="button" onClick={openCreate} className="min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> معرفی کالای جدید</button>
+          <button type="button" onClick={enterBulkMode} className="min-h-[44px] rounded-xl glass-pill text-[#00668A] dark:text-[#67E8F9] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><CheckSquare className="w-4 h-4" /> انبارگردانی گروهی</button>
         </div>
       </section>
 
