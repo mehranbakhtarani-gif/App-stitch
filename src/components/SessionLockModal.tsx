@@ -159,7 +159,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
-          className="fixed inset-0 z-[88] bg-slate-950/75 backdrop-blur-2xl flex items-center justify-center p-4 no-print"
+          className="fixed inset-0 z-[88] bg-slate-950/75 backdrop-blur-2xl flex items-start sm:items-center justify-center p-2 sm:p-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain no-print"
         >
           <motion.div
             key="session-lock-dialog"
@@ -167,7 +167,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
             animate={MODAL_DIALOG_ANIMATE}
             exit={MODAL_DIALOG_EXIT}
             transition={MODAL_SPRING_TRANSITION}
-            className="spatial-session-lock-dialog w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-3xl apex-glass-popover border border-white/25 dark:border-white/10 p-4 sm:p-6 shadow-2xl space-y-4 text-right"
+            className="spatial-session-lock-dialog w-full max-w-md max-h-[calc(100dvh-1rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain touch-pan-y rounded-[20px] sm:rounded-3xl apex-glass-popover border border-white/25 dark:border-white/10 p-3 sm:p-6 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-2xl space-y-4 text-right"
           >
             {/* Header */}
         <div className="flex items-start justify-between gap-3">
