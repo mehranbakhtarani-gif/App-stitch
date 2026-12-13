@@ -441,7 +441,7 @@ export const CurrenciesView: React.FC<{
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full flex-col sm:w-auto sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
           {onNavigate && (
             <>
               <button
@@ -614,7 +614,7 @@ export const CurrenciesView: React.FC<{
               <button
                 type="button"
                 onClick={() => setIsFxSourceModalOpen(true)}
-                className="px-3.5 py-2 text-xs rounded-xl border border-teal-300 dark:border-teal-700 bg-teal-50/50 dark:bg-teal-950/40 text-teal-900 dark:text-teal-200 font-bold flex items-center gap-2 shadow-xs hover:bg-teal-100/50 dark:hover:bg-teal-900/40 transition-colors cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] justify-center px-3.5 py-2 text-xs rounded-xl border border-teal-300 dark:border-teal-700 bg-teal-50/50 dark:bg-teal-950/40 text-teal-900 dark:text-teal-200 font-bold flex items-center gap-2 shadow-xs hover:bg-teal-100/50 dark:hover:bg-teal-900/40 transition-colors cursor-pointer"
               >
                 <span>
                   {selectedFxSource === 'chand_app' && 'Chand.app (چند)'}
@@ -1398,7 +1398,7 @@ export const CurrenciesView: React.FC<{
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <div className="flex items-center gap-1.5 text-xs">
+                <div className="flex w-full flex-col sm:w-auto sm:flex-row sm:items-center gap-1.5 text-xs">
                   <span className="text-slate-500">تاریخ ملاک تسعیر:</span>
                   <input
                     type="text"
