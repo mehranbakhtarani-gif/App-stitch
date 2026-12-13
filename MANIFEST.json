@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T05:11:03.225Z",
+  "generatedAt": "2026-12-13T05:46:16.368Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -435,8 +435,8 @@
     },
     {
       "path": "src/components/CorporateView.tsx",
-      "bytes": 77401,
-      "sha256": "1744e3a568c7cac2e9028e92a188cf4a627a3838a9fd37df8936591322dfafa8"
+      "bytes": 85468,
+      "sha256": "29d26ba115559cacf5f6993ec7e3f2168acee38427cbb525d9b06c399bacf2ae"
     },
     {
       "path": "src/components/CostCenterBudgetVarianceStrip.tsx",
@@ -670,8 +670,8 @@
     },
     {
       "path": "src/components/PrintPreviewModal.tsx",
-      "bytes": 85763,
-      "sha256": "403518a5fb1c449bec14d40d4ec01ced2a051e00802236d7c7605d12f155ff99"
+      "bytes": 85848,
+      "sha256": "a8e2a164290225b04b57012eca1a93ea0703398e0f8e7a28fb45e2a437c5071d"
     },
     {
       "path": "src/components/QuickPeekPopover.tsx",
@@ -840,8 +840,8 @@
     },
     {
       "path": "src/components/VatReadinessTracker.tsx",
-      "bytes": 12818,
-      "sha256": "16bee117ea0ca5173896795bed88bf99de40497bc919eb3cf74efbbedbf7cb7f"
+      "bytes": 12875,
+      "sha256": "527510b47ec469813686e1e9addb9ac707087b8d01b1534f01027b6efbf36f50"
     },
     {
       "path": "src/components/VoiceInputButton.tsx",
