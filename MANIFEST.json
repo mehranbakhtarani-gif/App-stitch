@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T06:43:35.437Z",
+  "generatedAt": "2026-12-13T06:45:46.310Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -1090,8 +1090,8 @@
     },
     {
       "path": "src/index.css",
-      "bytes": 163132,
-      "sha256": "8eaf56d477e850977370c3ebbe277d7acfd185942c47b41cbc7efd1a77be92e4"
+      "bytes": 162927,
+      "sha256": "e4ac08740249001a1600620bcd61db78e816b0125496bed2808395d2315b881b"
     },
     {
       "path": "src/lib/accountingEngine.ts",
