@@ -121,9 +121,9 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
   }, [invoices, parties, moadianLinks, auditReport.reconciliation, profile.fiscalYear, season]);
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 no-print">
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 sm:p-5 space-y-4 no-print">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
-        <div className="flex items-center gap-2">
+        <div className="flex items-start gap-2 min-w-0">
           <ShieldCheck className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
           <div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -141,7 +141,7 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
               key={key}
               type="button"
               onClick={() => setSeason(key)}
-              className={`px-2.5 py-1 rounded-md font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`min-h-[40px] px-2.5 py-2 rounded-md font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                 season === key
                   ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
