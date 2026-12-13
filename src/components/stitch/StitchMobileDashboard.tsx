@@ -514,11 +514,6 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
 
   return (
     <div dir="rtl" className="lg:hidden flex flex-col gap-3.5 min-w-0 overflow-x-hidden pb-[calc(6rem+env(safe-area-inset-bottom))]">
-      {/* Stitch PWA market strip: live rates are placed directly under the mobile header. */}
-      <div className="stitch-mobile-market-strip min-w-0">
-        <LiveFxTickerCard compact onNavigate={onNavigate} customTitle="نرخ زنده بازار ارز و طلا" />
-      </div>
-
       {/* 2. Mobile Hero Card: Net Liquidity & Quick Command (from billion.co_pwa.html) */}
       <section className={`${MOBILE_CARD_SURFACE} active-card-glow rounded-[24px] p-4 relative overflow-hidden flex flex-col gap-3.5`}>
         <div className="spatial-grid-pattern absolute inset-0 opacity-60 pointer-events-none" aria-hidden="true" />
