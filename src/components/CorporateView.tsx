@@ -1018,17 +1018,19 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               سال مالی {toPersianDigits(profile.fiscalYear)} قبلاً بسته و قفل شده است (امکان ثبت یا ویرایش سند در این سال مسدود است).
             </div>
           ) : (
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
               <button
+                type="button"
                 onClick={() => runYearEndClosing({ createNextYearOpening: false })}
-                className="glass-pill inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#141C27] dark:text-[#F8FAFC] hover:bg-slate-100/80 dark:hover:bg-white/[0.10] rounded-xl cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] justify-center glass-pill inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#141C27] dark:text-[#F8FAFC] hover:bg-slate-100/80 dark:hover:bg-white/[0.10] rounded-xl cursor-pointer"
               >
                 <Lock className="w-4 h-4" />
                 <span>بستن حساب‌های موقت و قفل سال {toPersianDigits(profile.fiscalYear)}</span>
               </button>
               <button
+                type="button"
                 onClick={() => runYearEndClosing({ createNextYearOpening: true })}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] justify-center inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>
@@ -1054,7 +1056,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
         title={`پرداخت بانکی حقوق ${payrollMonth}`}
         className="max-w-md w-full text-xs no-print"
         footer={
-          <div className="flex items-center justify-end gap-2 w-full">
+          <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 w-full">
             <GlisseButton
               type="button"
               variant="glass"
