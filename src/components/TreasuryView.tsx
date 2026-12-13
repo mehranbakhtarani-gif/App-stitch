@@ -879,7 +879,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
 
   return (
     <div className="space-y-6 spatial-treasury-view" dir="rtl">
-      <section aria-label="خلاصه خزانه‌داری و مدیریت چک صیادی" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
+      <section aria-label="خلاصه خزانه‌داری و مدیریت چک صیادی" className="lg:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">خزانه‌داری و مدیریت چک صیادی</h1>
@@ -899,7 +899,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
         </div>
       </section>
 
-      <section aria-label="پیش‌بینی جریان نقدینگی خزانه" className="md:hidden glass-panel rounded-[22px] p-3 flex flex-col gap-2 no-print">
+      <section aria-label="پیش‌بینی جریان نقدینگی خزانه" className="lg:hidden glass-panel rounded-[22px] p-3 flex flex-col gap-2 no-print">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <h2 className="text-xs font-extrabold text-[#141C27] dark:text-[#F8FAFC]">پیش‌بینی جریان نقدینگی</h2>
@@ -915,7 +915,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
         <p className="text-[9px] text-slate-500 dark:text-[#94A3B8]">برآورد تحلیلی و غیرقطعی؛ بدون ثبت سند یا تغییر مانده حساب‌ها.</p>
       </section>
 
-      <div className="hidden md:flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="hidden lg:flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
             خزانه‌داری، چک صیادی، بانک و راس‌گیری (F7)
@@ -1008,7 +1008,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
         })}
       </div>
 
-      <div className="md:hidden flex flex-col gap-2 no-print">
+      <div className="lg:hidden flex flex-col gap-2 no-print">
         <ScrollableSegmentedStrip
           size="sm"
           centerWhenFits={false}
