@@ -590,6 +590,16 @@ testCase('6d. Mobile Moadian workspace uses real invoice metadata and labels loc
   assert.ok(invoiceSrc.includes('setOnlyNeedsAction(true)'), 'The Moadian action button must preserve the existing needs-action filter flow');
 });
 
+testCase('6f. Mobile currency market strip and filters use recorded exchange rates without fabricating live quotes', () => {
+  const currencySrc = readRel('src/components/CurrenciesView.tsx');
+  assert.ok(currencySrc.includes('aria-label="نوار آخرین نرخ‌های ثبت‌شده"'), 'Mobile currency view must expose the reference market ticker hierarchy');
+  assert.ok(currencySrc.includes('snapshot.latestRateToIrr > 0'), 'Ticker values must come from recorded exchange-rate snapshots');
+  assert.ok(currencySrc.includes('const [mobileRateFilter, setMobileRateFilter]'), 'Mobile rate filters must have controlled state');
+  assert.ok(currencySrc.includes('mobileRateSnapshots.filter'), 'Mobile currency cards must respond to the selected rate filter');
+  assert.ok(currencySrc.includes('دارای نرخ ثبت‌شده') && currencySrc.includes('بدون نرخ'), 'Rate filters must distinguish recorded and missing rates');
+  assert.ok(currencySrc.includes('آخرین ثبت'), 'Ticker must not imply a live market feed');
+});
+
 testCase('6e. Mobile session lock presents the real active operator and workspace without fake biometrics', () => {
   const lockSrc = readRel('src/components/SessionLockModal.tsx');
   assert.ok(lockSrc.includes('aria-label="هویت فضای کاری فعال"'), 'Session lock must expose the active workspace identity card');
