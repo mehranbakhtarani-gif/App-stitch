@@ -229,7 +229,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               <input
                 value={payrollMonth}
                 onChange={(e) => setPayrollMonth(e.target.value)}
-                className="w-36 px-3 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                className="w-full sm:w-36 min-w-0 min-h-[44px] px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -535,7 +535,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
             }}
             className="glass-panel rounded-[22px] p-4 flex flex-wrap items-end gap-3 text-xs no-print"
           >
-            <div className="flex-1 min-w-[180px]">
+            <div className="w-full sm:flex-1 sm:min-w-[180px]">
               <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">افزودن پرسنل جدید</label>
               <input
                 value={empName}
@@ -563,7 +563,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 className="py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
               />
             </div>
-            <div className="w-44">
+            <div className="w-full sm:w-44">
               <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">مرکز هزینه</label>
               <select
                 value={empCostCenter}
@@ -592,7 +592,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
       {tab === 'assets' && (
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 glass-panel rounded-[22px] p-4">
-            <div className="flex items-center gap-3 text-xs">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 text-xs min-w-0">
               <Wrench className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
               <span className="font-semibold text-[#141C27] dark:text-[#F8FAFC]">
                 محاسبه استهلاک خط مستقیم دوره:
@@ -605,7 +605,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
             </div>
             <button
               onClick={() => postDepreciationVoucher(depPeriod)}
-              className="px-4 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-3 sm:py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
             >
               صدور سند استهلاک ماهانه
             </button>
@@ -736,7 +736,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
             </div>
             <button
               type="submit"
-              className="px-4 py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-3 sm:py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
             >
               ثبت اموال
             </button>
