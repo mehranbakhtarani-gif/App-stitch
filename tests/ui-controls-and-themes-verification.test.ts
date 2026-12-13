@@ -619,6 +619,23 @@ testCase('6h. Mobile payroll hero uses live payroll calculations and preserves b
   assert.ok(corporateSrc.includes("payrollCalcs.map((c) => ("), 'Existing per-employee mobile payroll cards must remain available');
 });
 
+testCase('6o. Treasury forms preserve cheque lifecycle, petty cash settlement, and auditable bank reconciliation flows', () => {
+  const treasurySrc = readRel('src/components/TreasuryView.tsx');
+  assert.ok(treasurySrc.includes('aria-label="فرم ثبت چک صیادی"'), 'Cheque creation form must be accessible and match the reference form');
+  assert.ok(treasurySrc.includes('onSubmit={handleCreateCheque}') && treasurySrc.includes('sayadiId') && treasurySrc.includes('dueDate'), 'Cheque creation must retain the real Sayad identifier and due-date fields');
+  assert.ok(treasurySrc.includes('BatchChequeWizardModal') && treasurySrc.includes('setShowBatchChequeModal(true)'), 'Batch cheque deposit and clearance wizard must remain connected');
+  assert.ok(treasurySrc.includes('setShowShiftCloseModal(true)'), 'Cash shift close and Z report action must remain connected');
+  assert.ok(treasurySrc.includes('aria-label="خلاصه مغایرت بانکی"'), 'Bank reconciliation must expose the live summary panel');
+  assert.ok(treasurySrc.includes('runBankReconciliation') && treasurySrc.includes('bankCsvText'), 'Bank statement import and deterministic reconciliation must remain data-driven');
+  assert.ok(treasurySrc.includes('handleReconDecision') && treasurySrc.includes('handlePostBankAdjustment'), 'Matching requires explicit review and unmatched adjustments use the existing voucher flow');
+
+  const financeSrc = readRel('src/components/FinanceOpsView.tsx');
+  assert.ok(financeSrc.includes('aria-label="فرم ثبت هزینه تنخواه"'), 'Petty cash entry form must be accessible');
+  assert.ok(financeSrc.includes('handleAddPettyCashItem') && financeSrc.includes('pendingPettyItems'), 'Petty cash expenses must be recorded and pending balances derived from real items');
+  assert.ok(financeSrc.includes('handleSettlePettyCash') && financeSrc.includes('status === \'settled\''), 'Petty cash settlement must retain its voucher-backed settled state');
+  assert.ok(!treasurySrc.includes('ریز شاپرک #۸۸۲۱') && !financeSrc.includes('هزینه تنخواه به مبلغ 320000000'), 'Reference sample transactions must not be copied into live accounting data');
+});
+
 testCase('6n. Voucher and invoice entry composers retain the Stitch form hierarchy with compact mobile gutters and live accounting actions', () => {
   const voucherSrc = readRel('src/components/VouchersView.tsx');
   assert.ok(voucherSrc.includes('className="px-3 sm:px-5 py-3.5 bg-[#0B131E]/95'), 'Voucher composer title bar must use compact mobile gutters');
