@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T04:57:00.239Z",
+  "generatedAt": "2026-12-13T05:02:26.661Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -435,8 +435,8 @@
     },
     {
       "path": "src/components/CorporateView.tsx",
-      "bytes": 77372,
-      "sha256": "a6e477cefd6baf05558a1b114388817c99f5c2ce4cdbee82fff76a049a2880d8"
+      "bytes": 77401,
+      "sha256": "1744e3a568c7cac2e9028e92a188cf4a627a3838a9fd37df8936591322dfafa8"
     },
     {
       "path": "src/components/CostCenterBudgetVarianceStrip.tsx",
@@ -445,8 +445,8 @@
     },
     {
       "path": "src/components/CurrenciesView.tsx",
-      "bytes": 79383,
-      "sha256": "00e28eee491460b0fe34b6dd5b4844f096baa168f729b79e6797bfede3fab606"
+      "bytes": 79659,
+      "sha256": "18c2b1833438e6d693e20d36fa54867d36752d5f9b409bb19f8a4f63a21479f3"
     },
     {
       "path": "src/components/DashboardActionSearch.tsx",
@@ -545,8 +545,8 @@
     },
     {
       "path": "src/components/InventoryView.tsx",
-      "bytes": 151232,
-      "sha256": "7fa90c536d87ebaa5846ed70bd18ff338b03414c1b1b273c5c5ab3cad7b3427c"
+      "bytes": 151263,
+      "sha256": "2ae20f503f6df9cf0392cba114006e5fad2bcbc9ac01ca5354bb874d36bf2bec"
     },
     {
       "path": "src/components/InvoiceInspectorDrawer.tsx",
@@ -695,8 +695,8 @@
     },
     {
       "path": "src/components/ReportsView.tsx",
-      "bytes": 166534,
-      "sha256": "816c9af731c1bbaf733a3d39018e7229bc2878dc6bdacf37b6fc4fd5a0e04be9"
+      "bytes": 166804,
+      "sha256": "3ed293ef045d0fd4984102a918bac5be3734a176e7d52de55e64cbf7c505158e"
     },
     {
       "path": "src/components/ResourcePressureBanner.tsx",
@@ -730,8 +730,8 @@
     },
     {
       "path": "src/components/SettingsView.tsx",
-      "bytes": 93757,
-      "sha256": "4179c1e52792730cfada7d6f051400e6db66c847e5f140e21f6fdb6341ce8832"
+      "bytes": 94339,
+      "sha256": "65e8cca4afee1a50cc3dffc155879d1073471f941c053188b4a17236877c544c"
     },
     {
       "path": "src/components/ShortcutHelpModal.tsx",
@@ -810,8 +810,8 @@
     },
     {
       "path": "src/components/TreasuryView.tsx",
-      "bytes": 153396,
-      "sha256": "4aa33e5d5da72ac42d763ad36cdb2ae247f64a458186acf1ccd185973cd511aa"
+      "bytes": 153425,
+      "sha256": "8475835c7916ecae07e09a60668d56dd90aecc71b31e829d3c3d6b79d34ff451"
     },
     {
       "path": "src/components/UiAuditTab.tsx",
@@ -840,8 +840,8 @@
     },
     {
       "path": "src/components/VatReadinessTracker.tsx",
-      "bytes": 12778,
-      "sha256": "6d89e0aeae931af0c7d85fa0f371585e6202beb33f943deded4b0bfb88254e59"
+      "bytes": 12818,
+      "sha256": "16bee117ea0ca5173896795bed88bf99de40497bc919eb3cf74efbbedbf7cb7f"
     },
     {
       "path": "src/components/VoiceInputButton.tsx",
