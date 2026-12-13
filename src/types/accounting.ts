@@ -98,8 +98,10 @@ export interface CompanyProfile {
   email?: string;
   profilePhotoData?: string;
   companyName: string;
+  registrationNumber?: string;
   economicCode?: string;
   nationalId?: string;
+  taxMemoryId?: string;
   fiscalYear: string;
   currencyUnit: CurrencyUnit;
   role: 'accountant';
@@ -143,6 +145,7 @@ export interface Party {
   nationalId?: string;
   economicCode?: string;
   phone?: string;
+  postalCode?: string;
   address?: string;
   creditLimit: number;
   openingBalance: number; // Positive = debtor (بدهکار), Negative = creditor (بستانکار)
