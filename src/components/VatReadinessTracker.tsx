@@ -61,7 +61,7 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
           missingEconomicCode.push(inv);
         }
         const link = moadianLinks[inv.id];
-        if (!link || link.submissionStatus === 'ready') {
+        if (!link || link.submissionStatus === 'not_submitted' || link.submissionStatus === 'ready') {
           unsubmittedMoadian.push(inv);
         }
       } else if (inv.invoiceType === 'sale_return') {
