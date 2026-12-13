@@ -873,7 +873,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
         </div>
         <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={openCreate} className="min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> معرفی کالای جدید</button>
-          <button type="button" onClick={enterBulkMode} className="min-h-[44px] rounded-xl glass-pill text-[#00668A] dark:text-[#67E8F9] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><CheckSquare className="w-4 h-4" /> انبارگردانی گروهی</button>
+          <button type="button" title="ورودی بارکد برای اسکنر سخت‌افزاری" onClick={() => { openCreate(); window.setTimeout(() => document.querySelector<HTMLInputElement>('.spatial-inventory-view input[placeholder="6260000000001"]')?.focus(), 0); }} className="min-h-[44px] rounded-xl glass-pill text-[#00668A] dark:text-[#67E8F9] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Barcode className="w-4 h-4" /> اسکن بارکد</button>
         </div>
       </section>
 
