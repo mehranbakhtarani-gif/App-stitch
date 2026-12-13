@@ -1903,7 +1903,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
         optimizeLabel="بازنشانی لیست مجازی"
         onDismiss={dismissMemoryAlert}
       />
-      <section aria-label="خلاصه فروش و وضعیت مودیان" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-4 flex flex-col gap-3 no-print">
+      <section aria-label="خلاصه فروش و وضعیت مودیان" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">فاکتورهای فروش و سامانه مودیان</h1>
@@ -1916,15 +1916,15 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
         </div>
         <div className="text-center py-1">
           <span className="block text-[10px] text-slate-500 dark:text-[#94A3B8]">مجموع فاکتورهای فروش</span>
-          <strong className="block mt-1 text-[25px] leading-tight font-black tracking-tight tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(currentMonthSalesIrr, unit)}</strong>
+          <strong className="block mt-1 text-[22px] leading-tight font-black tracking-tight tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(currentMonthSalesIrr, unit)}</strong>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <GlisseButton type="button" size="md" variant="filled" tint="#0284c7" icon={<Plus className="w-4 h-4" />} className="min-h-[46px] whitespace-nowrap" onClick={() => openComposerWithType('sale')}>صدور فاکتور جدید</GlisseButton>
-          <GlisseButton type="button" size="md" variant="glass" icon={<FileCheck2 className="w-4 h-4" />} className="min-h-[46px] whitespace-nowrap" onClick={() => { setOnlyNeedsAction(true); setFilterType('sale'); setSearch(''); }}>پیگیری مودیان</GlisseButton>
+          <GlisseButton type="button" size="md" variant="filled" tint="#0284c7" icon={<Plus className="w-4 h-4" />} className="min-h-[44px] whitespace-nowrap" onClick={() => openComposerWithType('sale')}>صدور فاکتور جدید</GlisseButton>
+          <GlisseButton type="button" size="md" variant="glass" icon={<FileCheck2 className="w-4 h-4" />} className="min-h-[44px] whitespace-nowrap" onClick={() => { setOnlyNeedsAction(true); setFilterType('sale'); setSearch(''); }}>پیگیری مودیان</GlisseButton>
         </div>
       </section>
 
-      <section aria-label="پیش‌بینی جریان نقدینگی فاکتورها" className="md:hidden glass-panel rounded-[22px] p-3.5 flex flex-col gap-3 no-print">
+      <section aria-label="پیش‌بینی جریان نقدینگی فاکتورها" className="md:hidden glass-panel rounded-[22px] p-3 flex flex-col gap-2 no-print">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <h2 className="text-xs font-extrabold text-[#141C27] dark:text-[#F8FAFC]">پیش‌بینی جریان نقدینگی</h2>
