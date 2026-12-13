@@ -3973,3 +3973,241 @@ html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventor
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Billion.co module-level responsive composition */
+:where(
+  .spatial-dashboard-view,
+  .spatial-vouchers-view,
+  .spatial-accounts-view,
+  .spatial-invoices-view,
+  .spatial-treasury-view,
+  .spatial-finance-ops-view,
+  .spatial-inventory-view,
+  .spatial-parties-view,
+  .spatial-corporate-view,
+  .spatial-import-subcontract-view,
+  .spatial-reports-view,
+  .spatial-settings-view
+) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--color-on-surface, inherit);
+  isolation: isolate;
+}
+:where(
+  .spatial-vouchers-view,
+  .spatial-accounts-view,
+  .spatial-invoices-view,
+  .spatial-treasury-view,
+  .spatial-finance-ops-view,
+  .spatial-inventory-view,
+  .spatial-parties-view,
+  .spatial-corporate-view,
+  .spatial-import-subcontract-view,
+  .spatial-reports-view,
+  .spatial-settings-view
+) :is(.glass-panel, .glass-card, .glass-subcard, .stitch-glass-card, .stitch-glass-panel) {
+  min-width: 0;
+  max-width: 100%;
+  border-radius: var(--app-card-radius, 1.25rem);
+}
+:where(
+  .spatial-vouchers-view,
+  .spatial-accounts-view,
+  .spatial-invoices-view,
+  .spatial-treasury-view,
+  .spatial-finance-ops-view,
+  .spatial-inventory-view,
+  .spatial-parties-view,
+  .spatial-corporate-view,
+  .spatial-import-subcontract-view,
+  .spatial-reports-view,
+  .spatial-settings-view
+) :is(h1, h2, h3) {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+:where(
+  .spatial-vouchers-view,
+  .spatial-accounts-view,
+  .spatial-invoices-view,
+  .spatial-treasury-view,
+  .spatial-finance-ops-view,
+  .spatial-inventory-view,
+  .spatial-parties-view,
+  .spatial-corporate-view,
+  .spatial-import-subcontract-view,
+  .spatial-reports-view,
+  .spatial-settings-view
+) :is(.grid, .flex) > * {
+  min-width: 0;
+}
+:where(
+  .spatial-vouchers-view,
+  .spatial-accounts-view,
+  .spatial-invoices-view,
+  .spatial-treasury-view,
+  .spatial-finance-ops-view,
+  .spatial-inventory-view,
+  .spatial-parties-view,
+  .spatial-corporate-view,
+  .spatial-import-subcontract-view,
+  .spatial-reports-view,
+  .spatial-settings-view
+) :is(table) {
+  width: max-content;
+  min-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+:where(
+  .spatial-vouchers-view,
+  .spatial-accounts-view,
+  .spatial-invoices-view,
+  .spatial-treasury-view,
+  .spatial-finance-ops-view,
+  .spatial-inventory-view,
+  .spatial-parties-view,
+  .spatial-corporate-view,
+  .spatial-import-subcontract-view,
+  .spatial-reports-view,
+  .spatial-settings-view
+) :is(th, td) {
+  white-space: nowrap;
+}
+:where(
+  .spatial-vouchers-view,
+  .spatial-accounts-view,
+  .spatial-invoices-view,
+  .spatial-treasury-view,
+  .spatial-finance-ops-view,
+  .spatial-inventory-view,
+  .spatial-parties-view,
+  .spatial-corporate-view,
+  .spatial-import-subcontract-view,
+  .spatial-reports-view,
+  .spatial-settings-view
+) :is(input, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 0.75rem;
+}
+@media (min-width: 1280px) {
+  #main-accounting-viewport {
+    padding-inline: clamp(0.75rem, 1.2vw, 1.25rem);
+  }
+  :where(
+    .spatial-vouchers-view,
+    .spatial-accounts-view,
+    .spatial-invoices-view,
+    .spatial-treasury-view,
+    .spatial-finance-ops-view,
+    .spatial-inventory-view,
+    .spatial-parties-view,
+    .spatial-corporate-view,
+    .spatial-import-subcontract-view,
+    .spatial-reports-view,
+    .spatial-settings-view
+  ) {
+    max-width: 1600px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 1023px) {
+  :where(
+    .spatial-vouchers-view,
+    .spatial-accounts-view,
+    .spatial-invoices-view,
+    .spatial-treasury-view,
+    .spatial-finance-ops-view,
+    .spatial-inventory-view,
+    .spatial-parties-view,
+    .spatial-corporate-view,
+    .spatial-import-subcontract-view,
+    .spatial-reports-view,
+    .spatial-settings-view
+  ) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+  :where(
+    .spatial-vouchers-view,
+    .spatial-accounts-view,
+    .spatial-invoices-view,
+    .spatial-treasury-view,
+    .spatial-finance-ops-view,
+    .spatial-inventory-view,
+    .spatial-parties-view,
+    .spatial-corporate-view,
+    .spatial-import-subcontract-view,
+    .spatial-reports-view,
+    .spatial-settings-view
+  ) :is(.grid.grid-cols-2, .grid.grid-cols-3, .grid.grid-cols-4, .grid.grid-cols-5, .grid.grid-cols-6) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :where(
+    .spatial-vouchers-view,
+    .spatial-accounts-view,
+    .spatial-invoices-view,
+    .spatial-treasury-view,
+    .spatial-finance-ops-view,
+    .spatial-inventory-view,
+    .spatial-parties-view,
+    .spatial-corporate-view,
+    .spatial-import-subcontract-view,
+    .spatial-reports-view,
+    .spatial-settings-view
+  ) :is(.flex-row) {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 639px) {
+  :where(
+    .spatial-vouchers-view,
+    .spatial-accounts-view,
+    .spatial-invoices-view,
+    .spatial-treasury-view,
+    .spatial-finance-ops-view,
+    .spatial-inventory-view,
+    .spatial-parties-view,
+    .spatial-corporate-view,
+    .spatial-import-subcontract-view,
+    .spatial-reports-view,
+    .spatial-settings-view
+  ) :is(.grid.grid-cols-2, .grid.grid-cols-3, .grid.grid-cols-4, .grid.grid-cols-5, .grid.grid-cols-6) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(
+    .spatial-vouchers-view,
+    .spatial-accounts-view,
+    .spatial-invoices-view,
+    .spatial-treasury-view,
+    .spatial-finance-ops-view,
+    .spatial-inventory-view,
+    .spatial-parties-view,
+    .spatial-corporate-view,
+    .spatial-import-subcontract-view,
+    .spatial-reports-view,
+    .spatial-settings-view
+  ) :is(.flex-wrap) {
+    row-gap: 0.625rem;
+  }
+  :where(
+    .spatial-vouchers-view,
+    .spatial-accounts-view,
+    .spatial-invoices-view,
+    .spatial-treasury-view,
+    .spatial-finance-ops-view,
+    .spatial-inventory-view,
+    .spatial-parties-view,
+    .spatial-corporate-view,
+    .spatial-import-subcontract-view,
+    .spatial-reports-view,
+    .spatial-settings-view
+  ) :is(.text-xl, .text-2xl, .text-3xl) {
+    font-size: clamp(1rem, 4.2vw, 1.25rem);
+    line-height: 1.55;
+  }
+}
