@@ -67,6 +67,7 @@ import {
   buildWhatsAppShareUrl,
   exportToCsv,
   formatInvoiceShareText,
+  formatCompactMoney,
   formatMoney,
   formatNumber,
   formatWeight,
@@ -77,7 +78,8 @@ import {
 } from '../shared/format';
 import { fuzzyFilterAndRank, normalizeFuzzyText } from '../lib/fuzzySearch';
 import { isValidJalaliDate } from '../shared/jalaliCalendar';
-import { mulQtyByIrr, parseUiIrrDraftOrZero, percentOfIrr } from '../shared/moneyMath';
+import { addIrr, mulQtyByIrr, parseUiIrrDraftOrZero, percentOfIrr } from '../shared/moneyMath';
+import { computeFinancialForecast } from '../lib/financialForecastEngine';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { useVirtualList } from '../hooks/useVirtualList';
 import { usePinnedRows } from '../hooks/usePinnedRows';
@@ -215,6 +217,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
   const {
     invoices,
     vouchers,
+    trialBalance,
     accounts,
     parties,
     products,
@@ -231,6 +234,34 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
     showToast,
   } = useAccounting();
   const unit = profile.currencyUnit;
+  const currentShamsiMonth = useMemo(() => getTodayShamsi().slice(0, 7), []);
+  const currentMonthSales = useMemo(
+    () => invoices.filter((inv) => inv.date.slice(0, 7) === currentShamsiMonth && inv.invoiceType === 'sale' && inv.status !== 'cancelled'),
+    [invoices, currentShamsiMonth]
+  );
+  const currentMonthSalesIrr = useMemo(
+    () => currentMonthSales.reduce((sum, inv) => addIrr(sum, inv.grandTotal), 0),
+    [currentMonthSales]
+  );
+  const currentMonthMoadianConfirmed = useMemo(
+    () => currentMonthSales.filter((inv) => inv.status === 'confirmed').length,
+    [currentMonthSales]
+  );
+  const invoiceCashflowForecast = useMemo(
+    () => computeFinancialForecast({ trialBalance, vouchers, invoices, cheques, products }),
+    [trialBalance, vouchers, invoices, cheques, products]
+  );
+  const invoiceForecast30 = invoiceCashflowForecast.horizons[0];
+  const invoiceForecastInflow = addIrr(
+    invoiceForecast30.scheduledChequeInflowIrr,
+    invoiceForecast30.expectedArCollectionIrr,
+    Math.round(invoiceForecast30.projectedSalesIrr * 0.35)
+  );
+  const invoiceForecastOutflow = addIrr(
+    invoiceForecast30.scheduledChequeOutflowIrr,
+    invoiceForecast30.expectedApPaymentIrr,
+    Math.round(invoiceForecast30.projectedPurchasesIrr * 0.35)
+  );
   const prefersReducedMotion = Boolean(useReducedMotion());
   const { effectiveTier: perfTier } = useAdaptivePerformance();
   const { settings: printSettings, updateSettings: updatePrintSettings } = useInvoiceSettings();
@@ -1875,7 +1906,54 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
         optimizeLabel="بازنشانی لیست مجازی"
         onDismiss={dismissMemoryAlert}
       />
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+      <section aria-label="خلاصه فروش و وضعیت مودیان" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-4 flex flex-col gap-3 no-print">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">فاکتورهای فروش و سامانه مودیان</h1>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">جمع فروش ماه جاری · {toPersianDigits(currentShamsiMonth)}</p>
+          </div>
+          <span className={`shrink-0 px-2.5 py-1 rounded-full border text-[9px] font-bold ${currentMonthMoadianConfirmed > 0 ? 'bg-emerald-500/10 border-emerald-400/30 text-emerald-700 dark:text-emerald-300' : 'bg-amber-500/10 border-amber-400/30 text-amber-700 dark:text-amber-300'}`}>
+            {currentMonthMoadianConfirmed > 0 ? `تأیید رسمی ${toPersianDigits(currentMonthMoadianConfirmed)}` : 'نیازمند بررسی مودیان'}
+          </span>
+        </div>
+        <div className="text-center py-1">
+          <span className="block text-[10px] text-slate-500 dark:text-[#94A3B8]">مجموع فاکتورهای فروش</span>
+          <strong className="block mt-1 text-[25px] leading-tight font-black tracking-tight tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(currentMonthSalesIrr, unit)}</strong>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <GlisseButton type="button" size="md" variant="filled" tint="#0284c7" icon={<Plus className="w-4 h-4" />} className="min-h-[46px] whitespace-nowrap" onClick={() => openComposerWithType('sale')}>صدور فاکتور جدید</GlisseButton>
+          <GlisseButton type="button" size="md" variant="glass" icon={<FileCheck2 className="w-4 h-4" />} className="min-h-[46px] whitespace-nowrap" onClick={() => { setOnlyNeedsAction(true); setFilterType('sale'); setSearch(''); }}>پیگیری مودیان</GlisseButton>
+        </div>
+      </section>
+
+      <section aria-label="پیش‌بینی جریان نقدینگی فاکتورها" className="md:hidden glass-panel rounded-[22px] p-3.5 flex flex-col gap-3 no-print">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h2 className="text-xs font-extrabold text-[#141C27] dark:text-[#F8FAFC]">پیش‌بینی جریان نقدینگی</h2>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-0.5">بر پایه دفتر، فاکتورها و سررسید چک‌ها</p>
+          </div>
+          <span className="px-2.5 py-1 rounded-full bg-sky-400/15 border border-cyan-300/30 text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9] shrink-0">۳۰ روز</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          <div className="glass-subcard rounded-xl p-2 min-w-0"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">ورودی برآوردی</span><strong className="block mt-1 text-[11px] font-extrabold tabular-nums text-emerald-700 dark:text-emerald-300 truncate">{formatCompactMoney(invoiceForecastInflow, unit)}</strong></div>
+          <div className="glass-subcard rounded-xl p-2 min-w-0"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">خروجی برآوردی</span><strong className="block mt-1 text-[11px] font-extrabold tabular-nums text-amber-700 dark:text-amber-300 truncate">{formatCompactMoney(invoiceForecastOutflow, unit)}</strong></div>
+          <div className="glass-subcard rounded-xl p-2 min-w-0"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">مانده پیش‌بینی</span><strong className={`block mt-1 text-[11px] font-extrabold tabular-nums truncate ${invoiceForecast30.liquidityWarning ? 'text-rose-600 dark:text-rose-300' : 'text-[#00668A] dark:text-[#67E8F9]'}`}>{formatCompactMoney(invoiceForecast30.projectedEndingCashIrr, unit)}</strong></div>
+        </div>
+        <p className="text-[9px] text-slate-500 dark:text-[#94A3B8]">برآورد تحلیلی و غیرقطعی؛ بدون ثبت سند یا تغییر مانده حساب‌ها.</p>
+      </section>
+
+      <div className="md:hidden flex flex-wrap items-center gap-2 no-print">
+        <GlisseButton type="button" size="sm" variant={reservedInvoices.length > 0 ? 'filled' : 'glass'} tint={reservedInvoices.length > 0 ? '#d97706' : undefined} icon={<Bookmark className="w-4 h-4" />} className="min-h-[42px] whitespace-nowrap" onClick={() => setShowReservedDrawer((p) => !p)}>فاکتورهای رزرو ({toPersianDigits(reservedInvoices.length)})</GlisseButton>
+        <GlisseMenu aria-label="ابزارها و خروجی‌های فاکتور" align="end" items={[
+          { label: 'صدور صورتحساب تجمیعی', icon: <FileSpreadsheet className="w-4 h-4" />, onSelect: () => setShowConsolidatedModal(true) },
+          { label: 'خروجی اکسل (CSV)', icon: <Download className="w-4 h-4" />, onSelect: handleExportCsv },
+          'separator',
+          { label: 'ثبت فاکتور خرید (F4)', icon: <Plus className="w-4 h-4" />, onSelect: () => openComposerWithType('purchase') },
+        ]} />
+        <GlisseButton type="button" size="sm" variant="filled" icon={<Zap className="w-4 h-4" />} className="min-h-[42px] whitespace-nowrap" onClick={() => setQuickEntrySheetOpen(true)}>ثبت سریع ۱۵ ثانیه‌ای</GlisseButton>
+      </div>
+
+      <div className="hidden md:flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
         <div>
           <h1 className="text-xl font-extrabold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
             خرید، فروش چندواحدی نخ، پیش‌فاکتور و سامانه مودیان
