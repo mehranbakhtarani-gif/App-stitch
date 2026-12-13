@@ -4285,3 +4285,38 @@ html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventor
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* Dashboard bento layout: keep every widget inside its grid track at tablet widths. */
+.spatial-stitch-dashboard {
+  width: 100%;
+  min-width: 0;
+}
+.spatial-stitch-dashboard :is(.grid, .flex) > * {
+  min-width: 0;
+}
+.spatial-stitch-dashboard .grid.grid-cols-12 {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.spatial-command-center-card {
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  .spatial-stitch-dashboard {
+    gap: 0.75rem;
+  }
+  .spatial-stitch-dashboard .grid.grid-cols-12 {
+    gap: 0.75rem;
+  }
+  .spatial-stitch-dashboard :is(section, article) {
+    padding: 1rem;
+    border-radius: 1.125rem;
+  }
+  .spatial-command-center-card {
+    min-height: min(455px, 58dvh);
+  }
+  .spatial-stitch-dashboard :is(.overflow-x-auto) {
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
