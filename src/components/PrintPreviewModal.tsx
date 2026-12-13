@@ -639,7 +639,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                   <button
                     type="button"
                     onClick={applyRecentInvoicesPreset}
-                    className="w-full text-right px-3 py-2.5 rounded-2xl glass-subcard hover:border-cyan-400/50 flex items-center gap-2.5 transition-colors cursor-pointer"
+                    className="w-full min-h-[56px] text-right px-3 py-2.5 rounded-2xl glass-subcard hover:border-cyan-400/50 flex items-center gap-2.5 transition-colors cursor-pointer touch-manipulation"
                   >
                     <FileText className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9] shrink-0" />
                     <div className="min-w-0">
@@ -670,7 +670,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                         key={wm || 'none'}
                         type="button"
                         onClick={() => setWatermarkText(wm)}
-                        className={`px-2 py-1 rounded-lg border text-[10.5px] font-medium transition-colors cursor-pointer ${
+                        className={`min-h-[40px] px-2.5 py-2 rounded-lg border text-[10.5px] font-medium transition-colors cursor-pointer touch-manipulation ${
                           watermarkText === wm
                             ? 'bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] border-[#00668A] dark:border-sky-400'
                             : 'glass-subcard text-slate-600 dark:text-[#94A3B8] hover:border-cyan-400/50'
@@ -760,7 +760,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                               setSignatureImageData('');
                             }}
                             title="حذف تصاویر مهر و امضا"
-                            className="p-1 text-slate-500 dark:text-[#94A3B8] hover:text-rose-500 dark:hover:text-[#FB7185] cursor-pointer"
+                            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-1 text-slate-500 dark:text-[#94A3B8] hover:text-rose-500 dark:hover:text-[#FB7185] cursor-pointer touch-manipulation"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -787,7 +787,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                           : REPORT_PAGES.map((r) => r.id)
                       )
                     }
-                    className="text-[11px] text-[#00668A] dark:text-[#67E8F9] hover:underline font-semibold cursor-pointer"
+                    className="min-h-[44px] inline-flex items-center px-2 text-[11px] text-[#00668A] dark:text-[#67E8F9] hover:underline font-semibold cursor-pointer touch-manipulation"
                   >
                     {selectedReports.length === REPORT_PAGES.length ? 'لغو همه' : 'انتخاب همه'}
                   </button>
@@ -801,7 +801,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                         key={rp.id}
                         type="button"
                         onClick={() => toggleReportPage(rp.id)}
-                        className={`w-full text-right px-2.5 py-2 rounded-xl border flex items-start gap-2 transition-colors cursor-pointer ${
+                        className={`w-full min-h-[52px] text-right px-2.5 py-2 rounded-xl border flex items-start gap-2 transition-colors cursor-pointer touch-manipulation ${
                           checked
                             ? 'border-[#00668A]/45 dark:border-cyan-300/45 bg-sky-100/75 dark:bg-sky-400/15'
                             : 'glass-subcard hover:border-cyan-400/40'
@@ -835,7 +835,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setSelectedInvoiceIds([])}
-                      className="text-[11px] text-rose-600 dark:text-[#FB7185] hover:underline font-semibold cursor-pointer"
+                      className="min-h-[44px] inline-flex items-center px-2 text-[11px] text-rose-600 dark:text-[#FB7185] hover:underline font-semibold cursor-pointer touch-manipulation"
                     >
                       پاک کردن
                     </button>
@@ -855,7 +855,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                           key={inv.id}
                           type="button"
                           onClick={() => toggleInvoicePage(inv.id)}
-                          className={`w-full text-right px-2 py-1.5 rounded-xl flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                          className={`w-full min-h-[48px] text-right px-2 py-2 rounded-xl flex items-center justify-between gap-2 transition-colors cursor-pointer touch-manipulation ${
                             checked
                               ? 'bg-sky-100/80 dark:bg-sky-400/15 text-[#00668A] dark:text-[#67E8F9]'
                               : 'hover:bg-white/60 dark:hover:bg-white/[0.06] text-slate-700 dark:text-[#F8FAFC]'
