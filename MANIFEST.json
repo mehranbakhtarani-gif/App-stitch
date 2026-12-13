@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T06:50:34.688Z",
+  "generatedAt": "2026-12-13T06:53:18.203Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -560,8 +560,8 @@
     },
     {
       "path": "src/components/InvoicesView.tsx",
-      "bytes": 306401,
-      "sha256": "8dd5ad5ecdaddcc28d505951726b770de0dcfa0acff882f07d92764d003ee90b"
+      "bytes": 306416,
+      "sha256": "498e8bdf016e53005c3a3a1de0dd6831a4a30ecc244ad96457eb11757b41496e"
     },
     {
       "path": "src/components/LiveFxTickerCard.tsx",
@@ -590,8 +590,8 @@
     },
     {
       "path": "src/components/MoadianQrCode.tsx",
-      "bytes": 2987,
-      "sha256": "72ca81e37b46445078dbe950ef4ab585b010bf9cf34900b2125fd1b5e9ad3da6"
+      "bytes": 1236,
+      "sha256": "11edab04d7eff663c96f5e2415623dd6199dfc89118ab020a4e2771b717f28e3"
     },
     {
       "path": "src/components/MobileQuickEntrySheet.tsx",
@@ -1165,8 +1165,8 @@
     },
     {
       "path": "src/lib/enterpriseAccounting.ts",
-      "bytes": 46928,
-      "sha256": "176b04237f69da14922a90d97ffbe4ca806944a680cb09d21a5c2a743ae474ec"
+      "bytes": 47481,
+      "sha256": "2726c0b6b782c234e0060186e7da9eba37ae3f68cadfb97ba77bc42ba455424c"
     },
     {
       "path": "src/lib/enterpriseAuditRunner.ts",
