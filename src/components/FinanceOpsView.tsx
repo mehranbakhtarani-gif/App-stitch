@@ -853,6 +853,7 @@ export const FinanceOpsView: React.FC<{
 
           {/* Add Expense Form */}
           <form
+            aria-label="فرم ثبت هزینه تنخواه"
             onSubmit={handleAddPettyCashItem}
             className="glass-panel rounded-[24px] p-3 sm:p-5 space-y-4 text-xs"
           >
