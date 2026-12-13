@@ -910,7 +910,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             <button
               type="button"
               onClick={() => setShowCloseChecklist(true)}
-              className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border-indigo-400/30 text-indigo-700 dark:text-indigo-300 transition-colors whitespace-nowrap cursor-pointer"
+              className="glass-pill inline-flex min-h-[44px] items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border-indigo-400/30 text-indigo-700 dark:text-indigo-300 transition-colors whitespace-nowrap cursor-pointer"
             >
               <ClipboardCheck className="w-4 h-4" />
               <span>چک‌لیست بستن دوره</span>
@@ -918,7 +918,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             <button
               type="button"
               onClick={() => setShowSplitCompare(true)}
-              className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border-cyan-500/30 dark:border-cyan-400/30 text-[#00668A] dark:text-[#67E8F9] transition-colors whitespace-nowrap cursor-pointer"
+              className="glass-pill inline-flex min-h-[44px] items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border-cyan-500/30 dark:border-cyan-400/30 text-[#00668A] dark:text-[#67E8F9] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Columns2 className="w-4 h-4" />
               <span>مقایسه دوتایی (Split)</span>
@@ -926,7 +926,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             <button
               type="button"
               onClick={() => setShowAuditPrintPreview(true)}
-              className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl text-[#141C27] dark:text-[#F8FAFC] transition-colors whitespace-nowrap cursor-pointer"
+              className="glass-pill inline-flex min-h-[44px] items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl text-[#141C27] dark:text-[#F8FAFC] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Printer className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
               <span>پیش‌نمایش چاپ / بسته حسابرسی</span>
@@ -946,7 +946,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             <button
               type="button"
               onClick={handleExportCurrentReport}
-              className="glass-pill inline-flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-xl text-[#141C27] dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer"
+              className="glass-pill inline-flex min-h-[44px] items-center gap-2 px-3 py-2 text-xs font-medium rounded-xl text-[#141C27] dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>خروجی اکسل (CSV)</span>
@@ -955,7 +955,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           <button
             type="button"
             onClick={() => setPrintModalOpen(true)}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] rounded-xl cyan-glow whitespace-nowrap transition-colors cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-2 px-3.5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] rounded-xl cyan-glow whitespace-nowrap transition-colors cursor-pointer"
           >
             <FileText className="w-4 h-4" />
             <span>PDF و چاپ استاندارد</span>
@@ -968,7 +968,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             type="button"
             onClick={handleQuickStandardPrint}
             title="چاپ فوری همین گزارش با ستون‌های ذخیره‌شده و سربرگ رسمی حسابداری"
-            className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border-cyan-500/35 dark:border-cyan-400/35 text-[#00668A] dark:text-[#67E8F9] whitespace-nowrap cursor-pointer"
+            className="glass-pill inline-flex min-h-[44px] items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border-cyan-500/35 dark:border-cyan-400/35 text-[#00668A] dark:text-[#67E8F9] whitespace-nowrap cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             <span>چاپ فوری</span>
