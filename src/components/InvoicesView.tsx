@@ -5657,7 +5657,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
 
                 return (
                   <div className="overflow-x-auto">
-                    <table className="w-full text-right text-xs border border-slate-300 border-collapse">
+                    <table className="w-full min-w-[760px] text-right text-xs border border-slate-300 border-collapse">
                       <thead>
                         <tr className="bg-slate-100 border-b border-slate-300 text-slate-700">
                           {activeCols.map((col, colIdx) => (
