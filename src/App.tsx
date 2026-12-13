@@ -2757,18 +2757,18 @@ export default function App() {
           id="main-accounting-viewport"
           data-tour="main-viewport"
           tabIndex={-1}
-          className={`apex-autohide-scroll flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-clip overscroll-y-contain px-0.5 sm:px-1 pt-0.5 scroll-pt-4 pb-[calc(7.5rem+env(safe-area-inset-bottom,0px))] md:pb-4 ${
+          className={`apex-autohide-scroll flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-clip overscroll-y-contain px-0.5 sm:px-1 pt-0.5 scroll-pt-4 pb-[calc(7.5rem+env(safe-area-inset-bottom,0px))] lg:pb-4 ${
             zenTableMode ? 'max-w-none' : 'max-w-[1600px]'
           } w-full mx-auto focus:outline-none`}
         >
           {renderActiveModuleViewport()}
         </main>
 
-        {/* Stitch Spatial Floating Glassmorphic Mobile Bottom Tab Dock (< md only) */}
+        {/* Stitch Spatial Floating Glassmorphic Mobile Bottom Tab Dock (< lg only) */}
         <nav
           aria-label="دسترسی سریع موبایل"
           data-bar-glass={topBarPrefs.glassStyle}
-          className={`apex-spatial-mobile-dock md:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+12px)] left-3 right-3 w-auto max-w-none ${Z_LAYER.mobileDock} rounded-xl apex-glass-bar apex-floating-mobile-dock p-1.5 no-print`}
+          className={`apex-spatial-mobile-dock lg:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+12px)] left-3 right-3 w-auto max-w-none ${Z_LAYER.mobileDock} rounded-xl apex-glass-bar apex-floating-mobile-dock p-1.5 no-print`}
         >
           <LayoutGroup id="mobile-bottom-dock">
             <div className="grid grid-cols-5 items-center gap-1 min-w-0">
