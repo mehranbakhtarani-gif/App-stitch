@@ -279,7 +279,7 @@ export const AuditView: React.FC<{
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 spatial-audit-view">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
         <div>
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
