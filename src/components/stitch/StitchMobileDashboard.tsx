@@ -1070,7 +1070,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
 
         <div className="grid grid-cols-3 gap-2">
           <div className={`${MOBILE_SUBCARD_SURFACE} rounded-xl p-2.5 text-center`}>
-            <div className="text-[10px] text-slate-500 dark:text-cool-gray">تاییدشده مودیان</div>
+            <div className="text-[10px] text-slate-500 dark:text-cool-gray">دارای شناسه مالیاتی</div>
             <div className="text-xs font-extrabold text-emerald-600 dark:text-emerald-300 tabular-nums mt-0.5">
               {toPersianDigits(moadianStats.confirmedCount)} از{' '}
               {toPersianDigits(moadianStats.totalSaleInvoices)}
