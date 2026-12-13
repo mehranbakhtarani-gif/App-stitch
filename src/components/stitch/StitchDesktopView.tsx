@@ -738,22 +738,22 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
     const saleInvoices = invoices.filter((i) => i.invoiceType === 'sale' && i.status !== 'cancelled');
     const totalSalesIrr = saleInvoices.reduce((s, i) => s + (i.grandTotal || 0), 0);
     const confirmedMoadianCount = saleInvoices.filter((i) => Boolean(i.taxSerial)).length;
+    // Never infer Moadian completion from unrelated vouchers: only invoices
+    // carrying a tax serial count as confirmed submissions.
     const moadianPct =
       saleInvoices.length > 0
         ? Math.round((confirmedMoadianCount / saleInvoices.length) * 100)
-        : vouchers.length > 0
-          ? 75
-          : 0;
-    const moadianStep = Math.max(1, Math.min(4, Math.ceil((moadianPct || 25) / 25)));
+        : 0;
+    const moadianStep = Math.min(4, Math.ceil(moadianPct / 25));
 
     const lowStockProducts = products.filter((p) => p.stock <= (p.reorderPoint ?? 5));
 
+    // With no recorded liabilities the coverage ratio is undefined; do not
+    // substitute a fabricated percentage.
     const coverageRatioRaw =
       totalLiabilitiesIrr > 0
         ? Math.round(((totalLiquidityIrr + receivablesIrr) / totalLiabilitiesIrr) * 100)
-        : totalLiquidityIrr > 0
-          ? 86
-          : 0;
+        : 0;
     const budgetCoveragePct = Math.max(0, Math.min(100, coverageRatioRaw));
 
     const totalRevenueIrr = Math.max(0, incomeStatement.netSales + incomeStatement.otherRevenue);
