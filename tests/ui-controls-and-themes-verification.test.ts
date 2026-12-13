@@ -619,6 +619,17 @@ testCase('6h. Mobile payroll hero uses live payroll calculations and preserves b
   assert.ok(corporateSrc.includes("payrollCalcs.map((c) => ("), 'Existing per-employee mobile payroll cards must remain available');
 });
 
+testCase('6j. Mobile budgeting hero derives utilization from live cost centers and links to the existing budget form', () => {
+  const corporateSrc = readRel('src/components/CorporateView.tsx');
+  assert.ok(corporateSrc.includes('aria-label="خلاصه بودجه‌بندی و مراکز هزینه"'), 'Cost-center tab must expose the mobile Stitch budget summary');
+  assert.ok(corporateSrc.includes('costCenters.reduce((total, center) => total + Math.max(0, center.budget ?? 0), 0)'), 'Approved budget must be aggregated from persisted cost centers');
+  assert.ok(corporateSrc.includes('costCenterPnLs.reduce((total, row) => total + row.cogs + row.expenses, 0)'), 'Actual budget consumption must use computed cost-center P&L');
+  assert.ok(corporateSrc.includes("document.getElementById('cost-center-budget-form')?.scrollIntoView"), 'Summary action must navigate to the existing cost-center budget form');
+  assert.ok(corporateSrc.includes('id="cost-center-budget-form"'), 'Existing cost-center creation and budget form must remain reachable');
+  assert.ok(corporateSrc.includes('<CostCenterBudgetVarianceStrip />'), 'Existing detailed budget variance monitor must remain available');
+  assert.ok(corporateSrc.includes('title="ویرایش مرکز هزینه"') && corporateSrc.includes('title="حذف مرکز هزینه"'), 'Existing edit and delete actions must remain available');
+});
+
 testCase('6i. Mobile fixed-assets hero follows Stitch hierarchy and derives book value and depreciation from live assets', () => {
   const corporateSrc = readRel('src/components/CorporateView.tsx');
   assert.ok(corporateSrc.includes('aria-label="خلاصه دارایی‌های ثابت"'), 'Assets tab must expose the mobile Stitch summary hero');
