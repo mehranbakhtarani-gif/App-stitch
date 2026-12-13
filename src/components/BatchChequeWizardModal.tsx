@@ -214,7 +214,7 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={MODAL_BACKDROP_TRANSITION}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/55 backdrop-blur-[2px] p-4 no-print"
+            className="fixed inset-0 z-[80] flex items-start sm:items-center justify-center bg-slate-950/55 backdrop-blur-[2px] p-2 sm:p-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain no-print"
             onClick={onClose}
           >
             <motion.div
@@ -226,7 +226,7 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl max-h-[88vh] flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden"
+              className="w-full max-w-2xl max-h-[calc(100dvh-1rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[20px] sm:rounded-2xl shadow-2xl overflow-hidden"
             >
               {/* Header */}
               <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
