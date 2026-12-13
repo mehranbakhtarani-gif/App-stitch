@@ -576,9 +576,26 @@ export const SettingsView: React.FC<{
   };
 
 
+  const isDarkMode = typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
+
   return (
     <div className="space-y-6 max-w-5xl spatial-settings-view" dir="rtl">
-      <div>
+      <section aria-label="خلاصه تنظیمات هسته موبایل" className="md:hidden glass-panel rounded-[24px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">تنظیمات هسته موبایل</h1>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1 truncate">{profile.companyName || 'شرکت ثبت‌نشده'}</p>
+          </div>
+          <span className="shrink-0 w-9 h-9 rounded-xl bg-sky-400/15 border border-cyan-300/25 text-[#00668A] dark:text-[#67E8F9] flex items-center justify-center"><Smartphone className="w-4 h-4" /></span>
+        </div>
+        <div className="divide-y divide-slate-200/70 dark:divide-white/10">
+          <div className="py-2 flex items-center justify-between gap-3"><span className="text-xs font-semibold text-slate-700 dark:text-slate-200">حالت نمایش (روز / شب)</span><span className="text-[10px] font-bold text-sky-700 dark:text-sky-300">{isDarkMode ? 'حالت شب (Dark)' : 'حالت روز (Light)'}</span></div>
+          <div className="py-2 flex items-center justify-between gap-3"><span className="text-xs font-semibold text-slate-700 dark:text-slate-200">واحد پول پیش‌فرض</span><span className="text-[10px] font-bold text-slate-700 dark:text-slate-200">{currencyUnit === 'IRR' ? 'ریال' : 'تومان'}</span></div>
+          <div className="py-2 flex items-center justify-between gap-3"><span className="text-xs font-semibold text-slate-700 dark:text-slate-200">قفل نشست PIN</span><span className={`text-[10px] font-bold ${hasConfiguredSessionPin() ? 'text-emerald-600 dark:text-emerald-300' : 'text-amber-600 dark:text-amber-300'}`}>{hasConfiguredSessionPin() ? 'فعال ✓' : 'غیرفعال'}</span></div>
+        </div>
+        <button type="button" onClick={() => jumpToSettingsSection('company')} className="min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5">تنظیمات پیشرفته شرکت و کلیدهای مودیان</button>
+      </section>
+      <div className="hidden md:block">
         <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
           تنظیمات شرکتی، طراحی قالب فاکتور، پشتیبان‌گیری و نصب اپلیکیشن
         </h1>
