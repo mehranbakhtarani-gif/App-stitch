@@ -309,7 +309,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 setShowForm(false);
                 setEditingAccount(null);
               }}
-              className="p-1.5 rounded-xl glass-pill text-slate-600 dark:text-slate-300 hover:text-[#00668A] dark:hover:text-[#67E8F9] cursor-pointer"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl glass-pill text-slate-600 dark:text-slate-300 hover:text-[#00668A] dark:hover:text-[#67E8F9] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -322,7 +322,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 disabled={!!editingAccount}
                 onChange={(e) => setCode(e.target.value)}
                 placeholder="ورود کد عددی سرفصل"
-                className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35 disabled:opacity-60"
+                className="w-full min-h-[44px] px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35 disabled:opacity-60"
               />
               <div className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">کد یکتا در درخت کدینگ</div>
             </div>
@@ -332,7 +332,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="ورود نام حساب یا بانک"
-                className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
               <div className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">عنوان نمایشی در اسناد و دفاتر</div>
             </div>
@@ -342,7 +342,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 value={level}
                 disabled={!!editingAccount}
                 onChange={(e) => setLevel(e.target.value as AccountLevel)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35 disabled:opacity-60"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35 disabled:opacity-60"
               >
                 {Object.entries(LEVEL_LABELS).map(([k, v]) => (
                   <option key={k} value={k}>
@@ -386,7 +386,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 value={parentCode}
                 disabled={!requiredParentLevel}
                 onChange={(e) => setParentCode(e.target.value)}
-                className="w-full sm:w-52 max-w-full px-2.5 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] disabled:opacity-60"
+                className="w-full sm:w-52 max-w-full min-h-[44px] px-2.5 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] disabled:opacity-60"
               >
                 <option value="">{requiredParentLevel ? 'انتخاب حساب والد' : 'بدون والد (حساب گروه)'}</option>
                 {parentOptions.map((parent) => (
@@ -396,7 +396,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
             </div>
             <button
               type="submit"
-              className="w-full sm:w-auto px-5 py-3 sm:py-2 text-xs font-bold text-white dark:text-[#00354A] bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 rounded-xl cyan-glow cursor-pointer transition-colors"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-3 sm:py-2 text-xs font-bold text-white dark:text-[#00354A] bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 rounded-xl cyan-glow cursor-pointer transition-colors"
             >
               {editingAccount ? 'ذخیره تغییرات' : 'ذخیره در کدینگ'}
             </button>
