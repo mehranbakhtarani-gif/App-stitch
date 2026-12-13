@@ -1635,37 +1635,14 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
         });
       }
 
-      // Record Moadian 22-char Tax ID & optional corrective linkage
+      // Keep local tracking explicit: no tax-authority submission occurs here.
       if (createdInvoice?.id) {
-        if (correctiveRefInvoice) {
-          const parentTaxId =
-            moadianLinks[correctiveRefInvoice.id]?.taxId22 ||
-            generateMoadianTaxId22(
-              correctiveRefInvoice.invoiceNumber,
-              correctiveRefInvoice.date,
-              profile.economicCode
-            );
-          upsertMoadianMeta(createdInvoice.id, {
-            taxId22,
-            submissionStatus: 'ready',
-            subject: 'corrective',
-            referenceInvoiceId: correctiveRefInvoice.id,
-            referenceTaxId22: parentTaxId,
-          });
-          upsertMoadianMeta(correctiveRefInvoice.id, {
-            ...(moadianLinks[correctiveRefInvoice.id] || {
-              taxId22: parentTaxId,
-              subject: 'original' as const,
-            }),
-            submissionStatus: 'corrected',
-          });
-        } else {
-          upsertMoadianMeta(createdInvoice.id, {
-            taxId22,
-            submissionStatus: 'ready',
-            subject: invoiceType === 'sale_return' ? 'return' : 'original',
-          });
-        }
+        upsertMoadianMeta(createdInvoice.id, {
+          taxId22: '',
+          submissionStatus: 'not_submitted',
+          subject: correctiveRefInvoice ? 'corrective' : invoiceType === 'sale_return' ? 'return' : 'original',
+          ...(correctiveRefInvoice ? { referenceInvoiceId: correctiveRefInvoice.id } : {}),
+        });
       }
 
       setCorrectiveRefInvoice(null);
@@ -1718,9 +1695,9 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
     const existingTaxId = moadianLinks[inv.id]?.taxId22 || inv.taxSerial || '';
     upsertMoadianMeta(inv.id, {
       taxId22: existingTaxId,
-      submissionStatus: 'cancelled',
+      submissionStatus: 'not_submitted',
       subject: 'cancellation',
-      referenceTaxId22: existingTaxId,
+      ...(existingTaxId ? { referenceTaxId22: existingTaxId } : {}),
     });
   };
 
