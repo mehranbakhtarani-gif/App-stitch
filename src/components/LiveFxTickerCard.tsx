@@ -79,6 +79,7 @@ export interface LiveFxTickerCardProps {
   toneClassName?: string;
   onCustomizeCard?: () => void;
   compact?: boolean;
+  tickerOnly?: boolean;
 }
 
 const DEFAULT_CURRENCY_CODES = ['USD', 'CNY', 'AED', 'EUR'] as const;
@@ -290,6 +291,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = React.memo(({
   toneClassName = '',
   onCustomizeCard,
   compact = false,
+  tickerOnly = false,
 }) => {
   const [compactExpanded, setCompactExpanded] = useState(false);
   const {
@@ -766,6 +768,35 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = React.memo(({
         : displayedItems.length === 3
           ? 'grid-cols-1 sm:grid-cols-3'
           : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
+
+  if (compact && tickerOnly && !compactExpanded) {
+    return (
+      <section aria-label="نوار نرخ زنده بازار ارز و طلا" className={`stitch-mobile-fx-ticker glass-panel rounded-full px-2.5 py-2 min-w-0 ${toneClassName}`}>
+        <div className="flex items-center gap-2 min-w-0 overflow-x-auto no-scrollbar">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/25 px-2 py-1 text-[9px] font-bold text-emerald-600 dark:text-emerald-300 shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            زنده
+          </span>
+          {displayedItems.slice(0, 4).map((item) => (
+            <div key={item.code} className="flex items-center gap-1.5 shrink-0 px-1.5">
+              <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400">{item.code}</span>
+              <span className="text-[9px] font-extrabold tabular-nums text-slate-800 dark:text-slate-100">
+                {item.hasLivePrice && item.priceIrr > 0 ? formatMoney(item.priceIrr, unit) : '—'}
+              </span>
+              {item.hasLivePrice && (
+                <span className={`text-[8px] font-bold tabular-nums ${item.direction === 'up' ? 'text-emerald-600 dark:text-emerald-300' : item.direction === 'down' ? 'text-rose-600 dark:text-rose-300' : 'text-slate-500'}`}>
+                  {item.changePercent > 0 ? '+' : ''}{toPersianDigits(item.changePercent.toFixed(1))}٪
+                </span>
+              )}
+            </div>
+          ))}
+          <button type="button" onClick={() => setCompactExpanded(true)} aria-label="مدیریت منابع نرخ زنده" className="w-7 h-7 rounded-full stitch-glass-btn inline-flex items-center justify-center shrink-0">
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </section>
+    );
+  }
 
   if (compact && !compactExpanded) {
     return (
