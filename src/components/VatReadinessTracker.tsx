@@ -97,11 +97,11 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
       {
         id: 'moadian-sent',
         passed: unsubmittedMoadian.length === 0,
-        label: 'ارسال فاکتورهای فروش رسمی فصل به سامانه مودیان',
+        label: 'ثبت وضعیت ارسال فاکتورهای فروش رسمی فصل در پرونده مودیان',
         detail:
           unsubmittedMoadian.length === 0
-            ? 'همه فاکتورهای فروش این فصل ارسال شده‌اند'
-            : `${toPersianDigits(unsubmittedMoadian.length)} فاکتور فروش هنوز به مودیان ارسال نشده`,
+            ? 'برای همه فاکتورهای فروش این فصل وضعیت ارسال ثبت شده است'
+            : `${toPersianDigits(unsubmittedMoadian.length)} فاکتور فروش فاقد وضعیت ثبت‌شده ارسال است`,
       },
     ];
 
@@ -130,7 +130,7 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
               تابلوی آمادگی اظهارنامه ارزش افزوده فصلی
             </h3>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              پایش زنده نواقص کد اقتصادی خریداران، ارسال مودیان و تطابق دفاتر پیش از ارسال اظهارنامه
+              پایش نواقص شناسه خریداران، وضعیت ثبت‌شده مودیان و تطابق دفاتر پیش از اظهارنامه
             </p>
           </div>
         </div>
@@ -151,6 +151,10 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
             </button>
           ))}
         </div>
+      </div>
+
+      <div className="rounded-lg border border-sky-200 dark:border-sky-900/70 bg-sky-50/70 dark:bg-sky-950/25 px-3 py-2 text-[11px] leading-relaxed text-sky-900 dark:text-sky-200">
+        این پنل ابزار کنترل داخلی و گزارش وضعیت ثبت‌شده در پرونده فاکتورهاست؛ ارسال مستقیم صورتحساب به سامانه مودیان یا دریافت پاسخ آن از این صفحه انجام نمی‌شود.
       </div>
 
       {/* Season KPI Summary */}
@@ -259,7 +263,7 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
                       </span>
                     </div>
                     <div className="text-amber-700 dark:text-amber-400 font-medium shrink-0 max-w-[44%] text-right break-words">
-                      {[missEcon ? 'کد اقتصادی ناقص' : '', missMoad ? 'ارسال‌نشده به مودیان' : '']
+                      {[missEcon ? 'کد اقتصادی ناقص' : '', missMoad ? 'فاقد وضعیت ارسال' : '']
                         .filter(Boolean)
                         .join(' · ')}
                     </div>
