@@ -1397,7 +1397,7 @@ export const CurrenciesView: React.FC<{
                   مقایسه مانده تاریخی ریالی حساب‌های ارزی با نرخ روز ملاک و صدور سند خودکار سود (۶۰۹۰۱) یا زیان تسعیر (۸۰۹۰۱)
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex w-full flex-col sm:w-auto sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
                 <div className="flex w-full flex-col sm:w-auto sm:flex-row sm:items-center gap-1.5 text-xs">
                   <span className="text-slate-500">تاریخ ملاک تسعیر:</span>
                   <input
