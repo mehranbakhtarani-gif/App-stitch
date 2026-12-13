@@ -1466,11 +1466,8 @@ export const VouchersView: React.FC<{
       />
       {/* Header & Holoo Apex 9.6 Mode Switcher */}
       <section aria-label="خلاصه دفتر روزنامه و اسناد حسابداری" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0">
-            <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">دفتر روزنامه و اسناد حسابداری</h1>
-            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">{toPersianDigits(vouchers.length)} سند ثبت‌شده · {toPersianDigits(draftCount)} سند موقت</p>
-          </div>
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[10px] font-bold text-sky-700 dark:text-cyan-300">دفتر روزنامه و اسناد حسابداری</span>
           <div className="flex items-center gap-1 shrink-0">
             <span className={`px-2 py-1 rounded-full border text-[9px] font-bold ${Math.abs(voucherJournalTotals.difference) < 1 ? 'bg-emerald-500/10 border-emerald-400/30 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/10 border-rose-400/30 text-rose-700 dark:text-rose-300'}`}>
               {Math.abs(voucherJournalTotals.difference) < 1 ? 'تراز کل برقرار' : `اختلاف تراز ${formatMoney(Math.abs(voucherJournalTotals.difference), unit)}`}
@@ -1485,6 +1482,13 @@ export const VouchersView: React.FC<{
               { label: 'بستن دوره', icon: <ClipboardCheck className="w-4 h-4" />, onSelect: () => setShowCloseChecklist(true) },
             ]} />
           </div>
+        </div>
+        <div className="flex items-baseline justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-lg font-extrabold text-[#141C27] dark:text-[#F8FAFC] tabular-nums">{toPersianDigits(vouchers.length)} سند ثبت‌شده</h1>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">{toPersianDigits(draftCount)} سند موقت</p>
+          </div>
+          <span className="shrink-0 text-[10px] text-slate-500 dark:text-[#94A3B8] tabular-nums">{toPersianDigits(getTodayShamsi())}</span>
         </div>
         <div className="grid grid-cols-2 gap-2" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
           <div className="glass-subcard rounded-xl p-2"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">جمع بدهکار</span><strong className="block mt-1 text-[13px] font-extrabold tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(voucherJournalTotals.totalDebit, unit)}</strong></div>
