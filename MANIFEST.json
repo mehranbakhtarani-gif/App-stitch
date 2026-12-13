@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T04:04:51.421Z",
+  "generatedAt": "2026-12-13T04:07:04.801Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -810,8 +810,8 @@
     },
     {
       "path": "src/components/TreasuryView.tsx",
-      "bytes": 151907,
-      "sha256": "6debcfd67078a471bc41b35f6b801233859b7caad614e12a5933c06236b4e091"
+      "bytes": 152299,
+      "sha256": "a3f1a1c320453a60d8acd0f28f128d629d9cbaadeb9719e00c21f4c46239005b"
     },
     {
       "path": "src/components/UiAuditTab.tsx",
