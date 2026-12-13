@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T09:20:04.420Z",
+  "generatedAt": "2026-12-13T09:21:52.523Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -345,8 +345,8 @@
     },
     {
       "path": "src/App.tsx",
-      "bytes": 142415,
-      "sha256": "adf722aca3b77ca961d2f112e22472a8e6e2501b4f60fa3ba029ee41d7a88747"
+      "bytes": 142555,
+      "sha256": "b00fbbc7e5502f0928654f748aee6fa2d7915c4829b59a6b576f6f7d25dea424"
     },
     {
       "path": "src/assets/images/avatar_finance_director_1795265732394.jpg",
@@ -640,8 +640,8 @@
     },
     {
       "path": "src/components/PartiesView.tsx",
-      "bytes": 74977,
-      "sha256": "f65ddd3db661f334a490c6c472949f1af8c73f6b07379cff1e12d0f39ed1e23c"
+      "bytes": 77644,
+      "sha256": "3f2ed54de5fd11a9b6c58f6bd4369f72fbc7b180384205a8777c548d3ea07dd1"
     },
     {
       "path": "src/components/PartyLedgerDrawer.tsx",
