@@ -299,12 +299,13 @@ export const DashboardView: React.FC<{
   );
 
   const financialSnapshot = useMemo(() => {
+    // Keep bank accounts and cash accounts mutually exclusive.
     const bankIrr = trialBalance
-      .filter((r) => r.accountCode.startsWith('10102') || r.accountCode.startsWith('10103') || r.accountCode.startsWith('102'))
+      .filter((r) => r.accountCode.startsWith('102'))
       .reduce((acc, r) => acc + Math.max(0, r.balanceDebit - r.balanceCredit), 0);
 
     const cashIrr = trialBalance
-      .filter((r) => r.accountCode.startsWith('10101') || r.accountCode.startsWith('10104') || r.accountCode.startsWith('101'))
+      .filter((r) => r.accountCode.startsWith('101'))
       .reduce((acc, r) => acc + Math.max(0, r.balanceDebit - r.balanceCredit), 0);
 
     const receivablesIrr = trialBalance
@@ -331,21 +332,19 @@ export const DashboardView: React.FC<{
     const saleInvoices = invoices.filter((i) => i.invoiceType === 'sale' && i.status !== 'cancelled');
     const totalSalesIrr = saleInvoices.reduce((s, i) => s + (i.grandTotal || 0), 0);
     const confirmedMoadianCount = saleInvoices.filter((i) => Boolean(i.taxSerial)).length;
+    // Only invoices with a tax serial count as confirmed Moadian submissions.
     const moadianPct =
       saleInvoices.length > 0
         ? Math.round((confirmedMoadianCount / saleInvoices.length) * 100)
-        : vouchers.length > 0
-          ? 75
-          : 0;
-    const moadianStep = Math.max(1, Math.min(4, Math.ceil((moadianPct || 25) / 25)));
+        : 0;
+    const moadianStep = Math.min(4, Math.ceil(moadianPct / 25));
     const lowStockProducts = products.filter((p) => p.stock <= (p.reorderPoint ?? 5));
 
+    // Coverage is undefined when no liabilities have been recorded.
     const coverageRatioRaw =
       totalLiabilitiesIrr > 0
         ? Math.round(((totalLiquidityIrr + receivablesIrr) / totalLiabilitiesIrr) * 100)
-        : totalLiquidityIrr > 0
-          ? 86
-          : 0;
+        : 0;
     const budgetCoveragePct = Math.max(0, Math.min(100, coverageRatioRaw));
 
     const totalRevenueIrr = Math.max(0, incomeStatement.netSales + incomeStatement.otherRevenue);
