@@ -164,7 +164,7 @@ export interface VolumeDiscountRule {
 
 export interface MoadianInvoiceMeta {
   taxId22: string; // 22-character Iranian Moadian Tax ID
-  submissionStatus: 'ready' | 'sent' | 'corrected' | 'cancelled';
+  submissionStatus: 'not_submitted' | 'ready' | 'sent' | 'corrected' | 'cancelled';
   subject: 'original' | 'corrective' | 'cancellation' | 'return';
   referenceInvoiceId?: string;
   referenceTaxId22?: string;
