@@ -131,10 +131,14 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
   const [search, setSearch] = useState('');
   const [viewMode, setViewMode] = useState<'table' | 'cards'>(() => {
     try {
-      return localStorage.getItem('apex_parties_view_v1') === 'cards' ? 'cards' : 'table';
+      const savedView = localStorage.getItem('apex_parties_view_v1');
+      if (savedView === 'cards' || savedView === 'table') return savedView;
     } catch {
-      return 'table';
+      // Fall back to a viewport-aware default when storage is unavailable.
     }
+    return typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches
+      ? 'cards'
+      : 'table';
   });
   const setPersistedViewMode = (mode: 'table' | 'cards') => {
     setViewMode(mode);
