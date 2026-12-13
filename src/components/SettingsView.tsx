@@ -1030,7 +1030,7 @@ export const SettingsView: React.FC<{
         {pendingSwitchOpId && (
           <form
             onSubmit={handleConfirmSwitchPin}
-            className="glass-subcard p-3.5 rounded-2xl border-amber-400/40 bg-amber-50/70 dark:bg-amber-950/30 flex flex-wrap items-center gap-2.5"
+            className="glass-subcard p-3.5 rounded-2xl border-amber-400/40 bg-amber-50/70 dark:bg-amber-950/30 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5"
           >
             <span className="font-semibold text-amber-900 dark:text-amber-300">
               تأیید پین امنیتی برای ورود به نقش «
@@ -1043,11 +1043,11 @@ export const SettingsView: React.FC<{
               placeholder="پین امنیتی مدیر"
               dir="ltr"
               autoFocus
-              className="px-3 py-1.5 rounded-xl border border-amber-400/50 bg-white/85 dark:bg-[#0B131E]/80 text-[#141C27] dark:text-[#F8FAFC] font-code w-40 focus:outline-none focus:ring-2 focus:ring-amber-400/35"
+              className="w-full sm:w-40 min-h-[44px] px-3 py-2 rounded-xl border border-amber-400/50 bg-white/85 dark:bg-[#0B131E]/80 text-[#141C27] dark:text-[#F8FAFC] font-code focus:outline-none focus:ring-2 focus:ring-amber-400/35"
             />
             <button
               type="submit"
-              className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold cursor-pointer"
             >
               تأیید و ورود
             </button>
@@ -1058,7 +1058,7 @@ export const SettingsView: React.FC<{
                 setSwitchPinInput('');
                 setSwitchPinError(null);
               }}
-              className="glass-pill px-3 py-1.5 rounded-xl text-slate-700 dark:text-[#CBD5E1] cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] px-3 py-2 rounded-xl glass-pill text-slate-700 dark:text-[#CBD5E1] cursor-pointer"
             >
               انصراف
             </button>
@@ -1092,7 +1092,7 @@ export const SettingsView: React.FC<{
                   onChange={(e) => setRbacCurrentPin(e.target.value)}
                   placeholder="پین فعلی"
                   dir="ltr"
-                  className="px-2.5 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code w-28 focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                  className="w-full sm:w-28 min-h-[44px] px-2.5 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               )}
               <input
@@ -1101,7 +1101,7 @@ export const SettingsView: React.FC<{
                 onChange={(e) => setRbacNewPin(e.target.value)}
                 placeholder="پین جدید (۴ تا ۲۴)"
                 dir="ltr"
-                className="px-2.5 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code w-36 focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                className="w-full sm:w-36 min-h-[44px] px-2.5 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
               <button
                 type="button"
@@ -1794,11 +1794,11 @@ export const SettingsView: React.FC<{
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex w-full sm:w-auto flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={handleDownloadBackup}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors whitespace-nowrap cursor-pointer"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors whitespace-nowrap cursor-pointer"
           >
             <Download className="w-4 h-4" />
             <span>دریافت پشتیبان</span>
@@ -1806,7 +1806,7 @@ export const SettingsView: React.FC<{
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="glass-pill inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl text-[#141C27] dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer"
+            className="w-full sm:w-auto min-h-[44px] glass-pill inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl text-[#141C27] dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer"
           >
             <Upload className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
             <span>بازیابی فایل</span>
