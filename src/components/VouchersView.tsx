@@ -1671,7 +1671,7 @@ export const VouchersView: React.FC<{
                 onClick={() => {
                   void requestCloseVoucherComposer();
                 }}
-                className="p-1.5 rounded-lg text-slate-300 hover:bg-white/15 cursor-pointer"
+                className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-300 hover:bg-white/15 cursor-pointer"
                 aria-label="بستن فرم سند"
               >
                 <X className="w-4 h-4" />
@@ -2085,7 +2085,7 @@ export const VouchersView: React.FC<{
                           type="button"
                           onClick={() => autoBalanceRow(idx)}
                           title="تراز خودکار اختلاف روی این ردیف (F9)"
-                          className="p-1 rounded-lg text-[#00668A] dark:text-[#67E8F9] hover:bg-sky-100/80 dark:hover:bg-sky-400/15 cursor-pointer"
+                          className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-[#00668A] dark:text-[#67E8F9] hover:bg-sky-100/80 dark:hover:bg-sky-400/15 cursor-pointer"
                         >
                           <Scale className="w-3 h-3" />
                         </button>
@@ -2099,7 +2099,7 @@ export const VouchersView: React.FC<{
                             ])
                           }
                           title="کپی این ردیف"
-                          className="p-1 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/10 cursor-pointer"
+                          className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/10 cursor-pointer"
                         >
                           <Copy className="w-3 h-3" />
                         </button>
@@ -2108,7 +2108,7 @@ export const VouchersView: React.FC<{
                             type="button"
                             onClick={() => setLines((prev) => prev.filter((_, i) => i !== idx))}
                             title="حذف ردیف"
-                            className="p-1 rounded-lg text-rose-600 dark:text-[#FB7185] hover:bg-rose-50 dark:hover:bg-rose-500/15 cursor-pointer"
+                            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-rose-600 dark:text-[#FB7185] hover:bg-rose-50 dark:hover:bg-rose-500/15 cursor-pointer"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
