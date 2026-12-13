@@ -4249,3 +4249,39 @@ html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventor
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* Responsive roots for the remaining specialized workspaces. */
+:where(.spatial-warehouse-crm-view, .spatial-brand-studio-view) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  isolation: isolate;
+}
+:where(.spatial-warehouse-crm-view, .spatial-brand-studio-view) :is(.grid, .flex) > * {
+  min-width: 0;
+}
+:where(.spatial-warehouse-crm-view, .spatial-brand-studio-view) :is(table) {
+  width: max-content;
+  min-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+:where(.spatial-warehouse-crm-view, .spatial-brand-studio-view) :is(th, td) {
+  white-space: nowrap;
+}
+@media (min-width: 1280px) {
+  :where(.spatial-warehouse-crm-view, .spatial-brand-studio-view) {
+    max-width: 1600px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 1023px) {
+  :where(.spatial-warehouse-crm-view, .spatial-brand-studio-view) :is(.flex-row) {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 639px) {
+  :where(.spatial-warehouse-crm-view, .spatial-brand-studio-view) :is(.grid.grid-cols-2, .grid.grid-cols-3, .grid.grid-cols-4, .grid.grid-cols-5, .grid.grid-cols-6) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
