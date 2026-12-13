@@ -1028,7 +1028,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
           ? 'bg-emerald-400/15 border-emerald-400/35 text-emerald-700 dark:text-emerald-300'
           : 'bg-sky-400/15 border-cyan-300/35 text-[#00668A] dark:text-[#67E8F9]',
         title: `${isSale ? 'فاکتور فروش' : 'فاکتور خرید'} #${toPersianDigits(inv.invoiceNumber)} · ${formatCompactMoney(inv.grandTotal, profile.currencyUnit)}`,
-        sub: `${partyName}${inv.taxSerial ? ' · تایید مودیان' : ''}`,
+        sub: `${partyName}${inv.taxSerial ? ' · دارای شناسه مالیاتی' : ''}`,
         time: toPersianDigits(inv.date),
         onClick: () => onNavigate('invoices', '', 'inv-list'),
       });
