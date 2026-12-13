@@ -424,17 +424,17 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
 
   return (
     <div className="space-y-6 spatial-parties-view" dir="rtl">
-      <section aria-label="خلاصه مدیریت طرف‌حساب‌ها و اعتبار مشتریان" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-4 flex flex-col gap-3 no-print">
+      <section aria-label="خلاصه مدیریت طرف‌حساب‌ها و اعتبار مشتریان" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
         <div className="flex items-center justify-between gap-2">
           <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">مدیریت طرف‌حساب‌ها و اعتبار مشتریان</h1>
           <span className="text-[9px] font-bold text-slate-500 dark:text-[#94A3B8]">{toPersianDigits(parties.length)} طرف‌حساب</span>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <div className="glass-subcard rounded-xl p-3 min-w-0">
+          <div className="glass-subcard rounded-xl p-2.5 min-w-0">
             <span className="block text-[10px] text-slate-500 dark:text-[#94A3B8]">مطالبات از مشتریان</span>
             <strong className="block mt-1 text-[15px] font-black tabular-nums text-emerald-700 dark:text-emerald-300 truncate">{formatMoney(partyExposureTotals.receivablesIrr, unit)}</strong>
           </div>
-          <div className="glass-subcard rounded-xl p-3 min-w-0">
+          <div className="glass-subcard rounded-xl p-2.5 min-w-0">
             <span className="block text-[10px] text-slate-500 dark:text-[#94A3B8]">بدهی به تأمین‌کنندگان</span>
             <strong className="block mt-1 text-[15px] font-black tabular-nums text-amber-700 dark:text-amber-300 truncate">{formatMoney(partyExposureTotals.payablesIrr, unit)}</strong>
           </div>
