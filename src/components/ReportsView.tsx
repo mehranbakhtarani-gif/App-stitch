@@ -884,7 +884,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             type="button"
             onClick={() => setShowMobileReportTools((prev) => !prev)}
             aria-expanded={showMobileReportTools}
-            className={`sm:hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-xl transition-colors whitespace-nowrap cursor-pointer ${
+            className={`sm:hidden inline-flex min-h-[44px] items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-xl transition-colors whitespace-nowrap cursor-pointer ${
               showMobileReportTools || showPeriodComparison
                 ? 'bg-sky-500/15 border border-cyan-500/35 text-[#00668A] dark:text-[#67E8F9]'
                 : 'glass-pill text-[#141C27] dark:text-[#F8FAFC]'
