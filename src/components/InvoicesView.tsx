@@ -2135,7 +2135,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
           }}
           className={
             zenMode
-              ? 'fixed inset-0 z-[72] overflow-y-auto spatial-canvas-bg p-4 sm:p-6 no-print'
+              ? 'fixed inset-0 z-[72] overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch] spatial-canvas-bg p-4 sm:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] no-print'
               : 'glass-panel active-card-glow rounded-[24px] overflow-hidden no-print'
           }
         >
@@ -4109,7 +4109,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
         >
         <div
           ref={invoiceVirtualList.containerRef}
-          className={`${invoiceListViewMode === 'cards' ? 'hidden ' : ''}apex-autohide-scroll overflow-x-auto max-h-[640px] overflow-y-auto`}
+          className={`${invoiceListViewMode === 'cards' ? 'hidden ' : ''}apex-autohide-scroll overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] max-h-[640px] overflow-y-auto`}
         >
           <table className="w-full min-w-[980px] text-right border-collapse">
             <thead className="sticky top-0 z-10">
