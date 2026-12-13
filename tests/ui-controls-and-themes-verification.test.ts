@@ -1196,3 +1196,34 @@ testCase('6r. Responsive application shell keeps the Stitch mobile dock and its 
   }
   assert.ok(appSrc.includes('apex-spatial-mobile-drawer') && appSrc.includes('handleMobileDrawerTouchMove'), 'The mobile module drawer and swipe interaction must remain available');
 });
+
+
+testCase('6s. Mobile Stitch dashboard retains every operational panel and the desktop/mobile layout split', () => {
+  const dashboardSrc = readRel('src/components/DashboardView.tsx');
+  const mobileSrc = readRel('src/components/stitch/StitchMobileDashboard.tsx');
+  const referenceSrc = readRel('stitch-reference/billion.co_pwa.html');
+  assert.ok(dashboardSrc.includes('spatial-dashboard-mobile lg:hidden') && dashboardSrc.includes('spatial-dashboard-desktop hidden lg:block'), 'The mobile and desktop dashboard variants must switch at the 1024px reference breakpoint');
+  assert.ok(dashboardSrc.includes('<StitchMobileDashboard') && dashboardSrc.includes('<StitchDesktopView'), 'Both responsive dashboard implementations must remain mounted in their respective viewports');
+
+  const requiredPanels = [
+    'پیش‌بینی جریان نقدینگی',
+    'سامانه مودیان و آمادگی ارزش‌افزوده',
+    'روند فروش و ترکیب دارایی',
+    'پیامک‌های بانکی و هشدارها',
+    'خلاصه هوشمند امروز',
+    'ابزارهای عملیاتی و دسترسی سریع',
+    'تفکیک نقدینگی صندوق و بانک‌ها',
+    'مطالبات، بدهی‌ها و چک‌های تعهدی',
+    'هشدار سررسید چک‌های صیادی',
+    'صف تأییدها و اسناد در انتظار',
+    'آخرین فاکتورها و اسناد',
+    'پایش نقطه سفارش و انبار',
+    'کارت واحد سلامت بکاپ و همگام‌سازی سه‌دستگاهه',
+  ];
+  for (const panel of requiredPanels) {
+    assert.ok(mobileSrc.includes(panel), `The mobile dashboard must retain the ${panel} panel`);
+  }
+  assert.ok(mobileSrc.includes('MobileQuickEntrySheet') || dashboardSrc.includes('MobileQuickEntrySheet'), 'The mobile quick-entry workflow must remain available');
+  assert.ok(referenceSrc.includes('FLOATING BOTTOM GLASS NAVIGATION DOCK (5 RTL ITEMS)'), 'The source PWA reference must retain its five-item bottom navigation contract');
+  assert.ok(referenceSrc.includes('grid grid-cols-5 items-center'), 'The source PWA reference must retain the five-column dock layout');
+});
