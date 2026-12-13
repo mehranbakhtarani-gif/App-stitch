@@ -220,6 +220,24 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
       {/* Payroll Tab */}
       {tab === 'payroll' && (
         <div className="space-y-5">
+          <section aria-label="خلاصه حقوق و دستمزد" className="sm:hidden glass-panel active-card-glow rounded-[24px] border border-cyan-300/30 dark:border-cyan-300/25 p-4 flex flex-col gap-3 no-print">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <span className="block text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9]">حقوق و دستمزد {payrollMonth}</span>
+                <h2 className="mt-1 text-xs font-semibold text-slate-600 dark:text-[#94A3B8]">{toPersianDigits(payrollCalcs.length)} نفر پرسنل فعال</h2>
+              </div>
+              <span className="shrink-0 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1 text-[9px] font-bold text-emerald-700 dark:text-emerald-300">محاسبه‌شده از اطلاعات پرسنل</span>
+            </div>
+            <div>
+              <strong className="block text-[25px] leading-tight font-black tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(payrollTotals.net, unit, false)}</strong>
+              <span className="text-[10px] text-slate-500 dark:text-[#94A3B8]">جمع خالص پرداختی این دوره</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <div className="glass-subcard rounded-xl p-2.5"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">ناخالص حقوق</span><strong className="block mt-1 text-xs font-bold tabular-nums">{formatMoney(payrollTotals.gross, unit, false)}</strong></div>
+              <div className="glass-subcard rounded-xl p-2.5"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">بیمه و مالیات</span><strong className="block mt-1 text-xs font-bold tabular-nums">{formatMoney(payrollTotals.empIns + payrollTotals.erIns + payrollTotals.tax, unit, false)}</strong></div>
+            </div>
+            <button type="button" onClick={() => setShowPaySalaryModal(true)} className="min-h-[44px] w-full rounded-full bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Banknote className="w-4 h-4" /> پرداخت حقوق از بانک</button>
+          </section>
           <div className="flex flex-wrap items-center justify-between gap-3 glass-panel rounded-[22px] p-4 no-print">
             <div className="flex flex-wrap items-center gap-3 text-xs">
               <Users className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
