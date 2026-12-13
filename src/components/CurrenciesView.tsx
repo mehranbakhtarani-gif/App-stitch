@@ -776,8 +776,8 @@ export const CurrenciesView: React.FC<{
               </span>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-right border-collapse">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+              <table className="w-full min-w-[760px] text-right border-collapse">
                 <thead>
                   <tr className="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                     <th className="py-2.5 px-4">ارز</th>
@@ -903,8 +903,8 @@ export const CurrenciesView: React.FC<{
               </div>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-right border-collapse">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+              <table className="w-full min-w-[820px] text-right border-collapse">
                 <thead>
                   <tr className="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                     <th className="py-2.5 px-4">تاریخ شمسی</th>
@@ -1152,8 +1152,8 @@ export const CurrenciesView: React.FC<{
               </h2>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-right border-collapse">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+              <table className="w-full min-w-[900px] text-right border-collapse">
                 <thead>
                   <tr className="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                     <th className="py-2.5 px-4">کد ارز</th>
@@ -1456,8 +1456,8 @@ export const CurrenciesView: React.FC<{
               </div>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-right text-xs border-collapse">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+              <table className="w-full min-w-[900px] text-right text-xs border-collapse">
                 <thead>
                   <tr className="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500">
                     <th className="py-2.5 px-4">حساب / طرف‌حساب</th>
@@ -1544,8 +1544,8 @@ export const CurrenciesView: React.FC<{
                 ))}
               </select>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-right text-xs border-collapse">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+              <table className="w-full min-w-[980px] text-right text-xs border-collapse">
                 <thead>
                   <tr className="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500">
                     <th className="py-2.5 px-3">سند</th>
