@@ -2345,8 +2345,8 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
 
       {tab === 'reconciliation' && (
         <div className="space-y-4 text-xs">
-          <div className="glass-panel rounded-[24px] p-5 space-y-4">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="glass-panel rounded-[20px] sm:rounded-[24px] p-3 sm:p-5 space-y-4 min-w-0">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 min-w-0">
               <div>
                 <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] flex items-center gap-2">
                   <FileSpreadsheet className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
@@ -2356,11 +2356,11 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                   فرمت پیشنهادی: <span className="font-code">تاریخ,شرح,واریز,برداشت[,مانده,شماره پیگیری]</span> یا آرایه JSON. هیچ تطبیق خودکاری بدون تأیید صریح کاربر نهایی نمی‌شود.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2 min-w-0">
                 <select
                   value={reconBankCode}
                   onChange={(e) => setReconBankCode(e.target.value)}
-                  className="px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                  className="w-full sm:w-auto min-w-0 px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 >
                   {bankAccounts.map((b) => (
                     <option key={b.id} value={b.code}>
@@ -2368,7 +2368,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                     </option>
                   ))}
                 </select>
-                <label className="glass-pill cursor-pointer px-3 py-2 rounded-xl font-semibold text-[#141C27] dark:text-[#F8FAFC] hover:text-[#00668A] dark:hover:text-[#67E8F9] transition-colors">
+                <label className="glass-pill cursor-pointer w-full sm:w-auto inline-flex items-center justify-center px-3 py-2 rounded-xl font-semibold text-[#141C27] dark:text-[#F8FAFC] hover:text-[#00668A] dark:hover:text-[#67E8F9] transition-colors">
                   <span>بارگذاری CSV / JSON بانک</span>
                   <input
                     type="file"
@@ -2391,7 +2391,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               dir="ltr"
               value={bankCsvText}
               onChange={(e) => setBankCsvText(e.target.value)}
-              className="w-full p-3 font-code text-xs rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] text-left focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+              className="w-full min-w-0 min-h-28 p-3 font-code text-xs rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] text-left focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               placeholder="1405/08/22,کارمزد حواله ساتنا,0,18500000"
             />
 
