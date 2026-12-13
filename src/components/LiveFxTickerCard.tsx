@@ -783,9 +783,17 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = React.memo(({
               {isOfflineFallback ? 'آخرین نرخ ذخیره‌شده / دفتر محلی' : activeSourceDef?.label || customTitle || 'نرخ بازار'}
             </span>
           </div>
-          <span className="text-[9px] text-slate-500 dark:text-slate-400 tabular-nums shrink-0">
-            {fetchedTimeLabel ? toPersianDigits(fetchedTimeLabel) : ''}
-          </span>
+          <div className="flex items-center gap-1 shrink-0">
+            <span className="text-[9px] text-slate-500 dark:text-slate-400 tabular-nums">
+              {fetchedTimeLabel ? toPersianDigits(fetchedTimeLabel) : ''}
+            </span>
+            <button type="button" onClick={() => setCompactExpanded(true)} aria-label="مدیریت منابع نرخ زنده" className="w-7 h-7 rounded-lg stitch-glass-btn inline-flex items-center justify-center">
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+            </button>
+            <button type="button" onClick={() => onNavigate('currencies', 'rates', 'tr-fx-reval')} aria-label="مدیریت ارزها" className="h-7 px-2 rounded-lg stitch-glass-btn text-[9px] font-bold">
+              ارزها
+            </button>
+          </div>
         </div>
 
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
@@ -825,14 +833,6 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = React.memo(({
           ))}
         </div>
 
-        <div className="flex items-center justify-between gap-2">
-          <button type="button" onClick={() => setCompactExpanded(true)} className="text-[10px] font-bold text-sky-700 dark:text-sky-300 min-h-[36px] px-2 rounded-lg stitch-glass-btn">
-            مدیریت منابع و واحدها
-          </button>
-          <button type="button" onClick={() => onNavigate('currencies', 'rates', 'tr-fx-reval')} className="text-[10px] font-bold text-sky-700 dark:text-sky-300 min-h-[36px] px-2 rounded-lg stitch-glass-btn">
-            مدیریت ارزها
-          </button>
-        </div>
       </section>
     );
   }
