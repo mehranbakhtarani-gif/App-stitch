@@ -196,8 +196,23 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
           </span>
         </div>
 
-        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-          نشست کاری برای حفظ محرمانگی اسناد مالی قفل شده است. فرم‌ها و پیش‌نویس‌های باز در پس‌زمینه محفوظ هستند.
+        <section aria-label="هویت فضای کاری فعال" className="rounded-2xl border border-cyan-300/25 bg-sky-400/[0.06] dark:bg-cyan-300/[0.05] px-4 py-5 flex flex-col items-center text-center gap-2">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-cyan-300/50 bg-sky-400/10 text-lg font-black text-[#00668A] dark:text-[#67E8F9] shadow-[0_0_24px_rgba(56,189,248,0.12)]">
+            {activeOperator.fullName.trim().slice(0, 2)}
+          </div>
+          <div className="min-w-0">
+            <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">خوش آمدید، {activeOperator.fullName}</h3>
+            <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">فضای کاری فعال</p>
+            <p className="mt-0.5 truncate text-xs font-bold text-[#00668A] dark:text-[#67E8F9]">{profile.companyName}</p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+            <ShieldCheck className="h-3 w-3" />
+            محافظت نشست با کنترل دسترسی
+          </span>
+        </section>
+
+        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed text-center">
+          برای ادامه، قفل نشست را با پین امنیتی باز کنید یا در صورت نیاز اپراتور فعال را تغییر دهید. فرم‌ها و پیش‌نویس‌های باز محفوظ هستند.
         </p>
 
         {/* Tabs */}
