@@ -863,7 +863,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
 
   return (
     <div className="space-y-6 spatial-inventory-view" dir="rtl">
-      <section aria-label="خلاصه انبار و کنترل موجودی FIFO" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
+      <section aria-label="خلاصه انبار و کنترل موجودی FIFO" className="lg:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[10px] font-bold text-sky-700 dark:text-cyan-300">انبار و کنترل موجودی (FIFO)</span>
           <div className="flex items-center gap-1 shrink-0">
@@ -892,7 +892,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
         </div>
       </section>
       {showMobileInventoryTools && (
-        <div className="md:hidden glass-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 no-print">
+        <div className="lg:hidden glass-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 no-print">
           <TableDensityToggle variant="segmented" rowCount={products.length} />
           <TableColumnCustomizer
             columns={INVENTORY_TABLE_COLUMNS}
@@ -906,8 +906,8 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
         </div>
       )}
 
-      <div className="hidden md:flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="hidden md:block">
+      <div className="hidden lg:flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="hidden lg:block">
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
             انبارداری چندواحدی نخ نساجی، کاردکس و انبارگردانی (F6)
           </h1>
