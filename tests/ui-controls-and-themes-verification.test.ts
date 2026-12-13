@@ -619,6 +619,18 @@ testCase('6h. Mobile payroll hero uses live payroll calculations and preserves b
   assert.ok(corporateSrc.includes("payrollCalcs.map((c) => ("), 'Existing per-employee mobile payroll cards must remain available');
 });
 
+testCase('6m. Account coding form previews the live parent hierarchy without fabricating currency or cost-center account flags', () => {
+  const accountsSrc = readRel('src/components/AccountsView.tsx');
+  assert.ok(accountsSrc.includes('aria-label="پیش‌نمایش زنده درخت کدینگ"'), 'Account form must expose the Stitch live hierarchy preview');
+  assert.ok(accountsSrc.includes('const hierarchyPath = useMemo(') && accountsSrc.includes('cursor.parentCode'), 'Hierarchy preview must resolve the actual persisted parent chain');
+  assert.ok(accountsSrc.includes('hierarchyPath.map((node)'), 'Parent account nodes must render from live account records');
+  assert.ok(accountsSrc.includes('{title.trim() || \'عنوان حساب جدید\'}'), 'The preview must reflect the current unsaved account title');
+  assert.ok(accountsSrc.includes('{LEVEL_LABELS[level]}') && accountsSrc.includes('{CATEGORY_LABELS[category]}'), 'The preview must reflect the active account level and category');
+  assert.ok(accountsSrc.includes('تست خطای کد تکراری') && accountsSrc.includes('onClick={() => setCode(accounts[0].code)}'), 'Duplicate-code validation must remain directly testable using an existing account code');
+  assert.ok(accountsSrc.includes('computeAccountLedger') && accountsSrc.includes('deleteAccount'), 'Existing account ledger and deletion flows must remain intact');
+  assert.ok(!accountsSrc.includes('isCurrency') && !accountsSrc.includes('hasCostCenter'), 'Unsupported reference-only account flags must not be presented as persisted runtime data');
+});
+
 testCase('6l. Mobile official invoice preview uses live invoice data and offers the full A4 sheet without claiming tax authority approval', () => {
   const printSrc = readRel('src/components/PrintPreviewModal.tsx');
   assert.ok(printSrc.includes("initialMode === 'invoices'") && printSrc.includes('پیش‌نمایش رسمی فاکتور'), 'Invoice mode must use the Stitch contextual preview title');
