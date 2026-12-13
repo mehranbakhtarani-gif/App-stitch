@@ -619,6 +619,17 @@ testCase('6h. Mobile payroll hero uses live payroll calculations and preserves b
   assert.ok(corporateSrc.includes("payrollCalcs.map((c) => ("), 'Existing per-employee mobile payroll cards must remain available');
 });
 
+testCase('6k. Mobile settings identity and security summary use real profile, currency, and PIN state', () => {
+  const settingsSrc = readRel('src/components/SettingsView.tsx');
+  assert.ok(settingsSrc.includes('aria-label="خلاصه تنظیمات هسته موبایل"'), 'Settings must expose the Stitch mobile summary');
+  assert.ok(settingsSrc.includes('{profile.displayName || \'کاربر فعال\'}'), 'Mobile settings must identify the actual signed-in profile');
+  assert.ok(settingsSrc.includes('{profile.companyName || \'شرکت ثبت‌نشده\'}'), 'Mobile settings must use the actual company profile');
+  assert.ok(settingsSrc.includes("{currencyUnit === 'IRR' ? 'ریال' : 'تومان'}"), 'Currency summary must reflect the selected runtime currency');
+  assert.ok(settingsSrc.includes('hasConfiguredSessionPin()'), 'Security status must reflect the supported session PIN state');
+  assert.ok(!settingsSrc.includes('FaceID') && !settingsSrc.includes('قفل بیومتریک'), 'Settings must not claim unsupported biometric authentication');
+  assert.ok(settingsSrc.includes("jumpToSettingsSection('company')"), 'Advanced settings action must retain navigation to the existing company settings section');
+});
+
 testCase('6j. Mobile budgeting hero derives utilization from live cost centers and links to the existing budget form', () => {
   const corporateSrc = readRel('src/components/CorporateView.tsx');
   assert.ok(corporateSrc.includes('aria-label="خلاصه بودجه‌بندی و مراکز هزینه"'), 'Cost-center tab must expose the mobile Stitch budget summary');
