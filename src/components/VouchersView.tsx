@@ -1627,7 +1627,7 @@ export const VouchersView: React.FC<{
           onKeyDown={handleFormKeyDown}
           className={
             zenMode
-              ? 'fixed inset-0 z-[72] overflow-y-auto spatial-canvas-bg p-4 sm:p-6 no-print'
+              ? 'fixed inset-0 z-[72] overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch] spatial-canvas-bg p-4 sm:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] no-print'
               : 'glass-panel active-card-glow rounded-[24px] overflow-hidden no-print'
           }
         >
