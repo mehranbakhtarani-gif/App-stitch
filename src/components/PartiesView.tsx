@@ -441,7 +441,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
 
   return (
     <div className="space-y-6 spatial-parties-view" dir="rtl">
-      <section aria-label="خلاصه مدیریت طرف‌حساب‌ها و اعتبار مشتریان" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
+      <section aria-label="خلاصه مدیریت طرف‌حساب‌ها و اعتبار مشتریان" className="lg:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
         <div className="flex items-center justify-between gap-2">
           <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">مدیریت طرف‌حساب‌ها و اعتبار مشتریان</h1>
           <span className="text-[9px] font-bold text-slate-500 dark:text-[#94A3B8]">{toPersianDigits(parties.length)} طرف‌حساب</span>
@@ -472,8 +472,8 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
         </div>
       </section>
 
-      <div className="hidden md:flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
-        <div className="hidden md:block">
+      <div className="hidden lg:flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+        <div className="hidden lg:block">
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
             مدیریت طرف‌حساب‌ها و اشخاص (F5)
           </h1>
@@ -557,7 +557,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
           </button>
           <button
             onClick={openCreate}
-            className="hidden md:inline-flex items-center gap-2 px-4 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl whitespace-nowrap transition-colors cursor-pointer"
+            className="hidden lg:inline-flex items-center gap-2 px-4 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl whitespace-nowrap transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>طرف‌حساب جدید</span>
