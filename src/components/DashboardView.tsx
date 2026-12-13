@@ -378,23 +378,29 @@ export const DashboardView: React.FC<{
   );
 
   const monthlyRevenueBars = useMemo(() => {
+    const fiscalYear = String(profile.fiscalYear);
     const totals = new Array<number>(12).fill(0);
     for (const inv of financialSnapshot.saleInvoices) {
-      const mStr = inv.date?.split('/')[1];
-      const idx = mStr ? Number(mStr) - 1 : -1;
-      if (idx >= 0 && idx < 12) {
-        totals[idx] += inv.grandTotal || 0;
-      }
+      const [invoiceYear, month] = (inv.date || '').split('/');
+      if (invoiceYear !== fiscalYear) continue;
+      const idx = Number(month) - 1;
+      if (idx >= 0 && idx < 12) totals[idx] += inv.grandTotal || 0;
     }
     if (totals.every((v) => v === 0)) {
-      for (const v of vouchers) {
-        const mStr = v.date?.split('/')[1];
-        const idx = mStr ? Number(mStr) - 1 : -1;
+      for (const voucher of vouchers) {
+        if (
+          voucher.status !== 'permanent' ||
+          voucher.voucherType === 'opening' ||
+          voucher.voucherType === 'closing'
+        ) continue;
+        const voucherYear = voucher.fiscalYear ? String(voucher.fiscalYear) : voucher.date?.split('/')[0];
+        if (voucherYear !== fiscalYear) continue;
+        const idx = Number(voucher.date?.split('/')[1]) - 1;
         if (idx >= 0 && idx < 12) {
-          const rev = v.lines
-            .filter((l) => l.accountCode.startsWith('4'))
-            .reduce((s, l) => s + Math.max(0, (l.credit || 0) - (l.debit || 0)), 0);
-          totals[idx] += rev;
+          const revenue = voucher.lines
+            .filter((line) => line.accountCode.startsWith('4'))
+            .reduce((sum, line) => sum + Math.max(0, (line.credit || 0) - (line.debit || 0)), 0);
+          totals[idx] += revenue;
         }
       }
     }
@@ -404,7 +410,7 @@ export const DashboardView: React.FC<{
       amountIrr: totals[idx],
       pct: totals[idx] > 0 ? Math.max(18, Math.round((totals[idx] / maxVal) * 100)) : 12,
     }));
-  }, [financialSnapshot.saleInvoices, vouchers]);
+  }, [financialSnapshot.saleInvoices, vouchers, profile.fiscalYear]);
 
   useEffect(() => {
     let bestIdx = 0;
