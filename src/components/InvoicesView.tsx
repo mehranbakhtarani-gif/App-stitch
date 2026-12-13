@@ -60,7 +60,6 @@ import {
 } from '../lib/smartIntelligence';
 import {
   buildSmsUrl,
-  generateMoadianTaxId22,
 } from '../lib/apexExtensions';
 import { detectInvoiceEntryAnomalies } from '../lib/offlineIntelligence';
 import {
@@ -1582,16 +1581,12 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
     }, 100);
     const seq = Math.max(101, maxExistingSeq + 1);
     const invoiceNumber = `${numberPrefix}${seq}`;
-    const taxId22 = generateMoadianTaxId22(invoiceNumber, date, profile.economicCode);
-    const taxSerial = taxId22;
-
     const selectedBroker = brokerParties.find((b) => b.id === intermediaryId);
 
     setIsSavingInvoice(true);
     try {
       const createdInvoice = await createInvoice({
         invoiceNumber,
-        taxSerial,
         invoiceType,
         date,
         partyId: party.id,
@@ -1720,9 +1715,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
       }
     }
 
-    const existingTaxId =
-      moadianLinks[inv.id]?.taxId22 ||
-      generateMoadianTaxId22(inv.invoiceNumber, inv.date, profile.economicCode);
+    const existingTaxId = moadianLinks[inv.id]?.taxId22 || inv.taxSerial || '';
     upsertMoadianMeta(inv.id, {
       taxId22: existingTaxId,
       submissionStatus: 'cancelled',
@@ -5327,15 +5320,15 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                       const url = URL.createObjectURL(blob);
                       const a = document.createElement('a');
                       a.href = url;
-                      a.download = `moadian-${printInvoice.invoiceNumber}.json`;
+                      a.download = `moadian-draft-${printInvoice.invoiceNumber}.json`;
                       a.click();
                       URL.revokeObjectURL(url);
-                      showToast(`فایل JSON سامانه مودیان فاکتور ${printInvoice.invoiceNumber} دانلود شد.`);
+                      showToast(`پیش‌نویس داخلی JSON فاکتور ${printInvoice.invoiceNumber} دانلود شد؛ این فایل برای ارسال رسمی تأیید نشده است.`);
                     }}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl glass-pill text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
-                    <span>JSON مودیان</span>
+                    <span>JSON پیش‌نویس مودیان</span>
                   </button>
                   <button
                     type="button"
@@ -5557,12 +5550,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                       <div className="text-[10.5px] opacity-95">
                         شناسه ۲۲ رقمی مودیان:{' '}
                         <strong>
-                          {moadianLinks[printInvoice.id]?.taxId22 ||
-                            generateMoadianTaxId22(
-                              printInvoice.invoiceNumber,
-                              printInvoice.date,
-                              profile.economicCode
-                            )}
+                          {moadianLinks[printInvoice.id]?.taxId22 || printInvoice.taxSerial || 'ثبت نشده'}
                         </strong>
                       </div>
                     )}
@@ -5576,12 +5564,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     <div className="bg-white p-1 rounded border border-slate-300 shrink-0">
                       <MoadianQrCode
                         value={`MOADIAN|${
-                          moadianLinks[printInvoice.id]?.taxId22 ||
-                          generateMoadianTaxId22(
-                            printInvoice.invoiceNumber,
-                            printInvoice.date,
-                            profile.economicCode
-                          )
+                          moadianLinks[printInvoice.id]?.taxId22 || printInvoice.taxSerial || ''
                         }|${profile.economicCode || ''}|${printInvoice.grandTotal}|${printInvoice.date}`}
                         size={64}
                       />
