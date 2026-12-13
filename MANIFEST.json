@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T13:29:11.327Z",
+  "generatedAt": "2026-12-13T13:31:42.897Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -370,8 +370,8 @@
     },
     {
       "path": "src/components/AccountsView.tsx",
-      "bytes": 30524,
-      "sha256": "c7e8af604cffd49cec1396661e2de35b35b02ec2d1432fa66ea5139ea921382a"
+      "bytes": 35071,
+      "sha256": "b9c021141ce899381ba5f93e0def2183d9b8076d9e169ed405e26e68e488c255"
     },
     {
       "path": "src/components/AgingDrilldownBar.tsx",
@@ -1845,8 +1845,8 @@
     },
     {
       "path": "tests/ui-controls-and-themes-verification.test.ts",
-      "bytes": 57086,
-      "sha256": "539ce0228f0665a4e603e8191cd9669a41237039bf73c0f41b324d8e89701ef7"
+      "bytes": 58675,
+      "sha256": "164e26a52813f027adbe90c725b6b20292f78ca9e590aac7cbed5d0cec906d4b"
     },
     {
       "path": "tests/ui-theme-customizer.test.ts",
