@@ -4111,7 +4111,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
           ref={invoiceVirtualList.containerRef}
           className={`${invoiceListViewMode === 'cards' ? 'hidden ' : ''}apex-autohide-scroll overflow-x-auto max-h-[640px] overflow-y-auto`}
         >
-          <table className="w-full text-right border-collapse">
+          <table className="w-full min-w-[980px] text-right border-collapse">
             <thead className="sticky top-0 z-10">
               <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-xs text-slate-600 dark:text-[#94A3B8]">
                 <th className={`${tableDensity === 'compact' ? 'py-2 px-2.5' : 'py-3 px-3'} w-9 text-center`}>
