@@ -619,6 +619,18 @@ testCase('6h. Mobile payroll hero uses live payroll calculations and preserves b
   assert.ok(corporateSrc.includes("payrollCalcs.map((c) => ("), 'Existing per-employee mobile payroll cards must remain available');
 });
 
+testCase('6l. Mobile official invoice preview uses live invoice data and offers the full A4 sheet without claiming tax authority approval', () => {
+  const printSrc = readRel('src/components/PrintPreviewModal.tsx');
+  assert.ok(printSrc.includes("initialMode === 'invoices'") && printSrc.includes('پیش‌نمایش رسمی فاکتور'), 'Invoice mode must use the Stitch contextual preview title');
+  assert.ok(printSrc.includes('aria-label="خلاصه پیش‌نمایش فاکتور موبایل"'), 'Mobile invoice mode must expose the compact Stitch invoice summary');
+  assert.ok(printSrc.includes('selectedInvoiceList[0].partyName') && printSrc.includes('selectedInvoiceList[0].date'), 'Buyer and issue date must come from the selected runtime invoice');
+  assert.ok(printSrc.includes('selectedInvoiceList[0].subtotal') && printSrc.includes('selectedInvoiceList[0].vatAmount') && printSrc.includes('selectedInvoiceList[0].grandTotal'), 'Invoice amounts must use persisted subtotal, VAT, and grand total');
+  assert.ok(printSrc.includes("selectedInvoiceList[0].status === 'settled'") && printSrc.includes("'ثبت‌شده در برنامه'"), 'Status wording must reflect local invoice state and avoid implying tax authority confirmation');
+  assert.ok(printSrc.includes("setPaperSize('a4-portrait')"), 'Mobile A4 action must switch the existing print preview to the full A4 sheet');
+  assert.ok(printSrc.includes('apex-print-sheets-wrap'), 'The existing paginated paper preview must remain available');
+  assert.ok(!printSrc.includes('A11B904C8210') && !printSrc.includes('شرکت مهندسی پارس‌الکتریک'), 'Reference sample tax IDs and buyer names must not enter runtime invoice data');
+});
+
 testCase('6k. Mobile settings identity and security summary use real profile, currency, and PIN state', () => {
   const settingsSrc = readRel('src/components/SettingsView.tsx');
   assert.ok(settingsSrc.includes('aria-label="خلاصه تنظیمات هسته موبایل"'), 'Settings must expose the Stitch mobile summary');
