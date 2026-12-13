@@ -1,0 +1,526 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billion.co — ورود و انتخاب شرکت</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ice-cyan': '#67E8F9',
+        'sky-accent': '#38BDF8',
+        'emerald': '#34D399',
+        'amber-warn': '#F59E0B',
+        'coral-alert': '#FB7185',
+        'obsidian': '#0B131E',
+        'slate-backdrop': '#132030',
+        'glass-surface': '#121C2A',
+        'crisp-white': '#F8FAFC',
+        'cool-gray': '#94A3B8',
+        'light-primary': '#00668A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#38BDF8',
+        'light-on-primary-container': '#004965',
+        'light-secondary': '#42617C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BDDEFD',
+        'light-on-secondary-container': '#43627D',
+        'light-tertiary': '#855300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F1A02B',
+        'light-on-tertiary-container': '#613B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#047857',
+        'light-warning': '#92400E',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#141C27',
+        'light-surface': '#F8F9FF',
+        'light-surface-container-low': '#EFF3FF',
+        'light-surface-container': '#E7EEFE',
+        'light-surface-container-high': '#E1E8F9',
+        'light-surface-container-highest': '#DBE3F3',
+        'light-on-surface': '#141C27',
+        'light-on-surface-variant': '#3E484F',
+        'light-outline': '#6E7980',
+        'light-outline-variant': '#BDC8D1',
+        'dark-primary': '#67E8F9',
+        'dark-on-primary': '#00354A',
+        'dark-primary-container': '#38BDF8',
+        'dark-on-primary-container': '#002B3D',
+        'dark-secondary': '#AACAE9',
+        'dark-on-secondary': '#0F334C',
+        'dark-secondary-container': '#294A64',
+        'dark-on-secondary-container': '#CCE5FF',
+        'dark-tertiary': '#FFC176',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#F1A02B',
+        'dark-on-tertiary-container': '#3B2200',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B131E',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B131E',
+        'dark-surface-container-lowest': '#070F19',
+        'dark-surface-container-low': '#121C2A',
+        'dark-surface-container': '#162233',
+        'dark-surface-container-high': '#1D2C40',
+        'dark-surface-container-highest': '#26374E',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .spatial-canvas-bg {
+      transition: background-color 280ms cubic-bezier(0.2, 0, 0, 1);
+      background-color: #F8F9FF;
+      background-image:
+        linear-gradient(rgba(0, 102, 138, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 102, 138, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 78% 18%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 18% 72%, rgba(52, 211, 153, 0.12) 0%, transparent 40%),
+        linear-gradient(135deg, #F8F9FF 0%, #E7EEFE 100%);
+      background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%;
+    }
+    html.dark .spatial-canvas-bg {
+      background-color: #0B131E;
+      background-image:
+        linear-gradient(rgba(103, 232, 249, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(103, 232, 249, 0.025) 1px, transparent 1px),
+        radial-gradient(circle at 78% 18%, rgba(56, 189, 248, 0.15) 0%, transparent 42%),
+        radial-gradient(circle at 18% 72%, rgba(52, 211, 153, 0.09) 0%, transparent 38%),
+        radial-gradient(circle at 50% 50%, rgba(19, 32, 48, 0.95) 0%, #0B131E 100%);
+      background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(189, 200, 209, 0.70);
+      box-shadow: 0 20px 48px rgba(0, 102, 138, 0.10), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    }
+    html.dark .glass-panel {
+      background: linear-gradient(155deg, rgba(18, 28, 42, 0.72) 0%, rgba(11, 19, 30, 0.64) 100%);
+      border: 1px solid rgba(103, 232, 249, 0.28);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.54), 0 0 22px rgba(56, 189, 248, 0.08), inset 0 1px 0 rgba(103, 232, 249, 0.22), inset 0 0 26px rgba(103, 232, 249, 0.04);
+    }
+    .glass-subcard {
+      background: rgba(239, 243, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(189, 200, 209, 0.60);
+      box-shadow: 0 8px 24px rgba(0, 102, 138, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    html.dark .glass-subcard {
+      background: linear-gradient(160deg, rgba(14, 24, 38, 0.66) 0%, rgba(9, 16, 26, 0.60) 100%);
+      border: 1px solid rgba(103, 232, 249, 0.20);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(103, 232, 249, 0.14), inset 0 0 18px rgba(56, 189, 248, 0.03);
+    }
+    .cyan-glow {
+      box-shadow: 0 0 20px rgba(2, 132, 199, 0.32), 0 0 0 1px rgba(2, 132, 199, 0.28);
+    }
+    html.dark .cyan-glow {
+      box-shadow: 0 0 26px rgba(103, 232, 249, 0.40), 0 0 0 1px rgba(103, 232, 249, 0.32);
+    }
+    .active-card-glow {
+      border-color: rgba(2, 132, 199, 0.82) !important;
+      box-shadow: 0 18px 42px rgba(2, 132, 199, 0.16), 0 0 22px rgba(2, 132, 199, 0.30), inset 0 0 14px rgba(2, 132, 199, 0.08) !important;
+    }
+    html.dark .active-card-glow {
+      border-color: rgba(103, 232, 249, 0.78) !important;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48), 0 0 26px rgba(103, 232, 249, 0.32), inset 0 0 18px rgba(103, 232, 249, 0.10) !important;
+    }
+
+    /* Spatial Glassmorphism Tactile Micro-Interactions */
+    button, a[href], [role="button"], .cyan-glow, .active-card-glow {
+      transition: transform 160ms cubic-bezier(0.2, 0, 0, 1), box-shadow 180ms ease-out, border-color 180ms ease-out, filter 180ms ease-out;
+    }
+    button:not(:disabled):hover, a[href]:hover, [role="button"]:hover {
+      transform: translateY(-1px) scale(1.012);
+    }
+    button:not(:disabled):active, a[href]:active, [role="button"]:active {
+      transform: translateY(0) scale(0.975);
+    }
+    button:focus-visible, a[href]:focus-visible, [role="button"]:focus-visible {
+      outline: 2px solid rgba(2, 132, 199, 0.85);
+      outline-offset: 2px;
+    }
+    html.dark button:focus-visible, html.dark a[href]:focus-visible, html.dark [role="button"]:focus-visible {
+      outline: 2px solid rgba(103, 232, 249, 0.82);
+      outline-offset: 2px;
+    }
+    a.glass-panel:hover, button.glass-panel:hover, article.glass-panel:hover,
+    a.glass-subcard:hover, button.glass-subcard:hover {
+      border-color: rgba(2, 132, 199, 0.62);
+      box-shadow: 0 20px 46px rgba(2, 132, 199, 0.14), 0 0 20px rgba(2, 132, 199, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    html.dark a.glass-panel:hover, html.dark button.glass-panel:hover, html.dark article.glass-panel:hover,
+    html.dark a.glass-subcard:hover, html.dark button.glass-subcard:hover {
+      border-color: rgba(103, 232, 249, 0.52);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.48), 0 0 24px rgba(103, 232, 249, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .cyan-glow:hover {
+      box-shadow: 0 0 26px rgba(2, 132, 199, 0.44), 0 8px 20px rgba(2, 132, 199, 0.18);
+      filter: brightness(1.04);
+    }
+    html.dark .cyan-glow:hover {
+      box-shadow: 0 0 30px rgba(103, 232, 249, 0.52), 0 8px 20px rgba(0, 0, 0, 0.32);
+      filter: brightness(1.06);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      button, a[href], [role="button"], .cyan-glow {
+        transition: box-shadow 150ms ease-out, border-color 150ms ease-out;
+      }
+      button:not(:disabled):hover, a[href]:hover, [role="button"]:hover,
+      button:not(:disabled):active, a[href]:active, [role="button"]:active {
+        transform: none;
+      }
+    }
+
+    /* Invisible 8px Structural Alignment Grid & Padding Hierarchy */
+    :root {
+      --grid-unit: 8px;
+      --grid-macro: 48px;
+      --pad-shell-desktop: 20px;
+      --pad-shell-mobile: 12px;
+      --gutter-desktop: 16px;
+      --gutter-mobile: 12px;
+      --rail-width: 96px;
+    }
+    .holo-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(235, 244, 255, 0.78) 55%, rgba(224, 242, 254, 0.84) 100%);
+      backdrop-filter: blur(32px) saturate(175%);
+      -webkit-backdrop-filter: blur(32px) saturate(175%);
+      border: 1px solid rgba(2, 132, 199, 0.36);
+      box-shadow: 0 26px 64px rgba(2, 132, 199, 0.16), 0 0 28px rgba(56, 189, 248, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+    }
+    html.dark .holo-card {
+      background: linear-gradient(145deg, rgba(18, 30, 48, 0.84) 0%, rgba(11, 20, 34, 0.78) 55%, rgba(16, 36, 54, 0.82) 100%);
+      backdrop-filter: blur(32px) saturate(170%);
+      -webkit-backdrop-filter: blur(32px) saturate(170%);
+      border: 1px solid rgba(103, 232, 249, 0.34);
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.65), 0 0 32px rgba(56, 189, 248, 0.16), inset 0 1px 0 rgba(103, 232, 249, 0.28), inset 0 -1px 0 rgba(52, 211, 153, 0.12);
+    }
+    .depth-glow-z3 { box-shadow: 0 0 16px rgba(251, 113, 133, 0.55), 0 0 4px rgba(251, 113, 133, 0.85); }
+    .depth-glow-z2 { box-shadow: 0 0 14px rgba(245, 158, 11, 0.50), 0 0 4px rgba(245, 158, 11, 0.80); }
+    .depth-glow-z1 { box-shadow: 0 0 14px rgba(103, 232, 249, 0.45), 0 0 4px rgba(56, 189, 248, 0.75); }
+    .spatial-canvas-bg {
+      background-blend-mode: normal;
+      transition: background-color 600ms ease, background-image 600ms ease;
+    }
+    .sticky-floating-header {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.30) 0%, rgba(248, 250, 255, 0.16) 100%);
+      backdrop-filter: blur(var(--header-blur, 52px)) saturate(var(--header-sat, 195%));
+      -webkit-backdrop-filter: blur(var(--header-blur, 52px)) saturate(var(--header-sat, 195%));
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      box-shadow: 0 14px 36px -6px rgba(15, 23, 42, 0.08), inset 0 1.5px 0 rgba(255, 255, 255, 0.90), inset 0 0 24px rgba(255, 255, 255, 0.16);
+    }
+    html.dark .sticky-floating-header {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(15, 23, 42, 0.14) 55%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(var(--header-blur, 52px)) saturate(var(--header-sat, 195%));
+      -webkit-backdrop-filter: blur(var(--header-blur, 52px)) saturate(var(--header-sat, 195%));
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.36), inset 0 1.5px 0 rgba(255, 255, 255, 0.24), inset 0 0 28px rgba(255, 255, 255, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface dark:bg-obsidian dark:text-crisp-white font-body antialiased">
+  <div id="app-root" class="min-h-[1024px] w-full" data-stitch-vh="min-h-[1024px]===min-h-screen"></div>
+
+  <script>
+    (function () {
+      var React = window.React;
+      var ReactDOM = window.ReactDOM;
+      var MotionLib = window.Motion;
+      var h = React.createElement;
+      var useState = React.useState;
+      var useEffect = React.useEffect;
+
+      var motion = MotionLib.motion;
+
+      var COMPANIES = [
+        { id: 'c-1', name: 'هلدینگ فناوری و تجارت نوین', taxCode: '۱۰۱۰۳۸۴۲۹۱۱', year: 'سال مالی ۱۴۰۵' },
+        { id: 'c-2', name: 'گروه صنعتی سپهر پارس', taxCode: '۱۰۳۲۰۹۱۸۴۷۲', year: 'سال مالی ۱۴۰۵' }
+      ];
+
+      function App() {
+        var _theme = useState(function () {
+          try {
+            var saved = window.localStorage.getItem('billion_theme');
+            return saved ? saved === 'dark' : true;
+          } catch (e) { return true; }
+        });
+        var isDark = _theme[0], setIsDark = _theme[1];
+        var _ambientTone = useState('auto');
+        var ambientTone = _ambientTone[0], setAmbientTone = _ambientTone[1];
+        var _notifOpen = useState(false);
+        var notifOpen = _notifOpen[0], setNotifOpen = _notifOpen[1];
+        var _forecastHorizon = useState('۳۰ روزه');
+        var forecastHorizon = _forecastHorizon[0], setForecastHorizon = _forecastHorizon[1];
+
+        function resolveAmbientPhase() {
+          if (ambientTone !== 'auto') return ambientTone;
+          var hr = new Date().getHours();
+          if (hr >= 5 && hr < 11) return 'dawn';
+          if (hr >= 11 && hr < 17) return 'zenith';
+          return 'midnight';
+        }
+        function getAmbientBackdropStyle() {
+          var phase = resolveAmbientPhase();
+          if (phase === 'dawn') {
+            return isDark
+              ? { backgroundColor: '#0E1522', backgroundImage: 'radial-gradient(circle at 82% 14%, rgba(56, 189, 248, 0.17) 0%, transparent 44%), radial-gradient(circle at 18% 78%, rgba(245, 158, 11, 0.10) 0%, transparent 40%), linear-gradient(150deg, #0E1522 0%, #152336 100%)' }
+              : { backgroundColor: '#FBF9FF', backgroundImage: 'radial-gradient(circle at 82% 14%, rgba(245, 158, 11, 0.12) 0%, transparent 44%), radial-gradient(circle at 18% 78%, rgba(56, 189, 248, 0.14) 0%, transparent 42%), linear-gradient(145deg, #FBF9FF 0%, #E9F0FE 100%)' };
+          }
+          if (phase === 'zenith') {
+            return isDark
+              ? { backgroundColor: '#091524', backgroundImage: 'radial-gradient(circle at 76% 18%, rgba(103, 232, 249, 0.18) 0%, transparent 46%), radial-gradient(circle at 22% 76%, rgba(52, 211, 153, 0.11) 0%, transparent 42%), linear-gradient(150deg, #091524 0%, #12263C 100%)' }
+              : { backgroundColor: '#F5F9FF', backgroundImage: 'radial-gradient(circle at 76% 18%, rgba(2, 132, 199, 0.14) 0%, transparent 46%), radial-gradient(circle at 22% 76%, rgba(52, 211, 153, 0.10) 0%, transparent 42%), linear-gradient(145deg, #F5F9FF 0%, #E3EEFD 100%)' };
+          }
+          return isDark
+            ? { backgroundColor: '#0B131E', backgroundImage: 'radial-gradient(circle at 78% 18%, rgba(56, 189, 248, 0.15) 0%, transparent 42%), radial-gradient(circle at 18% 72%, rgba(52, 211, 153, 0.09) 0%, transparent 38%), radial-gradient(circle at 50% 50%, rgba(19, 32, 48, 0.96) 0%, #0B131E 100%)' }
+            : { backgroundColor: '#F8F9FF', backgroundImage: 'radial-gradient(circle at 78% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 44%), radial-gradient(circle at 18% 72%, rgba(52, 211, 153, 0.10) 0%, transparent 40%), linear-gradient(145deg, #F8F9FF 0%, #E7EEFE 100%)' };
+        }
+
+
+        useEffect(function () {
+          document.documentElement.classList.toggle('dark', isDark);
+          try { window.localStorage.setItem('billion_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        }, [isDark]);
+
+        var _company = useState(COMPANIES[0].id);
+        var selectedCompany = _company[0], setSelectedCompany = _company[1];
+
+        var _showPass = useState(false);
+        var showPass = _showPass[0], setShowPass = _showPass[1];
+
+        return h('div', { style: getAmbientBackdropStyle(), className: 'spatial-canvas-bg min-h-screen w-full overflow-x-hidden px-xl py-xl flex flex-col items-center justify-center relative' },
+
+          h('div', { className: 'absolute top-6 left-6 flex items-center gap-sm z-30' },
+            h('button', {
+              type: 'button',
+              onClick: function () {
+                var order = ['auto', 'dawn', 'zenith', 'midnight'];
+                setAmbientTone(function (cur) { return order[(order.indexOf(cur) + 1) % order.length]; });
+              },
+              className: 'inline-flex items-center gap-xs px-md h-10 rounded-full sticky-floating-header font-label text-label-sm text-light-primary dark:text-ice-cyan'
+            },
+              h('span', { className: 'material-symbols-outlined text-title-md', 'aria-hidden': 'true' }, 'ambient_screen'),
+              h('span', null, ambientTone === 'auto' ? 'نور: خودکار' : (ambientTone === 'dawn' ? 'نور: سپیده‌دم' : (ambientTone === 'zenith' ? 'نور: اوج روز' : 'نور: نیمه‌شب')))
+            ),
+            h('div', { className: 'relative' },
+              h('button', {
+                type: 'button',
+                onClick: function () { setNotifOpen(function (v) { return !v; }); },
+                'aria-label': 'سیستم اعلان هولوگرافیک',
+                className: 'relative w-10 h-10 rounded-full sticky-floating-header flex items-center justify-center text-light-on-surface dark:text-crisp-white'
+              },
+                h('span', { className: 'material-symbols-outlined text-headline-md', 'aria-hidden': 'true' }, 'notifications'),
+                h('span', { className: 'absolute top-2 right-2.5 w-2.5 h-2.5 rounded-full bg-ice-cyan depth-glow-z1' })
+              ),
+              notifOpen ? h('div', { className: 'absolute left-0 mt-sm w-72 holo-card rounded-xl p-md flex flex-col gap-xs z-50' },
+                h('span', { className: 'font-title text-title-md text-light-on-surface dark:text-crisp-white' }, 'هشدار امنیتی هولوگرافیک'),
+                h('div', { className: 'glass-subcard rounded-lg p-sm flex items-stretch gap-sm' },
+                  h('div', { className: 'w-1.5 rounded-full bg-emerald depth-glow-z1 shrink-0' }),
+                  h('span', { className: 'font-body text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'عمق ۱ • اتصال رمزنگاری‌شده به سرور خزانه برقرار است')
+                )
+              ) : null
+            ),
+            h('button', {
+              type: 'button',
+              onClick: function () { setIsDark(function (d) { return !d; }); },
+              'aria-label': 'تغییر حالت روشن و تاریک',
+              className: 'w-10 h-10 rounded-full glass-panel flex items-center justify-center text-light-on-surface dark:text-crisp-white'
+            },
+              h('span', { className: 'material-symbols-outlined text-headline-md', 'aria-hidden': 'true' }, isDark ? 'light_mode' : 'dark_mode')
+            )
+          ),
+
+          h(motion.main, {
+            initial: { opacity: 0, y: 14, scale: 0.98 },
+            animate: { opacity: 1, y: 0, scale: 1 },
+            transition: { type: 'spring', stiffness: 320, damping: 28 },
+            className: 'w-full max-w-md glass-panel rounded-xl p-2xl flex flex-col gap-xl'
+          },
+            h('header', { className: 'flex items-center gap-md' },
+              h('div', { className: 'w-12 h-12 rounded-xl bg-sky-accent/20 border border-ice-cyan/40 flex items-center justify-center cyan-glow shrink-0' },
+                h('span', { className: 'material-symbols-outlined text-light-primary dark:text-ice-cyan text-headline-lg', 'aria-hidden': 'true' }, 'deployed_code')
+              ),
+              h('div', { className: 'flex flex-col' },
+                h('h1', { className: 'font-headline text-headline-lg text-light-on-surface dark:text-crisp-white' }, 'ورود به Billion.co'),
+                h('p', { className: 'font-body text-body-sm text-light-on-surface-variant dark:text-cool-gray' }, 'احراز هویت دو‌عاملی و انتخاب شرکت')
+              )
+            ),
+
+            h('div', { className: 'glass-subcard rounded-xl p-md flex flex-col gap-xs border border-ice-cyan/30' },
+              h('div', { className: 'flex items-center justify-between gap-xs' },
+                h('span', { className: 'font-label text-label-sm text-light-primary dark:text-ice-cyan' }, 'پیش‌بینی لحظه‌ای جریان نقدینگی (' + forecastHorizon + ')'),
+                h('button', {
+                  type: 'button',
+                  onClick: function () { setForecastHorizon(function (h) { return h === '۳۰ روزه' ? '۶۰ روزه' : '۳۰ روزه'; }); },
+                  className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray hover:text-ice-cyan'
+                }, 'تغییر افق')
+              ),
+              h('div', { className: 'grid grid-cols-2 gap-sm' },
+                h('div', { className: 'glass-pill rounded-lg px-sm py-xs flex flex-col' },
+                  h('span', { className: 'font-body text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'ورودی پیش‌بینی'),
+                  h('span', { className: 'font-headline text-label-lg text-light-success dark:text-emerald tabular-nums' }, forecastHorizon === '۳۰ روزه' ? '۴,۸۵۰ م.ت' : '۹,۱۲۰ م.ت')
+                ),
+                h('div', { className: 'glass-pill rounded-lg px-sm py-xs flex flex-col' },
+                  h('span', { className: 'font-body text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'تراز خالص'),
+                  h('span', { className: 'font-headline text-label-lg text-light-primary dark:text-ice-cyan tabular-nums' }, forecastHorizon === '۳۰ روزه' ? '+۱,۷۳۰ م.ت' : '+۳,۲۵۰ م.ت')
+                )
+              )
+            ),
+            h('div', { className: 'flex flex-col gap-sm' },
+              h('span', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'انتخاب شخصیت حقوقی فعال'),
+              COMPANIES.map(function (c) {
+                var active = selectedCompany === c.id;
+                return h('button', {
+                  key: c.id,
+                  type: 'button',
+                  onClick: function () { setSelectedCompany(c.id); },
+                  className: 'w-full text-right glass-subcard rounded-lg p-md flex items-center justify-between gap-md transition-colors duration-state-change ' + (active ? 'active-card-glow border-light-primary dark:border-ice-cyan bg-light-surface-container dark:bg-dark-surface-container/80' : 'hover:border-light-outline dark:hover:border-crisp-white/20')
+                },
+                  h('div', { className: 'flex flex-col gap-xs' },
+                    h('span', { className: 'font-title text-title-md text-light-on-surface dark:text-crisp-white' }, c.name),
+                    h('span', { className: 'font-mono text-mono-sm text-light-on-surface-variant dark:text-cool-gray tabular-nums' }, 'شناسه ملی: ' + c.taxCode + ' • ' + c.year)
+                  ),
+                  h('span', { className: 'material-symbols-outlined text-title-md ' + (active ? 'text-light-primary dark:text-ice-cyan' : 'text-light-on-surface-variant dark:text-cool-gray'), 'aria-hidden': 'true' }, active ? 'radio_button_checked' : 'radio_button_unchecked')
+                );
+              })
+            ),
+
+            h('form', {
+              onSubmit: function (e) { e.preventDefault(); window.location.href = '../dashboard/Dashboard.html'; },
+              className: 'flex flex-col gap-md'
+            },
+              h('div', { className: 'flex flex-col gap-xs' },
+                h('label', { htmlFor: 'username', className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'نام کاربری یا کد ملی مدیر مالی'),
+                h('input', {
+                  id: 'username',
+                  type: 'text',
+                  defaultValue: 'cfo@novin-holding.ir',
+                  className: 'w-full rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/65 border border-light-outline-variant/60 dark:border-crisp-white/10 text-light-on-surface dark:text-crisp-white font-body text-body-md px-md py-sm focus:border-ice-cyan focus:ring-0'
+                })
+              ),
+
+              h('div', { className: 'flex flex-col gap-xs' },
+                h('label', { htmlFor: 'password', className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'گذرواژه امنیتی'),
+                h('div', { className: 'relative' },
+                  h('input', {
+                    id: 'password',
+                    type: showPass ? 'text' : 'password',
+                    defaultValue: '••••••••••••',
+                    className: 'w-full rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/65 border border-light-outline-variant/60 dark:border-crisp-white/10 text-light-on-surface dark:text-crisp-white font-body text-body-md px-md py-sm focus:border-ice-cyan focus:ring-0'
+                  }),
+                  h('button', {
+                    type: 'button',
+                    onClick: function () { setShowPass(function (v) { return !v; }); },
+                    'aria-label': 'نمایش گذرواژه',
+                    className: 'absolute left-3 top-2.5 text-light-on-surface-variant dark:text-cool-gray'
+                  },
+                    h('span', { className: 'material-symbols-outlined text-title-md', 'aria-hidden': 'true' }, showPass ? 'visibility_off' : 'visibility')
+                  )
+                )
+              ),
+
+              h('a', {
+                href: '../dashboard/Dashboard.html',
+                className: 'w-full inline-flex items-center justify-center gap-sm px-xl py-sm rounded-md bg-light-primary text-light-on-primary dark:bg-sky-accent dark:text-dark-on-primary hover:bg-ice-cyan font-label text-label-lg cyan-glow transition-colors duration-state-change mt-sm'
+              },
+                h('span', { className: 'material-symbols-outlined text-title-md', 'aria-hidden': 'true' }, 'fingerprint'),
+                h('span', { 'data-design-text-token': 'label-lg' }, 'ورود به هسته مالی')
+              )
+            )
+          )
+        );
+      }
+
+      var rootEl = document.getElementById('app-root');
+      if (ReactDOM.createRoot) ReactDOM.createRoot(rootEl).render(h(App));
+      else ReactDOM.render(h(App), rootEl);
+    })();
+  </script>
+
+
+</body></html>

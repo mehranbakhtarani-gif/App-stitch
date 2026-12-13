@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billion.co — فرم‌های چک، تنخواه و مغایرت بانکی</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ice-cyan': '#67E8F9',
+        'sky-accent': '#38BDF8',
+        'emerald': '#34D399',
+        'amber-warn': '#F59E0B',
+        'coral-alert': '#FB7185',
+        'obsidian': '#0B131E',
+        'slate-backdrop': '#132030',
+        'glass-surface': '#121C2A',
+        'crisp-white': '#F8FAFC',
+        'cool-gray': '#94A3B8',
+        'light-primary': '#00668A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#38BDF8',
+        'light-on-primary-container': '#004965',
+        'light-secondary': '#42617C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BDDEFD',
+        'light-on-secondary-container': '#43627D',
+        'light-tertiary': '#855300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F1A02B',
+        'light-on-tertiary-container': '#613B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#047857',
+        'light-warning': '#92400E',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#141C27',
+        'light-surface': '#F8F9FF',
+        'light-surface-container-low': '#EFF3FF',
+        'light-surface-container': '#E7EEFE',
+        'light-surface-container-high': '#E1E8F9',
+        'light-surface-container-highest': '#DBE3F3',
+        'light-on-surface': '#141C27',
+        'light-on-surface-variant': '#3E484F',
+        'light-outline': '#6E7980',
+        'light-outline-variant': '#BDC8D1',
+        'dark-primary': '#67E8F9',
+        'dark-on-primary': '#00354A',
+        'dark-primary-container': '#38BDF8',
+        'dark-on-primary-container': '#002B3D',
+        'dark-secondary': '#AACAE9',
+        'dark-on-secondary': '#0F334C',
+        'dark-secondary-container': '#294A64',
+        'dark-on-secondary-container': '#CCE5FF',
+        'dark-tertiary': '#FFC176',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#F1A02B',
+        'dark-on-tertiary-container': '#3B2200',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B131E',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B131E',
+        'dark-surface-container-lowest': '#070F19',
+        'dark-surface-container-low': '#121C2A',
+        'dark-surface-container': '#162233',
+        'dark-surface-container-high': '#1D2C40',
+        'dark-surface-container-highest': '#26374E',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .spatial-canvas-bg {
+      background-color: #F8F9FF;
+      background-image: linear-gradient(rgba(0, 102, 138, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 102, 138, 0.03) 1px, transparent 1px), radial-gradient(circle at 78% 18%, rgba(56, 189, 248, 0.18) 0%, transparent 45%), linear-gradient(135deg, #F8F9FF 0%, #E7EEFE 100%);
+      background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+    }
+    html.dark .spatial-canvas-bg {
+      background-color: #0B131E;
+      background-image: linear-gradient(rgba(103, 232, 249, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(103, 232, 249, 0.025) 1px, transparent 1px), radial-gradient(circle at 78% 18%, rgba(56, 189, 248, 0.15) 0%, transparent 42%), radial-gradient(circle at 50% 50%, rgba(19, 32, 48, 0.95) 0%, #0B131E 100%);
+      background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+    }
+    .glass-panel { background: rgba(255, 255, 255, 0.76); backdrop-filter: blur(28px) saturate(160%); border: 1px solid rgba(189, 200, 209, 0.72); box-shadow: 0 22px 52px rgba(0, 102, 138, 0.11); }
+    html.dark .glass-panel { background: linear-gradient(155deg, rgba(18, 28, 42, 0.72) 0%, rgba(11, 19, 30, 0.64) 100%); backdrop-filter: blur(28px) saturate(160%); border: 1px solid rgba(103, 232, 249, 0.28); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.54), 0 0 22px rgba(56, 189, 248, 0.08), inset 0 1px 0 rgba(103, 232, 249, 0.22); }
+    .glass-subcard { background: rgba(239, 243, 255, 0.76); backdrop-filter: blur(20px); border: 1px solid rgba(189, 200, 209, 0.65); }
+    html.dark .glass-subcard { background: linear-gradient(160deg, rgba(14, 24, 38, 0.68) 0%, rgba(9, 16, 26, 0.62) 100%); border: 1px solid rgba(103, 232, 249, 0.20); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(103, 232, 249, 0.14); }
+    .cyan-glow { box-shadow: 0 0 20px rgba(2, 132, 199, 0.32), 0 0 0 1px rgba(2, 132, 199, 0.28); }
+    html.dark .cyan-glow { box-shadow: 0 0 26px rgba(103, 232, 249, 0.40), 0 0 0 1px rgba(103, 232, 249, 0.32); }
+    .active-card-glow { border-color: rgba(2, 132, 199, 0.82) !important; box-shadow: 0 18px 42px rgba(2, 132, 199, 0.16), 0 0 22px rgba(2, 132, 199, 0.30) !important; }
+    html.dark .active-card-glow { border-color: rgba(103, 232, 249, 0.78) !important; box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48), 0 0 26px rgba(103, 232, 249, 0.32) !important; }
+    .sticky-floating-header {
+      position: sticky;
+      top: 20px;
+      z-index: 40;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.30) 0%, rgba(248, 250, 255, 0.16) 100%);
+      backdrop-filter: blur(var(--header-blur, 52px)) saturate(var(--header-sat, 195%));
+      -webkit-backdrop-filter: blur(var(--header-blur, 52px)) saturate(var(--header-sat, 195%));
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      box-shadow: 0 14px 36px -6px rgba(15, 23, 42, 0.08), inset 0 1.5px 0 rgba(255, 255, 255, 0.90), inset 0 0 24px rgba(255, 255, 255, 0.16);
+    }
+    html.dark .sticky-floating-header {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(15, 23, 42, 0.14) 55%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(var(--header-blur, 52px)) saturate(var(--header-sat, 195%));
+      -webkit-backdrop-filter: blur(var(--header-blur, 52px)) saturate(var(--header-sat, 195%));
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.36), inset 0 1.5px 0 rgba(255, 255, 255, 0.24), inset 0 0 28px rgba(255, 255, 255, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface dark:bg-obsidian dark:text-crisp-white font-body antialiased">
+  <div id="app-root" class="min-h-[1024px] w-full" data-stitch-vh="min-h-[1024px]===min-h-screen"></div>
+
+  <script>
+    (function () {
+      var React = window.React;
+      var ReactDOM = window.ReactDOM;
+      var h = React.createElement;
+      var useState = React.useState;
+      var useEffect = React.useEffect;
+
+      function toPersianDigits(num) {
+        var digits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return String(num).replace(/\d/g, function (d) { return digits[Number(d)]; });
+      }
+      function fmt(n) { return toPersianDigits(Math.round(n).toLocaleString('en-US')); }
+
+      function App() {
+        var _theme = useState(true);
+        var isDark = _theme[0], setIsDark = _theme[1];
+        useEffect(function () { document.documentElement.classList.toggle('dark', isDark); }, [isDark]);
+
+        var _chequeType = useState('دریافتی');
+        var chequeType = _chequeType[0], setChequeType = _chequeType[1];
+        var _sayad = useState('9842105738914420');
+        var sayad = _sayad[0], setSayad = _sayad[1];
+        var _serial = useState('۴۵۹۲۰۱');
+        var serial = _serial[0], setSerial = _serial[1];
+        var _bank = useState('بانک سامان — شعبه مرکزی');
+        var bank = _bank[0], setBank = _bank[1];
+        var _amount = useState('850000000');
+        var amount = _amount[0], setAmount = _amount[1];
+        var _due = useState('۱۴۰۵/۰۹/۲۵');
+        var due = _due[0], setDue = _due[1];
+        var _party = useState('شرکت مهندسی آفتاب — بابت فاکتور #۱۰۴۲');
+        var party = _party[0], setParty = _party[1];
+        var _opMsg = useState('');
+        var opMsg = _opMsg[0], setOpMsg = _opMsg[1];
+
+        var sayadValid = /^\d{16}$/.test(sayad.trim());
+
+        var _pettyHolder = useState('علیرضا کریمی — تنخواه‌گردان ستاد');
+        var pettyHolder = _pettyHolder[0], setPettyHolder = _pettyHolder[1];
+        var _pettyTitle = useState('خرید ملزومات اداری و پیک اسناد');
+        var pettyTitle = _pettyTitle[0], setPettyTitle = _pettyTitle[1];
+        var _pettyAmt = useState('42500000');
+        var pettyAmt = _pettyAmt[0], setPettyAmt = _pettyAmt[1];
+
+        var _reconRows = useState([
+          { id: 1, date: '۱۴۰۵/۰۹/۱۸', bankDesc: 'واریز شاپرک #۸۸۲۱', bankAmt: 320000000, bookAmt: 320000000, matched: true },
+          { id: 2, date: '۱۴۰۵/۰۹/۱۹', bankDesc: 'کارمزد انتقال ساتنا', bankAmt: -150000, bookAmt: 0, matched: false },
+          { id: 3, date: '۱۴۰۵/۰۹/۲۰', bankDesc: 'وصول چک صیادی #۹۸۴۲۱', bankAmt: 850000000, bookAmt: 850000000, matched: true }
+        ]);
+        var reconRows = _reconRows[0], setReconRows = _reconRows[1];
+
+        var unmatchedCount = reconRows.filter(function (r) { return !r.matched; }).length;
+
+        return h('div', { className: 'spatial-canvas-bg min-h-screen w-full px-xl py-lg flex flex-col gap-lg items-center' },
+          h('header', { className: 'w-full max-w-7xl sticky-floating-header sticky top-4 rounded-full px-xl py-md flex flex-wrap items-center justify-between gap-md z-40' },
+            h('div', { className: 'flex items-center gap-md' },
+              h('a', { href: '../treasury/Treasury.html', className: 'inline-flex items-center gap-xs px-md py-xs rounded-full glass-subcard text-light-on-surface dark:text-crisp-white' },
+                h('span', { className: 'material-symbols-outlined text-title-md', 'aria-hidden': 'true' }, 'arrow_forward'),
+                h('span', { className: 'font-label text-label-sm' }, 'بازگشت به خزانه‌داری')
+              ),
+              h('h1', { className: 'font-headline text-headline-md text-light-on-surface dark:text-crisp-white' }, 'فرم‌های چک صیادی، تنخواه‌گردان و مغایرت‌گیری بانکی')
+            ),
+            h('div', { className: 'flex items-center gap-sm' },
+              h('button', { type: 'button', onClick: function () { setOpMsg('ویزارد ثبت دسته‌ای چک (Batch Wizard) باز شد.'); }, className: 'px-md py-xs rounded-full glass-subcard border border-ice-cyan/40 font-label text-label-sm text-light-primary dark:text-ice-cyan' }, 'ثبت دسته‌ای چک (Batch Wizard)'),
+              h('button', { type: 'button', onClick: function () { setOpMsg('تقویم سررسید چک‌ها برای آذر ۱۴۰۵ همگام‌سازی شد.'); }, className: 'px-md py-xs rounded-full glass-subcard font-label text-label-sm text-light-on-surface dark:text-crisp-white' }, 'تقویم سررسید چک‌ها'),
+              h('button', { type: 'button', onClick: function () { setOpMsg('صندوق مرکزی و شیفت مالی بسته و تراز نهایی ثبت شد.'); }, className: 'px-md py-xs rounded-full bg-amber-warn/20 dark:bg-obsidian/70 border border-amber-warn/40 font-label text-label-sm text-light-warning dark:text-amber-warn' }, 'بستن صندوق و شیفت (Cash Shift Close)'),
+              h('button', { type: 'button', onClick: function () { setIsDark(function (d) { return !d; }); }, 'aria-label': 'تغییر تم', className: 'w-10 h-10 rounded-full glass-subcard flex items-center justify-center' },
+                h('span', { className: 'material-symbols-outlined text-title-md', 'aria-hidden': 'true' }, isDark ? 'light_mode' : 'dark_mode')
+              )
+            )
+          ),
+
+          h('main', { className: 'w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch' },
+            // CHEQUE ENTRY & LIFECYCLE FORM (7 COLS)
+            h('section', { className: 'lg:col-span-7 glass-panel active-card-glow rounded-xl p-xl flex flex-col gap-md' },
+              h('h2', { className: 'font-title text-title-md text-light-on-surface dark:text-crisp-white' }, 'فرم ثبت و چرخه عمر چک صیادی'),
+              h('div', { className: 'grid grid-cols-3 gap-sm' },
+                ['دریافتی', 'پرداختی', 'ضمانتی'].map(function (t) {
+                  var active = chequeType === t;
+                  return h('button', {
+                    key: t, type: 'button', onClick: function () { setChequeType(t); },
+                    className: 'py-sm rounded-lg border font-label text-label-lg ' + (active ? 'bg-sky-accent/20 border-ice-cyan/70 text-light-primary dark:text-ice-cyan active-card-glow' : 'glass-subcard text-light-on-surface-variant dark:text-cool-gray')
+                  }, 'چک ' + t);
+                })
+              ),
+              h('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-md' },
+                h('div', { className: 'flex flex-col gap-xs' },
+                  h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'شناسه صیاد (۱۶ رقمی) *'),
+                  h('input', { type: 'text', value: sayad, onChange: function (e) { setSayad(e.target.value); }, className: 'rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border px-md py-sm font-mono text-mono-sm tabular-nums ' + (sayadValid ? 'border-light-outline-variant/60 dark:border-crisp-white/15' : 'border-coral-alert') }),
+                  !sayadValid ? h('span', { className: 'font-label text-label-sm text-light-error dark:text-coral-alert' }, 'شناسه صیاد باید دقیقاً ۱۶ رقم باشد') : null
+                ),
+                h('div', { className: 'flex flex-col gap-xs' },
+                  h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'شماره سریال چک'),
+                  h('input', { type: 'text', value: serial, onChange: function (e) { setSerial(e.target.value); }, className: 'rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-sm font-mono text-mono-sm tabular-nums' })
+                ),
+                h('div', { className: 'flex flex-col gap-xs' },
+                  h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'بانک و شعبه'),
+                  h('input', { type: 'text', value: bank, onChange: function (e) { setBank(e.target.value); }, className: 'rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-sm font-body text-body-md' })
+                ),
+                h('div', { className: 'flex flex-col gap-xs' },
+                  h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'مبلغ چک (ریال)'),
+                  h('input', { type: 'number', value: amount, onChange: function (e) { setAmount(e.target.value); }, className: 'rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-sm font-mono text-mono-sm tabular-nums' })
+                ),
+                h('div', { className: 'flex flex-col gap-xs' },
+                  h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'تاریخ سررسید شمسی'),
+                  h('input', { type: 'text', value: due, onChange: function (e) { setDue(e.target.value); }, className: 'rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-sm font-body text-body-md tabular-nums' })
+                ),
+                h('div', { className: 'flex flex-col gap-xs' },
+                  h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray' }, 'بابت / طرف‌حساب'),
+                  h('input', { type: 'text', value: party, onChange: function (e) { setParty(e.target.value); }, className: 'rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-sm font-body text-body-md' })
+                )
+              ),
+              h('div', { className: 'flex flex-wrap items-center gap-sm pt-sm border-t border-light-outline-variant/60 dark:border-crisp-white/10' },
+                h('button', { type: 'button', onClick: function () { setOpMsg('چک صیادی به تامین‌کننده پارس واگذار (خرج) شد.'); }, className: 'px-md py-sm rounded-md bg-sky-accent/15 border border-ice-cyan/40 text-light-primary dark:text-ice-cyan font-label text-label-sm' }, 'خرج کردن چک (واگذاری به غیر)'),
+                h('button', { type: 'button', onClick: function () { setOpMsg('وصول / پاس شدن چک با موفقیت در دفتر بانک ثبت شد ✓'); }, className: 'px-md py-sm rounded-md bg-emerald/20 border border-emerald/40 text-light-success dark:text-emerald font-label text-label-sm' }, 'وصول / پاس کردن'),
+                h('button', { type: 'button', onClick: function () { setOpMsg('وضعیت چک به «برگشتی» تغییر یافت و سند برگشت صادر شد.'); }, className: 'px-md py-sm rounded-md bg-coral-alert/20 border border-coral-alert/40 text-light-error dark:text-coral-alert font-label text-label-sm' }, 'ثبت برگشتی')
+              ),
+              opMsg ? h('div', { className: 'rounded-lg bg-sky-accent/15 border border-ice-cyan/40 px-md py-sm font-label text-label-sm text-light-primary dark:text-ice-cyan' }, opMsg) : null
+            ),
+
+            // PETTY CASH & BANK RECONCILIATION (5 COLS)
+            h('div', { className: 'lg:col-span-5 flex flex-col gap-lg' },
+              h('section', { className: 'glass-panel rounded-xl p-xl flex flex-col gap-md' },
+                h('h2', { className: 'font-title text-title-md text-light-on-surface dark:text-crisp-white' }, 'ثبت هزینه از تنخواه‌گردان'),
+                h('div', { className: 'flex flex-col gap-sm' },
+                  h('input', { type: 'text', value: pettyHolder, onChange: function (e) { setPettyHolder(e.target.value); }, className: 'rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-xs font-body text-body-sm' }),
+                  h('input', { type: 'text', value: pettyTitle, onChange: function (e) { setPettyTitle(e.target.value); }, className: 'rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-xs font-body text-body-sm' }),
+                  h('div', { className: 'flex items-center gap-sm' },
+                    h('input', { type: 'number', value: pettyAmt, onChange: function (e) { setPettyAmt(e.target.value); }, className: 'flex-1 rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-xs font-mono text-mono-sm tabular-nums' }),
+                    h('button', { type: 'button', onClick: function () { setOpMsg('هزینه تنخواه به مبلغ ' + fmt(Number(pettyAmt)) + ' ریال ثبت شد.'); }, className: 'relative z-10 px-md py-xs rounded-md bg-light-primary text-light-on-primary dark:bg-sky-accent dark:text-obsidian font-label text-label-sm cyan-glow' }, 'ثبت هزینه تنخواه')
+                  )
+                )
+              ),
+
+              h('section', { className: 'glass-panel rounded-xl p-xl flex flex-col gap-md flex-1' },
+                h('div', { className: 'flex items-center justify-between' },
+                  h('h2', { className: 'font-title text-title-md text-light-on-surface dark:text-crisp-white' }, 'مغایرت‌گیری بانکی (صورت‌حساب در برابر دفتر)'),
+                  h('span', { className: 'px-sm py-0.5 rounded-full font-label text-label-sm ' + (unmatchedCount === 0 ? 'bg-emerald/15 text-light-success dark:text-emerald' : 'bg-amber-warn/15 text-light-warning dark:text-amber-warn') }, unmatchedCount === 0 ? 'تراز کامل' : toPersianDigits(unmatchedCount) + ' مورد باز')
+                ),
+                h('div', { className: 'flex flex-col gap-xs' },
+                  reconRows.map(function (r) {
+                    return h('label', { key: r.id, className: 'glass-subcard rounded-lg p-sm flex items-center justify-between gap-sm cursor-pointer' },
+                      h('div', { className: 'flex items-center gap-sm' },
+                        h('input', {
+                          type: 'checkbox', checked: r.matched,
+                          onChange: function () { setReconRows(function (prev) { return prev.map(function (x) { return x.id === r.id ? Object.assign({}, x, { matched: !x.matched }) : x; }); }); },
+                          className: 'w-4 h-4 rounded text-sky-accent'
+                        }),
+                        h('div', { className: 'flex flex-col' },
+                          h('span', { className: 'font-body text-body-sm text-light-on-surface dark:text-crisp-white' }, r.bankDesc),
+                          h('span', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray tabular-nums' }, r.date)
+                        )
+                      ),
+                      h('span', { className: 'font-mono text-mono-sm tabular-nums ' + (r.matched ? 'text-light-success dark:text-emerald' : 'text-light-warning dark:text-amber-warn') }, fmt(r.bankAmt) + ' ریال')
+                    );
+                  })
+                )
+              )
+            )
+          )
+        );
+      }
+
+      var rootEl = document.getElementById('app-root');
+      if (ReactDOM.createRoot) ReactDOM.createRoot(rootEl).render(h(App));
+      else ReactDOM.render(h(App), rootEl);
+    })();
+  </script>
+
+
+</body></html>

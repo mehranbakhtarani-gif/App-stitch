@@ -1,0 +1,503 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billion.co — فرم کدینگ حسابداری و مراکز هزینه</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ice-cyan': '#67E8F9',
+        'sky-accent': '#38BDF8',
+        'emerald': '#34D399',
+        'amber-warn': '#F59E0B',
+        'coral-alert': '#FB7185',
+        'obsidian': '#0B131E',
+        'slate-backdrop': '#132030',
+        'glass-surface': '#121C2A',
+        'crisp-white': '#F8FAFC',
+        'cool-gray': '#94A3B8',
+        'light-primary': '#00668A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#38BDF8',
+        'light-on-primary-container': '#004965',
+        'light-secondary': '#42617C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BDDEFD',
+        'light-on-secondary-container': '#43627D',
+        'light-tertiary': '#855300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F1A02B',
+        'light-on-tertiary-container': '#613B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#047857',
+        'light-warning': '#92400E',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#141C27',
+        'light-surface': '#F8F9FF',
+        'light-surface-container-low': '#EFF3FF',
+        'light-surface-container': '#E7EEFE',
+        'light-surface-container-high': '#E1E8F9',
+        'light-surface-container-highest': '#DBE3F3',
+        'light-on-surface': '#141C27',
+        'light-on-surface-variant': '#3E484F',
+        'light-outline': '#6E7980',
+        'light-outline-variant': '#BDC8D1',
+        'dark-primary': '#67E8F9',
+        'dark-on-primary': '#00354A',
+        'dark-primary-container': '#38BDF8',
+        'dark-on-primary-container': '#002B3D',
+        'dark-secondary': '#AACAE9',
+        'dark-on-secondary': '#0F334C',
+        'dark-secondary-container': '#294A64',
+        'dark-on-secondary-container': '#CCE5FF',
+        'dark-tertiary': '#FFC176',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#F1A02B',
+        'dark-on-tertiary-container': '#3B2200',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B131E',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B131E',
+        'dark-surface-container-lowest': '#070F19',
+        'dark-surface-container-low': '#121C2A',
+        'dark-surface-container': '#162233',
+        'dark-surface-container-high': '#1D2C40',
+        'dark-surface-container-highest': '#26374E',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .spatial-canvas-bg {
+      background-color: #F8F9FF;
+      background-image:
+        linear-gradient(rgba(0, 102, 138, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 102, 138, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 78% 18%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 18% 72%, rgba(52, 211, 153, 0.12) 0%, transparent 40%),
+        linear-gradient(135deg, #F8F9FF 0%, #E7EEFE 100%);
+      background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%;
+    }
+    html.dark .spatial-canvas-bg {
+      background-color: #0B131E;
+      background-image:
+        linear-gradient(rgba(103, 232, 249, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(103, 232, 249, 0.025) 1px, transparent 1px),
+        radial-gradient(circle at 78% 18%, rgba(56, 189, 248, 0.15) 0%, transparent 42%),
+        radial-gradient(circle at 18% 72%, rgba(52, 211, 153, 0.09) 0%, transparent 38%),
+        radial-gradient(circle at 50% 50%, rgba(19, 32, 48, 0.95) 0%, #0B131E 100%);
+      background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid rgba(189, 200, 209, 0.72);
+      box-shadow: 0 22px 52px rgba(0, 102, 138, 0.11), inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+    }
+    html.dark .glass-panel {
+      background: linear-gradient(155deg, rgba(18, 28, 42, 0.72) 0%, rgba(11, 19, 30, 0.64) 100%);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid rgba(103, 232, 249, 0.28);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.54), 0 0 22px rgba(56, 189, 248, 0.08), inset 0 1px 0 rgba(103, 232, 249, 0.22), inset 0 0 28px rgba(103, 232, 249, 0.04);
+    }
+    .glass-subcard {
+      background: rgba(239, 243, 255, 0.76);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid rgba(189, 200, 209, 0.65);
+      box-shadow: 0 10px 28px rgba(0, 102, 138, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+    }
+    html.dark .glass-subcard {
+      background: linear-gradient(160deg, rgba(14, 24, 38, 0.68) 0%, rgba(9, 16, 26, 0.62) 100%);
+      border: 1px solid rgba(103, 232, 249, 0.20);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(103, 232, 249, 0.14), inset 0 0 18px rgba(56, 189, 248, 0.03);
+    }
+    .cyan-glow { box-shadow: 0 0 20px rgba(2, 132, 199, 0.32), 0 0 0 1px rgba(2, 132, 199, 0.28); }
+    html.dark .cyan-glow { box-shadow: 0 0 26px rgba(103, 232, 249, 0.40), 0 0 0 1px rgba(103, 232, 249, 0.32); }
+    .active-card-glow { border-color: rgba(2, 132, 199, 0.82) !important; box-shadow: 0 18px 42px rgba(2, 132, 199, 0.16), 0 0 22px rgba(2, 132, 199, 0.30) !important; }
+    html.dark .active-card-glow { border-color: rgba(103, 232, 249, 0.78) !important; box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48), 0 0 26px rgba(103, 232, 249, 0.32) !important; }
+    .sticky-floating-header {
+      position: sticky;
+      top: 20px;
+      z-index: 40;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.30) 0%, rgba(248, 250, 255, 0.16) 100%);
+      backdrop-filter: blur(var(--header-blur, 52px)) saturate(var(--header-sat, 195%));
+      -webkit-backdrop-filter: blur(var(--header-blur, 52px)) saturate(var(--header-sat, 195%));
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      box-shadow: 0 14px 36px -6px rgba(15, 23, 42, 0.08), inset 0 1.5px 0 rgba(255, 255, 255, 0.90), inset 0 0 24px rgba(255, 255, 255, 0.16);
+    }
+    html.dark .sticky-floating-header {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(15, 23, 42, 0.14) 55%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(var(--header-blur, 52px)) saturate(var(--header-sat, 195%));
+      -webkit-backdrop-filter: blur(var(--header-blur, 52px)) saturate(var(--header-sat, 195%));
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.36), inset 0 1.5px 0 rgba(255, 255, 255, 0.24), inset 0 0 28px rgba(255, 255, 255, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface dark:bg-obsidian dark:text-crisp-white font-body antialiased">
+  <div id="app-root" class="min-h-[1024px] w-full" data-stitch-vh="min-h-[1024px]===min-h-screen"></div>
+
+  <script>
+    (function () {
+      var React = window.React;
+      var ReactDOM = window.ReactDOM;
+      var MotionLib = window.Motion;
+      var h = React.createElement;
+      var useState = React.useState;
+      var useEffect = React.useEffect;
+      var motion = MotionLib.motion;
+
+      var EXISTING_CODES = ['1101', '1102', '2101', '4101', '5101'];
+
+      var INITIAL_ACCOUNTS = [
+        { code: '1101', level: 'معین', title: 'موجودی نقد و بانک‌های ریالی', nature: 'بدهکار', group: 'ترازنامه‌ای — دارایی جاری', currency: false, costCenter: false, active: true },
+        { code: '110204', level: 'تفصیلی', title: 'حساب ارزی درهم امارات — بانک صادرات', nature: 'بدهکار', group: 'ترازنامه‌ای — دارایی جاری', currency: true, costCenter: false, active: true },
+        { code: '5101', level: 'کل', title: 'هزینه‌های عمومی، اداری و حقوق', nature: 'بدهکار', group: 'سود و زیانی — هزینه‌های عملیاتی', currency: false, costCenter: true, active: true }
+      ];
+
+      function App() {
+        var _theme = useState(true);
+        var isDark = _theme[0], setIsDark = _theme[1];
+        useEffect(function () {
+          document.documentElement.classList.toggle('dark', isDark);
+        }, [isDark]);
+
+        var _level = useState('معین');
+        var level = _level[0], setLevel = _level[1];
+
+        var _code = useState('1103');
+        var code = _code[0], setCode = _code[1];
+
+        var _title = useState('اسناد دریافتنی تجاری و چک‌های صیادی');
+        var title = _title[0], setTitle = _title[1];
+
+        var _nature = useState('بدهکار');
+        var nature = _nature[0], setNature = _nature[1];
+
+        var _group = useState('ترازنامه‌ای — دارایی جاری');
+        var group = _group[0], setGroup = _group[1];
+
+        var _isCurrency = useState(false);
+        var isCurrency = _isCurrency[0], setIsCurrency = _isCurrency[1];
+
+        var _hasCostCenter = useState(true);
+        var hasCostCenter = _hasCostCenter[0], setHasCostCenter = _hasCostCenter[1];
+
+        var _isActive = useState(true);
+        var isActive = _isActive[0], setIsActive = _isActive[1];
+
+        var _costCenterName = useState('مرکز هزینه ستاد مرکزی تهران');
+        var costCenterName = _costCenterName[0], setCostCenterName = _costCenterName[1];
+
+        var _accounts = useState(INITIAL_ACCOUNTS);
+        var accounts = _accounts[0], setAccounts = _accounts[1];
+
+        var _statusMsg = useState('');
+        var statusMsg = _statusMsg[0], setStatusMsg = _statusMsg[1];
+
+        var isDuplicateCode = EXISTING_CODES.indexOf(code.trim()) !== -1;
+        var isCodeEmpty = !code.trim();
+        var isTitleEmpty = !title.trim();
+        var hasValidationError = isDuplicateCode || isCodeEmpty || isTitleEmpty;
+
+        function handleCreateAccount(e) {
+          e.preventDefault();
+          if (hasValidationError) return;
+          setAccounts(function (prev) {
+            return [{ code: code.trim(), level: level, title: title.trim(), nature: nature, group: group, currency: isCurrency, costCenter: hasCostCenter, active: isActive }].concat(prev);
+          });
+          setStatusMsg('سرفصل «' + title.trim() + '» با کد ' + code.trim() + ' با موفقیت ایجاد شد.');
+        }
+
+        return h('div', { className: 'spatial-canvas-bg min-h-screen w-full px-xl py-lg flex flex-col gap-lg items-center' },
+          // CONTEXTUAL MODAL HEADER
+          h('header', { className: 'w-full max-w-6xl sticky-floating-header sticky top-4 rounded-full px-xl py-md flex flex-wrap items-center justify-between gap-md z-40' },
+            h('div', { className: 'flex items-center gap-md' },
+              h('a', {
+                href: '../budgeting/Budgeting.html',
+                className: 'inline-flex items-center gap-xs px-md py-xs rounded-full glass-subcard text-light-on-surface dark:text-crisp-white'
+              },
+                h('span', { className: 'material-symbols-outlined text-title-md', 'aria-hidden': 'true' }, 'arrow_forward'),
+                h('span', { className: 'font-label text-label-sm', 'data-design-text-token': 'label-sm' }, 'بازگشت به بودجه و مراکز هزینه')
+              ),
+              h('div', { className: 'flex flex-col' },
+                h('h1', { className: 'font-headline text-headline-md text-light-on-surface dark:text-crisp-white', 'data-design-text-token': 'headline-md' }, 'مدیریت کدینگ حسابداری و مراکز هزینه'),
+                h('span', { className: 'font-body text-body-sm text-light-on-surface-variant dark:text-crisp-white/85', 'data-design-text-token': 'body-sm' }, 'ایجاد و ویرایش سرفصل‌های کل، معین، تفصیلی و انتساب مرکز هزینه')
+              )
+            ),
+            h('div', { className: 'flex items-center gap-sm' },
+              h('span', { className: 'px-md py-xs rounded-full bg-sky-accent/15 border border-ice-cyan/40 font-label text-label-sm text-light-primary dark:text-ice-cyan', 'data-design-text-token': 'label-sm' }, 'فرم عملیاتی کدینگ'),
+              h('button', {
+                type: 'button',
+                onClick: function () { setIsDark(function (d) { return !d; }); },
+                'aria-label': 'تغییر تم',
+                className: 'w-10 h-10 rounded-full glass-subcard flex items-center justify-center text-light-on-surface dark:text-crisp-white'
+              }, h('span', { className: 'material-symbols-outlined text-title-md', 'aria-hidden': 'true' }, isDark ? 'light_mode' : 'dark_mode'))
+            )
+          ),
+
+          // MAIN BENTO FORM & LIVE HIERARCHY PREVIEW
+          h('main', { className: 'w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch' },
+            // LEFT/RIGHT FORM PANEL (8 COLS)
+            h('section', { className: 'lg:col-span-8 glass-panel active-card-glow rounded-xl p-xl flex flex-col gap-lg' },
+              h('div', { className: 'flex items-center justify-between gap-md pb-md border-b border-light-outline-variant/60 dark:border-crisp-white/10' },
+                h('div', { className: 'flex items-center gap-sm' },
+                  h('div', { className: 'w-10 h-10 rounded-xl bg-sky-accent/20 border border-ice-cyan/40 flex items-center justify-center cyan-glow' },
+                    h('span', { className: 'material-symbols-outlined text-light-primary dark:text-ice-cyan text-headline-md', 'aria-hidden': 'true' }, 'account_tree')
+                  ),
+                  h('div', { className: 'flex flex-col' },
+                    h('h2', { className: 'font-title text-title-md text-light-on-surface dark:text-crisp-white', 'data-design-text-token': 'title-md' }, 'مشخصات سرفصل حساب جدید'),
+                    h('span', { className: 'font-body text-body-sm text-light-on-surface-variant dark:text-cool-gray', 'data-design-text-token': 'body-sm' }, 'تمامی فیلدهای ستاره‌دار پیش از ثبت نهایی اعتبارسنجی می‌شوند')
+                  )
+                ),
+                h('button', {
+                  type: 'button',
+                  onClick: function () { setCode('1101'); },
+                  className: 'px-md py-xs rounded-full glass-subcard font-label text-label-sm text-light-warning dark:text-amber-warn border border-amber-warn/30'
+                }, 'تست خطای کد تکراری')
+              ),
+
+              h('form', { onSubmit: handleCreateAccount, className: 'flex flex-col gap-lg' },
+                // Account Level (کل / معین / تفصیلی)
+                h('div', { className: 'flex flex-col gap-xs' },
+                  h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray', 'data-design-text-token': 'label-sm' }, 'سطح حساب *'),
+                  h('div', { className: 'grid grid-cols-3 gap-sm', role: 'radiogroup', 'aria-label': 'سطح حساب' },
+                    ['کل', 'معین', 'تفصیلی'].map(function (lvl) {
+                      var activeLvl = level === lvl;
+                      return h('button', {
+                        key: lvl,
+                        type: 'button',
+                        onClick: function () { setLevel(lvl); },
+                        className: 'py-sm px-md rounded-lg border font-label text-label-lg transition-colors ' + (activeLvl ? 'bg-sky-accent/20 border-light-primary/70 dark:border-ice-cyan/70 text-light-primary dark:text-ice-cyan active-card-glow' : 'glass-subcard text-light-on-surface dark:text-crisp-white')
+                      }, lvl);
+                    })
+                  )
+                ),
+
+                // Code & Title
+                h('div', { className: 'grid grid-cols-1 md:grid-cols-12 gap-md' },
+                  h('div', { className: 'md:col-span-4 flex flex-col gap-xs' },
+                    h('label', { htmlFor: 'acc-code', className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray', 'data-design-text-token': 'label-sm' }, 'کد حساب *'),
+                    h('input', {
+                      id: 'acc-code',
+                      type: 'text',
+                      value: code,
+                      onChange: function (e) { setCode(e.target.value); setStatusMsg(''); },
+                      className: 'w-full rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border px-md py-sm font-mono text-mono-sm text-light-on-surface dark:text-crisp-white tabular-nums focus:ring-0 ' + (isDuplicateCode || isCodeEmpty ? 'border-coral-alert' : 'border-light-outline-variant/60 dark:border-crisp-white/15 focus:border-ice-cyan')
+                    }),
+                    isDuplicateCode ? h('span', { className: 'font-label text-label-sm text-light-error dark:text-coral-alert', role: 'alert' }, 'خطا: این کد حساب قبلاً در درخت کدینگ ثبت شده است') : null,
+                    isCodeEmpty ? h('span', { className: 'font-label text-label-sm text-light-error dark:text-coral-alert', role: 'alert' }, 'وارد کردن کد حساب الزامی است') : null
+                  ),
+                  h('div', { className: 'md:col-span-8 flex flex-col gap-xs' },
+                    h('label', { htmlFor: 'acc-title', className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray', 'data-design-text-token': 'label-sm' }, 'عنوان حساب *'),
+                    h('input', {
+                      id: 'acc-title',
+                      type: 'text',
+                      value: title,
+                      onChange: function (e) { setTitle(e.target.value); setStatusMsg(''); },
+                      className: 'w-full rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border px-md py-sm font-body text-body-md text-light-on-surface dark:text-crisp-white focus:ring-0 ' + (isTitleEmpty ? 'border-coral-alert' : 'border-light-outline-variant/60 dark:border-crisp-white/15 focus:border-ice-cyan')
+                    })
+                  )
+                ),
+
+                // Nature (بدهکار / بستانکار / خنثی) & Statement Group
+                h('div', { className: 'grid grid-cols-1 md:grid-cols-12 gap-md' },
+                  h('div', { className: 'md:col-span-6 flex flex-col gap-xs' },
+                    h('label', { className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray', 'data-design-text-token': 'label-sm' }, 'ماهیت حساب *'),
+                    h('div', { className: 'grid grid-cols-3 gap-xs', role: 'radiogroup', 'aria-label': 'ماهیت حساب' },
+                      ['بدهکار', 'بستانکار', 'خنثی'].map(function (n) {
+                        var activeN = nature === n;
+                        return h('button', {
+                          key: n,
+                          type: 'button',
+                          onClick: function () { setNature(n); },
+                          className: 'py-sm px-sm rounded-md border font-label text-label-sm ' + (activeN ? 'bg-sky-accent/20 border-light-primary/70 dark:border-ice-cyan/70 text-light-primary dark:text-ice-cyan' : 'glass-subcard text-light-on-surface-variant dark:text-cool-gray')
+                        }, n);
+                      })
+                    )
+                  ),
+                  h('div', { className: 'md:col-span-6 flex flex-col gap-xs' },
+                    h('label', { htmlFor: 'acc-group', className: 'font-label text-label-sm text-light-on-surface-variant dark:text-cool-gray', 'data-design-text-token': 'label-sm' }, 'گروه ترازنامه‌ای / سود و زیانی *'),
+                    h('select', {
+                      id: 'acc-group',
+                      value: group,
+                      onChange: function (e) { setGroup(e.target.value); },
+                      className: 'w-full rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-sm font-body text-body-md text-light-on-surface dark:text-crisp-white focus:border-ice-cyan focus:ring-0'
+                    },
+                      [
+                        'ترازنامه‌ای — دارایی جاری',
+                        'ترازنامه‌ای — دارایی غیرجاری',
+                        'ترازنامه‌ای — بدهی جاری',
+                        'ترازنامه‌ای — حقوق صاحبان سهام',
+                        'سود و زیانی — درآمدهای عملیاتی',
+                        'سود و زیانی — هزینه‌های عملیاتی'
+                      ].map(function (g) { return h('option', { key: g, value: g }, g); })
+                    )
+                  )
+                ),
+
+                // Checkboxes: ارزی، دارای مرکز هزینه، فعال
+                h('div', { className: 'glass-subcard rounded-lg p-md flex flex-wrap items-center justify-between gap-md' },
+                  [
+                    { id: 'chk-currency', label: 'حساب ارزی (تفاوت تسعیر)', checked: isCurrency, toggle: function () { setIsCurrency(function (v) { return !v; }); } },
+                    { id: 'chk-costcenter', label: 'دارای مرکز هزینه', checked: hasCostCenter, toggle: function () { setHasCostCenter(function (v) { return !v; }); } },
+                    { id: 'chk-active', label: 'سرفصل فعال', checked: isActive, toggle: function () { setIsActive(function (v) { return !v; }); } }
+                  ].map(function (cb) {
+                    return h('label', { key: cb.id, htmlFor: cb.id, className: 'inline-flex items-center gap-sm cursor-pointer select-none' },
+                      h('input', {
+                        id: cb.id,
+                        type: 'checkbox',
+                        checked: cb.checked,
+                        onChange: cb.toggle,
+                        className: 'w-4 h-4 rounded border-light-outline-variant dark:border-crisp-white/25 bg-light-surface-container-low dark:bg-obsidian text-sky-accent focus:ring-ice-cyan'
+                      }),
+                      h('span', { className: 'font-label text-label-lg text-light-on-surface dark:text-crisp-white', 'data-design-text-token': 'label-lg' }, cb.label)
+                    );
+                  })
+                ),
+
+                // Conditional Cost Center Assignment
+                hasCostCenter ? h('div', { className: 'glass-subcard rounded-lg p-md flex flex-col gap-xs border border-ice-cyan/30' },
+                  h('label', { htmlFor: 'cc-select', className: 'font-label text-label-sm text-light-primary dark:text-ice-cyan', 'data-design-text-token': 'label-sm' }, 'مرکز هزینه پیش‌فرض متصل به سرفصل'),
+                  h('select', {
+                    id: 'cc-select',
+                    value: costCenterName,
+                    onChange: function (e) { setCostCenterName(e.target.value); },
+                    className: 'w-full rounded-md bg-light-surface-container-low/85 dark:bg-obsidian/70 border border-light-outline-variant/60 dark:border-crisp-white/15 px-md py-sm font-body text-body-md text-light-on-surface dark:text-crisp-white focus:border-ice-cyan focus:ring-0'
+                  },
+                    ['مرکز هزینه ستاد مرکزی تهران', 'پروژه توسعه زیرساخت ابری', 'واحد بازرگانی و فروش B2B', 'ناوگان لجستیک و انبار مرکزی'].map(function (c) {
+                      return h('option', { key: c, value: c }, c);
+                    })
+                  )
+                ) : null,
+
+                statusMsg ? h('div', { className: 'rounded-lg bg-emerald/15 border border-emerald/40 px-md py-sm font-label text-label-lg text-light-success dark:text-emerald flex items-center gap-sm' },
+                  h('span', { className: 'material-symbols-outlined text-title-md', 'aria-hidden': 'true' }, 'check_circle'),
+                  h('span', null, statusMsg)
+                ) : null,
+
+                // Primary Action Button
+                h('div', { className: 'flex flex-wrap items-center justify-end gap-md pt-sm border-t border-light-outline-variant/60 dark:border-crisp-white/10' },
+                  h('a', {
+                    href: '../budgeting/Budgeting.html',
+                    className: 'relative z-10 px-lg py-sm rounded-md glass-subcard font-label text-label-lg text-light-on-surface dark:text-crisp-white'
+                  }, 'انصراف'),
+                  h('button', {
+                    type: 'submit',
+                    disabled: hasValidationError,
+                    className: 'relative z-10 inline-flex items-center gap-sm px-2xl py-sm rounded-md font-label text-label-lg ' + (hasValidationError ? 'bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface-variant dark:text-cool-gray opacity-50 cursor-not-allowed' : 'bg-light-primary text-light-on-primary dark:bg-sky-accent dark:text-obsidian cyan-glow')
+                  },
+                    h('span', { className: 'material-symbols-outlined text-title-md', 'aria-hidden': 'true' }, 'add_circle'),
+                    h('span', { 'data-design-text-token': 'label-lg' }, 'ایجاد سرفصل جدید')
+                  )
+                )
+              )
+            ),
+
+            // LIVE TREE PREVIEW SIDEBAR (4 COLS)
+            h('aside', { className: 'lg:col-span-4 glass-panel rounded-xl p-xl flex flex-col gap-md' },
+              h('h2', { className: 'font-title text-title-md text-light-on-surface dark:text-crisp-white', 'data-design-text-token': 'title-md' }, 'پیش‌نمایش درخت کدینگ حسابداری'),
+              h('div', { className: 'flex flex-col gap-sm' },
+                accounts.map(function (acc) {
+                  return h('div', { key: acc.code, className: 'glass-subcard rounded-lg p-md flex flex-col gap-xs' },
+                    h('div', { className: 'flex items-center justify-between gap-sm' },
+                      h('span', { className: 'font-mono text-mono-sm text-light-primary dark:text-ice-cyan tabular-nums' }, acc.code),
+                      h('span', { className: 'px-sm py-0.5 rounded-full bg-sky-accent/15 border border-ice-cyan/30 font-label text-label-sm text-light-primary dark:text-ice-cyan' }, acc.level + ' • ' + acc.nature)
+                    ),
+                    h('span', { className: 'font-title text-title-md text-light-on-surface dark:text-crisp-white' }, acc.title),
+                    h('div', { className: 'flex flex-wrap items-center gap-xs pt-xs' },
+                      h('span', { className: 'font-body text-body-sm text-light-on-surface-variant dark:text-cool-gray' }, acc.group),
+                      acc.currency ? h('span', { className: 'px-xs py-0.5 rounded bg-amber-warn/15 text-light-warning dark:text-amber-warn font-label text-label-sm' }, 'ارزی') : null,
+                      acc.costCenter ? h('span', { className: 'px-xs py-0.5 rounded bg-emerald/15 text-light-success dark:text-emerald font-label text-label-sm' }, 'مرکز هزینه') : null
+                    )
+                  );
+                })
+              )
+            )
+          )
+        );
+      }
+
+      var rootEl = document.getElementById('app-root');
+      if (ReactDOM.createRoot) ReactDOM.createRoot(rootEl).render(h(App));
+      else ReactDOM.render(h(App), rootEl);
+    })();
+  </script>
+
+
+</body></html>
