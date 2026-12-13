@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T04:20:44.282Z",
+  "generatedAt": "2026-12-13T04:23:52.877Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -525,8 +525,8 @@
     },
     {
       "path": "src/components/ImportAndSubcontractView.tsx",
-      "bytes": 85695,
-      "sha256": "adc1556d52ceefa2ebcafd2d7159e47bb93845d82c7763844cc3e36038139f75"
+      "bytes": 85779,
+      "sha256": "45ee42e70e795f714eac8ed115756e039b48d4c82c266b869e558971a43cc8d4"
     },
     {
       "path": "src/components/InlineQuickEditCell.tsx",
@@ -695,8 +695,8 @@
     },
     {
       "path": "src/components/ReportsView.tsx",
-      "bytes": 165680,
-      "sha256": "c5318ce8ee9e9e234947c9bda1730197b683bd81b250fccfcb657028e2463f32"
+      "bytes": 166534,
+      "sha256": "816c9af731c1bbaf733a3d39018e7229bc2878dc6bdacf37b6fc4fd5a0e04be9"
     },
     {
       "path": "src/components/ResourcePressureBanner.tsx",
