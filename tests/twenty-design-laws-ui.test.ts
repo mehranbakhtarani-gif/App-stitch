@@ -95,3 +95,42 @@ assert.ok(treasurySrc.includes('ConnectedStatusStepper'), 'Expected ConnectedSta
 assert.ok(treasurySrc.includes('InlineActiveUserHint'), 'Expected InlineActiveUserHint in TreasuryView');
 
 console.log('ALL 20 DESIGN LAWS UI VERIFICATION TESTS PASSED');
+
+// 8. Invoice reference 16: mobile multi-unit entry remains fully usable and print preview
+// keeps the selected invoice, paper presets, and phone-sized controls.
+const printPreviewSrc = readProjectFile('src/components/PrintPreviewModal.tsx');
+for (const marker of [
+  'className="p-3 grid grid-cols-1 lg:grid-cols-12',
+  'تعداد به {prod?.secondaryUnit || \'کارتن\'}',
+  'تعداد به {prod?.bobbinUnit || \'بوبین\'}',
+  'مقدار / وزن به {prod?.unit || \'کیلوگرم\'}',
+  'فی هر',
+  'تخفیف',
+  '{formatMoney(comp?.lineTotal ?? 0, unit)}',
+  'showCartonCol &&',
+  'showBobbinCol &&',
+  'Settlement & Totals',
+]) {
+  assert.ok(invoicesSrc.includes(marker), `Invoice composer must retain mobile field ${marker}`);
+}
+for (const marker of [
+  'initialMode="invoices"',
+  'initialInvoiceIds=',
+  'selectedInvoicesList.map((i) => i.id)',
+  'setShowPrintPreviewModal(true)',
+]) {
+  assert.ok(invoicesSrc.includes(marker), `Invoice print flow must preserve ${marker}`);
+}
+for (const marker of [
+  "paperSize === 'a4-landscape'",
+  "paperSize === 'invoice-a5'",
+  "@page { size: A5 portrait;",
+  "@page { size: A4 portrait;",
+  'showMobileControls || orderedPages.length === 0',
+  'setZoomPct(fit)',
+  'disabled={orderedPages.length === 0}',
+  'چاپ / PDF',
+  'min-h-[44px]',
+]) {
+  assert.ok(printPreviewSrc.includes(marker), `Print preview must preserve responsive print feature ${marker}`);
+}
