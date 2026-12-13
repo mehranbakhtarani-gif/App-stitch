@@ -1486,11 +1486,11 @@ export const VouchersView: React.FC<{
             ]} />
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
           <div className="glass-subcard rounded-xl p-2"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">جمع بدهکار</span><strong className="block mt-1 text-[13px] font-extrabold tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(voucherJournalTotals.totalDebit, unit)}</strong></div>
           <div className="glass-subcard rounded-xl p-2"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">جمع بستانکار</span><strong className="block mt-1 text-[13px] font-extrabold tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(voucherJournalTotals.totalCredit, unit)}</strong></div>
         </div>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
           <button type="button" onClick={() => { setViewMode('journal'); resetComposer('general'); setShowForm(true); }} className="min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> ثبت سند جدید</button>
           <button type="button" onClick={() => setPreviewVoucherIds(vouchers.map((voucher) => voucher.id))} disabled={vouchers.length === 0} className="min-h-[44px] rounded-xl glass-pill text-[#00668A] dark:text-[#67E8F9] text-xs font-extrabold inline-flex items-center justify-center gap-1.5 disabled:opacity-40"><Printer className="w-4 h-4" /> پیش‌نمایش روزنامه</button>
         </div>
