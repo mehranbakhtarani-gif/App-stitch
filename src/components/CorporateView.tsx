@@ -302,7 +302,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 <button
                   type="button"
                   onClick={() => setShowStatutoryEditor(false)}
-                  className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-100/80 dark:hover:bg-white/10 cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-100/80 dark:hover:bg-white/10 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1148,7 +1148,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] rounded-xl cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 px-3 py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] rounded-xl cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>چاپ فیش</span>
