@@ -654,13 +654,13 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                 setShowForm(false);
                 setEditingParty(null);
               }}
-              className="w-full sm:w-auto glass-pill px-4 py-3 sm:py-2 text-xs rounded-xl text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] glass-pill px-4 py-3 sm:py-2 text-xs rounded-xl text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
             >
               انصراف
             </button>
             <button
               type="submit"
-              className="w-full sm:w-auto px-5 py-3 sm:py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-3 sm:py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
             >
               {editingParty ? 'ذخیره تغییرات' : 'ثبت طرف‌حساب'}
             </button>
@@ -678,7 +678,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                   key={t}
                   type="button"
                   onClick={() => setFilter(t)}
-                  className={`relative px-3 py-1.5 text-xs font-medium rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  className={`relative min-h-[40px] px-3 py-2 text-xs font-medium rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     isActive
                       ? 'text-[#00668A] dark:text-[#00354A] font-bold'
                       : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
@@ -697,9 +697,9 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
             })}
           </div>
         </LayoutGroup>
-        <div className="flex items-center gap-2.5 w-full md:w-auto min-w-0">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto min-w-0">
           <TableDensityToggle variant="segmented" rowCount={filtered.length} />
-          <div className="flex-1 md:w-80">
+          <div className="w-full sm:flex-1 md:w-80 min-w-0">
             <FuzzyTableSearch
               options={partySearchOptions}
               query={search}
@@ -739,7 +739,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
             <button
               type="button"
               onClick={() => setPersistedViewMode('table')}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+              className={`inline-flex min-h-[40px] items-center gap-1 px-2.5 py-2 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                 viewMode === 'table'
                   ? 'bg-white/95 dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9] shadow-xs'
                   : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
@@ -751,7 +751,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
             <button
               type="button"
               onClick={() => setPersistedViewMode('cards')}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+              className={`inline-flex min-h-[40px] items-center gap-1 px-2.5 py-2 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                 viewMode === 'cards'
                   ? 'bg-white/95 dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9] shadow-xs'
                   : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
