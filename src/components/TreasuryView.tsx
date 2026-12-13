@@ -2196,11 +2196,11 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               />
             </div>
           </div>
-          <div className="flex justify-end pt-2">
+          <div className="flex flex-col sm:flex-row justify-end pt-2">
             <button
               type="submit"
               disabled={savingTransfer}
-              className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
+              className="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-5 py-3 sm:py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
             >
               <ArrowLeftRight className="w-4 h-4" />
               <span>{savingTransfer ? 'در حال ثبت انتقال...' : 'ثبت انتقال وجه و صدور سند حسابداری'}</span>
@@ -2832,7 +2832,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               <button
                 type="button"
                 onClick={() => setEditingCheque(null)}
-                className="glass-pill px-4 py-2 rounded-xl font-semibold text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
+                className="w-full sm:w-auto glass-pill px-4 py-3 sm:py-2 rounded-xl font-semibold text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
               >
                 انصراف
               </button>
@@ -2937,7 +2937,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               </div>
             )}
 
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setPendingTransition(null)}
@@ -2948,7 +2948,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               <button
                 type="submit"
                 disabled={savingTransition}
-                className="px-5 py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-5 py-3 sm:py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
               >
                 {savingTransition ? 'در حال ثبت وضعیت...' : 'تایید و صدور سند حسابداری'}
               </button>
