@@ -2155,7 +2155,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                   type="button"
                   onClick={() => setSplitVoucherNum(null)}
                   aria-label="بستن پیش‌نمایش سند"
-                  className="p-1 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
