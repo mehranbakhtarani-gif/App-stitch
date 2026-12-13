@@ -1844,7 +1844,7 @@ export default function App() {
               }}
               title="مرکز اعلان‌های هوشمند (چک‌ها، تراز و ردپای آخرین اسناد)"
               aria-label="مرکز اعلان‌های مالی و اقدامات اخیر"
-              className="relative h-9 w-9 inline-flex items-center justify-center rounded-full glass-pill text-slate-600 dark:text-slate-200 hover:border-cyan-300/45 transition-colors cursor-pointer shrink-0"
+              className="relative h-11 w-11 min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full glass-pill text-slate-600 dark:text-slate-200 hover:border-cyan-300/45 transition-colors cursor-pointer shrink-0"
             >
               <Bell className="w-[17px] h-[17px]" />
               {chequeAlertSummary.urgentAlerts.length + auditReport.errorCount > 0 ? (
@@ -2681,7 +2681,7 @@ export default function App() {
                   type="button"
                   tabIndex={mobileMenuOpen ? undefined : -1}
                   onClick={() => setCurrencyUnit(profile.currencyUnit === 'IRT' ? 'IRR' : 'IRT')}
-                  className="flex-1 min-w-0 min-h-[36px] inline-flex items-center justify-center gap-1 py-1.5 px-1.5 text-[11px] font-semibold rounded-full glass-pill text-slate-700 dark:text-slate-200 active:scale-95 transition-transform cursor-pointer whitespace-nowrap touch-manipulation"
+                  className="flex-1 min-w-0 min-h-[44px] inline-flex items-center justify-center gap-1 py-1.5 px-1.5 text-[11px] font-semibold rounded-full glass-pill text-slate-700 dark:text-slate-200 active:scale-95 transition-transform cursor-pointer whitespace-nowrap touch-manipulation"
                 >
                   <span className="truncate">واحد: {profile.currencyUnit === 'IRT' ? 'تومان' : 'ریال'}</span>
                 </button>
