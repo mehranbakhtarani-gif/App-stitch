@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Menu as GlisseMenu } from 'glisse';
 import * as XLSX from 'xlsx';
 import {
   AlertTriangle,
@@ -194,6 +195,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
 
   // Bulk Stocktaking & Bulk Price Update states (Holoo Sherkati Apex)
   const [bulkMode, setBulkMode] = useState(false);
+  const [showMobileInventoryTools, setShowMobileInventoryTools] = useState(false);
   const [bulkCounts, setBulkCounts] = useState<Record<string, number>>({});
   const [bulkReason, setBulkReason] = useState('');
   const [showPriceModal, setShowPriceModal] = useState(false);
@@ -876,8 +878,31 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
           <button type="button" title="ورودی بارکد برای اسکنر سخت‌افزاری" onClick={() => { openCreate(); window.setTimeout(() => document.querySelector<HTMLInputElement>('.spatial-inventory-view input[placeholder="6260000000001"]')?.focus(), 0); }} className="min-h-[44px] rounded-xl glass-pill text-[#00668A] dark:text-[#67E8F9] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Barcode className="w-4 h-4" /> اسکن بارکد</button>
         </div>
       </section>
+      <div className="md:hidden flex items-center justify-end gap-2 -mt-1 no-print">
+        <GlisseMenu aria-label="ابزارهای انبار و موجودی" align="end" items={[
+          { label: 'ورود گروهی Excel / CSV', icon: <FileSpreadsheet className="w-4 h-4" />, onSelect: () => setShowImportModal(true) },
+          { label: bulkMode ? 'خروج از انبارگردانی' : 'انبارگردانی گروهی', icon: <CheckSquare className="w-4 h-4" />, onSelect: () => (bulkMode ? setBulkMode(false) : enterBulkMode()) },
+          { label: 'لیست قیمت رسمی', icon: <Printer className="w-4 h-4" />, onSelect: () => setShowPriceListBuilder(true) },
+          { label: 'تغییر گروهی نرخ', icon: <Percent className="w-4 h-4" />, onSelect: () => setShowPriceModal(true) },
+          { label: showMobileInventoryTools ? 'بستن ابزارهای جدول' : 'تراکم و انتخاب ستون‌های جدول', icon: <Table2 className="w-4 h-4" />, onSelect: () => setShowMobileInventoryTools((value) => !value) },
+        ]} />
+      </div>
+      {showMobileInventoryTools && (
+        <div className="md:hidden glass-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 no-print">
+          <TableDensityToggle variant="segmented" rowCount={products.length} />
+          <TableColumnCustomizer
+            columns={INVENTORY_TABLE_COLUMNS}
+            isVisible={invCols.isVisible}
+            onToggleColumn={invCols.toggleColumn}
+            stickyPrimary={invCols.stickyPrimary}
+            onToggleStickyPrimary={invCols.toggleStickyPrimary}
+            onReset={invCols.resetColumns}
+            hiddenCount={invCols.hiddenCount}
+          />
+        </div>
+      )}
 
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="hidden md:flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="hidden md:block">
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
             انبارداری چندواحدی نخ نساجی، کاردکس و انبارگردانی (F6)
