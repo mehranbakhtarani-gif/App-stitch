@@ -1931,7 +1931,9 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
             <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">جمع فروش ماه جاری · {toPersianDigits(currentShamsiMonth)} · {toPersianDigits(currentMonthInvoiceCount)} فاکتور</p>
           </div>
           <div className="flex items-center gap-1 shrink-0">
-            <span className="px-2 py-1 rounded-full border bg-amber-500/10 border-amber-400/30 text-[9px] font-bold text-amber-700 dark:text-amber-300">نیازمند بررسی مودیان</span>
+            <span className={`px-2 py-1 rounded-full border text-[9px] font-bold ${needsActionCount > 0 ? 'bg-amber-500/10 border-amber-400/30 text-amber-700 dark:text-amber-300' : 'bg-emerald-500/10 border-emerald-400/30 text-emerald-700 dark:text-emerald-300'}`}>
+              {needsActionCount > 0 ? `${toPersianDigits(needsActionCount)} مورد نیازمند اقدام` : 'بدون مورد نیازمند اقدام'}
+            </span>
             <GlisseMenu aria-label="ابزارها و خروجی‌های فاکتور" align="end" items={[
               { label: 'فاکتورهای رزرو', icon: <Bookmark className="w-4 h-4" />, onSelect: () => setShowReservedDrawer((p) => !p) },
               { label: 'صدور صورتحساب تجمیعی', icon: <FileSpreadsheet className="w-4 h-4" />, onSelect: () => setShowConsolidatedModal(true) },
