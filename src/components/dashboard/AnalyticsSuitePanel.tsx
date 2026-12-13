@@ -434,7 +434,7 @@ export const AnalyticsSuitePanel: React.FC<AnalyticsSuitePanelProps> = React.mem
                 <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
                 <Bar dataKey="درآمد" name="درآمد فروش" fill="#4f46e5" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="هزینه" name="بهای تمام‌شده و هزینه" fill="#94a3b8" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="سود" name="سود (زیان) خالص" fill="#10b981" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="سود" name="مازاد درآمد بر هزینه ثبت‌شده" fill="#10b981" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
