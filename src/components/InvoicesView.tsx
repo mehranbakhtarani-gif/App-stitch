@@ -4508,7 +4508,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                                 <span>{inv.taxSerial || (isProforma ? 'بدون کد مالیاتی' : '-')}</span>
                                 {attention?.missingMoadian && (
                                   <span className="font-sans font-semibold text-amber-700 dark:text-amber-400">
-                                    · آماده ارسال مودیان
+                                    · نیازمند بررسی وضعیت مودیان
                                   </span>
                                 )}
                               </div>
