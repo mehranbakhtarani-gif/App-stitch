@@ -725,7 +725,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
           onClick={() => onNavigate('reports', 'balance', 'rep-balance')}
           className={`${MOBILE_CARD_SURFACE} rounded-[20px] p-3.5 min-w-0 overflow-hidden flex flex-col justify-between gap-1.5 text-right cursor-pointer`}
         >
-          <span className="text-[11px] text-slate-600 dark:text-cool-gray truncate">پوشش نقدینگی</span>
+          <span className="text-[11px] text-slate-600 dark:text-cool-gray truncate">پوشش بدهی‌ها</span>
           <div className="flex items-center justify-between gap-2">
             <span className="text-lg font-black text-light-primary dark:text-ice-cyan tabular-nums">
               {toPersianDigits(financialSnapshot.liabilityCoveragePct)}٪
