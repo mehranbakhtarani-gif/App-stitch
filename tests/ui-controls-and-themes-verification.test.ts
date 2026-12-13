@@ -663,6 +663,7 @@ testCase('9. Mobile navigation unification, KPI-first dashboard ordering, compac
   const appSrc = readRel('src/App.tsx');
   assert.ok(appSrc.includes("zenTableMode ? 'hidden' : 'hidden md:flex flex-col'"), 'Sidebar must stay hidden below md where mobile dock & drawer operate');
   assert.ok(appSrc.includes('md:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+12px)] left-3 right-3 w-auto max-w-none'), 'Mobile dock must match the full-width reference position below md so tablet/desktop use sidebar cleanly');
+  assert.ok(appSrc.includes('apex-mobile-drawer-panel w-full max-w-none glass-panel !border-0'), 'Mobile module navigation must use the full-screen Stitch menu canvas');
 
   const dashSrc = readRel('src/components/DashboardView.tsx');
   assert.ok(dashSrc.includes('<span className="sm:hidden">داشبورد مالی</span>'), 'Dashboard title must render concise mobile label');
