@@ -53,7 +53,6 @@ import {
 } from '../../shared/format';
 import type { LocalFirstMeshController } from '../../hooks/useLocalFirstMeshSync';
 import type { ActiveModule, Cheque, CurrencyUnit } from '../../types/accounting';
-import { LiveFxTickerCard } from '../LiveFxTickerCard';
 import { AccountWatchlistCard } from '../dashboard/AccountWatchlistCard';
 import { CashflowSimulatorCard } from '../CashflowSimulatorCard';
 import { BankSmsParserModal } from '../BankSmsParserModal';
