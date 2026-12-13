@@ -485,10 +485,14 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
               </div>
               <div className="min-w-0">
                 <h2 className="text-sm font-bold text-[#F8FAFC] truncate">
-                  پیش‌نمایش چاپ هوشمند و بسته حسابرسی (A4 / اندازه فاکتور)
+                  {initialMode === 'invoices'
+                    ? 'پیش‌نمایش رسمی فاکتور'
+                    : 'پیش‌نمایش چاپ هوشمند و بسته حسابرسی (A4 / اندازه فاکتور)'}
                 </h2>
                 <p className="text-[11px] text-[#94A3B8] truncate">
-                  صفحات دلخواه را انتخاب کنید و مستقیماً با صفحه‌بندی بهینه چاپ بگیرید
+                  {initialMode === 'invoices'
+                    ? 'جزئیات سند انتخاب‌شده را بررسی کنید و نسخه چاپی A4 بگیرید'
+                    : 'صفحات دلخواه را انتخاب کنید و مستقیماً با صفحه‌بندی بهینه چاپ بگیرید'}
                 </p>
               </div>
             </div>
@@ -1003,12 +1007,95 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                   </p>
                 </div>
               ) : (
-                <div
-                  className="apex-print-sheets-wrap mx-auto w-fit flex flex-col items-center gap-6"
-                  style={{
-                    zoom: zoomPct / 100,
-                  }}
-                >
+                <div className="apex-print-preview-content mx-auto w-full flex flex-col items-center gap-4">
+                  {initialMode === 'invoices' && selectedInvoiceList[0] && (
+                    <section
+                      aria-label="خلاصه پیش‌نمایش فاکتور موبایل"
+                      className="no-print sm:hidden w-full max-w-[560px] glass-panel active-card-glow rounded-2xl border border-cyan-300/30 p-4 space-y-3"
+                    >
+                      <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
+                        <div className="min-w-0 space-y-1">
+                          <span className="text-[10px] font-semibold text-[#67E8F9]">صورتحساب الکترونیکی</span>
+                          <h3 className="text-sm font-bold text-[#F8FAFC] truncate">
+                            {INVOICE_TYPE_TITLES[selectedInvoiceList[0].invoiceType]}
+                          </h3>
+                          <p className="text-[11px] text-[#94A3B8]">شماره {toPersianDigits(selectedInvoiceList[0].invoiceNumber)}</p>
+                        </div>
+                        <span className={`shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-semibold ${
+                          selectedInvoiceList[0].status === 'cancelled'
+                            ? 'border-rose-400/40 bg-rose-400/10 text-rose-300'
+                            : selectedInvoiceList[0].status === 'settled'
+                              ? 'border-emerald-400/40 bg-emerald-400/10 text-emerald-300'
+                              : 'border-sky-400/40 bg-sky-400/10 text-sky-200'
+                        }`}>
+                          {selectedInvoiceList[0].status === 'cancelled'
+                            ? 'باطل‌شده در برنامه'
+                            : selectedInvoiceList[0].status === 'settled'
+                              ? 'تسویه‌شده'
+                              : 'ثبت‌شده در برنامه'}
+                        </span>
+                      </div>
+                      <div className="space-y-1.5 text-xs">
+                        <div className="flex justify-between gap-3">
+                          <span className="text-[#94A3B8]">خریدار / طرف‌حساب</span>
+                          <strong className="text-[#F8FAFC] text-left">{selectedInvoiceList[0].partyName}</strong>
+                        </div>
+                        <div className="flex justify-between gap-3">
+                          <span className="text-[#94A3B8]">تاریخ صدور</span>
+                          <span className="font-code tabular-nums text-[#F8FAFC]">{toPersianDigits(selectedInvoiceList[0].date)}</span>
+                        </div>
+                        {selectedInvoiceList[0].taxSerial && (
+                          <div className="flex justify-between gap-3">
+                            <span className="text-[#94A3B8]">شناسه ثبت‌شده</span>
+                            <span className="font-code tabular-nums text-[#F8FAFC]">{toPersianDigits(selectedInvoiceList[0].taxSerial)}</span>
+                          </div>
+                        )}
+                      </div>
+                      <div className="rounded-xl border border-white/10 bg-[#0B131E]/45 p-3 space-y-2 text-xs">
+                        <div className="flex justify-between gap-3">
+                          <span className="text-[#94A3B8]">جمع جزء</span>
+                          <span className="font-code tabular-nums text-[#F8FAFC]">{formatMoney(selectedInvoiceList[0].subtotal, unit)}</span>
+                        </div>
+                        {selectedInvoiceList[0].discount > 0 && (
+                          <div className="flex justify-between gap-3">
+                            <span className="text-[#94A3B8]">تخفیف</span>
+                            <span className="font-code tabular-nums text-[#F8FAFC]">{formatMoney(selectedInvoiceList[0].discount, unit)}</span>
+                          </div>
+                        )}
+                        {selectedInvoiceList[0].vatAmount > 0 && (
+                          <div className="flex justify-between gap-3">
+                            <span className="text-[#94A3B8]">مالیات ارزش افزوده</span>
+                            <span className="font-code tabular-nums text-[#F8FAFC]">{formatMoney(selectedInvoiceList[0].vatAmount, unit)}</span>
+                          </div>
+                        )}
+                        <div className="flex justify-between gap-3 border-t border-white/10 pt-2 font-bold">
+                          <span className="text-[#67E8F9]">مبلغ قابل پرداخت</span>
+                          <span className="font-code tabular-nums text-[#67E8F9]">{formatMoney(selectedInvoiceList[0].grandTotal, unit)}</span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPaperSize('a4-portrait');
+                          setUserAdjustedZoom(false);
+                          setShowMobileControls(false);
+                        }}
+                        className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-sky-400 px-4 py-2.5 text-xs font-bold text-[#00354A] cyan-glow"
+                      >
+                        <Printer className="h-4 w-4" />
+                        نمایش نسخه کامل چاپی A4
+                      </button>
+                      {selectedInvoiceList.length > 1 && (
+                        <p className="text-center text-[10px] text-[#94A3B8]">
+                          {toPersianDigits(selectedInvoiceList.length)} فاکتور در پیش‌نمایش انتخاب شده است؛ سایر اسناد نیز پایین صفحه قابل مشاهده‌اند.
+                        </p>
+                      )}
+                    </section>
+                  )}
+                  <div
+                    className="apex-print-sheets-wrap mx-auto w-fit flex flex-col items-center gap-6"
+                    style={{ zoom: zoomPct / 100 }}
+                  >
                   {orderedPages.map((page, pageIdx) => (
                     <article
                       key={
@@ -1606,6 +1693,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                       </footer>
                     </article>
                   ))}
+                  </div>
                 </div>
               )}
             </div>
