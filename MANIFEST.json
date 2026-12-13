@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T14:03:21.487Z",
+  "generatedAt": "2026-12-13T14:04:40.177Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -345,8 +345,8 @@
     },
     {
       "path": "src/App.tsx",
-      "bytes": 143357,
-      "sha256": "662ed72aa0a80b267cd766d63b135d9248fa191d079b420d4d65258836ae6d27"
+      "bytes": 143424,
+      "sha256": "e07ec193b0675f5074dd8e5a44611a062f82cd351cfd1b869321210a7d1cca7d"
     },
     {
       "path": "src/assets/images/avatar_finance_director_1795265732394.jpg",
@@ -815,8 +815,8 @@
     },
     {
       "path": "src/components/TreasuryView.tsx",
-      "bytes": 161193,
-      "sha256": "3bc12ac4d1cf22b1e00d8817b8fcfa5613b02ce2918cc48eb86be8c1374403cc"
+      "bytes": 161286,
+      "sha256": "eabf33ce5d936010d3b60de7ccd9f71f6c1946f3ce5b5d6e80a119912c1ff910"
     },
     {
       "path": "src/components/UiAuditTab.tsx",
@@ -1845,8 +1845,8 @@
     },
     {
       "path": "tests/ui-controls-and-themes-verification.test.ts",
-      "bytes": 73223,
-      "sha256": "b26c35a4c68eb18531cfbd0c9aee7a1bc8e2a93c5a3d39834e3d3eb4b3651d1e"
+      "bytes": 74156,
+      "sha256": "90b6bbccd1e0df020f2d5f0b88a5785e5b6377468400f6901c24159cef29620c"
     },
     {
       "path": "tests/ui-theme-customizer.test.ts",
