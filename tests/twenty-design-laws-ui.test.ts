@@ -134,3 +134,15 @@ for (const marker of [
 ]) {
   assert.ok(printPreviewSrc.includes(marker), `Print preview must preserve responsive print feature ${marker}`);
 }
+
+// 9. Treasury reference 17: mobile summary, cashflow preview and navigation
+// must remain visible through the tablet range while the desktop header waits
+// until the lg shell breakpoint (the bottom dock is still active below lg).
+const treasuryMobileSummary = 'aria-label="خلاصه خزانه‌داری و مدیریت چک صیادی"';
+const treasuryCashflowSummary = 'aria-label="پیش‌بینی جریان نقدینگی خزانه"';
+assert.ok(treasurySrc.includes(treasuryMobileSummary), 'Treasury must retain the mobile cash/cheque summary');
+assert.ok(treasurySrc.includes(treasuryCashflowSummary), 'Treasury must retain the mobile cashflow summary');
+assert.ok(treasurySrc.includes('className="lg:hidden glass-panel rounded-[26px]'), 'Treasury mobile summary must remain visible below lg');
+assert.ok(treasurySrc.includes('className="lg:hidden glass-panel rounded-[22px]'), 'Treasury mobile cashflow card must remain visible below lg');
+assert.ok(treasurySrc.includes('className="hidden lg:flex flex-col lg:flex-row'), 'Treasury desktop header must start at lg');
+assert.ok(treasurySrc.includes('className="lg:hidden flex flex-col gap-2 no-print"'), 'Treasury mobile navigation/actions must remain visible below lg');
