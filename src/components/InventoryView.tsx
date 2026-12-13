@@ -1685,7 +1685,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     </div>
 
                     <div
-                      className="pt-2.5 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px]"
+                      className="pt-2.5 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <span
@@ -1708,7 +1708,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                           type="button"
                           onClick={() => setBarcodeProduct(p)}
                           title="چاپ لیبل بارکد کالا"
-                          className="p-1 rounded text-slate-500 hover:text-indigo-700 dark:hover:text-indigo-400 cursor-pointer"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-500 hover:text-indigo-700 dark:hover:text-indigo-400 cursor-pointer"
                         >
                           <Barcode className="w-3.5 h-3.5" />
                         </button>
@@ -1716,7 +1716,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                           type="button"
                           onClick={() => openEdit(p)}
                           title="ویرایش مشخصات، واحدها و قیمت نخ"
-                          className="p-1 rounded text-slate-500 hover:text-teal-700 cursor-pointer"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-500 hover:text-teal-700 cursor-pointer"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                         </button>
@@ -1724,7 +1724,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                           type="button"
                           onClick={() => deleteProduct(p.id)}
                           title="حذف کالا"
-                          className="p-1 rounded text-slate-500 hover:text-rose-700 cursor-pointer"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-500 hover:text-rose-700 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
