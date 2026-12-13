@@ -1084,7 +1084,7 @@ export const SettingsView: React.FC<{
             </div>
           </div>
           {activeOperator.permissions.canManageSettings && (
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex w-full flex-col sm:w-auto sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
               {rbacPinEnabled && (
                 <input
                   type="password"
@@ -1115,7 +1115,7 @@ export const SettingsView: React.FC<{
                     showToast(res.error, 'error');
                   }
                 }}
-                className="px-3.5 py-1.5 rounded-xl bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] font-bold cyan-glow transition-colors cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] px-3.5 py-2 rounded-xl bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] font-bold cyan-glow transition-colors cursor-pointer"
               >
                 {rbacPinEnabled ? 'تغییر پین' : 'فعال‌سازی پین'}
               </button>
@@ -1132,7 +1132,7 @@ export const SettingsView: React.FC<{
                       showToast(res.error, 'error');
                     }
                   }}
-                  className="glass-pill px-2.5 py-1.5 rounded-xl border-rose-400/40 text-rose-700 dark:text-[#FB7185] font-semibold hover:bg-rose-500/10 cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] glass-pill px-2.5 py-2 rounded-xl border-rose-400/40 text-rose-700 dark:text-[#FB7185] font-semibold hover:bg-rose-500/10 cursor-pointer"
                 >
                   حذف پین
                 </button>
@@ -1202,7 +1202,7 @@ export const SettingsView: React.FC<{
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex w-full flex-col sm:w-auto sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
               {hasConfiguredSessionPin(sessionLockCfg) && (
                 <input
                   type="password"
@@ -1234,7 +1234,7 @@ export const SettingsView: React.FC<{
                     showToast(res.error, 'error');
                   }
                 }}
-                className="px-3.5 py-1.5 rounded-xl bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] font-bold cyan-glow transition-colors cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] px-3.5 py-2 rounded-xl bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] font-bold cyan-glow transition-colors cursor-pointer"
               >
                 {hasConfiguredSessionPin(sessionLockCfg) ? 'تغییر پین قفل' : 'تنظیم پین قفل'}
               </button>
@@ -1252,7 +1252,7 @@ export const SettingsView: React.FC<{
                       showToast(res.error, 'error');
                     }
                   }}
-                  className="glass-pill px-2.5 py-1.5 rounded-xl border-rose-400/40 text-rose-700 dark:text-[#FB7185] font-semibold hover:bg-rose-500/10 cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] glass-pill px-2.5 py-2 rounded-xl border-rose-400/40 text-rose-700 dark:text-[#FB7185] font-semibold hover:bg-rose-500/10 cursor-pointer"
                 >
                   حذف پین قفل
                 </button>
@@ -1411,7 +1411,7 @@ export const SettingsView: React.FC<{
       {/* Live Audit Activity Log (گزارش ممیزی و تاریخچه عملیات کاربران) */}
       <div
         ref={auditLogRef}
-        className={`glass-panel rounded-[24px] p-6 space-y-4 text-xs scroll-mt-20 transition-all ${
+        className={`glass-panel rounded-[24px] p-3 sm:p-6 space-y-4 text-xs scroll-mt-20 transition-all ${
           highlightedSection === 'audit-log' ? 'active-card-glow ring-1 ring-sky-400/40' : ''
         }`}
       >
