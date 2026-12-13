@@ -1062,7 +1062,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
             role="dialog"
             aria-modal="true"
             aria-label="فیش حقوقی رسمی"
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0B131E]/75 backdrop-blur-md p-3 sm:p-4 overflow-y-auto"
+            className="fixed inset-0 z-[80] flex items-start sm:items-center justify-center bg-[#0B131E]/75 backdrop-blur-md p-2 sm:p-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain"
           >
             <motion.div
               initial={MODAL_DIALOG_INITIAL}
@@ -1070,7 +1070,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg max-h-[90dvh] overflow-y-auto glass-panel active-card-glow rounded-[24px] p-5 sm:p-6 space-y-4 print-container text-xs"
+              className="w-full max-w-lg max-h-[calc(100dvh-1rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain touch-pan-y glass-panel active-card-glow rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-4 print-container text-xs"
             >
             <div className="flex items-center justify-between border-b border-slate-200/70 dark:border-white/[0.10] pb-3">
               <div>
