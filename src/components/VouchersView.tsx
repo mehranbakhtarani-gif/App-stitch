@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Menu as GlisseMenu } from 'glisse';
 import { requestFinancialConfirm } from '../context/FinancialConfirmContext';
 import {
   MODAL_BACKDROP_TRANSITION,
@@ -1470,9 +1471,20 @@ export const VouchersView: React.FC<{
             <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">دفتر روزنامه و اسناد حسابداری</h1>
             <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">{toPersianDigits(vouchers.length)} سند ثبت‌شده · {toPersianDigits(draftCount)} سند موقت</p>
           </div>
-          <span className={`shrink-0 px-2.5 py-1 rounded-full border text-[9px] font-bold ${Math.abs(voucherJournalTotals.difference) < 1 ? 'bg-emerald-500/10 border-emerald-400/30 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/10 border-rose-400/30 text-rose-700 dark:text-rose-300'}`}>
-            {Math.abs(voucherJournalTotals.difference) < 1 ? 'تراز کل برقرار' : `اختلاف تراز ${formatMoney(Math.abs(voucherJournalTotals.difference), unit)}`}
-          </span>
+          <div className="flex items-center gap-1 shrink-0">
+            <span className={`px-2 py-1 rounded-full border text-[9px] font-bold ${Math.abs(voucherJournalTotals.difference) < 1 ? 'bg-emerald-500/10 border-emerald-400/30 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/10 border-rose-400/30 text-rose-700 dark:text-rose-300'}`}>
+              {Math.abs(voucherJournalTotals.difference) < 1 ? 'تراز کل برقرار' : `اختلاف تراز ${formatMoney(Math.abs(voucherJournalTotals.difference), unit)}`}
+            </span>
+            <GlisseMenu aria-label="ابزارهای دفتر روزنامه" align="end" items={[
+              ...(draftCount > 0 ? [{ label: `دائم‌سازی همه اسناد موقت (${toPersianDigits(draftCount)})`, icon: <Lock className="w-4 h-4" />, onSelect: () => { void requestFinancialConfirm({ title: 'دائم‌سازی کلیه اسناد موقت', message: `تمام ${toPersianDigits(draftCount)} سند موقت دائم و قطعی شوند؟ اصلاح بعدی فقط با سند معکوس ممکن است.`, confirmLabel: 'تأیید دائم‌سازی همه', tone: 'warning', irreversible: true, details: [{ label: 'تعداد اسناد موقت', value: `${toPersianDigits(draftCount)} سند` }] }).then((ok) => { if (ok) void finalizeAllDraftVouchers(); }); } }] : []),
+              { label: 'مرتب‌سازی شماره‌گذاری اسناد', icon: <ListOrdered className="w-4 h-4" />, onSelect: () => { void requestFinancialConfirm({ title: 'مرتب‌سازی شماره‌گذاری اسناد', message: 'شماره اسناد بر اساس تاریخ دوباره مرتب شود؟ این عملیات شماره‌های فعلی را تغییر می‌دهد.', confirmLabel: 'مرتب‌سازی شماره‌ها', tone: 'warning' }).then((ok) => { if (ok) void renumberVouchersChronologically(); }); } },
+              { label: 'خروجی اکسل دفتر روزنامه', icon: <Download className="w-4 h-4" />, onSelect: handleExportJournal },
+              { label: 'اسناد تکرارشونده', icon: <Repeat className="w-4 h-4" />, onSelect: () => setShowRecurringModal(true) },
+              { label: 'مدیریت قالب‌ها', icon: <LayoutTemplate className="w-4 h-4" />, onSelect: () => { setManagerInitialTemplateId(null); setShowTemplateManager(true); } },
+              { label: 'مقایسه دو سند', icon: <GitCompareArrows className="w-4 h-4" />, onSelect: () => setShowSplitCompare(true) },
+              { label: 'بستن دوره', icon: <ClipboardCheck className="w-4 h-4" />, onSelect: () => setShowCloseChecklist(true) },
+            ]} />
+          </div>
         </div>
         <div className="grid grid-cols-2 gap-2">
           <div className="glass-subcard rounded-xl p-2"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">جمع بدهکار</span><strong className="block mt-1 text-[13px] font-extrabold tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(voucherJournalTotals.totalDebit, unit)}</strong></div>
@@ -1484,7 +1496,7 @@ export const VouchersView: React.FC<{
         </div>
       </section>
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+      <div className="hidden md:flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
         <div className="hidden md:block">
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
             اسناد حسابداری، دفتر روزنامه و کارتابل اسناد (F3)
@@ -1635,6 +1647,11 @@ export const VouchersView: React.FC<{
             <span>ثبت سند جدید</span>
           </button>
         </div>
+      </div>
+
+      <div className="md:hidden flex items-center gap-1 p-1 rounded-xl glass-subcard no-print">
+        <button type="button" onClick={() => setViewMode('journal')} className={`flex-1 min-h-[40px] rounded-lg text-[11px] font-bold ${viewMode === 'journal' ? 'bg-sky-400/15 border border-cyan-300/30 text-[#00668A] dark:text-[#67E8F9]' : 'text-slate-500 dark:text-[#94A3B8]'}`}>دفتر روزنامه ({toPersianDigits(vouchers.length)})</button>
+        <button type="button" onClick={() => setViewMode('cartable')} className={`flex-1 min-h-[40px] rounded-lg text-[11px] font-bold ${viewMode === 'cartable' ? 'bg-sky-400/15 border border-cyan-300/30 text-[#00668A] dark:text-[#67E8F9]' : 'text-slate-500 dark:text-[#94A3B8]'}`}>کارتابل اسناد ({toPersianDigits(cartableTotalCount)})</button>
       </div>
 
       {/* Live Accounting Health Strip */}
