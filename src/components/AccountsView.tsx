@@ -254,7 +254,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
   };
 
   return (
-    <div className="space-y-6">
+    <div className="spatial-accounts-view space-y-6" dir="rtl">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
