@@ -2779,7 +2779,7 @@ export default function App() {
                 },
                 {
                   id: 'treasury' as const,
-                  label: 'خزانه',
+                  label: 'خزانه و چک',
                   icon: Landmark,
                   prefetchMod: 'treasury' as ActiveModule,
                   isActive: !mobileMenuOpen && activeModule === 'treasury',
@@ -2787,7 +2787,7 @@ export default function App() {
                 },
                 {
                   id: 'menus' as const,
-                  label: 'منوها',
+                  label: 'منو و ماژول‌ها',
                   icon: Menu,
                   prefetchMod: undefined,
                   isActive:
