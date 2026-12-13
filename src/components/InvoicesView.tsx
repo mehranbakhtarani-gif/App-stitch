@@ -1983,7 +1983,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
             <button
               type="button"
               onClick={() => setShowReservedDrawer(false)}
-              className="p-1.5 rounded-xl glass-pill text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
+              className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl glass-pill text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -2022,7 +2022,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     <button
                       type="button"
                       onClick={() => handleDeleteReservedInvoice(res.id)}
-                      className="p-1.5 rounded-xl text-slate-500 dark:text-[#94A3B8] hover:text-rose-600 dark:hover:text-[#FB7185] cursor-pointer"
+                      className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-slate-500 dark:text-[#94A3B8] hover:text-rose-600 dark:hover:text-[#FB7185] cursor-pointer"
                       title="حذف فاکتور رزرو"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -4707,7 +4707,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                                         setInspectorAutoSettle(true);
                                         setInspectedInvoiceId(inv.id);
                                       }}
-                                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer"
+                                      className="inline-flex min-h-[40px] items-center gap-1 px-2.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer"
                                     >
                                       <Wallet className="w-3.5 h-3.5" />
                                       <span>تسویه سریع نسیه</span>
@@ -4721,7 +4721,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                                       setSwipedInvoiceId(null);
                                       showToast('خلاصه فاکتور برای ارسال در واتساپ آماده شد.');
                                     }}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-700 hover:bg-teal-600 text-white font-semibold cursor-pointer"
+                                    className="inline-flex min-h-[40px] items-center gap-1 px-2.5 py-2 rounded-lg bg-teal-700 hover:bg-teal-600 text-white font-semibold cursor-pointer"
                                   >
                                     <MessageSquare className="w-3.5 h-3.5" />
                                     <span>ارسال واتساپ</span>
@@ -5348,7 +5348,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                   <button
                     type="button"
                     onClick={() => setPrintInvoice(null)}
-                    className="p-1.5 rounded-xl glass-pill text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
+                    className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl glass-pill text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
                     aria-label="بستن"
                   >
                     <X className="w-4 h-4" />
