@@ -3665,3 +3665,76 @@ html:not(.dark) .spatial-quick-entry-sheet > div:nth-child(2) {
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Billion.co Spatial Dark Glass — finance workspaces (reference pages 2–15).
+   Styling only: React owns all form values, event handlers and accounting logic. */
+.spatial-vouchers-view,.spatial-accounts-view,.spatial-invoices-view,
+.spatial-invoice-inspector,.spatial-invoice-template-designer,.spatial-print-preview {
+  --spatial-cyan:#67e8f9; --spatial-muted:#94a3b8; --spatial-line:rgba(103,232,249,.20);
+  min-width:0; font-family:"Vazirmatn",system-ui,sans-serif; font-feature-settings:"ss01" 1,"tnum" 1;
+}
+.spatial-vouchers-view,.spatial-accounts-view,.spatial-invoices-view,.spatial-invoice-template-designer,.spatial-print-preview {direction:rtl;text-align:right;}
+html.dark .spatial-vouchers-view .glass-panel,html.dark .spatial-accounts-view .glass-panel,
+html.dark .spatial-invoices-view .glass-panel,html.dark .spatial-invoice-inspector-panel,
+html.dark .spatial-invoice-template-designer .glass-panel,html.dark .spatial-print-controls {
+  background:linear-gradient(155deg,rgba(18,28,42,.78),rgba(9,17,28,.70));border-color:rgba(103,232,249,.25);
+  box-shadow:0 24px 56px rgba(0,0,0,.42),0 0 22px rgba(56,189,248,.07),inset 0 1px 0 rgba(186,230,253,.14),inset 0 0 24px rgba(103,232,249,.025);
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+}
+html.dark .spatial-vouchers-view .glass-subcard,html.dark .spatial-accounts-view .glass-subcard,
+html.dark .spatial-invoices-view .glass-subcard,html.dark .spatial-invoice-inspector .glass-subcard,
+html.dark .spatial-invoice-template-designer .glass-subcard,html.dark .spatial-print-controls .glass-subcard {
+  background:linear-gradient(160deg,rgba(14,24,38,.72),rgba(9,16,26,.66));border-color:rgba(103,232,249,.18);
+  box-shadow:0 10px 28px rgba(0,0,0,.26),inset 0 1px 0 rgba(103,232,249,.10);
+}
+html:not(.dark) .spatial-vouchers-view .glass-panel,html:not(.dark) .spatial-accounts-view .glass-panel,
+html:not(.dark) .spatial-invoices-view .glass-panel,html:not(.dark) .spatial-invoice-inspector-panel,
+html:not(.dark) .spatial-invoice-template-designer .glass-panel,html:not(.dark) .spatial-print-controls {
+  background:linear-gradient(155deg,rgba(255,255,255,.88),rgba(239,243,255,.78));border-color:rgba(255,255,255,.94);
+  box-shadow:0 20px 48px rgba(0,102,138,.09),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(24px) saturate(165%);backdrop-filter:blur(24px) saturate(165%);
+}
+html:not(.dark) .spatial-vouchers-view .glass-subcard,html:not(.dark) .spatial-accounts-view .glass-subcard,
+html:not(.dark) .spatial-invoices-view .glass-subcard,html:not(.dark) .spatial-invoice-inspector .glass-subcard,
+html:not(.dark) .spatial-invoice-template-designer .glass-subcard,html:not(.dark) .spatial-print-controls .glass-subcard {
+  background:linear-gradient(160deg,rgba(255,255,255,.80),rgba(231,238,254,.72));border-color:rgba(0,102,138,.12);
+}
+.spatial-vouchers-view :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+.spatial-accounts-view :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+.spatial-invoices-view :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+.spatial-invoice-inspector :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+.spatial-invoice-template-designer :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+.spatial-print-controls :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {border-radius:12px;transition:border-color 180ms ease,box-shadow 180ms ease,background-color 180ms ease;}
+html.dark .spatial-vouchers-view :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+html.dark .spatial-accounts-view :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+html.dark .spatial-invoices-view :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+html.dark .spatial-invoice-inspector :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+html.dark .spatial-invoice-template-designer :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+html.dark .spatial-print-controls :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {color:#f8fafc;background-color:rgba(7,15,25,.72);border-color:rgba(148,163,184,.24);color-scheme:dark;}
+html.dark .spatial-vouchers-view :is(input,select,textarea)::placeholder,html.dark .spatial-accounts-view :is(input,select,textarea)::placeholder,
+html.dark .spatial-invoices-view :is(input,select,textarea)::placeholder,html.dark .spatial-invoice-inspector :is(input,select,textarea)::placeholder,
+html.dark .spatial-invoice-template-designer :is(input,select,textarea)::placeholder,html.dark .spatial-print-controls :is(input,select,textarea)::placeholder {color:#94a3b8;opacity:.82;}
+.spatial-vouchers-view :is(input,select,textarea):focus-visible,.spatial-accounts-view :is(input,select,textarea):focus-visible,
+.spatial-invoices-view :is(input,select,textarea):focus-visible,.spatial-invoice-inspector :is(input,select,textarea):focus-visible,
+.spatial-invoice-template-designer :is(input,select,textarea):focus-visible,.spatial-print-controls :is(input,select,textarea):focus-visible {
+  outline:2px solid rgba(103,232,249,.78);outline-offset:2px;border-color:rgba(103,232,249,.72);box-shadow:0 0 0 3px rgba(56,189,248,.12),0 0 18px rgba(103,232,249,.10);
+}
+.spatial-vouchers-view :is(button,a[href],[role=button]),.spatial-accounts-view :is(button,a[href],[role=button]),
+.spatial-invoices-view :is(button,a[href],[role=button]),.spatial-invoice-inspector :is(button,a[href],[role=button]),
+.spatial-invoice-template-designer :is(button,a[href],[role=button]),.spatial-print-preview :is(button,a[href],[role=button]) {
+  -webkit-tap-highlight-color:transparent;transition:transform 160ms cubic-bezier(.2,0,0,1),box-shadow 180ms ease,border-color 180ms ease,filter 180ms ease;
+}
+.spatial-vouchers-view :is(button,a[href],[role=button]):active,.spatial-accounts-view :is(button,a[href],[role=button]):active,
+.spatial-invoices-view :is(button,a[href],[role=button]):active,.spatial-invoice-inspector :is(button,a[href],[role=button]):active,
+.spatial-invoice-template-designer :is(button,a[href],[role=button]):active,.spatial-print-preview :is(button,a[href],[role=button]):active {transform:scale(.982);}
+.spatial-vouchers-view :is(button,a[href],[role=button]):focus-visible,.spatial-accounts-view :is(button,a[href],[role=button]):focus-visible,
+.spatial-invoices-view :is(button,a[href],[role=button]):focus-visible,.spatial-invoice-inspector :is(button,a[href],[role=button]):focus-visible,
+.spatial-invoice-template-designer :is(button,a[href],[role=button]):focus-visible,.spatial-print-preview :is(button,a[href],[role=button]):focus-visible {outline:2px solid rgba(103,232,249,.82);outline-offset:2px;}
+html.dark .spatial-vouchers-view table th,html.dark .spatial-accounts-view table th,html.dark .spatial-invoices-view table th,html.dark .spatial-invoice-inspector table th {background:rgba(18,35,52,.84);border-color:rgba(103,232,249,.17);}
+html.dark .spatial-vouchers-view table td,html.dark .spatial-accounts-view table td,html.dark .spatial-invoices-view table td,html.dark .spatial-invoice-inspector table td {border-color:rgba(148,163,184,.13);}
+html.dark .spatial-vouchers-view table tr:hover td,html.dark .spatial-accounts-view table tr:hover td,html.dark .spatial-invoices-view table tr:hover td,html.dark .spatial-invoice-inspector table tr:hover td {background-color:rgba(103,232,249,.045);}
+.spatial-invoice-inspector-panel {border-color:rgba(103,232,249,.28);box-shadow:-24px 0 72px rgba(0,0,0,.42),inset 1px 0 0 rgba(186,230,253,.12);}
+.spatial-print-toolbar {background:linear-gradient(145deg,rgba(18,30,48,.94),rgba(7,15,25,.96));border-color:rgba(103,232,249,.20);box-shadow:0 14px 36px rgba(0,0,0,.24),inset 0 1px 0 rgba(186,230,253,.12);}
+.spatial-print-controls {border-color:rgba(103,232,249,.20);box-shadow:12px 0 38px rgba(0,0,0,.22);}
+@media(max-width:767px){.spatial-vouchers-view,.spatial-accounts-view,.spatial-invoices-view{padding-inline:0;}.spatial-invoice-inspector-panel{max-width:100vw;}.spatial-print-controls{max-height:48dvh;overscroll-behavior:contain;}}
+@media(prefers-reduced-motion:reduce){.spatial-vouchers-view *,.spatial-accounts-view *,.spatial-invoices-view *,.spatial-invoice-inspector *,.spatial-invoice-template-designer *,.spatial-print-preview *{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;}}
