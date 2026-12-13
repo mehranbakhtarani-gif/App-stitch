@@ -628,6 +628,7 @@ testCase('6q. Party and company tax forms persist the missing reference fields w
   assert.ok(partiesSrc.includes('aria-label="فرم تعریف طرف‌حساب"'), 'Party form must be accessible');
   assert.ok(partiesSrc.includes('postalCode: postalCode.trim()') && partiesSrc.includes('setPostalCode(p.postalCode || \'\')'), 'Postal code must load and persist with the selected party');
   assert.ok(partiesSrc.includes('openingBalance: signedOpeningBalance') && partiesSrc.includes('openingBalanceType'), 'Opening balance debit/credit direction must persist with the correct sign');
+  assert.ok(partiesSrc.includes('مانده اول دوره (ریال)') && partiesSrc.includes('p.postalCode || \'-\''), 'Party CSV export must preserve postal code and opening balance data');
   assert.ok(partiesSrc.includes('aria-label="ماهیت مانده اول دوره"'), 'Opening balance direction must have an accessible selector');
   assert.ok(partiesSrc.includes('creditLimit') && partiesSrc.includes('pricingTier') && partiesSrc.includes('commissionRate'), 'Credit limit, pricing tiers, and intermediary commission flows must remain intact');
   assert.ok(!partiesSrc.includes('شرکت مهندسی آفتاب (سهامی خاص)') && !partiesSrc.includes('411589201432'), 'Reference sample party identity data must not be copied into live records');
