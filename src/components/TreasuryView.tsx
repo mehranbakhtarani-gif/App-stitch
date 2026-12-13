@@ -837,7 +837,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
     .reduce((s, c) => s + c.amount, 0);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 spatial-treasury-view" dir="rtl">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
