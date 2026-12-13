@@ -619,6 +619,18 @@ testCase('6h. Mobile payroll hero uses live payroll calculations and preserves b
   assert.ok(corporateSrc.includes("payrollCalcs.map((c) => ("), 'Existing per-employee mobile payroll cards must remain available');
 });
 
+testCase('6p. Inventory product, stocktake, and warehouse transfer forms remain data-driven and responsive', () => {
+  const inventorySrc = readRel('src/components/InventoryView.tsx');
+  assert.ok(inventorySrc.includes('aria-label="فرم تعریف و ارزش‌گذاری کالا"'), 'Product definition form must be accessible');
+  assert.ok(inventorySrc.includes('className="px-3 sm:px-5 py-3.5 bg-slate-900/90') && inventorySrc.includes('className="p-3 sm:p-5 space-y-4 text-xs"'), 'Product form must use compact mobile gutters and retain desktop spacing');
+  assert.ok(inventorySrc.includes('sku') && inventorySrc.includes('barcode') && inventorySrc.includes('kgPerCarton') && inventorySrc.includes('bobbinsPerCarton'), 'Product form must retain SKU, barcode, and multi-unit configuration');
+  assert.ok(inventorySrc.includes('generateSmartBarcode') && inventorySrc.includes('barcodeProduct'), 'Barcode generation and label workflow must remain available');
+  assert.ok(inventorySrc.includes('role="region" aria-label="فرم انبارگردانی و سند تعدیل"') && inventorySrc.includes('adjustProductStockWithVoucher'), 'Stocktaking must retain counted quantity and voucher-backed adjustment');
+  assert.ok(inventorySrc.includes('role="region" aria-label="فرم انتقال بین انبارها"') && inventorySrc.includes('transferProductWarehouse'), 'Warehouse transfer must remain connected to the existing inventory transfer action');
+  assert.ok(inventorySrc.includes('Number(transferQty) > selectedProduct.stock'), 'Transfer quantity must remain bounded by the selected product stock');
+  assert.ok(!inventorySrc.includes('Dell PowerEdge R750') && !inventorySrc.includes('SKU-88412'), 'Reference sample products must not enter the live inventory catalog');
+});
+
 testCase('6o. Treasury forms preserve cheque lifecycle, petty cash settlement, and auditable bank reconciliation flows', () => {
   const treasurySrc = readRel('src/components/TreasuryView.tsx');
   assert.ok(treasurySrc.includes('aria-label="فرم ثبت چک صیادی"'), 'Cheque creation form must be accessible and match the reference form');
