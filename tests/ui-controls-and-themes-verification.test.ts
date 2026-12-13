@@ -1252,3 +1252,13 @@ testCase('6t. Mobile PWA dock matches the Stitch five-item floating navigation c
   }
   assert.ok(dashboardSrc.includes('spatial-dashboard-mobile lg:hidden') && dashboardSrc.includes('spatial-dashboard-desktop hidden lg:block'), 'The mobile-to-desktop dashboard transition must remain aligned to the 1024px shell breakpoint');
 });
+
+
+testCase('6u. Treasury Stitch mobile quick-entry action opens the shared operational sheet', () => {
+  const appSrc = readRel('src/App.tsx');
+  const treasurySrc = readRel('src/components/TreasuryView.tsx');
+  assert.ok(appSrc.includes('onOpenQuickEntry={() => setMobileQuickEntryOpen(true)}'), 'The application shell must pass the shared quick-entry opener into TreasuryView');
+  assert.ok(treasurySrc.includes('onOpenQuickEntry?: () => void'), 'TreasuryView must expose the shared quick-entry callback');
+  assert.ok(treasurySrc.includes("onClick={() => (onOpenQuickEntry ? onOpenQuickEntry() : setTab('quick'))}"), 'The treasury mobile hero CTA must open the shared quick-entry sheet and retain a safe local-tab fallback');
+  assert.ok(appSrc.includes('<MobileQuickEntrySheet') && appSrc.includes('isOpen={mobileQuickEntryOpen}'), 'The callback must target the existing MobileQuickEntrySheet rather than a duplicate form');
+});
