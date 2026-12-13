@@ -854,7 +854,7 @@ export const FinanceOpsView: React.FC<{
           {/* Add Expense Form */}
           <form
             onSubmit={handleAddPettyCashItem}
-            className="glass-panel rounded-[24px] p-5 space-y-4 text-xs"
+            className="glass-panel rounded-[24px] p-3 sm:p-5 space-y-4 text-xs"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/70 dark:border-white/[0.08]">
               <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
@@ -908,7 +908,7 @@ export const FinanceOpsView: React.FC<{
               <div className="flex items-end">
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-3 sm:py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>افزودن به تنخواه</span>
@@ -998,7 +998,7 @@ export const FinanceOpsView: React.FC<{
         <div className="space-y-5">
           <form
             onSubmit={handleAddRecurringTemplate}
-            className="glass-panel rounded-[24px] p-5 space-y-4 text-xs"
+            className="glass-panel rounded-[24px] p-3 sm:p-5 space-y-4 text-xs"
           >
             <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
               تعریف الگوی سند تکرارشونده ماهانه (اجاره، قبوض، آبونمان و...)
@@ -1248,25 +1248,25 @@ export const FinanceOpsView: React.FC<{
                 </div>
               </div>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 min-w-0">
                 <input
                   value={loanNumber}
                   onChange={(e) => setLoanNumber(e.target.value)}
                   placeholder="شماره قرارداد تسهیلات (اختیاری)"
-                  className="px-3 py-1.5 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] w-52 focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                  className="w-full sm:w-52 min-w-0 min-h-[44px] px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
                 <input
                   value={loanStartDate}
                   onChange={(e) => setLoanStartDate(e.target.value)}
                   placeholder="تاریخ شروع"
-                  className="px-3 py-1.5 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] w-32 focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                  className="w-full sm:w-32 min-w-0 min-h-[44px] px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               </div>
               <button
                 type="submit"
                 disabled={creatingLoan}
-                className="inline-flex items-center gap-1.5 px-4 py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
+                className="inline-flex w-full sm:w-auto min-h-[44px] justify-center items-center gap-1.5 px-4 py-3 sm:py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
               >
                 <Coins className="w-4 h-4" />
                 <span>{creatingLoan ? 'در حال ثبت و صدور سند...' : 'ثبت وام و صدور سند دریافت اصل تسهیلات'}</span>
