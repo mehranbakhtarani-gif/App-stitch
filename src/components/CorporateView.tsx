@@ -862,6 +862,50 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
       {/* Cost Centers Tab */}
       {tab === 'costcenters' && (
         <div className="space-y-5">
+          <section
+            aria-label="خلاصه بودجه‌بندی و مراکز هزینه"
+            className="sm:hidden glass-panel active-card-glow rounded-[22px] p-4 border border-[#00668A]/50 dark:border-[#67E8F9]/50 space-y-3"
+          >
+            {(() => {
+              const totalBudget = costCenters.reduce((total, center) => total + Math.max(0, center.budget ?? 0), 0);
+              const totalActual = costCenterPnLs.reduce((total, row) => total + row.cogs + row.expenses, 0);
+              const usagePct = totalBudget > 0 ? Math.round((totalActual / totalBudget) * 100) : null;
+              const remaining = totalBudget - totalActual;
+              return (
+                <>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-semibold text-[#00668A] dark:text-[#67E8F9]">بودجه‌بندی و کنترل مراکز هزینه</span>
+                    <span className="text-[10px] text-slate-500 dark:text-[#94A3B8]">{toPersianDigits(costCenters.length)} مرکز هزینه</span>
+                  </div>
+                  <div>
+                    <div className="text-[11px] text-slate-500 dark:text-[#94A3B8]">مصرف بودجه در برابر بودجه مصوب</div>
+                    <div className="mt-1 flex items-baseline gap-1">
+                      <strong className="text-2xl font-black tabular-nums text-[#141C27] dark:text-[#F8FAFC]">
+                        {usagePct === null ? '—' : toPersianDigits(usagePct) + '٪'}
+                      </strong>
+                      <span className="text-[10px] text-slate-500 dark:text-[#94A3B8]">از بودجه تجمیعی</span>
+                    </div>
+                  </div>
+                  <div className="h-2.5 rounded-full bg-slate-200/80 dark:bg-white/10 overflow-hidden" role="progressbar" aria-label="درصد مصرف بودجه" aria-valuemin={0} aria-valuemax={100} aria-valuenow={usagePct === null ? 0 : Math.min(100, Math.max(0, usagePct))}>
+                    <div className={`h-full rounded-full transition-all ${usagePct !== null && usagePct > 100 ? 'bg-rose-500' : usagePct !== null && usagePct >= 85 ? 'bg-amber-500' : 'bg-sky-400'}`} style={{ width: `${usagePct === null ? 0 : Math.min(100, Math.max(0, usagePct))}%` }} />
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="rounded-xl bg-slate-50/80 dark:bg-white/[0.04] p-2.5">
+                      <div className="text-[10px] text-slate-500 dark:text-[#94A3B8]">بودجه مصوب</div>
+                      <div className="mt-1 text-xs font-bold tabular-nums">{formatMoney(totalBudget, unit, false)}</div>
+                    </div>
+                    <div className="rounded-xl bg-slate-50/80 dark:bg-white/[0.04] p-2.5">
+                      <div className="text-[10px] text-slate-500 dark:text-[#94A3B8]">{remaining >= 0 ? 'مانده بودجه' : 'عبور از بودجه'}</div>
+                      <div className={`mt-1 text-xs font-bold tabular-nums ${remaining < 0 ? 'text-rose-600 dark:text-[#FB7185]' : ''}`}>{formatMoney(Math.abs(remaining), unit, false)}</div>
+                    </div>
+                  </div>
+                  <button type="button" onClick={() => document.getElementById('cost-center-budget-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' })} className="w-full min-h-[44px] rounded-full bg-sky-400 text-[#00354A] text-xs font-bold cyan-glow">
+                    تنظیم سقف مراکز هزینه
+                  </button>
+                </>
+              );
+            })()}
+          </section>
           <CostCenterBudgetVarianceStrip />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {costCenterPnLs.map((row) => {
@@ -982,6 +1026,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               });
               setCcName('');
             }}
+            id="cost-center-budget-form"
             className="glass-panel rounded-[22px] p-4 flex flex-wrap items-end gap-3 text-xs"
           >
             <div className="flex-1 min-w-0 w-full sm:min-w-[200px]">
