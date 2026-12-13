@@ -890,7 +890,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
             </div>
             <button
               type="submit"
-              className="px-4 py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-3 sm:py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
             >
               ایجاد مرکز هزینه
             </button>
@@ -900,7 +900,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
 
       {/* Year-End Closing Tab */}
       {tab === 'closing' && (
-        <div className="max-w-2xl glass-panel active-card-glow rounded-[24px] p-6 space-y-5">
+        <div className="w-full max-w-2xl glass-panel active-card-glow rounded-[24px] p-3 sm:p-6 space-y-5">
           <div className="flex items-center gap-3">
             <Lock className="w-5 h-5 text-[#00668A] dark:text-[#67E8F9]" />
             <div>
