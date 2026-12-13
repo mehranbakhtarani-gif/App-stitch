@@ -184,7 +184,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 spatial-corporate-view" dir="rtl">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
         <div>
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
