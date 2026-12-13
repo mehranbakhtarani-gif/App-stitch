@@ -1921,7 +1921,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
             variant={reservedInvoices.length > 0 ? 'filled' : 'glass'}
             tint={reservedInvoices.length > 0 ? '#d97706' : undefined}
             icon={<Bookmark className="w-4 h-4" />}
-            className="whitespace-nowrap"
+            className="min-h-[44px] whitespace-nowrap"
             onClick={() => setShowReservedDrawer((p) => !p)}
           >
             فاکتورهای رزرو ({toPersianDigits(reservedInvoices.length)})
