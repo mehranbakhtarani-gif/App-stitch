@@ -1416,7 +1416,10 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
 
   const cashFlowChartData: CashFlowDatum[] = useMemo(() => {
     const div = unit === 'IRT' ? 10 : 1;
-    const yearNetMovement = monthlyLedgerMovement.reduce((sum, month) => sum + month.cashIn - month.cashOut, 0);
+    const currentMonthIndex = Math.max(0, Math.min(11, Number(getTodayShamsi().split('/')[1]) - 1));
+    const yearNetMovement = monthlyLedgerMovement
+      .slice(0, currentMonthIndex + 1)
+      .reduce((sum, month) => sum + month.cashIn - month.cashOut, 0);
     let running = financialSnapshot.totalLiquidityIrr - yearNetMovement;
     return visibleLedgerMonths.map((month) => {
       const movement = monthlyLedgerMovement[Number(month.key) - 1];
