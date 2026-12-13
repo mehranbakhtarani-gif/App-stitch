@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T03:13:30.457Z",
+  "generatedAt": "2026-12-13T03:14:27.756Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -11,7 +11,7 @@
     "ciNode": "v24.12.0"
   },
   "verificationScript": "scripts/verify-delivery-manifest.mjs",
-  "fileCount": 374,
+  "fileCount": 373,
   "files": [
     {
       "path": ".agents/skills/ai-development-toolkit/SKILL.md",
@@ -1447,11 +1447,6 @@
       "path": "src/types/accounting.ts",
       "bytes": 17949,
       "sha256": "df207d9cc95f72a13869d01895b1d263bc36006956a2d6ecb1830eede8ce735c"
-    },
-    {
-      "path": "stitch-reference/1",
-      "bytes": 1,
-      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
     },
     {
       "path": "stitch-reference/billion.co_1.html",
