@@ -154,11 +154,11 @@ const BENTO_LAYOUT_STORAGE_KEY = 'billion_bento_layout_v1';
 
 const DEFAULT_BENTO_LAYOUT: BentoWidgetPref[] = [
   { id: 'command-center', label: 'مرکز فرماندهی مالی و عملیات', span: 8, hidden: false },
+  { id: 'financial-overview', label: 'نمای کلی مالی', span: 4, hidden: false },
+  { id: 'asset-donut', label: 'ترکیب دارایی و نقدینگی', span: 4, hidden: false },
   { id: 'monthly-bars', label: 'روند درآمد و فروش ماهانه', span: 4, hidden: false },
   { id: 'moadian-alerts', label: 'ارسال به سامانه مودیان', span: 4, hidden: false },
   { id: 'cashflow-forecast', label: 'پیش‌بینی هوشمند جریان نقدینگی', span: 4, hidden: false },
-  { id: 'financial-overview', label: 'نمای کلی مالی', span: 4, hidden: false },
-  { id: 'asset-donut', label: 'ترکیب دارایی و نقدینگی', span: 4, hidden: false },
   { id: 'bank-sms-alerts', label: 'اعلان‌ها و پیامک‌های بانکی', span: 4, hidden: false },
   { id: 'financial-calendar', label: 'تقویم هوشمند مالی و رویدادها', span: 4, hidden: false },
 ];
@@ -623,8 +623,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
 
   const getWidgetOrderStyle = (id: BentoWidgetId): React.CSSProperties | undefined => {
     const idx = bentoLayout.findIndex((w) => w.id === id);
-    const isDefault = bentoLayout.every((w, i) => w.id === DEFAULT_BENTO_LAYOUT[i].id);
-    if (isDefault || idx < 0) return undefined;
+    if (idx < 0) return undefined;
     return { order: idx + 1 };
   };
 
@@ -1821,7 +1820,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
             </div>
             <span className="text-[10px] text-slate-500 dark:text-[#94A3B8] shrink-0 tabular-nums">{toPersianDigits(bentoLayout.filter((w) => !w.hidden).length)} از {toPersianDigits(bentoLayout.length)} ویجت فعال</span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
             {bentoLayout.map((widget, idx) => (
               <div key={widget.id} className={`${STITCH_SUBCARD_SURFACE} rounded-xl px-2.5 py-2 flex items-center justify-between gap-2 min-w-0 ${widget.hidden ? 'opacity-55' : ''}`}>
                 <div className="min-w-0">
