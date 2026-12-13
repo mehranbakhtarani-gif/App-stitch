@@ -472,7 +472,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
           animate={MODAL_DIALOG_ANIMATE}
           exit={MODAL_DIALOG_EXIT}
           transition={MODAL_SPRING_TRANSITION}
-          className="spatial-print-preview apex-print-preview-portal fixed inset-0 z-[80] bg-[#0B131E]/80 backdrop-blur-md flex flex-col overflow-hidden"
+          className="spatial-print-preview apex-print-preview-portal fixed inset-0 z-[80] bg-[#0B131E]/80 backdrop-blur-md flex flex-col overflow-hidden pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)]"
         >
           {/* Dynamic @page rule for A4 Portrait / A4 Landscape / A5 Invoice size */}
           <style media="print">{pageCssRule}</style>
@@ -497,7 +497,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
               <button
                 type="button"
                 onClick={() => setShowMobileControls((v) => !v)}
-                className={`sm:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer ${
+                className={`sm:hidden inline-flex min-h-[44px] items-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer touch-manipulation ${
                   showMobileControls
                     ? 'bg-sky-400 text-[#00354A] cyan-glow'
                     : 'bg-white/10 border border-white/15 text-slate-200 hover:bg-white/15'
@@ -515,7 +515,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                     setZoomPct((z) => Math.max(35, z - 10));
                   }}
                   title="کوچک‌نمایی"
-                  className="p-1 rounded-lg hover:bg-white/15 cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-1 rounded-lg hover:bg-white/15 cursor-pointer touch-manipulation"
                 >
                   <ZoomOut className="w-3.5 h-3.5" />
                 </button>
@@ -523,7 +523,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                   type="button"
                   onClick={() => setUserAdjustedZoom(false)}
                   title="تنظیم خودکار متناسب با صفحه"
-                  className="px-1.5 font-code tabular-nums text-[#67E8F9] hover:text-white cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] px-1.5 font-code tabular-nums text-[#67E8F9] hover:text-white cursor-pointer touch-manipulation"
                 >
                   {toPersianDigits(zoomPct)}٪
                 </button>
@@ -544,7 +544,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                 type="button"
                 disabled={orderedPages.length === 0}
                 onClick={handleDirectPrint}
-                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-sky-400 hover:bg-cyan-300 disabled:opacity-45 text-[#00354A] text-xs font-bold cyan-glow transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-sky-400 hover:bg-cyan-300 disabled:opacity-45 text-[#00354A] text-xs font-bold cyan-glow transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Printer className="w-4 h-4" />
                 <span>چاپ / PDF ({toPersianDigits(orderedPages.length)})</span>
@@ -554,7 +554,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="بستن پیش‌نمایش چاپ"
-                className="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer touch-manipulation"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -584,7 +584,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                       key={opt.id}
                       type="button"
                       onClick={() => setPaperSize(opt.id)}
-                      className={`px-2 py-2 rounded-xl border text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                      className={`min-h-[44px] px-2 py-2 rounded-xl border text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap touch-manipulation ${
                         paperSize === opt.id
                           ? 'bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] border-[#00668A] dark:border-sky-400 cyan-glow'
                           : 'glass-subcard text-slate-700 dark:text-[#F8FAFC] hover:border-cyan-400/50'
@@ -605,7 +605,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                       key={opt.id}
                       type="button"
                       onClick={() => setLayoutStyle(opt.id)}
-                      className={`px-2 py-1.5 rounded-xl border text-[10.5px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                      className={`min-h-[44px] px-2 py-2 rounded-xl border text-[10.5px] font-semibold transition-all cursor-pointer whitespace-nowrap touch-manipulation ${
                         layoutStyle === opt.id
                           ? 'bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] border-[#00668A] dark:border-sky-400 cyan-glow'
                           : 'glass-subcard text-slate-700 dark:text-[#F8FAFC] hover:border-cyan-400/50'
@@ -624,7 +624,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                   <button
                     type="button"
                     onClick={applyAuditPackPreset}
-                    className="w-full text-right px-3 py-2.5 rounded-2xl glass-subcard hover:border-cyan-400/50 flex items-center gap-2.5 transition-colors cursor-pointer"
+                    className="w-full min-h-[56px] text-right px-3 py-3 rounded-2xl glass-subcard hover:border-cyan-400/50 flex items-center gap-2.5 transition-colors cursor-pointer touch-manipulation"
                   >
                     <ClipboardCheck className="w-4 h-4 text-emerald-600 dark:text-[#34D399] shrink-0" />
                     <div className="min-w-0">
