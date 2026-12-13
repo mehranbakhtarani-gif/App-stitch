@@ -4547,3 +4547,92 @@ html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventor
   outline: 2px solid var(--color-primary, #0284c7);
   outline-offset: 2px;
 }
+
+
+/* STITCH REFERENCE IMPLEMENTATION — shared canvas, smoked surfaces and bounded blur */
+:root {
+  --stitch-obsidian: #0B131E;
+  --stitch-slate-backdrop: #132030;
+  --stitch-glass-surface: rgba(18, 28, 42, 0.88);
+  --stitch-glass-border: rgba(255, 255, 255, 0.12);
+  --stitch-cyan: #67E8F9;
+  --stitch-sky: #38BDF8;
+  --apex-backdrop-blur: 24px;
+  --apex-backdrop-blur-strip: 0px;
+  --apex-backdrop-blur-popover: 0px;
+  --apex-backdrop-blur-card: 0px;
+}
+
+html, body, #root { min-height: 100%; }
+html[dir="rtl"] body { direction: rtl; }
+body {
+  background-color: var(--stitch-obsidian);
+  background-image:
+    linear-gradient(rgba(103, 232, 249, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(103, 232, 249, 0.03) 1px, transparent 1px),
+    radial-gradient(ellipse 70% 55% at 24% 20%, rgba(56, 189, 248, 0.09) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 50% at 78% 72%, rgba(52, 211, 153, 0.05) 0%, transparent 65%),
+    linear-gradient(145deg, #0B131E 0%, #0F1A28 48%, #132030 100%);
+  background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%;
+  background-position: 0 0;
+  background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+}
+html:not(.dark) body {
+  background-color: #F4F7FC;
+  background-image:
+    linear-gradient(rgba(0, 102, 138, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 102, 138, 0.03) 1px, transparent 1px),
+    radial-gradient(ellipse 70% 55% at 24% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 50% at 78% 72%, rgba(52, 211, 153, 0.05) 0%, transparent 65%),
+    linear-gradient(145deg, #F8F9FF 0%, #EEF3FB 50%, #E7EEFE 100%);
+}
+
+/* Cards and tables are smoked surfaces, not individually blurred glass panes. */
+html.dark :is(.apex-bento-glass, .glisse-panel, .glisse-table-surface, .glass-panel, .glass-subcard, .apex-glass-popover) {
+  background: var(--stitch-glass-surface);
+  border-color: var(--stitch-glass-border);
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html.dark :is(.apex-bento-glass, .glisse-panel, .glisse-table-surface, .glass-panel, .glass-subcard) {
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+html.dark .apex-glass-popover { box-shadow: 0 20px 48px rgba(0,0,0,.42); }
+
+/* 24px blur is reserved for top-level floating chrome, docks, drawers and sheets. */
+html.dark :is(.apex-glass-bar, .apex-floating-mobile-dock, .apex-spatial-mobile-dock, .stitch-floating-chrome, .apex-spatial-mobile-drawer, .spatial-quick-entry-sheet) {
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+html.dark .apex-floating-mobile-dock,
+html.dark .apex-spatial-mobile-dock {
+  background: rgba(18, 28, 42, 0.88);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Financial amounts and every tabular cell use aligned numerals. */
+.tabular-nums,
+[data-financial-value],
+input[inputmode="numeric"],
+input[type="number"],
+table th,
+table td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The forecast widget shares the reference glass language without blurring its nested rows. */
+html.dark .stitch-cashflow-simulator > div {
+  background: rgba(18, 28, 42, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #F8FAFC;
+  border-radius: 22px;
+}
+html.dark .stitch-cashflow-simulator > div > div:first-child {
+  background: rgba(7, 15, 25, 0.58) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+@media (max-width: 640px) {
+  .stitch-cashflow-simulator > div { border-radius: 20px; }
+  .stitch-cashflow-simulator > div > div:first-child { padding: 12px; }
+}
