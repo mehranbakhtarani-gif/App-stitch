@@ -557,6 +557,15 @@ testCase('6. Every cross-module navigate(...) intent string is handled by its ta
   }
 });
 
+testCase('6b. Mobile inventory summary follows Stitch hierarchy and uses live stock values', () => {
+  const inventorySrc = readRel('src/components/InventoryView.tsx');
+  assert.ok(inventorySrc.includes('انبار و کنترل موجودی (FIFO)</span>'), 'Mobile inventory summary must use the compact Stitch eyebrow hierarchy');
+  assert.ok(inventorySrc.includes('{toPersianDigits(products.length)} قلم کالا</h1>'), 'Mobile inventory hero must display the live product count');
+  assert.ok(inventorySrc.includes('{formatWeight(inventoryStats.totalCartons)} کارتن/عدل'), 'Mobile inventory summary must retain live carton-equivalent stock');
+  assert.ok(inventorySrc.includes('اسکن بارکد'), 'Mobile inventory barcode action must remain available');
+  assert.ok(inventorySrc.includes('معرفی کالای جدید'), 'Mobile inventory create-item action must remain available');
+});
+
 testCase('7. Full JSX control audit across all .tsx files: zero dead buttons, unlinked switches/sliders/tabs, or orphan forms', () => {
   const tsxFiles = collectTsxFiles(SRC_DIR);
   const targetTags = new Set([
