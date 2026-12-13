@@ -169,6 +169,11 @@ export const VouchersView: React.FC<{
   } = useAccounting();
   const { setEditingLock, getConflictingDevices } = useWorkspaceExtensions();
   const unit = profile.currencyUnit;
+  const voucherJournalTotals = useMemo(() => {
+    const totalDebit = vouchers.reduce((sum, voucher) => sumIrr(sum, voucher.totalDebit), 0);
+    const totalCredit = vouchers.reduce((sum, voucher) => sumIrr(sum, voucher.totalCredit), 0);
+    return { totalDebit, totalCredit, difference: totalDebit - totalCredit };
+  }, [vouchers]);
 
   const [viewMode, setViewMode] = useState<'journal' | 'cartable'>('journal');
   const [selectedId, setSelectedId] = useState<string | null>(
@@ -1459,8 +1464,28 @@ export const VouchersView: React.FC<{
         onDismiss={dismissMemoryAlert}
       />
       {/* Header & Holoo Apex 9.6 Mode Switcher */}
+      <section aria-label="خلاصه دفتر روزنامه و اسناد حسابداری" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-4 flex flex-col gap-3 no-print">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">دفتر روزنامه و اسناد حسابداری</h1>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">{toPersianDigits(vouchers.length)} سند ثبت‌شده · {toPersianDigits(draftCount)} سند موقت</p>
+          </div>
+          <span className={`shrink-0 px-2.5 py-1 rounded-full border text-[9px] font-bold ${Math.abs(voucherJournalTotals.difference) < 1 ? 'bg-emerald-500/10 border-emerald-400/30 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/10 border-rose-400/30 text-rose-700 dark:text-rose-300'}`}>
+            {Math.abs(voucherJournalTotals.difference) < 1 ? 'تراز کل برقرار' : `اختلاف تراز ${formatMoney(Math.abs(voucherJournalTotals.difference), unit)}`}
+          </span>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <div className="glass-subcard rounded-xl p-2.5"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">جمع بدهکار</span><strong className="block mt-1 text-[13px] font-extrabold tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(voucherJournalTotals.totalDebit, unit)}</strong></div>
+          <div className="glass-subcard rounded-xl p-2.5"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">جمع بستانکار</span><strong className="block mt-1 text-[13px] font-extrabold tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(voucherJournalTotals.totalCredit, unit)}</strong></div>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={() => { setViewMode('journal'); resetComposer('general'); setShowForm(true); }} className="min-h-[46px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> ثبت سند جدید</button>
+          <button type="button" onClick={() => setPreviewVoucherIds(vouchers.map((voucher) => voucher.id))} disabled={vouchers.length === 0} className="min-h-[46px] rounded-xl glass-pill text-[#00668A] dark:text-[#67E8F9] text-xs font-extrabold inline-flex items-center justify-center gap-1.5 disabled:opacity-40"><Printer className="w-4 h-4" /> پیش‌نمایش روزنامه</button>
+        </div>
+      </section>
+
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
-        <div>
+        <div className="hidden md:block">
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
             اسناد حسابداری، دفتر روزنامه و کارتابل اسناد (F3)
           </h1>
