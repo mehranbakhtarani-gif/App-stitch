@@ -2613,7 +2613,7 @@ export default function App() {
             onTouchMove={handleMobileDrawerTouchMove}
             onTouchEnd={handleMobileDrawerTouchEnd}
             onTouchCancel={handleMobileDrawerTouchEnd}
-            className="apex-spatial-mobile-drawer apex-mobile-drawer-panel w-64 sm:w-72 max-w-[78vw] glass-panel !border-y-0 !border-r-0 h-full pt-[env(safe-area-inset-top,0px)] border-l border-slate-300/65 dark:border-white/[0.14] flex flex-col shadow-2xl"
+            className="apex-spatial-mobile-drawer apex-mobile-drawer-panel w-full max-w-none glass-panel !border-0 h-full pt-[env(safe-area-inset-top,0px)] flex flex-col shadow-2xl"
           >
             <div className="h-14 px-3 flex items-center justify-between gap-2 border-b border-slate-200/75 dark:border-white/[0.10] shrink-0">
               <div className="flex items-center gap-2 min-w-0">
