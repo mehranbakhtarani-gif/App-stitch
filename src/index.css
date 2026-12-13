@@ -3819,3 +3819,157 @@ html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventor
     transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;
   }
 }
+
+
+/* ==========================================================================
+   BILLION.CO — RESPONSIVE SPATIAL APPLICATION PASS
+   Shared by every accounting module, desktop workspace and installed PWA.
+   ========================================================================== */
+:root {
+  --app-content-gutter: clamp(0.75rem, 2vw, 1.5rem);
+  --app-card-radius: clamp(1rem, 1.5vw, 1.625rem);
+  --app-control-height: 2.75rem;
+}
+#main-accounting-viewport {
+  min-width: 0;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+}
+#main-accounting-viewport > *,
+#main-accounting-viewport .apex-module-enter,
+#main-accounting-viewport .spatial-dashboard-view,
+#main-accounting-viewport .spatial-dashboard-view > * {
+  min-width: 0;
+  max-width: 100%;
+}
+#main-accounting-viewport :is(table) {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+#main-accounting-viewport :is(button, [role="button"], input, select, textarea) {
+  scroll-margin-block: 5rem;
+}
+#main-accounting-viewport :is(input, select, textarea) {
+  max-width: 100%;
+}
+#main-accounting-viewport :is(button, a[role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+#main-accounting-viewport :is(.overflow-x-auto, [data-table-scroll], .table-scroll-container) {
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+#main-accounting-viewport :is(.overflow-x-auto, [data-table-scroll], .table-scroll-container) > table {
+  min-width: max-content;
+}
+#main-accounting-viewport :is(.grid, .flex) > * {
+  min-width: 0;
+}
+#main-accounting-viewport :is(.rounded-2xl, .rounded-3xl, .rounded-\[26px\], .glass-panel, .glass-subcard, .glisse-card-elevate) {
+  max-width: 100%;
+}
+.spatial-dashboard-view .spatial-dashboard-desktop,
+.spatial-dashboard-view .spatial-dashboard-mobile {
+  width: 100%;
+  min-width: 0;
+}
+.spatial-dashboard-view .grid.grid-cols-12 {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.spatial-dashboard-view :is(.min-w-\[720px\], .min-w-\[800px\], .min-w-\[900px\]) {
+  min-width: min(100%, 100vw - 2rem);
+}
+.apex-spatial-mobile-dock {
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 1279px) {
+  #main-accounting-viewport {
+    padding-inline: 0.75rem;
+  }
+  .spatial-dashboard-view .grid.grid-cols-12 > :is(section, article, div) {
+    min-width: 0;
+  }
+  .spatial-dashboard-view .grid.grid-cols-12 > .col-span-12,
+  .spatial-dashboard-view .grid.grid-cols-12 > .lg\:col-span-6,
+  .spatial-dashboard-view .grid.grid-cols-12 > .xl\:col-span-4,
+  .spatial-dashboard-view .grid.grid-cols-12 > .xl\:col-span-8 {
+    grid-column: span 12 / span 12;
+  }
+}
+@media (max-width: 1023px) {
+  :root {
+    --app-content-gutter: 0.75rem;
+  }
+  #main-accounting-viewport {
+    padding-inline: 0.625rem !important;
+    padding-top: 0.375rem !important;
+    padding-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #main-accounting-viewport :is(h1) {
+    font-size: clamp(1.05rem, 4vw, 1.35rem);
+    line-height: 1.45;
+  }
+  #main-accounting-viewport :is(h2) {
+    line-height: 1.45;
+  }
+  #main-accounting-viewport :is(.overflow-x-auto, [data-table-scroll], .table-scroll-container) {
+    width: 100%;
+    border-radius: 0.875rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  #main-accounting-viewport :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  #main-accounting-viewport :is(button, [role="button"]) {
+    min-height: 2.5rem;
+  }
+  .spatial-dashboard-view .spatial-dashboard-desktop {
+    display: none !important;
+  }
+  .spatial-dashboard-view .spatial-dashboard-mobile {
+    display: flex !important;
+  }
+  .spatial-dashboard-view .grid.grid-cols-12 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spatial-dashboard-view .grid.grid-cols-12 > * {
+    grid-column: 1 / -1 !important;
+    order: initial !important;
+  }
+}
+@media (max-width: 639px) {
+  #main-accounting-viewport {
+    padding-inline: 0.5rem !important;
+  }
+  #main-accounting-viewport :is(.rounded-\[26px\], .rounded-3xl) {
+    border-radius: 1.125rem;
+  }
+  #main-accounting-viewport :is(.p-5, .p-6, .p-xl) {
+    padding: 0.875rem;
+  }
+  #main-accounting-viewport :is(.gap-5, .gap-6, .gap-xl) {
+    gap: 0.75rem;
+  }
+  #main-accounting-viewport :is(.text-2xl, .text-3xl, .text-4xl) {
+    overflow-wrap: anywhere;
+  }
+  .spatial-dashboard-view .spatial-dashboard-mobile {
+    gap: 0.75rem;
+    padding-inline: 0;
+  }
+  .apex-spatial-mobile-dock {
+    width: calc(100% - 1rem);
+    max-width: 25rem;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main-accounting-viewport *,
+  .apex-spatial-mobile-dock {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
