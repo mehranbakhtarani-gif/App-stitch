@@ -253,7 +253,7 @@ export const AnalyticsSuitePanel: React.FC<AnalyticsSuitePanelProps> = React.mem
                 جریان نقدینگی ماهانه (ورودی، خروجی و مانده نقد)
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                بر حسب {unitLabel} — محاسبه‌شده از گردش صندوق و بانک‌ها
+                بر پایه گردش بدهکار و بستانکار اسناد قطعی حساب‌های نقد و بانک ({unitLabel})
               </p>
             </div>
             <div className="flex items-center gap-2 shrink-0">
@@ -404,7 +404,7 @@ export const AnalyticsSuitePanel: React.FC<AnalyticsSuitePanelProps> = React.mem
                 نمودار سود و زیان ماهانه
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                مقایسه درآمد فروش، کل بهای تمام‌شده/هزینه‌ها و سود خالص ({unitLabel})
+                بر پایه گردش قطعی سرفصل‌های درآمد و هزینه دفتر کل ({unitLabel})
               </p>
             </div>
             <div className="flex items-center gap-2 shrink-0">
