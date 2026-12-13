@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T09:37:46.521Z",
+  "generatedAt": "2026-12-13T09:39:33.969Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -565,8 +565,8 @@
     },
     {
       "path": "src/components/InvoicesView.tsx",
-      "bytes": 311996,
-      "sha256": "da9313b84cc1d84f298ecfb9da186cc1a1774794649cdd4ce409f79a6a069d2a"
+      "bytes": 312071,
+      "sha256": "ba7920e8ff0aa3ff85aa88ccea01f5aee4ccd0c6a4f4b70b47cf43c094e28558"
     },
     {
       "path": "src/components/LiveFxTickerCard.tsx",
@@ -815,8 +815,8 @@
     },
     {
       "path": "src/components/TreasuryView.tsx",
-      "bytes": 161013,
-      "sha256": "a523619987123ac45fe1f1fd67fa3085c1c64f3190627ee2e14154537c5519ad"
+      "bytes": 161088,
+      "sha256": "6fbb07582ed44a28b9ca0e9f3580fbf3ee46610421a0e056a4633d565992029c"
     },
     {
       "path": "src/components/UiAuditTab.tsx",
