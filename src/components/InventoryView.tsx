@@ -143,10 +143,14 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
   const unit = profile.currencyUnit;
   const [catalogViewMode, setCatalogViewMode] = useState<'table' | 'cards'>(() => {
     try {
-      return localStorage.getItem('apex_inventory_view_v1') === 'cards' ? 'cards' : 'table';
+      const savedView = localStorage.getItem('apex_inventory_view_v1');
+      if (savedView === 'cards' || savedView === 'table') return savedView;
     } catch {
-      return 'table';
+      // Fall back to a viewport-aware default when storage is unavailable.
     }
+    return typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches
+      ? 'cards'
+      : 'table';
   });
   const setPersistedCatalogViewMode = (mode: 'table' | 'cards') => {
     setCatalogViewMode(mode);
