@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T13:33:34.294Z",
+  "generatedAt": "2026-12-13T13:35:06.452Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -500,8 +500,8 @@
     },
     {
       "path": "src/components/FinanceOpsView.tsx",
-      "bytes": 78506,
-      "sha256": "d81828dae60869065faa6f7eb78dd162429004f1dbf2f7dcff9e02d43a787262"
+      "bytes": 78569,
+      "sha256": "e6e7c4ac147556adc55cd374e0a2932178b23f27f37f9eee3322e25e1fb83589"
     },
     {
       "path": "src/components/FinancialHeatmapCalendar.tsx",
@@ -815,8 +815,8 @@
     },
     {
       "path": "src/components/TreasuryView.tsx",
-      "bytes": 161088,
-      "sha256": "8f411481166aa5e2f8327568166843bab94064a06e31f33b953c85b2a96c0fe6"
+      "bytes": 161193,
+      "sha256": "3bc12ac4d1cf22b1e00d8817b8fcfa5613b02ce2918cc48eb86be8c1374403cc"
     },
     {
       "path": "src/components/UiAuditTab.tsx",
@@ -1845,8 +1845,8 @@
     },
     {
       "path": "tests/ui-controls-and-themes-verification.test.ts",
-      "bytes": 60900,
-      "sha256": "8cd9bf4ecdd47b1a7b9e4eb8334458cd263e8dc9e68fc053bacf9262f8433f83"
+      "bytes": 63098,
+      "sha256": "d74c594832ce4b47a943c4ee295c195ab67bceda8c711896730367cde0b181d4"
     },
     {
       "path": "tests/ui-theme-customizer.test.ts",
