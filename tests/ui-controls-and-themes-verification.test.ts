@@ -820,16 +820,22 @@ async function runComprehensivePillarAuditTests() {
   assert.equal(sanitizeCsvCell('+cmd|"/C calc"!A0'), '"\'+cmd|""/C calc""!A0"');
   assert.equal(sanitizeCsvCell('شرکت نساجی اطلس, واحد تهران'), '"شرکت نساجی اطلس, واحد تهران"');
 
-  // Moadian 22-character Tax ID & TPIS V2 JSON
+  // Moadian export is explicitly an internal draft until an authority-backed integration exists.
   const sampleSaleInvoice = seed.invoices.find((i) => i.invoiceType === 'sale')!;
   const moadianRaw = buildMoadianInvoiceJson(sampleSaleInvoice, testProfile, seed.parties[0]);
   const moadianObj = JSON.parse(moadianRaw) as {
     schema: string;
+    submissionReady: boolean;
+    submissionStatus: string;
+    limitations: string[];
     header: { taxid: string; ins: number; tadis: number; tvam: number; tbill: number };
     body: { sstid: string; tsstam: number }[];
   };
-  assert.equal(moadianObj.schema, 'IR-MOADIAN-TPIS-V2');
-  assert.match(moadianObj.header.taxid, /^[A-Z0-9]{22}$/, 'Moadian header.taxid must be strictly 22 uppercase alphanumeric chars');
+  assert.equal(moadianObj.schema, 'INTERNAL-MOADIAN-DRAFT-NOT-OFFICIAL');
+  assert.equal(moadianObj.submissionReady, false, 'Internal draft must never claim official submission readiness');
+  assert.equal(moadianObj.submissionStatus, 'not_submitted');
+  assert.ok(moadianObj.limitations.length >= 3, 'Draft must disclose that it is not an official submission payload');
+  assert.equal(moadianObj.header.taxid, '', 'Never synthesize an official-looking 22-character tax ID');
   assert.equal(moadianObj.header.ins, 1);
 
   const cancelledMoadian = JSON.parse(
