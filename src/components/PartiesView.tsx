@@ -505,7 +505,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="glass-panel active-card-glow rounded-[24px] p-5 space-y-4 no-print"
+          className="glass-panel active-card-glow rounded-[24px] p-3 sm:p-5 space-y-4 no-print"
         >
           <div className="flex items-center justify-between border-b border-slate-200/70 dark:border-white/[0.10] pb-3">
             <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
@@ -647,20 +647,20 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               </>
             )}
           </div>
-          <div className="flex justify-end gap-2">
+          <div className="flex flex-col-reverse sm:flex-row justify-end gap-2">
             <button
               type="button"
               onClick={() => {
                 setShowForm(false);
                 setEditingParty(null);
               }}
-              className="glass-pill px-4 py-2 text-xs rounded-xl text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
+              className="w-full sm:w-auto glass-pill px-4 py-3 sm:py-2 text-xs rounded-xl text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
             >
               انصراف
             </button>
             <button
               type="submit"
-              className="px-5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
+              className="w-full sm:w-auto px-5 py-3 sm:py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
             >
               {editingParty ? 'ذخیره تغییرات' : 'ثبت طرف‌حساب'}
             </button>
