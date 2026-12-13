@@ -103,7 +103,7 @@ export const BankSmsParserModal: React.FC<BankSmsParserModalProps> = ({ open, on
       size="sm"
       closeButton
       aria-label="تبدیل هوشمند پیامک بانکی به سند خزانه‌داری"
-      className="w-[min(95vw,672px)] max-h-[90vh] no-print text-right"
+      className="w-[calc(100vw-1rem)] sm:w-[min(95vw,672px)] max-h-[calc(100dvh-1rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain touch-pan-y no-print text-right"
       title={
         <div className="flex items-center gap-2 min-w-0 text-right" dir="rtl">
           <MessageSquareText className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
