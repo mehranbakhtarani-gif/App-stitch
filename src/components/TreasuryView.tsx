@@ -119,9 +119,10 @@ const CHEQUE_STATUS_LABELS: Record<ChequeStatus, string> = {
 interface TreasuryViewProps {
   initialIntent?: string;
   clearIntent?: () => void;
+  onOpenQuickEntry?: () => void;
 }
 
-export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clearIntent }) => {
+export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clearIntent, onOpenQuickEntry }) => {
   const {
     cheques,
     parties,
@@ -893,7 +894,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
           <strong className="block mt-1 text-[22px] leading-tight font-black tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(totalCashBankIrr, unit)}</strong>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <button type="button" onClick={() => setTab('quick')} className="min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> ثبت دریافت / پرداخت</button>
+          <button type="button" onClick={() => (onOpenQuickEntry ? onOpenQuickEntry() : setTab('quick'))} className="min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> ثبت دریافت / پرداخت</button>
           <button type="button" onClick={() => setTab('cheques')} className="min-h-[44px] rounded-xl glass-pill text-[#00668A] dark:text-[#67E8F9] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Landmark className="w-4 h-4" /> مدیریت چک صیادی</button>
         </div>
       </section>
