@@ -1450,7 +1450,7 @@ export const VouchersView: React.FC<{
   };
 
   return (
-    <div ref={viewContainerRef} className="space-y-5">
+    <div ref={viewContainerRef} className="spatial-vouchers-view space-y-5" dir="rtl">
       <ResourcePressureBanner
         assessment={memoryAssessment}
         visible={showMemoryAlert}
