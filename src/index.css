@@ -4590,8 +4590,8 @@ html:not(.dark) body {
 
 /* Cards and tables are smoked surfaces, not individually blurred glass panes. */
 html.dark :is(.apex-bento-glass, .glisse-panel, .glisse-table-surface, .glass-panel, .glass-subcard, .apex-glass-popover) {
-  background: var(--stitch-glass-surface);
-  border-color: var(--stitch-glass-border);
+  background: var(--stitch-glass-surface) !important;
+  border-color: var(--stitch-glass-border) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
