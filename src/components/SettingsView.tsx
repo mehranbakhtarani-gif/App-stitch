@@ -1694,7 +1694,7 @@ export const SettingsView: React.FC<{
 
         {/* Local Device Snapshots Table */}
         <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] border border-slate-200/70 dark:border-white/[0.10] rounded-2xl">
-          <table className="w-full text-right text-xs border-collapse">
+          <table className="w-full min-w-[760px] text-right text-xs border-collapse">
             <thead className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
               <tr>
                 <th className="py-2.5 px-3 font-semibold">تاریخ و ساعت ذخیره</th>
