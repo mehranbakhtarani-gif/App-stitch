@@ -432,7 +432,7 @@ export const InvoiceTemplateDesigner: React.FC<InvoiceTemplateDesignerProps> = (
   };
 
   return (
-    <div className="space-y-5">
+    <div className="spatial-invoice-template-designer space-y-5" dir="rtl">
       {/* Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 dark:border-white/[0.10] pb-3">
         <div className="flex items-center gap-2.5">
