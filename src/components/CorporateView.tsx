@@ -644,6 +644,38 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
       {/* Fixed Assets Tab */}
       {tab === 'assets' && (
         <div className="space-y-5">
+          <section
+            aria-label="خلاصه دارایی‌های ثابت"
+            className="sm:hidden glass-panel active-card-glow rounded-[22px] p-4 border border-[#00668A]/50 dark:border-[#67E8F9]/50 space-y-3"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-[11px] font-semibold text-[#00668A] dark:text-[#67E8F9]">دارایی‌های ثابت و محاسبه استهلاک</span>
+              <span className="text-[10px] text-slate-500 dark:text-[#94A3B8]">{toPersianDigits(assets.length)} دارایی ثبت‌شده</span>
+            </div>
+            <div>
+              <div className="text-[11px] text-slate-500 dark:text-[#94A3B8]">ارزش دفتری کل</div>
+              <div className="mt-1 text-2xl font-extrabold tracking-tight tabular-nums text-[#141C27] dark:text-[#F8FAFC]">
+                {formatMoney(assets.reduce((total, asset) => total + Math.max(0, asset.purchaseCost - asset.accumulatedDepreciation), 0), unit, false)}
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <div className="rounded-xl bg-slate-50/80 dark:bg-white/[0.04] p-2.5">
+                <div className="text-[10px] text-slate-500 dark:text-[#94A3B8]">بهای تمام‌شده</div>
+                <div className="mt-1 text-xs font-bold tabular-nums">{formatMoney(assets.reduce((total, asset) => total + asset.purchaseCost, 0), unit, false)}</div>
+              </div>
+              <div className="rounded-xl bg-slate-50/80 dark:bg-white/[0.04] p-2.5">
+                <div className="text-[10px] text-slate-500 dark:text-[#94A3B8]">استهلاک ماهانه</div>
+                <div className="mt-1 text-xs font-bold tabular-nums">{formatMoney(assets.reduce((total, asset) => total + calculateMonthlyDepreciation(asset), 0), unit, false)}</div>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => postDepreciationVoucher(depPeriod)}
+              className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-sky-400 text-[#00354A] font-bold text-xs cyan-glow"
+            >
+              ثبت سند استهلاک ماهانه
+            </button>
+          </section>
           <div className="flex flex-wrap items-center justify-between gap-3 glass-panel rounded-[22px] p-4">
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 text-xs min-w-0">
               <Wrench className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
