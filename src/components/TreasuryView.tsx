@@ -147,10 +147,16 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
   const [savingTransition, setSavingTransition] = useState(false);
   const [chequeViewMode, setChequeViewMode] = useState<'table' | 'cards'>(() => {
     try {
-      return localStorage.getItem('apex_cheques_view_v1') === 'cards' ? 'cards' : 'table';
+      const savedView = localStorage.getItem('apex_cheques_view_v1');
+      if (savedView === 'cards' || savedView === 'table') return savedView;
     } catch {
-      return 'table';
+      // Continue with a viewport-aware default when storage is unavailable.
     }
+    // Dense cheque tables are difficult to operate on phones; keep the user's
+    // explicit preference when present, otherwise start with readable cards.
+    return typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches
+      ? 'cards'
+      : 'table';
   });
   const setPersistedChequeViewMode = (mode: 'table' | 'cards') => {
     setChequeViewMode(mode);
