@@ -497,7 +497,14 @@ export const CurrenciesView: React.FC<{
 
       {tab === 'rates' && (
         <div className="md:hidden grid grid-cols-2 gap-3 no-print">
-          {snapshots.filter((snapshot) => snapshot.currency.active).map((snapshot) => {
+          {activeForeignCurrencies.length === 0 ? (
+            <div className="col-span-2 glass-panel rounded-[20px] p-4 flex flex-col items-center text-center gap-2">
+              <Coins className="w-6 h-6 text-sky-500" />
+              <strong className="text-xs font-extrabold text-[#141C27] dark:text-[#F8FAFC]">هنوز ارز عملیاتی تعریف نشده است</strong>
+              <p className="text-[10px] text-slate-500 dark:text-[#94A3B8]">برای نمایش کارت‌های نرخ، ابتدا ارزهای موردنیاز را در سیستم تعریف کنید.</p>
+              <button type="button" onClick={() => setTab('definitions')} className="min-h-[40px] px-3 rounded-xl glass-pill text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9]">تعریف ارز عملیاتی</button>
+            </div>
+          ) : snapshots.filter((snapshot) => snapshot.currency.active).map((snapshot) => {
             const historyValues = sortedHistory
               .filter((entry) => normalizeCurrencyCode(entry.currencyCode) === normalizeCurrencyCode(snapshot.currency.code))
               .slice(0, 6)
