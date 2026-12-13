@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T09:13:59.574Z",
+  "generatedAt": "2026-12-13T09:17:58.530Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -345,8 +345,8 @@
     },
     {
       "path": "src/App.tsx",
-      "bytes": 142042,
-      "sha256": "229f0c8c7f318cadba769bdcf3268120e43154bc234f7005d8ba664426aea61b"
+      "bytes": 142415,
+      "sha256": "adf722aca3b77ca961d2f112e22472a8e6e2501b4f60fa3ba029ee41d7a88747"
     },
     {
       "path": "src/assets/images/avatar_finance_director_1795265732394.jpg",
@@ -565,8 +565,8 @@
     },
     {
       "path": "src/components/InvoicesView.tsx",
-      "bytes": 305201,
-      "sha256": "8e783dea830f7e8818b5e7c4fbce667480a783dbfa4a4872872bb25ca43108c5"
+      "bytes": 311998,
+      "sha256": "ac9581d9801c37630f23c7e3328656a3506c927a679f0daba102e7f71f570d1f"
     },
     {
       "path": "src/components/LiveFxTickerCard.tsx",
@@ -955,8 +955,8 @@
     },
     {
       "path": "src/components/stitch/StitchMobileDashboard.tsx",
-      "bytes": 98903,
-      "sha256": "c5ba7b550829550e6e179c7152ce60def5bdbb2f8d24530749996e656c190c0e"
+      "bytes": 98560,
+      "sha256": "bd12b978eabcbe223c59a9bfb67cc169d3c53ad0e1569ac0e8d8c66f5f47c84c"
     },
     {
       "path": "src/components/ui/AnimatedFilterPanel.tsx",
