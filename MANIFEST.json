@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T09:25:54.562Z",
+  "generatedAt": "2026-12-13T09:28:12.403Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -551,7 +551,7 @@
     {
       "path": "src/components/InventoryView.tsx",
       "bytes": 154427,
-      "sha256": "e30c7381ddb9925f719ebb250ddf48f1bfb501af8b5e76e3c6a46d8d2ff0b725"
+      "sha256": "63a9ae4af76918ccfa85be0fcf4bb7cc137b18d4ba0ebffd0ddaa9dbb5ebc8f9"
     },
     {
       "path": "src/components/InvoiceInspectorDrawer.tsx",
@@ -565,13 +565,13 @@
     },
     {
       "path": "src/components/InvoicesView.tsx",
-      "bytes": 311998,
-      "sha256": "ac9581d9801c37630f23c7e3328656a3506c927a679f0daba102e7f71f570d1f"
+      "bytes": 311996,
+      "sha256": "da9313b84cc1d84f298ecfb9da186cc1a1774794649cdd4ce409f79a6a069d2a"
     },
     {
       "path": "src/components/LiveFxTickerCard.tsx",
-      "bytes": 60257,
-      "sha256": "739594bf3afe76ca0037948f3d0615109076e06c2f7e8149b9dfc68c07ddd7ac"
+      "bytes": 60282,
+      "sha256": "88875a55fb94d0aba96de4b89868eb05c70373991a2b215ca64c19ba68477271"
     },
     {
       "path": "src/components/LiveTableTotalsBar.tsx",
@@ -640,8 +640,8 @@
     },
     {
       "path": "src/components/PartiesView.tsx",
-      "bytes": 77644,
-      "sha256": "3f2ed54de5fd11a9b6c58f6bd4369f72fbc7b180384205a8777c548d3ea07dd1"
+      "bytes": 77648,
+      "sha256": "1e5ec9c7686b8f143d83b9afaafa8f768fa55fdba73c26976235c47c8548051c"
     },
     {
       "path": "src/components/PartyLedgerDrawer.tsx",
@@ -815,8 +815,8 @@
     },
     {
       "path": "src/components/TreasuryView.tsx",
-      "bytes": 161015,
-      "sha256": "efaf1d2f637512368c51f546d0465ba5b8dd3f55da71715509faf819ff1da2ac"
+      "bytes": 161013,
+      "sha256": "a523619987123ac45fe1f1fd67fa3085c1c64f3190627ee2e14154537c5519ad"
     },
     {
       "path": "src/components/UiAuditTab.tsx",
@@ -865,8 +865,8 @@
     },
     {
       "path": "src/components/VouchersView.tsx",
-      "bytes": 205236,
-      "sha256": "4824022bc7a5ddd7dcae41b2e1fd781c613405307ded134298159fb8c4d2f9a9"
+      "bytes": 205232,
+      "sha256": "2bdd231b132c0d0088d249d5984793cc4056b487345291958c9ca49ac8f79ce9"
     },
     {
       "path": "src/components/WarehouseCrmOpsView.tsx",
