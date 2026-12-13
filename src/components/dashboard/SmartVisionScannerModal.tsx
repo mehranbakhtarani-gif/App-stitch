@@ -431,7 +431,7 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
-          className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-5 bg-slate-950/60 backdrop-blur-xs no-print"
+          className="fixed inset-0 z-[80] flex items-start sm:items-center justify-center p-2 sm:p-5 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain bg-slate-950/60 backdrop-blur-xs no-print"
           role="dialog"
           aria-modal="true"
           aria-label="اسکنر هوشمند اسناد مالی (Vision OCR)"
@@ -441,7 +441,7 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
             animate={MODAL_DIALOG_ANIMATE}
             exit={MODAL_DIALOG_EXIT}
             transition={MODAL_SPRING_TRANSITION}
-            className="w-full max-w-3xl max-h-[90dvh] overflow-y-auto rounded-2xl bg-white dark:bg-[#151A24] border border-slate-200/80 dark:border-white/[0.08] shadow-2xl"
+            className="w-full max-w-3xl max-h-[calc(100dvh-1rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain touch-pan-y rounded-[20px] sm:rounded-2xl bg-white dark:bg-[#151A24] border border-slate-200/80 dark:border-white/[0.08] shadow-2xl"
           >
         {/* Modal Header */}
         <div className="px-5 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3 sticky top-0 bg-white/95 dark:bg-[#151A24]/95 backdrop-blur-md z-10">
