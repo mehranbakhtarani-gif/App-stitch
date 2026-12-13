@@ -980,30 +980,6 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
         </div>
       </div>
 
-      <div className="md:hidden flex flex-col gap-2 no-print">
-        <ScrollableSegmentedStrip
-          size="sm"
-          centerWhenFits={false}
-          rtlReversed={true}
-          aria-label="بخش‌های خزانه و چک صیادی"
-          value={tab}
-          onValueChange={(v) => setTab(v as typeof tab)}
-          items={[
-            { value: 'cheques', label: <span dir="rtl">مدیریت چک صیادی</span> },
-            { value: 'calendar', label: <span dir="rtl">تقویم نقدینگی چک‌ها</span> },
-            { value: 'quick', label: <span dir="rtl">دریافت و پرداخت سریع</span> },
-            { value: 'transfer', label: <span dir="rtl">انتقال بین بانکی</span> },
-            { value: 'rasgiri', label: <span dir="rtl">راس‌گیری چک</span> },
-            { value: 'reconciliation', label: <span dir="rtl">مغایرت‌گیری بانکی</span> },
-            { value: 'cheque-print', label: <span dir="rtl">چاپ چک صیادی</span> },
-          ]}
-        />
-        <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={() => setShowSmsParserModal(true)} className="min-h-[42px] px-3 rounded-xl glass-pill text-xs font-bold inline-flex items-center gap-1.5"><MessageSquare className="w-4 h-4" /> تبدیل پیامک بانکی به سند</button>
-          <button type="button" onClick={() => setShowShiftCloseModal(true)} className="min-h-[42px] px-3 rounded-xl glass-pill text-xs font-bold inline-flex items-center gap-1.5"><Wallet className="w-4 h-4" /> بستن شیفت و گزارش Z</button>
-        </div>
-      </div>
-
       {/* Live Cash & Bank Balances Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
         {treasuryAccounts.map((acc) => {
@@ -1029,6 +1005,30 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             </div>
           );
         })}
+      </div>
+
+      <div className="md:hidden flex flex-col gap-2 no-print">
+        <ScrollableSegmentedStrip
+          size="sm"
+          centerWhenFits={false}
+          rtlReversed={true}
+          aria-label="بخش‌های خزانه و چک صیادی"
+          value={tab}
+          onValueChange={(v) => setTab(v as typeof tab)}
+          items={[
+            { value: 'cheques', label: <span dir="rtl">مدیریت چک صیادی</span> },
+            { value: 'calendar', label: <span dir="rtl">تقویم نقدینگی چک‌ها</span> },
+            { value: 'quick', label: <span dir="rtl">دریافت و پرداخت سریع</span> },
+            { value: 'transfer', label: <span dir="rtl">انتقال بین بانکی</span> },
+            { value: 'rasgiri', label: <span dir="rtl">راس‌گیری چک</span> },
+            { value: 'reconciliation', label: <span dir="rtl">مغایرت‌گیری بانکی</span> },
+            { value: 'cheque-print', label: <span dir="rtl">چاپ چک صیادی</span> },
+          ]}
+        />
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={() => setShowSmsParserModal(true)} className="min-h-[42px] px-3 rounded-xl glass-pill text-xs font-bold inline-flex items-center gap-1.5"><MessageSquare className="w-4 h-4" /> تبدیل پیامک بانکی به سند</button>
+          <button type="button" onClick={() => setShowShiftCloseModal(true)} className="min-h-[42px] px-3 rounded-xl glass-pill text-xs font-bold inline-flex items-center gap-1.5"><Wallet className="w-4 h-4" /> بستن شیفت و گزارش Z</button>
+        </div>
       </div>
 
       {/* Interactive 30/60-Day What-If Cashflow Liquidity Simulator */}
