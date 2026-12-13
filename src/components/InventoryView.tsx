@@ -869,24 +869,24 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">انبار و کنترل موجودی (FIFO)</h1>
             <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">{toPersianDigits(products.length)} قلم کالا · {formatWeight(inventoryStats.totalKg)} کیلوگرم موجودی</p>
           </div>
-          <span className={`shrink-0 px-2.5 py-1 rounded-full border text-[9px] font-bold ${filteredTotals.belowMin > 0 ? 'bg-amber-500/10 border-amber-400/30 text-amber-700 dark:text-amber-300' : 'bg-emerald-500/10 border-emerald-400/30 text-emerald-700 dark:text-emerald-300'}`}>
-            {filteredTotals.belowMin > 0 ? `کمبود موجودی ${toPersianDigits(filteredTotals.belowMin)} قلم` : 'موجودی در محدوده سفارش'}
-          </span>
+          <div className="flex items-center gap-1 shrink-0">
+            <span className={`px-2 py-1 rounded-full border text-[9px] font-bold ${filteredTotals.belowMin > 0 ? 'bg-amber-500/10 border-amber-400/30 text-amber-700 dark:text-amber-300' : 'bg-emerald-500/10 border-emerald-400/30 text-emerald-700 dark:text-emerald-300'}`}>
+              {filteredTotals.belowMin > 0 ? `کمبود موجودی ${toPersianDigits(filteredTotals.belowMin)} قلم` : 'موجودی در محدوده سفارش'}
+            </span>
+            <GlisseMenu aria-label="ابزارهای انبار و موجودی" align="end" items={[
+              { label: 'ورود گروهی Excel / CSV', icon: <FileSpreadsheet className="w-4 h-4" />, onSelect: () => setShowImportModal(true) },
+              { label: bulkMode ? 'خروج از انبارگردانی' : 'انبارگردانی گروهی', icon: <CheckSquare className="w-4 h-4" />, onSelect: () => (bulkMode ? setBulkMode(false) : enterBulkMode()) },
+              { label: 'لیست قیمت رسمی', icon: <Printer className="w-4 h-4" />, onSelect: () => setShowPriceListBuilder(true) },
+              { label: 'تغییر گروهی نرخ', icon: <Percent className="w-4 h-4" />, onSelect: () => setShowPriceModal(true) },
+              { label: showMobileInventoryTools ? 'بستن ابزارهای جدول' : 'تراکم و انتخاب ستون‌های جدول', icon: <Table2 className="w-4 h-4" />, onSelect: () => setShowMobileInventoryTools((value) => !value) },
+            ]} />
+          </div>
         </div>
         <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={openCreate} className="min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> معرفی کالای جدید</button>
           <button type="button" title="ورودی بارکد برای اسکنر سخت‌افزاری" onClick={() => { openCreate(); window.setTimeout(() => document.querySelector<HTMLInputElement>('.spatial-inventory-view input[placeholder="6260000000001"]')?.focus(), 0); }} className="min-h-[44px] rounded-xl glass-pill text-[#00668A] dark:text-[#67E8F9] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Barcode className="w-4 h-4" /> اسکن بارکد</button>
         </div>
       </section>
-      <div className="md:hidden flex items-center justify-end gap-2 -mt-1 no-print">
-        <GlisseMenu aria-label="ابزارهای انبار و موجودی" align="end" items={[
-          { label: 'ورود گروهی Excel / CSV', icon: <FileSpreadsheet className="w-4 h-4" />, onSelect: () => setShowImportModal(true) },
-          { label: bulkMode ? 'خروج از انبارگردانی' : 'انبارگردانی گروهی', icon: <CheckSquare className="w-4 h-4" />, onSelect: () => (bulkMode ? setBulkMode(false) : enterBulkMode()) },
-          { label: 'لیست قیمت رسمی', icon: <Printer className="w-4 h-4" />, onSelect: () => setShowPriceListBuilder(true) },
-          { label: 'تغییر گروهی نرخ', icon: <Percent className="w-4 h-4" />, onSelect: () => setShowPriceModal(true) },
-          { label: showMobileInventoryTools ? 'بستن ابزارهای جدول' : 'تراکم و انتخاب ستون‌های جدول', icon: <Table2 className="w-4 h-4" />, onSelect: () => setShowMobileInventoryTools((value) => !value) },
-        ]} />
-      </div>
       {showMobileInventoryTools && (
         <div className="md:hidden glass-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 no-print">
           <TableDensityToggle variant="segmented" rowCount={products.length} />
