@@ -864,11 +864,8 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
   return (
     <div className="space-y-6 spatial-inventory-view" dir="rtl">
       <section aria-label="خلاصه انبار و کنترل موجودی FIFO" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0">
-            <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">انبار و کنترل موجودی (FIFO)</h1>
-            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">{toPersianDigits(products.length)} قلم کالا · {formatWeight(inventoryStats.totalKg)} کیلوگرم موجودی</p>
-          </div>
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[10px] font-bold text-sky-700 dark:text-cyan-300">انبار و کنترل موجودی (FIFO)</span>
           <div className="flex items-center gap-1 shrink-0">
             <span className={`px-2 py-1 rounded-full border text-[9px] font-bold ${filteredTotals.belowMin > 0 ? 'bg-amber-500/10 border-amber-400/30 text-amber-700 dark:text-amber-300' : 'bg-emerald-500/10 border-emerald-400/30 text-emerald-700 dark:text-emerald-300'}`}>
               {filteredTotals.belowMin > 0 ? `کمبود موجودی ${toPersianDigits(filteredTotals.belowMin)} قلم` : 'موجودی در محدوده سفارش'}
@@ -881,6 +878,13 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               { label: showMobileInventoryTools ? 'بستن ابزارهای جدول' : 'تراکم و انتخاب ستون‌های جدول', icon: <Table2 className="w-4 h-4" />, onSelect: () => setShowMobileInventoryTools((value) => !value) },
             ]} />
           </div>
+        </div>
+        <div className="flex items-baseline justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-lg font-extrabold text-[#141C27] dark:text-[#F8FAFC] tabular-nums">{toPersianDigits(products.length)} قلم کالا</h1>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1 tabular-nums">{formatWeight(inventoryStats.totalKg)} کیلوگرم موجودی · {formatWeight(inventoryStats.totalCartons)} کارتن/عدل</p>
+          </div>
+          <span className="shrink-0 text-[10px] text-slate-500 dark:text-[#94A3B8] tabular-nums">{toPersianDigits(filteredTotals.belowMin)} قلم زیر نقطه سفارش</span>
         </div>
         <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={openCreate} className="min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> معرفی کالای جدید</button>
