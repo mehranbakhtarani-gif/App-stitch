@@ -243,10 +243,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
     () => currentMonthSales.reduce((sum, inv) => addIrr(sum, inv.grandTotal), 0),
     [currentMonthSales]
   );
-  const currentMonthMoadianConfirmed = useMemo(
-    () => currentMonthSales.filter((inv) => inv.status === 'confirmed').length,
-    [currentMonthSales]
-  );
+  const currentMonthInvoiceCount = currentMonthSales.length;
   const invoiceCashflowForecast = useMemo(
     () => computeFinancialForecast({ trialBalance, vouchers, invoices, cheques, products }),
     [trialBalance, vouchers, invoices, cheques, products]
@@ -1911,9 +1908,10 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
           <div className="min-w-0">
             <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">فاکتورهای فروش و سامانه مودیان</h1>
             <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">جمع فروش ماه جاری · {toPersianDigits(currentShamsiMonth)}</p>
+            <p className="text-[9px] text-slate-500 dark:text-[#94A3B8] mt-0.5">{toPersianDigits(currentMonthInvoiceCount)} فاکتور فروش ثبت‌شده</p>
           </div>
-          <span className={`shrink-0 px-2.5 py-1 rounded-full border text-[9px] font-bold ${currentMonthMoadianConfirmed > 0 ? 'bg-emerald-500/10 border-emerald-400/30 text-emerald-700 dark:text-emerald-300' : 'bg-amber-500/10 border-amber-400/30 text-amber-700 dark:text-amber-300'}`}>
-            {currentMonthMoadianConfirmed > 0 ? `تأیید رسمی ${toPersianDigits(currentMonthMoadianConfirmed)}` : 'نیازمند بررسی مودیان'}
+          <span className="shrink-0 px-2.5 py-1 rounded-full border bg-amber-500/10 border-amber-400/30 text-[9px] font-bold text-amber-700 dark:text-amber-300">
+            نیازمند بررسی مودیان
           </span>
         </div>
         <div className="text-center py-1">
