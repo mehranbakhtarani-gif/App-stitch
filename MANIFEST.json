@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T04:33:04.480Z",
+  "generatedAt": "2026-12-13T04:36:26.221Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -390,13 +390,13 @@
     },
     {
       "path": "src/components/BankSmsParserModal.tsx",
-      "bytes": 11944,
-      "sha256": "0b256266d0565b0893ee3780843b98a3b37d93a949cb0f00a6108e03e35e5c85"
+      "bytes": 12083,
+      "sha256": "954beca20d7f1528c82154010c1538be070b11a20bf2ff4a39d6fb38886f3e27"
     },
     {
       "path": "src/components/BatchChequeWizardModal.tsx",
-      "bytes": 22153,
-      "sha256": "740cd0b3ebe5d8623e789f942b9cfc8269e8076e3c23e71d5e6d680b53f6e896"
+      "bytes": 22385,
+      "sha256": "fd9d52a497fca8a4046519f7ac24c32b0d1104f78878e7300c0985fc9bfee4ed"
     },
     {
       "path": "src/components/BrandStudioView.tsx",
@@ -550,8 +550,8 @@
     },
     {
       "path": "src/components/InvoiceInspectorDrawer.tsx",
-      "bytes": 43793,
-      "sha256": "06c5fa05cdc28c951b6c2858bc1ed8d735c9d4aa85f6e696c9c7c0713d863238"
+      "bytes": 43990,
+      "sha256": "617453bf90442d8ef166adbf18bc0aca266c67adaa3bbde2a47f6edbe74b7ce1"
     },
     {
       "path": "src/components/InvoiceTemplateDesigner.tsx",
@@ -725,8 +725,8 @@
     },
     {
       "path": "src/components/SessionLockModal.tsx",
-      "bytes": 17823,
-      "sha256": "a256fc0418cf2835191c2df9238038cde7e110415530c295d4f8d6de0fc3987a"
+      "bytes": 18100,
+      "sha256": "582b6d239674e0c1d27a142574c3965dfa2b5c2afdfce9677be2ed37b252d898"
     },
     {
       "path": "src/components/SettingsView.tsx",
@@ -930,8 +930,8 @@
     },
     {
       "path": "src/components/dashboard/SmartVisionScannerModal.tsx",
-      "bytes": 35595,
-      "sha256": "56ae9acd41920dd945830e98939f3ddf3041e871e68eeff15e927df00a67dc09"
+      "bytes": 35852,
+      "sha256": "d58ed963fcfff493ba56ddae7bb051e982ebe8eac2c52c1364bacfe8c17e9711"
     },
     {
       "path": "src/components/stitch/StitchAtmosphericBackdropModal.tsx",
@@ -940,8 +940,8 @@
     },
     {
       "path": "src/components/stitch/StitchDesktopView.tsx",
-      "bytes": 159645,
-      "sha256": "fd58ffc6a28fc313658caf53af1ffdebc8015a1129d1d4b3aa2afcd1d1b8c4e3"
+      "bytes": 159658,
+      "sha256": "57c3c8fcca0d276df86cc4bab2d94de34655c993a0d26160dfc4ce8e341356fe"
     },
     {
       "path": "src/components/stitch/StitchFloatingAiOrb.tsx",
@@ -950,8 +950,8 @@
     },
     {
       "path": "src/components/stitch/StitchMobileDashboard.tsx",
-      "bytes": 93358,
-      "sha256": "5147e20e83648800bd9420e5030de778b7fa8c0eba2b89d9e3dca351e8a1a1a7"
+      "bytes": 93365,
+      "sha256": "0f2f65258efbc7f3df6a0b61d15a3b4431e696a65e56bf73404176753cadf585"
     },
     {
       "path": "src/components/ui/AnimatedFilterPanel.tsx",
