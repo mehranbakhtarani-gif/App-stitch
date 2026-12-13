@@ -872,10 +872,6 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
           </span>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <div className="glass-subcard rounded-xl p-2.5"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">معادل کارتن / عدل</span><strong className="block mt-1 text-sm font-extrabold tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatWeight(inventoryStats.totalCartons)}</strong></div>
-          <div className="glass-subcard rounded-xl p-2.5"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">ارزش موجودی</span><strong className="block mt-1 text-sm font-extrabold tabular-nums text-[#00668A] dark:text-[#67E8F9]">{formatMoney(inventoryStats.totalValue, unit)}</strong></div>
-        </div>
-        <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={openCreate} className="min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> معرفی کالای جدید</button>
           <button type="button" onClick={enterBulkMode} className="min-h-[44px] rounded-xl glass-pill text-[#00668A] dark:text-[#67E8F9] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><CheckSquare className="w-4 h-4" /> انبارگردانی گروهی</button>
         </div>
