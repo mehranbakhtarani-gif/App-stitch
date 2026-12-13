@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { GlisseMenu } from 'glisse';
 import { AnimatedTabPanel } from './ui/AnimatedTabPanel';
 import { ScrollableSegmentedStrip } from './ui/ScrollableSegmentedStrip';
 import { SearchableSelectModal } from './ui/SearchableSelectModal';
@@ -43,6 +44,7 @@ import {
   RATE_TYPE_LABELS,
 } from '../lib/currency';
 import { computeFxRevaluationReport } from '../lib/enterpriseAccounting';
+import { InlineSparkline } from './InlineSparkline';
 import { MoneyInput } from './ui/MoneyInput';
 import { isValidJalaliDate } from '../shared/jalaliCalendar';
 
@@ -430,8 +432,36 @@ export const CurrenciesView: React.FC<{
 
   return (
     <div className="space-y-6 spatial-currencies-view">
+      {/* Stitch mobile summary: no fabricated portfolio value; show actual market rate and operational counts. */}
+      <section aria-label="خلاصه مدیریت ارز، طلا و تسعیر" className="md:hidden glass-panel rounded-[24px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">مدیریت ارز، طلا و تسعیر</h1>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">ارز پایه دفاتر: {baseCurrency?.code || 'IRR'} · {toPersianDigits(activeForeignCurrencies.length)} ارز عملیاتی فعال</p>
+          </div>
+          <span className="shrink-0 px-2.5 py-1 rounded-full border border-emerald-400/30 bg-emerald-500/10 text-[9px] font-bold text-emerald-700 dark:text-emerald-300">تابلوی نرخ</span>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <div className="glass-subcard rounded-xl p-2.5 min-w-0">
+            <span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">آخرین نرخ مرجع {usdSnapshot?.currency.code || 'USD'}</span>
+            <strong className="block mt-1 text-[15px] font-black tabular-nums text-[#141C27] dark:text-[#F8FAFC] truncate">{usdSnapshot ? formatMoney(usdSnapshot.latestRateToIrr, profile.currencyUnit) : '—'}</strong>
+          </div>
+          <div className="glass-subcard rounded-xl p-2.5 min-w-0">
+            <span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">اسناد ارزی ثبت‌شده</span>
+            <strong className="block mt-1 text-[15px] font-black tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{toPersianDigits(fxStats.totalFxDocs)} فقره</strong>
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => setTab('revaluation')} className="flex-1 min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><RefreshCw className="w-4 h-4" /> ورود به تسعیر ارز</button>
+          <GlisseMenu aria-label="اقدامات ارزی" align="end" items={[
+            { label: 'صدور فاکتور ارزی', icon: <FileText className="w-4 h-4" />, onSelect: () => onNavigate?.('invoices', 'new-sale', 'inv-sale') },
+            { label: 'ثبت سند ارزی', icon: <BookOpen className="w-4 h-4" />, onSelect: () => onNavigate?.('vouchers', 'new-voucher', 'voucher-new') },
+          ]} />
+        </div>
+      </section>
+
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="hidden md:flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-extrabold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
             تعریف ارزها و نرخ برابری روزانه
@@ -465,8 +495,43 @@ export const CurrenciesView: React.FC<{
         </div>
       </div>
 
+      {tab === 'rates' && (
+        <div className="md:hidden grid grid-cols-2 gap-3 no-print">
+          {snapshots.filter((snapshot) => snapshot.currency.active).map((snapshot) => {
+            const historyValues = sortedHistory
+              .filter((entry) => normalizeCurrencyCode(entry.currencyCode) === normalizeCurrencyCode(snapshot.currency.code))
+              .slice(0, 6)
+              .reverse()
+              .map((entry) => entry.rateToIrr);
+            return (
+              <article key={snapshot.currency.code} className="glass-panel rounded-[20px] border border-white/10 p-3 min-w-0 flex flex-col gap-2">
+                <div className="flex items-start justify-between gap-1">
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-black tracking-wide text-[#00668A] dark:text-[#67E8F9]">{snapshot.currency.code}</span>
+                    <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] truncate mt-0.5">{snapshot.currency.name}</p>
+                  </div>
+                  {snapshot.deltaPercent !== null && snapshot.deltaPercent !== undefined && (
+                    <span className={`shrink-0 text-[9px] font-bold tabular-nums px-1.5 py-0.5 rounded-full ${snapshot.deltaPercent >= 0 ? 'bg-rose-500/10 text-rose-600 dark:text-rose-300' : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'}`}>
+                      {snapshot.deltaPercent >= 0 ? '+' : ''}{toPersianDigits(Math.abs(snapshot.deltaPercent).toFixed(2))}٪
+                    </span>
+                  )}
+                </div>
+                <strong className="text-[14px] leading-tight font-black tabular-nums text-[#141C27] dark:text-[#F8FAFC] truncate">
+                  {snapshot.latestRateToIrr > 0 ? formatMoney(snapshot.latestRateToIrr, profile.currencyUnit) : 'نرخ ثبت نشده'}
+                </strong>
+                {historyValues.length > 1 && <InlineSparkline values={historyValues} unit={profile.currencyUnit} width={120} height={26} />}
+                <div className="flex items-center justify-between gap-1 border-t border-slate-200/70 dark:border-white/10 pt-2">
+                  <span className="text-[8px] text-slate-500 dark:text-[#94A3B8] truncate">{snapshot.latestDate ? toPersianDigits(snapshot.latestDate) : 'بدون سابقه نرخ'}</span>
+                  <button type="button" onClick={() => { setRateCurrencyCode(snapshot.currency.code); setRateValueIrr(snapshot.latestRateToIrr); }} className="text-[9px] font-bold text-[#00668A] dark:text-[#67E8F9] shrink-0">ویرایش نرخ</button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
       {/* KPI Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="hidden md:grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div className="glass-panel rounded-[22px] p-4">
           <div className="flex items-center justify-between text-xs text-slate-600 dark:text-[#94A3B8]">
             <span>ارز پایه دفاتر قانونی</span>
