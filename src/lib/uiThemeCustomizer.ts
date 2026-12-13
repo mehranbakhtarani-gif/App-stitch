@@ -27,6 +27,23 @@ export interface UiThemePreset {
   dangerAccent: string;
 }
 
+/**
+ * Non-user-editable spatial design tokens shared by the Stitch reference canvas and
+ * the runtime theme injector. Semantic status colors remain independently customizable.
+ */
+export const STITCH_REFERENCE_CSS_TOKENS = Object.freeze({
+  '--stitch-obsidian': '#0B131E',
+  '--stitch-slate-backdrop': '#132030',
+  '--stitch-glass-surface': 'rgba(18, 28, 42, 0.88)',
+  '--stitch-glass-border': 'rgba(255, 255, 255, 0.12)',
+  '--stitch-cyan': '#67E8F9',
+  '--stitch-sky': '#38BDF8',
+  '--apex-backdrop-blur': '24px',
+  '--apex-backdrop-blur-strip': '0px',
+  '--apex-backdrop-blur-popover': '0px',
+  '--apex-backdrop-blur-card': '0px',
+});
+
 export const DEFAULT_UI_THEME: UiThemeConfig = {
   presetId: 'spatial-cyan',
   primaryColor: '#38BDF8',
@@ -277,6 +294,7 @@ export function resetUiThemeStorage(storage?: Pick<Storage, 'removeItem'>): UiTh
 /** Collects all CSS variable keys managed by the theme customizer. */
 function getManagedCssVarKeys(): string[] {
   const keys = [
+    ...Object.keys(STITCH_REFERENCE_CSS_TOKENS),
     '--apex-primary',
     '--apex-treasury',
     '--apex-analytics',
@@ -317,6 +335,7 @@ export function buildCssVariablesForTheme(config: UiThemeConfig): Record<string,
   const primaryRgb = hexToRgb(primaryScale[500]);
 
   const vars: Record<string, string> = {
+    ...STITCH_REFERENCE_CSS_TOKENS,
     '--apex-primary': primaryScale[500],
     '--apex-treasury': primaryScale[400],
     '--apex-analytics': primaryScale[500],
