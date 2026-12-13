@@ -178,8 +178,11 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
   const [nationalId, setNationalId] = useState('');
   const [economicCode, setEconomicCode] = useState('');
   const [phone, setPhone] = useState('');
+  const [postalCode, setPostalCode] = useState('');
   const [address, setAddress] = useState('');
   const [creditLimit, setCreditLimit] = useState(0);
+  const [openingBalanceAmount, setOpeningBalanceAmount] = useState(0);
+  const [openingBalanceType, setOpeningBalanceType] = useState<'debit' | 'credit'>('debit');
   const [showFollowupDrawer, setShowFollowupDrawer] = useState(false);
   const [showCommissionModal, setShowCommissionModal] = useState(false);
   const [showSplitCompare, setShowSplitCompare] = useState(false);
@@ -198,8 +201,11 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
     setNationalId('');
     setEconomicCode('');
     setPhone('');
+    setPostalCode('');
     setAddress('');
     setCreditLimit(0);
+    setOpeningBalanceAmount(0);
+    setOpeningBalanceType('debit');
     setCommissionRate(0);
     setPricingTier('standard');
     setTierDiscountPct(0);
@@ -213,8 +219,11 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
     setNationalId(p.nationalId || '');
     setEconomicCode(p.economicCode || '');
     setPhone(p.phone || '');
+    setPostalCode(p.postalCode || '');
     setAddress(p.address || '');
     setCreditLimit(p.creditLimit);
+    setOpeningBalanceAmount(Math.abs(p.openingBalance || 0));
+    setOpeningBalanceType((p.openingBalance || 0) < 0 ? 'credit' : 'debit');
     setCommissionRate(p.commissionRate || 0);
     setPricingTier(p.pricingTier || 'standard');
     setTierDiscountPct(p.tierDiscountPct ?? PRICING_TIER_LABELS[p.pricingTier || 'standard'].defaultDiscountPct);
@@ -381,6 +390,10 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
     }
 
     const safeTierDiscount = Math.max(0, Math.min(50, Number(tierDiscountPct) || 0));
+    const signedOpeningBalance =
+      openingBalanceType === 'credit'
+        ? -Math.abs(openingBalanceAmount)
+        : Math.abs(openingBalanceAmount);
 
     if (editingParty) {
       await updateParty(editingParty.id, {
@@ -389,8 +402,10 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
         nationalId: nationalId.trim(),
         economicCode: economicCode.trim(),
         phone: phone.trim(),
+        postalCode: postalCode.trim(),
         address: address.trim(),
         creditLimit,
+        openingBalance: signedOpeningBalance,
         accountCode: partyType === 'vendor' ? '30101' : '10401',
         commissionRate: partyType === 'intermediary' ? commissionRate : 0,
         pricingTier: partyType === 'customer' || partyType === 'both' ? pricingTier : 'standard',
@@ -412,9 +427,10 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
       nationalId: nationalId.trim() || undefined,
       economicCode: economicCode.trim() || undefined,
       phone: phone.trim() || undefined,
+      postalCode: postalCode.trim() || undefined,
       address: address.trim() || undefined,
       creditLimit,
-      openingBalance: 0,
+      openingBalance: signedOpeningBalance,
       accountCode: partyType === 'vendor' ? '30101' : '10401',
       commissionRate: partyType === 'intermediary' ? commissionRate : undefined,
       pricingTier: partyType === 'customer' || partyType === 'both' ? pricingTier : undefined,
@@ -551,6 +567,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
 
       {showForm && (
         <form
+          aria-label="فرم تعریف طرف‌حساب"
           onSubmit={handleSubmit}
           className="glass-panel active-card-glow rounded-[24px] p-3 sm:p-5 space-y-4 no-print"
         >
@@ -626,6 +643,17 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               <div className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">جهت ارسال یادآور چک و صورتحساب</div>
             </div>
             <div>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">کد پستی (۱۰ رقمی)</label>
+              <input
+                value={postalCode}
+                onChange={(e) => setPostalCode(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                inputMode="numeric"
+                maxLength={10}
+                placeholder="کد پستی اختیاری"
+                className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+              />
+            </div>
+            <div>
               <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">سقف اعتبار مجاز (ریال)</label>
               <MoneyInput
                 value={creditLimit}
@@ -635,6 +663,28 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                 hint="حداکثر مانده بدهکاری مجاز مشتری"
                 className="py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
               />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">مانده اول دوره (بدهکار / بستانکار)</label>
+              <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_132px] gap-2">
+                <MoneyInput
+                  value={openingBalanceAmount}
+                  onValueChange={(n) => setOpeningBalanceAmount(Math.max(0, n))}
+                  placeholder="مبلغ مانده اول دوره"
+                  unitLabel="ریال"
+                  hint="مانده بدهکار مثبت و مانده بستانکار منفی در حساب طرف‌حساب ذخیره می‌شود."
+                  className="py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
+                />
+                <select
+                  value={openingBalanceType}
+                  onChange={(e) => setOpeningBalanceType(e.target.value as 'debit' | 'credit')}
+                  aria-label="ماهیت مانده اول دوره"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
+                >
+                  <option value="debit">بدهکار</option>
+                  <option value="credit">بستانکار</option>
+                </select>
+              </div>
             </div>
             <div className="md:col-span-2">
               <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">نشانی کامل</label>
