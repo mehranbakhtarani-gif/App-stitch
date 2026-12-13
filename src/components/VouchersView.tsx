@@ -3609,8 +3609,8 @@ export const VouchersView: React.FC<{
                     </div>
                   </div>
                 ) : (
-                <div className="overflow-auto max-h-[540px] scroll-pt-2 mt-3">
-                  <table className="w-full text-right text-xs border-collapse">
+                <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] overflow-y-auto max-h-[540px] scroll-pt-2 mt-3">
+                  <table className="w-full min-w-[900px] text-right text-xs border-collapse">
                     <thead className="sticky top-0 z-10 bg-white/90 dark:bg-[#0B131E]/90 backdrop-blur-md">
                       <tr className="border-b border-slate-200/70 dark:border-white/[0.10] text-slate-600 dark:text-[#94A3B8]">
                         <th className="py-2.5 px-4 whitespace-nowrap">کد معین</th>
