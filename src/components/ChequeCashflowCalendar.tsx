@@ -327,7 +327,9 @@ export const ChequeCashflowCalendar: React.FC<ChequeCashflowCalendarProps> = ({
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
         {/* Monthly Shamsi Grid */}
         <div className="xl:col-span-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
-          <div className="grid grid-cols-7 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-center">
+          <div className="overflow-x-auto overscroll-x-contain">
+            <div className="min-w-[560px]">
+              <div className="grid grid-cols-7 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-center">
             {WEEKDAY_LABELS.map((wd, idx) => (
               <div
                 key={wd}
@@ -411,6 +413,8 @@ export const ChequeCashflowCalendar: React.FC<ChequeCashflowCalendarProps> = ({
                 </button>
               );
             })}
+              </div>
+            </div>
           </div>
         </div>
 
