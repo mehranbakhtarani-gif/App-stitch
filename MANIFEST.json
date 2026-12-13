@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T04:47:51.883Z",
+  "generatedAt": "2026-12-13T04:49:32.426Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -560,8 +560,8 @@
     },
     {
       "path": "src/components/InvoicesView.tsx",
-      "bytes": 305736,
-      "sha256": "99ca8fbb796c5548133d57817036db837e14620ae45b5ad8491d6bb5d2002a95"
+      "bytes": 305936,
+      "sha256": "b66c668159ea8830331eb966e24766479c4ed0ef0597c65e251569e46ec7fbd5"
     },
     {
       "path": "src/components/LiveFxTickerCard.tsx",
@@ -860,8 +860,8 @@
     },
     {
       "path": "src/components/VouchersView.tsx",
-      "bytes": 201562,
-      "sha256": "06a8a9e9b961bb300d3eb18b990a7286c21d787469ebd596d19bed46925ceb0e"
+      "bytes": 201956,
+      "sha256": "94d808a0fc3bb9cc1da7bc53fe6c893edd014bf2f21269002bc8a0ebbac47c59"
     },
     {
       "path": "src/components/WarehouseCrmOpsView.tsx",
