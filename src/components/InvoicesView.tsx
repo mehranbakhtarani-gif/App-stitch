@@ -2267,7 +2267,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
             }
           >
           {/* Holoo Apex 9.6 Classic Window Title Bar */}
-          <div className="px-5 py-3.5 bg-[#0B131E]/95 text-[#F8FAFC] border-b border-cyan-300/20 flex flex-wrap items-center justify-between gap-3">
+          <div className="px-3 sm:px-5 py-3.5 bg-[#0B131E]/95 text-[#F8FAFC] border-b border-cyan-300/20 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-xs">
               <div className="w-7 h-7 rounded-xl bg-sky-400/15 border border-cyan-300/35 flex items-center justify-center shrink-0">
                 <FileCheck2 className="w-4 h-4 text-[#67E8F9]" />
@@ -2340,7 +2340,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
             </div>
           </div>
 
-          <div className="p-5 space-y-4">
+          <div className="p-3 sm:p-5 space-y-4">
             {/* Multi-Device Concurrent Edit Warning */}
             {invoiceConflictingDevices.length > 0 && (
               <div className="p-3 rounded-2xl bg-amber-50/85 dark:bg-amber-400/12 border border-amber-300/70 dark:border-amber-400/35 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
