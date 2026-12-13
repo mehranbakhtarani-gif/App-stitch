@@ -619,6 +619,28 @@ testCase('6h. Mobile payroll hero uses live payroll calculations and preserves b
   assert.ok(corporateSrc.includes("payrollCalcs.map((c) => ("), 'Existing per-employee mobile payroll cards must remain available');
 });
 
+testCase('6q. Party and company tax forms persist the missing reference fields without importing sample identity data', () => {
+  const typesSrc = readRel('src/types/accounting.ts');
+  assert.ok(typesSrc.includes('registrationNumber?: string') && typesSrc.includes('taxMemoryId?: string'), 'Company profile must support optional registration and tax-memory identifiers');
+  assert.ok(typesSrc.includes('postalCode?: string'), 'Party profile must support an optional postal code');
+
+  const partiesSrc = readRel('src/components/PartiesView.tsx');
+  assert.ok(partiesSrc.includes('aria-label="فرم تعریف طرف‌حساب"'), 'Party form must be accessible');
+  assert.ok(partiesSrc.includes('postalCode: postalCode.trim()') && partiesSrc.includes('setPostalCode(p.postalCode || \'\')'), 'Postal code must load and persist with the selected party');
+  assert.ok(partiesSrc.includes('openingBalance: signedOpeningBalance') && partiesSrc.includes('openingBalanceType'), 'Opening balance debit/credit direction must persist with the correct sign');
+  assert.ok(partiesSrc.includes('aria-label="ماهیت مانده اول دوره"'), 'Opening balance direction must have an accessible selector');
+  assert.ok(partiesSrc.includes('creditLimit') && partiesSrc.includes('pricingTier') && partiesSrc.includes('commissionRate'), 'Credit limit, pricing tiers, and intermediary commission flows must remain intact');
+  assert.ok(!partiesSrc.includes('شرکت مهندسی آفتاب (سهامی خاص)') && !partiesSrc.includes('411589201432'), 'Reference sample party identity data must not be copied into live records');
+
+  const settingsSrc = readRel('src/components/SettingsView.tsx');
+  assert.ok(settingsSrc.includes('aria-label="فرم مشخصات حقوقی و مالیاتی شرکت"'), 'Company legal and tax settings form must be accessible');
+  assert.ok(settingsSrc.includes('registrationNumber') && settingsSrc.includes('taxMemoryId'), 'Company registration and tax-memory identifiers must be editable');
+  assert.ok(settingsSrc.includes('registrationNumber,') && settingsSrc.includes('taxMemoryId,'), 'Company identifiers must be persisted through the existing profile update action');
+  assert.ok(settingsSrc.includes('ذخیره آن به‌معنای اتصال یا تأیید سازمان امور مالیاتی نیست'), 'Tax-memory identifier must not imply a live tax authority integration');
+  const corporateSrc = readRel('src/components/CorporateView.tsx');
+  assert.ok(corporateSrc.includes('statutoryDraft.vatRate') && corporateSrc.includes('updateCompanyProfile({ statutoryParamsByYear: nextMap })'), 'VAT rate must remain in the existing fiscal-year statutory settings flow');
+});
+
 testCase('6p. Inventory product, stocktake, and warehouse transfer forms remain data-driven and responsive', () => {
   const inventorySrc = readRel('src/components/InventoryView.tsx');
   assert.ok(inventorySrc.includes('aria-label="فرم تعریف و ارزش‌گذاری کالا"'), 'Product definition form must be accessible');
