@@ -4320,3 +4320,87 @@ html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventor
     -webkit-overflow-scrolling: touch;
   }
 }
+
+
+/* Mobile form ergonomics across every accounting workspace. */
+@media (max-width: 639px) {
+  :where(
+    .spatial-dashboard-view,
+    .spatial-vouchers-view,
+    .spatial-accounts-view,
+    .spatial-invoices-view,
+    .spatial-treasury-view,
+    .spatial-finance-ops-view,
+    .spatial-inventory-view,
+    .spatial-parties-view,
+    .spatial-corporate-view,
+    .spatial-import-subcontract-view,
+    .spatial-reports-view,
+    .spatial-settings-view,
+    .spatial-audit-view,
+    .spatial-currencies-view,
+    .spatial-warehouse-crm-view,
+    .spatial-brand-studio-view
+  ) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea) {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  :where(
+    .spatial-vouchers-view,
+    .spatial-accounts-view,
+    .spatial-invoices-view,
+    .spatial-treasury-view,
+    .spatial-finance-ops-view,
+    .spatial-inventory-view,
+    .spatial-parties-view,
+    .spatial-corporate-view,
+    .spatial-import-subcontract-view,
+    .spatial-reports-view,
+    .spatial-settings-view,
+    .spatial-audit-view,
+    .spatial-currencies-view,
+    .spatial-warehouse-crm-view,
+    .spatial-brand-studio-view
+  ) :is(button, [role="button"], a.inline-flex, a.flex) {
+    scroll-margin-block: 1rem;
+  }
+
+  :where(
+    .spatial-vouchers-view,
+    .spatial-accounts-view,
+    .spatial-invoices-view,
+    .spatial-treasury-view,
+    .spatial-finance-ops-view,
+    .spatial-inventory-view,
+    .spatial-parties-view,
+    .spatial-corporate-view,
+    .spatial-import-subcontract-view,
+    .spatial-reports-view,
+    .spatial-settings-view,
+    .spatial-audit-view,
+    .spatial-currencies-view
+  ) :is(form) {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+:where(
+  .spatial-vouchers-view,
+  .spatial-accounts-view,
+  .spatial-invoices-view,
+  .spatial-treasury-view,
+  .spatial-finance-ops-view,
+  .spatial-inventory-view,
+  .spatial-parties-view,
+  .spatial-corporate-view,
+  .spatial-import-subcontract-view,
+  .spatial-reports-view,
+  .spatial-settings-view,
+  .spatial-audit-view,
+  .spatial-currencies-view
+) :is(input, select, textarea, button):focus-visible {
+  outline: 2px solid var(--color-primary, #0284c7);
+  outline-offset: 2px;
+}
