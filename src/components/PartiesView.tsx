@@ -1291,7 +1291,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               aria-modal="true"
               aria-label="صورتحساب تفصیلی طرف‌حساب"
               onClick={() => setStatementParty(null)}
-              className="apex-invoice-print-portal fixed inset-0 z-[80] flex items-center justify-center bg-[#0B131E]/75 backdrop-blur-md p-3 sm:p-4 overflow-y-auto"
+              className="apex-invoice-print-portal fixed inset-0 z-[80] flex items-start sm:items-center justify-center bg-[#0B131E]/75 backdrop-blur-md p-2 sm:p-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain"
             >
               <motion.div
                 initial={MODAL_DIALOG_INITIAL}
@@ -1299,7 +1299,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                 exit={MODAL_DIALOG_EXIT}
                 transition={MODAL_SPRING_TRANSITION}
                 onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-4xl max-h-[90dvh] overflow-y-auto glass-panel active-card-glow rounded-[24px] text-[#141C27] dark:text-[#F8FAFC] p-4 sm:p-6 space-y-5 print-container"
+                className="w-full max-w-4xl max-h-[calc(100dvh-1rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain touch-pan-y glass-panel active-card-glow rounded-[20px] sm:rounded-[24px] text-[#141C27] dark:text-[#F8FAFC] p-3 sm:p-6 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-5 print-container"
               >
             <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-200/70 dark:border-white/[0.10] pb-4">
               <div>
@@ -1487,7 +1487,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={MODAL_BACKDROP_TRANSITION}
-            className="fixed inset-0 z-[75] bg-[#0B131E]/75 backdrop-blur-md flex items-center justify-center p-4"
+            className="fixed inset-0 z-[75] bg-[#0B131E]/75 backdrop-blur-md flex items-start sm:items-center justify-center p-2 sm:p-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain"
             onClick={() => setShowCommissionModal(false)}
           >
             <motion.div
@@ -1496,7 +1496,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-6xl max-h-[90vh] glass-panel active-card-glow rounded-[24px] shadow-2xl overflow-hidden flex flex-col"
+              className="w-full max-w-6xl max-h-[calc(100dvh-1rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] glass-panel active-card-glow rounded-[20px] sm:rounded-[24px] shadow-2xl overflow-hidden flex flex-col"
             >
               <div className="px-5 py-3.5 bg-slate-100/80 dark:bg-[#0B131E]/85 border-b border-slate-200/70 dark:border-white/[0.10] flex items-center justify-between">
                 <div className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
@@ -1511,7 +1511,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                   <X className="w-4 h-4" />
                 </button>
               </div>
-              <div className="p-4 overflow-y-auto">
+              <div className="p-3 sm:p-4 overflow-y-auto overscroll-y-contain touch-pan-y pb-[calc(1rem+env(safe-area-inset-bottom))]">
                 <BrokerCommissionSettlementPanel compactModal />
               </div>
             </motion.div>
