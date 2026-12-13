@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { GlisseMenu } from 'glisse';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import {
@@ -439,13 +440,23 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
             <strong className="block mt-1 text-[15px] font-black tabular-nums text-amber-700 dark:text-amber-300 truncate">{formatMoney(partyExposureTotals.payablesIrr, unit)}</strong>
           </div>
         </div>
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[10px] text-slate-500 dark:text-[#94A3B8]">پیگیری مطالبات: {toPersianDigits(dueFollowupsCount)} مورد</span>
-          <button type="button" onClick={openCreate} className="min-h-[44px] px-4 rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> افزودن طرف‌حساب جدید</button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={openCreate} className="min-h-[44px] px-3 rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> افزودن طرف‌حساب جدید</button>
+          <button type="button" onClick={() => { setFollowupPartyId(null); setShowFollowupDrawer(true); }} className="min-h-[44px] px-3 rounded-xl glass-pill text-xs font-bold inline-flex items-center justify-center gap-1.5"><CalendarClock className="w-4 h-4" /> پیگیری مطالبات ({toPersianDigits(dueFollowupsCount)})</button>
+          <GlisseMenu
+            aria-label="ابزارهای مدیریت طرف‌حساب‌ها"
+            align="end"
+            items={[
+              { label: 'مقایسه دوتایی', icon: <Columns2 className="w-4 h-4" />, onSelect: () => setShowSplitCompare(true) },
+              { label: 'خروجی CSV', icon: <Download className="w-4 h-4" />, onSelect: () => exportToCsv('billion-parties.csv', ['کد', 'نام طرف‌حساب', 'نوع', 'شناسه ملی', 'کد اقتصادی', 'تلفن', 'سقف اعتبار (ریال)', 'مانده جاری (ریال)'], filtered.map((p) => [p.code, p.name, PARTY_LABELS[p.partyType], p.nationalId || '-', p.economicCode || '-', p.phone || '-', p.creditLimit, partyBalances.get(p.id) ?? 0])) },
+              { label: 'تسویه پورسانت بازاریاب‌ها', icon: <Percent className="w-4 h-4" />, onSelect: () => setShowCommissionModal(true) },
+              { label: 'صورتحساب تجمیعی', icon: <FileSpreadsheet className="w-4 h-4" />, onSelect: () => setConsolidatedPartyId('') },
+            ]}
+          />
         </div>
       </section>
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+      <div className="hidden md:flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
         <div className="hidden md:block">
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
             مدیریت طرف‌حساب‌ها و اشخاص (F5)
