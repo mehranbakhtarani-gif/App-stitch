@@ -4211,3 +4211,41 @@ html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventor
     line-height: 1.55;
   }
 }
+
+
+/* Include audit and currency workspaces in the same responsive module contract. */
+:where(.spatial-audit-view, .spatial-currencies-view) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+:where(.spatial-audit-view, .spatial-currencies-view) :is(.grid, .flex) > * {
+  min-width: 0;
+}
+:where(.spatial-audit-view, .spatial-currencies-view) :is(table) {
+  width: max-content;
+  min-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+:where(.spatial-audit-view, .spatial-currencies-view) :is(th, td) {
+  white-space: nowrap;
+}
+@media (min-width: 1280px) {
+  :where(.spatial-audit-view, .spatial-currencies-view) {
+    max-width: 1600px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 1023px) {
+  :where(.spatial-audit-view, .spatial-currencies-view) :is(.flex-row) {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 639px) {
+  :where(.spatial-audit-view, .spatial-currencies-view) :is(.grid.grid-cols-2, .grid.grid-cols-3, .grid.grid-cols-4) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
