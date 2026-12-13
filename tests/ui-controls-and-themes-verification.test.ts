@@ -1227,3 +1227,26 @@ testCase('6s. Mobile Stitch dashboard retains every operational panel and the de
   assert.ok(referenceSrc.includes('FLOATING BOTTOM GLASS NAVIGATION DOCK (5 RTL ITEMS)'), 'The source PWA reference must retain its five-item bottom navigation contract');
   assert.ok(referenceSrc.includes('grid grid-cols-5 items-center'), 'The source PWA reference must retain the five-column dock layout');
 });
+
+
+testCase('6t. Mobile PWA dock matches the Stitch five-item floating navigation contract and safe-area geometry', () => {
+  const appSrc = readRel('src/App.tsx');
+  const referenceSrc = readRel('stitch-reference/billion.co_pwa.html');
+  const dashboardSrc = readRel('src/components/DashboardView.tsx');
+
+  const referenceDockStart = referenceSrc.indexOf('FLOATING BOTTOM GLASS NAVIGATION DOCK (5 RTL ITEMS)');
+  assert.ok(referenceDockStart >= 0, 'The PWA reference must define its floating five-item dock');
+  const referenceDock = referenceSrc.slice(referenceDockStart, referenceDockStart + 1800);
+  assert.ok(referenceDock.includes('fixed bottom-3 left-3 right-3'), 'The reference dock must float 12px above the viewport edge with 12px side gutters');
+  assert.ok(referenceDock.includes('grid grid-cols-5 items-center'), 'The reference dock must use five equal navigation columns');
+
+  const appDockStart = appSrc.indexOf('apex-spatial-mobile-dock');
+  assert.ok(appDockStart >= 0, 'The application shell must render the Stitch mobile dock');
+  const appDock = appSrc.slice(appDockStart, appDockStart + 1800);
+  assert.ok(appDock.includes('lg:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+12px)] left-3 right-3'), 'The app dock must preserve the reference floating geometry and account for device safe-area insets');
+  assert.ok(appDock.includes('grid grid-cols-5 items-center'), 'The app dock must retain all five equal navigation slots');
+  for (const label of ['داشبورد', 'فاکتورها', 'انبار و کالا', 'خزانه و چک', 'منو و ماژول‌ها']) {
+    assert.ok(appDock.includes(`label: '${label}'`), `The dock must retain the ${label} navigation item`);
+  }
+  assert.ok(dashboardSrc.includes('spatial-dashboard-mobile lg:hidden') && dashboardSrc.includes('spatial-dashboard-desktop hidden lg:block'), 'The mobile-to-desktop dashboard transition must remain aligned to the 1024px shell breakpoint');
+});
