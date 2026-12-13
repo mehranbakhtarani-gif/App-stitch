@@ -609,6 +609,16 @@ testCase('6g. Mobile financial report cards show live accounting values and pres
   assert.ok(reportsSrc.includes('onClick={() => setTab(\'pnl\')}') && reportsSrc.includes('onClick={() => setTab(\'balance\')}') && reportsSrc.includes('onClick={() => setTab(\'vat\')}'), 'All three mobile report cards must keep their existing navigation actions');
 });
 
+testCase('6h. Mobile payroll hero uses live payroll calculations and preserves bank payment flow', () => {
+  const corporateSrc = readRel('src/components/CorporateView.tsx');
+  assert.ok(corporateSrc.includes('aria-label="خلاصه حقوق و دستمزد"'), 'Payroll tab must expose the Stitch mobile summary hero');
+  assert.ok(corporateSrc.includes('حقوق و دستمزد {payrollMonth}'), 'Payroll summary must use the selected payroll period');
+  assert.ok(corporateSrc.includes('toPersianDigits(payrollCalcs.length)'), 'Employee count must derive from active payroll calculations');
+  assert.ok(corporateSrc.includes('formatMoney(payrollTotals.net, unit, false)'), 'Hero must show the live net payroll total');
+  assert.ok(corporateSrc.includes('onClick={() => setShowPaySalaryModal(true)}'), 'Hero bank payment action must open the existing bank payment flow');
+  assert.ok(corporateSrc.includes("payrollCalcs.map((c) => ("), 'Existing per-employee mobile payroll cards must remain available');
+});
+
 testCase('6e. Mobile session lock presents the real active operator and workspace without fake biometrics', () => {
   const lockSrc = readRel('src/components/SessionLockModal.tsx');
   assert.ok(lockSrc.includes('aria-label="هویت فضای کاری فعال"'), 'Session lock must expose the active workspace identity card');
