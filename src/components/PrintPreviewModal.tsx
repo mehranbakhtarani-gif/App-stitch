@@ -534,7 +534,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
                     setZoomPct((z) => Math.min(125, z + 10));
                   }}
                   title="بزرگ‌نمایی"
-                  className="p-1 rounded-lg hover:bg-white/15 cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-1 rounded-lg hover:bg-white/15 cursor-pointer touch-manipulation"
                 >
                   <ZoomIn className="w-3.5 h-3.5" />
                 </button>
