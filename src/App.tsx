@@ -54,6 +54,7 @@ import {
 } from './components/stitch/StitchAtmosphericBackdropModal';
 import { StitchFloatingAiOrb } from './components/stitch/StitchFloatingAiOrb';
 import { StitchDesktopView } from './components/stitch/StitchDesktopView';
+import { LiveFxTickerCard } from './components/LiveFxTickerCard';
 import { ModuleSkeletonFallback, DrawerSkeletonFallback } from './components/UnifiedSkeletons';
 import { useGlobalTableCrosshairEngine } from './components/TableFocusWrapper';
 import { SmartBreadcrumbBar, VisitedNavEntry } from './components/SmartBreadcrumbBar';
@@ -2730,6 +2731,11 @@ export default function App() {
             className="apex-mobile-drawer-backdrop flex-1 bg-slate-950/65"
             onPointerDown={() => setMobileMenuOpen(false)}
           />
+        </div>
+
+        {/* Shared Stitch PWA market strip appears on every mobile module, not only the dashboard. */}
+        <div className="md:hidden px-2.5 sm:px-4 shrink-0 no-print">
+          <LiveFxTickerCard compact onNavigate={navigate} customTitle="نرخ زنده بازار ارز و طلا" />
         </div>
 
         {/* Active Module Viewport (Mobile) */}
