@@ -2592,7 +2592,7 @@ export default function App() {
       {/* Stitch PWA market strip is present only on the finance, treasury, inventory and currency reference screens. */}
       {['dashboard', 'invoices', 'treasury', 'inventory', 'currencies'].includes(activeModule) && (
         <div className="md:hidden px-2.5 sm:px-4 shrink-0 no-print">
-          <LiveFxTickerCard compact onNavigate={navigate} customTitle="نرخ زنده بازار ارز و طلا" />
+          <LiveFxTickerCard compact tickerOnly={activeModule === 'currencies'} onNavigate={navigate} customTitle="نرخ زنده بازار ارز و طلا" />
         </div>
       )}
 
