@@ -619,6 +619,24 @@ testCase('6h. Mobile payroll hero uses live payroll calculations and preserves b
   assert.ok(corporateSrc.includes("payrollCalcs.map((c) => ("), 'Existing per-employee mobile payroll cards must remain available');
 });
 
+testCase('6n. Voucher and invoice entry composers retain the Stitch form hierarchy with compact mobile gutters and live accounting actions', () => {
+  const voucherSrc = readRel('src/components/VouchersView.tsx');
+  assert.ok(voucherSrc.includes('className="px-3 sm:px-5 py-3.5 bg-[#0B131E]/95'), 'Voucher composer title bar must use compact mobile gutters');
+  assert.ok(voucherSrc.includes('className="p-3 sm:p-5 space-y-4"'), 'Voucher composer content must follow the mobile spacing scale');
+  assert.ok(voucherSrc.includes('aria-label="نوار پیشرفت تراز سند زنده"'), 'Voucher entry must retain the live debit/credit balance ribbon');
+  assert.ok(voucherSrc.includes('appendBalancedLine') && voucherSrc.includes('autoBalanceRow'), 'Voucher entry must retain add-line and auto-balance actions');
+  assert.ok(voucherSrc.includes('line.costCenterId') && voucherSrc.includes('costCenters.map'), 'Voucher lines must retain real cost-center assignment');
+  assert.ok(voucherSrc.includes("handleSave(e, 'permanent', false)"), 'Voucher permanent save must remain connected to the existing accounting workflow');
+
+  const invoiceSrc = readRel('src/components/InvoicesView.tsx');
+  assert.ok(invoiceSrc.includes('className="px-3 sm:px-5 py-3.5 bg-[#0B131E]/95'), 'Invoice composer title bar must use compact mobile gutters');
+  assert.ok(invoiceSrc.includes('className="p-3 sm:p-5 space-y-4"'), 'Invoice composer content must follow the mobile spacing scale');
+  assert.ok(invoiceSrc.includes('draftItems') && invoiceSrc.includes('vatTotal') && invoiceSrc.includes('grandTotal'), 'Invoice item rows, VAT, and payable total must remain derived from the active draft');
+  assert.ok(invoiceSrc.includes('paidCash') && invoiceSrc.includes('paidBank') && invoiceSrc.includes('paidCheque'), 'Invoice settlement must retain cash, bank, and cheque allocations');
+  assert.ok(invoiceSrc.includes('handleSaveInvoice') && invoiceSrc.includes('setShowSettlementModal(true)'), 'Invoice issue and financial settlement actions must remain connected');
+  assert.ok(invoiceSrc.includes('aria-label="حالت واحد نمایش اقلام فاکتور"'), 'Invoice composer must retain the existing unit-display controls');
+});
+
 testCase('6m. Account coding form previews the live parent hierarchy without fabricating currency or cost-center account flags', () => {
   const accountsSrc = readRel('src/components/AccountsView.tsx');
   assert.ok(accountsSrc.includes('aria-label="پیش‌نمایش زنده درخت کدینگ"'), 'Account form must expose the Stitch live hierarchy preview');
