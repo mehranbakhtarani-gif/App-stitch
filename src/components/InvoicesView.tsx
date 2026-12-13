@@ -1907,18 +1907,24 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">فاکتورهای فروش و سامانه مودیان</h1>
-            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">جمع فروش ماه جاری · {toPersianDigits(currentShamsiMonth)}</p>
-            <p className="text-[9px] text-slate-500 dark:text-[#94A3B8] mt-0.5">{toPersianDigits(currentMonthInvoiceCount)} فاکتور فروش ثبت‌شده</p>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">جمع فروش ماه جاری · {toPersianDigits(currentShamsiMonth)} · {toPersianDigits(currentMonthInvoiceCount)} فاکتور</p>
           </div>
-          <span className="shrink-0 px-2.5 py-1 rounded-full border bg-amber-500/10 border-amber-400/30 text-[9px] font-bold text-amber-700 dark:text-amber-300">
-            نیازمند بررسی مودیان
-          </span>
+          <div className="flex items-center gap-1 shrink-0">
+            <span className="px-2 py-1 rounded-full border bg-amber-500/10 border-amber-400/30 text-[9px] font-bold text-amber-700 dark:text-amber-300">نیازمند بررسی مودیان</span>
+            <GlisseMenu aria-label="ابزارها و خروجی‌های فاکتور" align="end" items={[
+              { label: 'فاکتورهای رزرو', icon: <Bookmark className="w-4 h-4" />, onSelect: () => setShowReservedDrawer((p) => !p) },
+              { label: 'صدور صورتحساب تجمیعی', icon: <FileSpreadsheet className="w-4 h-4" />, onSelect: () => setShowConsolidatedModal(true) },
+              { label: 'خروجی اکسل (CSV)', icon: <Download className="w-4 h-4" />, onSelect: handleExportCsv },
+              { label: 'ثبت فاکتور خرید (F4)', icon: <Plus className="w-4 h-4" />, onSelect: () => openComposerWithType('purchase') },
+              { label: 'ثبت سریع ۱۵ ثانیه‌ای', icon: <Zap className="w-4 h-4" />, onSelect: () => setQuickEntrySheetOpen(true) },
+            ]} />
+          </div>
         </div>
         <div className="text-center py-1">
           <span className="block text-[10px] text-slate-500 dark:text-[#94A3B8]">مجموع فاکتورهای فروش</span>
           <strong className="block mt-1 text-[22px] leading-tight font-black tracking-tight tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(currentMonthSalesIrr, unit)}</strong>
         </div>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
           <GlisseButton type="button" size="md" variant="filled" tint="#0284c7" icon={<Plus className="w-4 h-4" />} className="min-h-[44px] whitespace-nowrap" onClick={() => openComposerWithType('sale')}>صدور فاکتور جدید</GlisseButton>
           <GlisseButton type="button" size="md" variant="glass" icon={<FileCheck2 className="w-4 h-4" />} className="min-h-[44px] whitespace-nowrap" onClick={() => { setOnlyNeedsAction(true); setFilterType('sale'); setSearch(''); }}>پیگیری مودیان</GlisseButton>
         </div>
@@ -1939,17 +1945,6 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
         </div>
         <p className="text-[9px] text-slate-500 dark:text-[#94A3B8]">برآورد تحلیلی و غیرقطعی؛ بدون ثبت سند یا تغییر مانده حساب‌ها.</p>
       </section>
-
-      <div className="md:hidden flex flex-wrap items-center gap-2 no-print">
-        <GlisseButton type="button" size="sm" variant={reservedInvoices.length > 0 ? 'filled' : 'glass'} tint={reservedInvoices.length > 0 ? '#d97706' : undefined} icon={<Bookmark className="w-4 h-4" />} className="min-h-[42px] whitespace-nowrap" onClick={() => setShowReservedDrawer((p) => !p)}>فاکتورهای رزرو ({toPersianDigits(reservedInvoices.length)})</GlisseButton>
-        <GlisseMenu aria-label="ابزارها و خروجی‌های فاکتور" align="end" items={[
-          { label: 'صدور صورتحساب تجمیعی', icon: <FileSpreadsheet className="w-4 h-4" />, onSelect: () => setShowConsolidatedModal(true) },
-          { label: 'خروجی اکسل (CSV)', icon: <Download className="w-4 h-4" />, onSelect: handleExportCsv },
-          'separator',
-          { label: 'ثبت فاکتور خرید (F4)', icon: <Plus className="w-4 h-4" />, onSelect: () => openComposerWithType('purchase') },
-        ]} />
-        <GlisseButton type="button" size="sm" variant="filled" icon={<Zap className="w-4 h-4" />} className="min-h-[42px] whitespace-nowrap" onClick={() => setQuickEntrySheetOpen(true)}>ثبت سریع ۱۵ ثانیه‌ای</GlisseButton>
-      </div>
 
       <div className="hidden md:flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
         <div>
