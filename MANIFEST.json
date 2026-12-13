@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T05:53:42.624Z",
+  "generatedAt": "2026-12-13T06:35:02.963Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -435,8 +435,8 @@
     },
     {
       "path": "src/components/CorporateView.tsx",
-      "bytes": 85692,
-      "sha256": "ac92cc2f2efe0e2a3a3802eb039224fa93d86fdd5aaaf72802ed01335cb708e7"
+      "bytes": 85900,
+      "sha256": "7918087145da6a4015774eb60441e6e293ef86cdb7af2e732511021aafbaa494"
     },
     {
       "path": "src/components/CostCenterBudgetVarianceStrip.tsx",
@@ -560,8 +560,8 @@
     },
     {
       "path": "src/components/InvoicesView.tsx",
-      "bytes": 306142,
-      "sha256": "48b9ef68066cedda1e1fd13b704df26a64650cda3cb2aec82ea8f83c48ebd221"
+      "bytes": 306155,
+      "sha256": "cf38581b82170ef18cd1069763e16498c6ed990b994e7157991198a4909ca80a"
     },
     {
       "path": "src/components/LiveFxTickerCard.tsx",
@@ -695,8 +695,8 @@
     },
     {
       "path": "src/components/ReportsView.tsx",
-      "bytes": 166804,
-      "sha256": "3ed293ef045d0fd4984102a918bac5be3734a176e7d52de55e64cbf7c505158e"
+      "bytes": 166817,
+      "sha256": "43240f97f2562c4c6e16de81996c6cf33fc508aaa5780a591df785d71438e4b6"
     },
     {
       "path": "src/components/ResourcePressureBanner.tsx",
