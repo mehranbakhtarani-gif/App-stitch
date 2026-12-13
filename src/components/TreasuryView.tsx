@@ -1238,6 +1238,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
 
           {showAddCheque && (
             <form
+              aria-label="فرم ثبت چک صیادی"
               onSubmit={handleCreateCheque}
               className="glass-panel active-card-glow rounded-[24px] p-3 sm:p-5 space-y-4 text-xs"
             >
@@ -2489,7 +2490,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               placeholder="1405/08/22,کارمزد حواله ساتنا,0,18500000"
             />
 
-            <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 p-3.5 rounded-2xl glass-subcard">
+            <div aria-label="خلاصه مغایرت بانکی" className="grid grid-cols-2 lg:grid-cols-5 gap-3 p-3.5 rounded-2xl glass-subcard">
               <div>
                 <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">مانده دفتر بانک ({toPersianDigits(reconBankCode)})</div>
                 <div className="font-code font-bold text-[#141C27] dark:text-[#F8FAFC] mt-0.5 tabular-nums">
