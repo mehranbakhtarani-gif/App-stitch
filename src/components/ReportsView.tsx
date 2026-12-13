@@ -1128,7 +1128,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
 
           <div
             ref={moroorVirtualList.containerRef}
-            className="overflow-x-auto overscroll-x-contain [ -webkit-overflow-scrolling:touch ] max-h-[600px] overflow-y-auto"
+            className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] max-h-[600px] overflow-y-auto"
           >
             <table className="w-full min-w-[760px] text-right text-xs border-collapse">
               <thead className="sticky top-0 z-10">
@@ -1273,7 +1273,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
 
           <div
             ref={trialVirtualList.containerRef}
-            className="overflow-x-auto overscroll-x-contain [ -webkit-overflow-scrolling:touch ] max-h-[620px] overflow-y-auto"
+            className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] max-h-[620px] overflow-y-auto"
           >
             <table className="w-full min-w-[760px] text-right text-xs border-collapse">
               <thead className="sticky top-0 z-10">
@@ -1890,7 +1890,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               </div>
             </div>
 
-            <div className="overflow-x-auto overscroll-x-contain [ -webkit-overflow-scrolling:touch ]">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
               <table className="w-full min-w-[760px] text-right text-xs border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
@@ -1997,7 +1997,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           </div>
           <div
             ref={ledgerVirtualList.containerRef}
-            className="overflow-x-auto overscroll-x-contain [ -webkit-overflow-scrolling:touch ] max-h-[620px] overflow-y-auto"
+            className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] max-h-[620px] overflow-y-auto"
           >
             <table className="w-full min-w-[760px] text-right text-xs border-collapse">
               <thead className="sticky top-0 z-10">
@@ -2162,7 +2162,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               </div>
             </div>
 
-            <div className="overflow-x-auto overscroll-x-contain [ -webkit-overflow-scrolling:touch ] max-h-[460px] overflow-y-auto">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] max-h-[460px] overflow-y-auto">
               <table className="w-full min-w-[760px] text-right text-[11.5px] border-collapse">
                 <thead className="bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8] border-b border-slate-200/70 dark:border-white/[0.10] sticky top-0">
                   <tr>
@@ -2277,7 +2277,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           </div>
           <div
             ref={partyLedgerVirtualList.containerRef}
-            className="overflow-x-auto overscroll-x-contain [ -webkit-overflow-scrolling:touch ] max-h-[620px] overflow-y-auto"
+            className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] max-h-[620px] overflow-y-auto"
           >
             <table className="w-full min-w-[760px] text-right text-xs border-collapse">
               <thead className="sticky top-0 z-10">
@@ -2492,7 +2492,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               تجمیع خالص خرید و فروش و مالیات ارزش افزوده به تفکیک هر طرف‌حساب همراه با شناسه ملی و کد اقتصادی (پس از کسر برگشتی‌ها و حذف فاکتورهای ابطالی)
             </p>
           </div>
-          <div className="overflow-x-auto overscroll-x-contain [ -webkit-overflow-scrolling:touch ]">
+          <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
             <table className="w-full min-w-[760px] text-right text-xs border-collapse">
               <thead>
                 <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
@@ -2613,7 +2613,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           </div>
 
           {profitMode === 'product' ? (
-            <div className="overflow-x-auto overscroll-x-contain [ -webkit-overflow-scrolling:touch ]">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
               <table className="w-full min-w-[760px] text-right text-xs border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
@@ -2711,7 +2711,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           ) : (
             <div
               ref={invoiceProfitVirtualList.containerRef}
-              className="overflow-x-auto overscroll-x-contain [ -webkit-overflow-scrolling:touch ] max-h-[620px] overflow-y-auto"
+              className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] max-h-[620px] overflow-y-auto"
             >
               <table className="w-full min-w-[760px] text-right text-xs border-collapse">
                 <thead className="sticky top-0 z-10">
@@ -2828,7 +2828,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               تفکیک مانده بدهی مشتریان به بازه‌های ۰ تا ۳۰ روز، ۳۱ تا ۶۰ روز، ۶۱ تا ۹۰ روز و معوقات بالای ۹۰ روز همراه با یادآوری مستقیم واتس‌اپ و تلگرام
             </p>
           </div>
-          <div className="overflow-x-auto overscroll-x-contain [ -webkit-overflow-scrolling:touch ]">
+          <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
             <table className="w-full min-w-[760px] text-right text-xs border-collapse">
               <thead>
                 <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
@@ -3081,7 +3081,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 رده A: ۷۰٪ درآمد اول · رده B: ۲۰٪ بعدی · رده C: ۱۰٪ پایانی
               </span>
             </div>
-            <div className="overflow-x-auto overscroll-x-contain [ -webkit-overflow-scrolling:touch ]">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
               <table className="w-full min-w-[760px] text-right border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
@@ -3151,7 +3151,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 رتبه‌بندی هوشمند ABC و امتیاز اعتباری مشتریان
               </h2>
             </div>
-            <div className="overflow-x-auto overscroll-x-contain [ -webkit-overflow-scrolling:touch ]">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
               <table className="w-full min-w-[760px] text-right border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
