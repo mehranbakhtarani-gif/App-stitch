@@ -293,7 +293,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 await updateCompanyProfile({ statutoryParamsByYear: nextMap });
                 setShowStatutoryEditor(false);
               }}
-              className="glass-panel active-card-glow rounded-[24px] p-5 space-y-3 text-xs no-print"
+              className="glass-panel active-card-glow rounded-[24px] p-3 sm:p-5 space-y-3 text-xs no-print"
             >
               <div className="flex items-center justify-between border-b border-slate-200/70 dark:border-white/[0.10] pb-2.5">
                 <h3 className="font-bold text-[#141C27] dark:text-[#F8FAFC]">
@@ -402,10 +402,10 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                   />
                 </div>
               </div>
-              <div className="flex items-center justify-end gap-2 pt-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-2">
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
+                  className="w-full sm:w-auto px-4 py-3 sm:py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
                 >
                   تأیید و ذخیره پارامترهای سال {toPersianDigits(statutoryDraft.fiscalYear)}
                 </button>
@@ -544,7 +544,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
-            <div className="w-44">
+            <div className="w-full sm:w-44">
               <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">دپارتمان / واحد</label>
               <input
                 value={empDept}
@@ -553,7 +553,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
-            <div className="w-48">
+            <div className="w-full sm:w-48">
               <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">حقوق پایه ماهانه</label>
               <MoneyInput
                 value={empBase}
@@ -579,7 +579,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
             </div>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-4 py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
+              className="inline-flex w-full sm:w-auto justify-center items-center gap-1.5 px-4 py-3 sm:py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>افزودن پرسنل</span>
