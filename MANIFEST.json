@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-12T23:53:01.979Z",
+  "generatedAt": "2026-12-13T00:25:45.492Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -11,7 +11,7 @@
     "ciNode": "v24.12.0"
   },
   "verificationScript": "scripts/verify-delivery-manifest.mjs",
-  "fileCount": 376,
+  "fileCount": 373,
   "files": [
     {
       "path": ".agents/skills/ai-development-toolkit/SKILL.md",
@@ -894,11 +894,6 @@
       "sha256": "06302d023118083cce23ce659f486cf0fd4c6b2b6870ba5ed806a9bf99bb831a"
     },
     {
-      "path": "src/components/dashboard/DashboardCardManagerModal.tsx",
-      "bytes": 43478,
-      "sha256": "a059c069c59b43adbe840b7dd3da6ea6d8d5473bb6dd6b7d62e1254886aa0edb"
-    },
-    {
       "path": "src/components/dashboard/DashboardCardSkeletons.tsx",
       "bytes": 14026,
       "sha256": "cde047618f718c317036e9624b97913f3b85dfb63be6d79558b40dbc63bb2ffe"
@@ -937,16 +932,6 @@
       "path": "src/components/dashboard/SmartVisionScannerModal.tsx",
       "bytes": 35595,
       "sha256": "56ae9acd41920dd945830e98939f3ddf3041e871e68eeff15e927df00a67dc09"
-    },
-    {
-      "path": "src/components/dashboard/SortableDashboardCard.tsx",
-      "bytes": 8585,
-      "sha256": "adf3ddf810b163f997d6b111a41bdf2dc5d7465be906e47d38ad36fb16870d9e"
-    },
-    {
-      "path": "src/components/dashboard/SuggestedAndCustomCardsRenderer.tsx",
-      "bytes": 19860,
-      "sha256": "585d1ff51803cdc187ae05a54a5575e3919f3ae588256d2711f7d66b131f14c2"
     },
     {
       "path": "src/components/stitch/StitchAtmosphericBackdropModal.tsx",
