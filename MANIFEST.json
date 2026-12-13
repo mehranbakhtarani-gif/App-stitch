@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T06:53:18.203Z",
+  "generatedAt": "2026-12-13T07:33:54.621Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -470,8 +470,8 @@
     },
     {
       "path": "src/components/DocumentLifecycleTimeline.tsx",
-      "bytes": 6541,
-      "sha256": "615362f430cce506e4cf4b8c3c5fdac9c0a38c952bf8b57751fe99e4e5cd073a"
+      "bytes": 6809,
+      "sha256": "e978989f15185a79962a558a4516ba1fd23ccd958437fda0397eae200b1f93db"
     },
     {
       "path": "src/components/DuplicateWarningBanner.tsx",
@@ -560,8 +560,8 @@
     },
     {
       "path": "src/components/InvoicesView.tsx",
-      "bytes": 306416,
-      "sha256": "498e8bdf016e53005c3a3a1de0dd6831a4a30ecc244ad96457eb11757b41496e"
+      "bytes": 305201,
+      "sha256": "8e783dea830f7e8818b5e7c4fbce667480a783dbfa4a4872872bb25ca43108c5"
     },
     {
       "path": "src/components/LiveFxTickerCard.tsx",
@@ -600,8 +600,8 @@
     },
     {
       "path": "src/components/MonthEndCloseModal.tsx",
-      "bytes": 16956,
-      "sha256": "da98d2b173c2386781880f3d088ebb7b6e883289adcea78ccbda0383881ec00f"
+      "bytes": 17001,
+      "sha256": "8e809227c98251afb997ae996555aaa209d79d3824210570b91fc090257364b2"
     },
     {
       "path": "src/components/NativeNotificationsPanel.tsx",
@@ -840,8 +840,8 @@
     },
     {
       "path": "src/components/VatReadinessTracker.tsx",
-      "bytes": 13388,
-      "sha256": "c72620b7875557d26ca059fdd00d42fac10534ba4052a369c5f5a7592dd67dd4"
+      "bytes": 13433,
+      "sha256": "73d80353c0b0c8717e4d43137e3839d3a32bcf86ca81bda275ec3be8b9730ad6"
     },
     {
       "path": "src/components/VoiceInputButton.tsx",
@@ -1115,13 +1115,13 @@
     },
     {
       "path": "src/lib/accountingUx.ts",
-      "bytes": 10087,
-      "sha256": "2f0481ff1718a94df106cbe76a8c53d74b3973b9910dd7b0cb748068f706bfe6"
+      "bytes": 10139,
+      "sha256": "388db48333489484e3447a04a0ed9b672a2cff60c0b5b9153ef11a2972b2e15e"
     },
     {
       "path": "src/lib/apexExtensions.ts",
-      "bytes": 18698,
-      "sha256": "74be9616eca495d3a0560b5faa448a3e589ffd51e5936ca9aad9075cd7b362fc"
+      "bytes": 18716,
+      "sha256": "68d54fca70e8aca8248af257cf9b2dd1936952d87b1c5fe944d21c97722e9c49"
     },
     {
       "path": "src/lib/audioFeedback.ts",
@@ -1840,8 +1840,8 @@
     },
     {
       "path": "tests/ui-controls-and-themes-verification.test.ts",
-      "bytes": 42293,
-      "sha256": "893214c5005b169f8ff67f368878b8252386b983ace58e48d0daa4738417c8f2"
+      "bytes": 42716,
+      "sha256": "6b3bd5ba49f86ee4617119e2d3e999923b5c84ddf26c69a1003aa0af5cffb58a"
     },
     {
       "path": "tests/ui-theme-customizer.test.ts",
