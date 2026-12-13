@@ -600,6 +600,15 @@ testCase('6f. Mobile currency market strip and filters use recorded exchange rat
   assert.ok(currencySrc.includes('آخرین ثبت'), 'Ticker must not imply a live market feed');
 });
 
+testCase('6g. Mobile financial report cards show live accounting values and preserve report navigation', () => {
+  const reportsSrc = readRel('src/components/ReportsView.tsx');
+  assert.ok(reportsSrc.includes('خلاصه گزارشات جامع مدیریتی و مالی'), 'Mobile reports must retain the summary hero');
+  assert.ok(reportsSrc.includes('formatMoney(incomeStatement.netProfit, unit)'), 'Profit card must use the live income statement');
+  assert.ok(reportsSrc.includes('formatMoney(balanceSheet.totalAssets, unit)') && reportsSrc.includes('formatMoney(balanceSheet.totalLiabilities, unit)'), 'Balance sheet card must use live asset and liability totals');
+  assert.ok(reportsSrc.includes('formatMoney(vatSummary.netPayableVat, unit)'), 'VAT card must use the locally calculated invoice tax balance');
+  assert.ok(reportsSrc.includes('onClick={() => setTab(\'pnl\')}') && reportsSrc.includes('onClick={() => setTab(\'balance\')}') && reportsSrc.includes('onClick={() => setTab(\'vat\')}'), 'All three mobile report cards must keep their existing navigation actions');
+});
+
 testCase('6e. Mobile session lock presents the real active operator and workspace without fake biometrics', () => {
   const lockSrc = readRel('src/components/SessionLockModal.tsx');
   assert.ok(lockSrc.includes('aria-label="هویت فضای کاری فعال"'), 'Session lock must expose the active workspace identity card');
