@@ -754,7 +754,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
       totalLiabilitiesIrr > 0
         ? Math.round(((totalLiquidityIrr + receivablesIrr) / totalLiabilitiesIrr) * 100)
         : 0;
-    const budgetCoveragePct = Math.max(0, Math.min(100, coverageRatioRaw));
+    const liabilityCoveragePct = Math.max(0, Math.min(100, coverageRatioRaw));
 
     const totalRevenueIrr = Math.max(0, incomeStatement.netSales + incomeStatement.otherRevenue);
     const netMarginPct =
@@ -781,7 +781,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
       moadianPct,
       moadianStep,
       lowStockCount: lowStockProducts.length,
-      budgetCoveragePct,
+      liabilityCoveragePct,
       netMarginPct,
     };
   }, [trialBalance, balanceSheet, products, cheques, invoices, vouchers.length, incomeStatement]);
@@ -1302,11 +1302,11 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
         title: 'موجودی نقد و بانک',
         amount: formatCompactMoney(financialSnapshot.totalLiquidityIrr, unit),
         unitText: currencyWord,
-        badgeText: `${toPersianDigits(financialSnapshot.budgetCoveragePct)}٪ پوشش`,
+        badgeText: `${toPersianDigits(financialSnapshot.liabilityCoveragePct)}٪ پوشش بدهی`,
         tone: 'indigo',
         amountAccent: 'indigo',
         subtext: `بانک‌ها ${formatCompactMoney(financialSnapshot.bankIrr, unit)} · صندوق ${formatCompactMoney(financialSnapshot.cashIrr, unit)}`,
-        sparkline: [32, 38, 35, 44, 48, 52, 58, Math.max(20, financialSnapshot.budgetCoveragePct)],
+        sparkline: [32, 38, 35, 44, 48, 52, 58, Math.max(20, financialSnapshot.liabilityCoveragePct)],
         onClick: () => onNavigate('treasury', 'quick', 'tr-quick'),
       },
       receivables: {
@@ -1658,13 +1658,13 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
 
   const activeMonthBar = monthlyRevenueBars[hoveredMonthIdx] || monthlyRevenueBars[0];
 
-  const budgetArcPath = useMemo(() => {
-    const pctFrac = Math.max(0.05, Math.min(1, financialSnapshot.budgetCoveragePct / 100));
+  const liabilityCoverageArcPath = useMemo(() => {
+    const pctFrac = Math.max(0.05, Math.min(1, financialSnapshot.liabilityCoveragePct / 100));
     const angle = Math.PI * (1 - pctFrac);
     const endX = (60 + 46 * Math.cos(angle)).toFixed(1);
     const endY = (60 - 46 * Math.sin(angle)).toFixed(1);
     return `M 14 60 A 46 46 0 0 1 ${endX} ${endY}`;
-  }, [financialSnapshot.budgetCoveragePct]);
+  }, [financialSnapshot.liabilityCoveragePct]);
 
   const pinToneClasses = (tone: 'cyan' | 'emerald' | 'amber' | 'coral', isSelected: boolean) => {
     if (isSelected) {
@@ -1949,7 +1949,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
                   <div className="h-1.5 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
                     <div
                       className="h-full rounded-full bg-gradient-to-l from-cyan-300 to-sky-400"
-                      style={{ width: `${Math.max(12, Math.min(100, financialSnapshot.budgetCoveragePct))}%` }}
+                      style={{ width: `${Math.max(12, Math.min(100, financialSnapshot.liabilityCoveragePct))}%` }}
                     />
                   </div>
                 </div>
@@ -2206,7 +2206,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
                 className={`${STITCH_SUBCARD_SURFACE} rounded-2xl p-3.5 flex flex-col justify-between gap-1 text-right hover:border-cyan-300/45 transition-colors cursor-pointer`}
               >
                 <span className="text-[11px] text-slate-500 dark:text-[#94A3B8]">
-                  سقف نقدینگی / بودجه
+                  نسبت نقدینگی و مطالبات به بدهی‌ها
                 </span>
                 <div className="relative flex flex-col items-center justify-center pt-1">
                   <svg className="w-28 h-16" viewBox="0 0 120 68" aria-hidden="true">
@@ -2219,7 +2219,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
                       strokeDasharray="3 5"
                     />
                     <path
-                      d={budgetArcPath}
+                      d={liabilityCoverageArcPath}
                       fill="none"
                       stroke="#67E8F9"
                       strokeWidth="8"
@@ -2228,7 +2228,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
                     />
                   </svg>
                   <span className="text-lg font-black text-[#00668A] dark:text-[#67E8F9] tabular-nums -mt-5">
-                    {toPersianDigits(financialSnapshot.budgetCoveragePct)}٪
+                    {toPersianDigits(financialSnapshot.liabilityCoveragePct)}٪
                   </span>
                 </div>
               </button>
