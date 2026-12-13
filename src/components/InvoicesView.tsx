@@ -1932,10 +1932,10 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
           </div>
           <span className="px-2.5 py-1 rounded-full bg-sky-400/15 border border-cyan-300/30 text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9] shrink-0">۳۰ روز</span>
         </div>
-        <div className="grid grid-cols-3 gap-2">
-          <div className="glass-subcard rounded-xl p-2 min-w-0"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">ورودی برآوردی</span><strong className="block mt-1 text-[11px] font-extrabold tabular-nums text-emerald-700 dark:text-emerald-300 truncate">{formatCompactMoney(invoiceForecastInflow, unit)}</strong></div>
-          <div className="glass-subcard rounded-xl p-2 min-w-0"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">خروجی برآوردی</span><strong className="block mt-1 text-[11px] font-extrabold tabular-nums text-amber-700 dark:text-amber-300 truncate">{formatCompactMoney(invoiceForecastOutflow, unit)}</strong></div>
-          <div className="glass-subcard rounded-xl p-2 min-w-0"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">مانده پیش‌بینی</span><strong className={`block mt-1 text-[11px] font-extrabold tabular-nums truncate ${invoiceForecast30.liquidityWarning ? 'text-rose-600 dark:text-rose-300' : 'text-[#00668A] dark:text-[#67E8F9]'}`}>{formatCompactMoney(invoiceForecast30.projectedEndingCashIrr, unit)}</strong></div>
+        <div className="grid grid-cols-3 gap-1.5" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
+          <div className="glass-subcard rounded-xl p-1.5 min-w-0"><span className="block text-[8px] text-slate-500 dark:text-[#94A3B8]">ورودی برآوردی</span><strong className="block mt-0.5 text-[10px] font-extrabold tabular-nums text-emerald-700 dark:text-emerald-300 truncate">{formatCompactMoney(invoiceForecastInflow, unit)}</strong></div>
+          <div className="glass-subcard rounded-xl p-1.5 min-w-0"><span className="block text-[8px] text-slate-500 dark:text-[#94A3B8]">خروجی برآوردی</span><strong className="block mt-0.5 text-[10px] font-extrabold tabular-nums text-amber-700 dark:text-amber-300 truncate">{formatCompactMoney(invoiceForecastOutflow, unit)}</strong></div>
+          <div className="glass-subcard rounded-xl p-1.5 min-w-0"><span className="block text-[8px] text-slate-500 dark:text-[#94A3B8]">مانده پیش‌بینی</span><strong className={`block mt-0.5 text-[10px] font-extrabold tabular-nums truncate ${invoiceForecast30.liquidityWarning ? 'text-rose-600 dark:text-rose-300' : 'text-[#00668A] dark:text-[#67E8F9]'}`}>{formatCompactMoney(invoiceForecast30.projectedEndingCashIrr, unit)}</strong></div>
         </div>
         <p className="text-[9px] text-slate-500 dark:text-[#94A3B8]">برآورد تحلیلی و غیرقطعی؛ بدون ثبت سند یا تغییر مانده حساب‌ها.</p>
       </section>
