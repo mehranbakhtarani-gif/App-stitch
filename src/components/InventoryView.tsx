@@ -1155,11 +1155,12 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
       {/* Authentic Holoo Apex 9.6 Product Entry Form (4-Tab Classic Layout) */}
       {showForm && (
         <form
+          aria-label="فرم تعریف و ارزش‌گذاری کالا"
           onSubmit={handleSubmit}
           className="glass-panel active-card-glow rounded-[24px] overflow-hidden"
         >
           {/* Holoo 9.6 Form Title Bar */}
-          <div className="px-5 py-3.5 bg-slate-900/90 dark:bg-[#0B131E]/90 border-b border-white/[0.10] text-white flex flex-wrap items-center justify-between gap-3">
+          <div className="px-3 sm:px-5 py-3.5 bg-slate-900/90 dark:bg-[#0B131E]/90 border-b border-white/[0.10] text-white flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs">
               <Layers className="w-4 h-4 text-[#67E8F9]" />
               <span className="font-bold text-sm">
@@ -1205,7 +1206,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             ))}
           </div>
 
-          <div className="p-5 space-y-4 text-xs">
+          <div className="p-3 sm:p-5 space-y-4 text-xs">
             {formTab === 'main' && (
               <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
                 <div>
@@ -2211,7 +2212,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               </div>
 
               {panelTab === 'stocktake' && (
-                <div className="glass-subcard p-3.5 rounded-2xl space-y-3 text-xs">
+                <div role="region" aria-label="فرم انبارگردانی و سند تعدیل" className="glass-subcard p-3.5 rounded-2xl space-y-3 text-xs">
                   <div className="font-semibold text-[#141C27] dark:text-[#F8FAFC] flex items-center justify-between gap-2">
                     <span className="flex items-center gap-1.5">
                       <ClipboardCheck className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
@@ -2330,7 +2331,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               )}
 
               {panelTab === 'transfer' && (
-                <div className="glass-subcard p-3.5 rounded-2xl space-y-3 text-xs">
+                <div role="region" aria-label="فرم انتقال بین انبارها" className="glass-subcard p-3.5 rounded-2xl space-y-3 text-xs">
                   <div className="font-semibold text-[#141C27] dark:text-[#F8FAFC] flex items-center gap-1.5">
                     <ArrowRightLeft className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
                     <span>حواله انتقال نخ بین انبارها</span>
