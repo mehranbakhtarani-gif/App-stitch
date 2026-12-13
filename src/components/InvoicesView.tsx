@@ -2258,7 +2258,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
             {/* Multimodal Gemini AI Invoice / Proforma Scanner + Persian Voice Input */}
             {showAiScanner && (
               <div className="p-3.5 rounded-2xl glass-subcard border-[#00668A]/30 dark:border-cyan-300/30 space-y-2.5 text-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2">
                   <div className="font-bold text-[#00668A] dark:text-[#67E8F9] flex items-center gap-1.5">
                     <Sparkles className="w-4 h-4" />
                     <span>تکمیل خودکار فاکتور از صدا، پیام واتساپ مشتری یا عکس فاکتور کاغذی (AI)</span>
@@ -5262,8 +5262,8 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
 
       {/* Customizable Official Printable & Shareable Invoice Modal */}
       {printInvoice && printShare && typeof document !== 'undefined' && createPortal(
-        <div dir="rtl" className="apex-invoice-print-portal fixed inset-0 z-[80] flex items-start justify-center bg-[#0B131E]/80 backdrop-blur-md p-3 md:p-6 overflow-y-auto">
-          <div className="w-full max-w-5xl space-y-3 my-auto">
+        <div dir="rtl" className="apex-invoice-print-portal fixed inset-0 z-[80] flex items-start justify-center bg-[#0B131E]/80 backdrop-blur-md p-2 sm:p-3 md:p-6 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] overflow-x-hidden overflow-y-auto overscroll-y-contain">
+          <div className="w-full min-w-0 max-w-5xl space-y-3 my-0 sm:my-auto">
             {/* Top Live Customizer & Quick Actions Bar (no-print) */}
             <div className="glass-panel active-card-glow rounded-[22px] p-3.5 space-y-3 no-print">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -5285,7 +5285,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     {UNIT_MODE_LABELS[printSettings.unitDisplayMode].title}
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                   <MessengerShareActions
                     text={printShare.text}
                     phone={printParty?.phone}
