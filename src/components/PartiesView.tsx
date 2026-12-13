@@ -883,12 +883,12 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                     )}
                   </div>
 
-                  <div className="pt-2.5 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px]">
+                  <div className="pt-2.5 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => setStatementParty(p)}
-                        className="inline-flex items-center gap-1 text-teal-700 dark:text-teal-400 hover:underline font-medium cursor-pointer"
+                        className="inline-flex min-h-[44px] items-center gap-1 px-2 text-teal-700 dark:text-teal-400 hover:underline font-medium cursor-pointer"
                       >
                         <FileSpreadsheet className="w-3.5 h-3.5" />
                         <span>صورتحساب</span>
@@ -897,7 +897,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                         <button
                           type="button"
                           onClick={() => setConsolidatedPartyId(p.id)}
-                          className="text-emerald-700 dark:text-emerald-400 hover:underline font-medium cursor-pointer"
+                          className="inline-flex min-h-[44px] items-center px-2 text-emerald-700 dark:text-emerald-400 hover:underline font-medium cursor-pointer"
                         >
                           تجمیعی
                         </button>
@@ -909,7 +909,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                             setFollowupPartyId(p.id);
                             setShowFollowupDrawer(true);
                           }}
-                          className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-400 hover:underline font-medium cursor-pointer"
+                          className="inline-flex min-h-[44px] items-center gap-1 px-2 text-amber-700 dark:text-amber-400 hover:underline font-medium cursor-pointer"
                         >
                           <CalendarClock className="w-3.5 h-3.5" />
                           <span>وعده</span>
@@ -927,7 +927,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                         type="button"
                         onClick={() => openEdit(p)}
                         title="ویرایش"
-                        className="p-1 rounded text-slate-500 hover:text-teal-700 cursor-pointer"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-500 hover:text-teal-700 cursor-pointer"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
                       </button>
@@ -948,7 +948,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                           });
                         }}
                         title="حذف"
-                        className="p-1 rounded text-slate-500 hover:text-rose-700 cursor-pointer"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-500 hover:text-rose-700 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
