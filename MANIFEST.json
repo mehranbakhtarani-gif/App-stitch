@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T04:23:52.877Z",
+  "generatedAt": "2026-12-13T04:27:01.447Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -380,8 +380,8 @@
     },
     {
       "path": "src/components/AuditView.tsx",
-      "bytes": 35405,
-      "sha256": "d8324c58d8f321f3f0fa2ecc82aaa60d9966ca9ae3b8325f401459c27063042b"
+      "bytes": 35489,
+      "sha256": "36e47bdc74660ff7b9df89ed0562ca21bc5717af30fc46e4372e2a51991ad6c1"
     },
     {
       "path": "src/components/BackupGuardianBadge.tsx",
@@ -445,8 +445,8 @@
     },
     {
       "path": "src/components/CurrenciesView.tsx",
-      "bytes": 79033,
-      "sha256": "6ba7a1786aa2a87092b84945fab23f020f1727bf3bcb9fd73a14f4906fd977bf"
+      "bytes": 79383,
+      "sha256": "00e28eee491460b0fe34b6dd5b4844f096baa168f729b79e6797bfede3fab606"
     },
     {
       "path": "src/components/DashboardActionSearch.tsx",
@@ -560,8 +560,8 @@
     },
     {
       "path": "src/components/InvoicesView.tsx",
-      "bytes": 305550,
-      "sha256": "1c5f2cc89332fde89ef84844447ad4f4353073722854480724d886364fcbdb90"
+      "bytes": 305578,
+      "sha256": "bb07e9f6bb43eacad9e8bbc8b274805c1751cd12ef73418d4cfe6f0fc35f9bff"
     },
     {
       "path": "src/components/LiveFxTickerCard.tsx",
@@ -730,8 +730,8 @@
     },
     {
       "path": "src/components/SettingsView.tsx",
-      "bytes": 93514,
-      "sha256": "65a756f8882c6e1faff206069ec51914c0a64f82dc9540fba9bf384a217d3c90"
+      "bytes": 93654,
+      "sha256": "2d8a50230c75cacd3db57453f1ee8c5fe1360a92934925e8d7cde30b174ef743"
     },
     {
       "path": "src/components/ShortcutHelpModal.tsx",
@@ -860,8 +860,8 @@
     },
     {
       "path": "src/components/VouchersView.tsx",
-      "bytes": 201372,
-      "sha256": "a433a8db6be5f6edf5b1a05fa7dc257a05ae543ce1a49b6b2839b1548a447eb4"
+      "bytes": 201460,
+      "sha256": "305ae37bd7dfced23c179fb38f3c0e6e9a87d528199dc6da51e4b1af5413ef65"
     },
     {
       "path": "src/components/WarehouseCrmOpsView.tsx",
