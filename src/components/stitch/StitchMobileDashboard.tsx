@@ -514,27 +514,107 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
 
   return (
     <div dir="rtl" className="lg:hidden flex flex-col gap-3.5 min-w-0 overflow-x-hidden pb-[calc(6rem+env(safe-area-inset-bottom))]">
-      {/* 1. Compact Mobile Title & Preserved Tools Drawer Toggle */}
-      <div className="flex items-center justify-between gap-2 px-1 min-w-0">
-        <div className="flex items-center gap-2 min-w-0">
-          <h1 className="text-sm font-extrabold text-light-on-surface dark:text-crisp-white truncate">
-            <span className="sm:hidden">داشبورد مالی</span>
-            <span className="hidden sm:inline">مرکز فرماندهی مالی Billion.co</span>
-          </h1>
-          <span className="px-2 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 shrink-0 tabular-nums">
-            {auditErrorCount === 0 ? 'تراز' : `${toPersianDigits(auditErrorCount)} خطا`}
+      {/* Stitch PWA market strip: live rates are placed directly under the mobile header. */}
+      <div className="stitch-mobile-market-strip min-w-0">
+        <LiveFxTickerCard compact onNavigate={onNavigate} customTitle="نرخ زنده بازار ارز و طلا" />
+      </div>
+
+      {/* 2. Mobile Hero Card: Net Liquidity & Quick Command (from billion.co_pwa.html) */}
+      <section className={`${MOBILE_CARD_SURFACE} active-card-glow rounded-[24px] p-4 relative overflow-hidden flex flex-col gap-3.5`}>
+        <div className="spatial-grid-pattern absolute inset-0 opacity-60 pointer-events-none" aria-hidden="true" />
+        <div className="relative z-10 flex items-center justify-between gap-2">
+          <div className="flex flex-col min-w-0">
+            <span className="text-[11px] font-medium text-slate-500 dark:text-cool-gray">
+              وضعیت نقدینگی و فرماندهی سریع
+            </span>
+            <span className="text-xs font-bold text-light-primary dark:text-ice-cyan mt-0.5 truncate">
+              {companyName}
+            </span>
+            <span className="mt-1 inline-flex w-fit px-2 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-[9px] font-bold text-emerald-700 dark:text-emerald-300 tabular-nums">
+              {auditErrorCount === 0 ? 'تراز' : `${toPersianDigits(auditErrorCount)} خطا`}
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+          <div className={`inline-flex items-center p-0.5 rounded-full ${MOBILE_SUBCARD_SURFACE} shrink-0`}>
+            <button
+              type="button"
+              onClick={() => onSetCurrencyUnit('IRT')}
+              className={`px-2.5 py-1 rounded-full text-[10.5px] font-bold transition-colors cursor-pointer ${
+                currencyUnit === 'IRT'
+                  ? 'bg-light-primary dark:bg-sky-accent text-white dark:text-dark-on-primary'
+                  : 'text-slate-500 dark:text-cool-gray'
+              }`}
+            >
+              تومان
+            </button>
+            <button
+              type="button"
+              onClick={() => onSetCurrencyUnit('IRR')}
+              className={`px-2.5 py-1 rounded-full text-[10.5px] font-bold transition-colors cursor-pointer ${
+                currencyUnit === 'IRR'
+                  ? 'bg-light-primary dark:bg-sky-accent text-white dark:text-dark-on-primary'
+                  : 'text-slate-500 dark:text-cool-gray'
+              }`}
+            >
+              ریال
+            </button>
+          </div>
+            <button type="button" onClick={() => setShowMobileDisplayTools((prev) => !prev)} aria-label="نمایش ابزارهای داشبورد" aria-expanded={showMobileDisplayTools} className={`w-9 h-9 rounded-xl ${MOBILE_SUBCARD_SURFACE} text-light-primary dark:text-ice-cyan inline-flex items-center justify-center`}>
+              <SlidersHorizontal className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        <div className="relative z-10 flex items-baseline justify-between gap-2">
+          <div className="text-2xl font-black text-light-on-surface dark:text-crisp-white tabular-nums tracking-tight">
+            {formatMoney(financialSnapshot.totalLiquidityIrr, currencyUnit)}
+          </div>
+          <span className="px-2.5 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold tabular-nums shrink-0">
+            {financialSnapshot.netMarginPct >= 0 ? '+' : ''}
+            {toPersianDigits(financialSnapshot.netMarginPct)}٪ حاشیه
           </span>
         </div>
-        <button
-          type="button"
-          onClick={() => setShowMobileDisplayTools((prev) => !prev)}
-          aria-expanded={showMobileDisplayTools}
-          className="stitch-glass-btn min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11px] font-bold text-light-primary dark:text-ice-cyan cursor-pointer shrink-0"
-        >
-          <SlidersHorizontal className="w-3.5 h-3.5" />
-          <span>ابزارها</span>
-        </button>
-      </div>
+
+        <div className="relative z-10 flex flex-wrap items-center gap-1.5 text-[10.5px]">
+          <span className={`px-2.5 py-1 rounded-full ${MOBILE_SUBCARD_SURFACE} text-slate-600 dark:text-cool-gray tabular-nums`}>
+            بانک:{' '}
+            <strong className="text-light-on-surface dark:text-crisp-white">
+              {formatCompactMoney(financialSnapshot.bankIrr, currencyUnit)}
+            </strong>
+          </span>
+          <span className={`px-2.5 py-1 rounded-full ${MOBILE_SUBCARD_SURFACE} text-slate-600 dark:text-cool-gray tabular-nums`}>
+            اسناد:{' '}
+            <strong className="text-light-primary dark:text-ice-cyan">
+              {toPersianDigits(vouchersCount)}
+            </strong>
+          </span>
+          <span className={`px-2.5 py-1 rounded-full ${MOBILE_SUBCARD_SURFACE} text-slate-600 dark:text-cool-gray tabular-nums`}>
+            چک فعال:{' '}
+            <strong className="text-amber-600 dark:text-amber-300">
+              {toPersianDigits(financialSnapshot.activeCheques.length)}
+            </strong>
+          </span>
+        </div>
+
+        <div className="relative z-10 grid grid-cols-2 gap-2 pt-0.5">
+          <button
+            type="button"
+            onClick={() => onNavigate('invoices', 'new-sale', 'inv-sale')}
+            className="min-h-[44px] px-3 py-2 rounded-full bg-light-primary dark:bg-sky-accent text-white dark:text-dark-on-primary text-xs font-extrabold cyan-glow inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
+          >
+            <Plus className="w-4 h-4 shrink-0" />
+            <span>فاکتور سریع</span>
+          </button>
+          <button
+            type="button"
+            onClick={onOpenQuickSheet}
+            className="stitch-glass-btn min-h-[44px] px-3 py-2 rounded-full text-light-primary dark:text-ice-cyan text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
+          >
+            <Zap className="w-4 h-4 shrink-0" />
+            <span>ثبت سریع ۱۵ ثانیه‌ای</span>
+          </button>
+        </div>
+      </section>
 
       {showMobileDisplayTools && (
         <div className={`${MOBILE_CARD_SURFACE} rounded-2xl p-2.5 grid grid-cols-2 gap-2`}>
@@ -605,100 +685,6 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
           )}
         </div>
       )}
-
-      {/* Stitch PWA market strip: live rates are placed directly under the mobile header. */}
-      <div className="stitch-mobile-market-strip min-w-0">
-        <LiveFxTickerCard compact onNavigate={onNavigate} customTitle="نرخ زنده بازار ارز و طلا" />
-      </div>
-
-      {/* 2. Mobile Hero Card: Net Liquidity & Quick Command (from billion.co_pwa.html) */}
-      <section className={`${MOBILE_CARD_SURFACE} active-card-glow rounded-[24px] p-4 relative overflow-hidden flex flex-col gap-3.5`}>
-        <div className="spatial-grid-pattern absolute inset-0 opacity-60 pointer-events-none" aria-hidden="true" />
-        <div className="relative z-10 flex items-center justify-between gap-2">
-          <div className="flex flex-col min-w-0">
-            <span className="text-[11px] font-medium text-slate-500 dark:text-cool-gray">
-              وضعیت نقدینگی و فرماندهی سریع
-            </span>
-            <span className="text-xs font-bold text-light-primary dark:text-ice-cyan mt-0.5 truncate">
-              {companyName}
-            </span>
-          </div>
-          <div className={`inline-flex items-center p-0.5 rounded-full ${MOBILE_SUBCARD_SURFACE} shrink-0`}>
-            <button
-              type="button"
-              onClick={() => onSetCurrencyUnit('IRT')}
-              className={`px-2.5 py-1 rounded-full text-[10.5px] font-bold transition-colors cursor-pointer ${
-                currencyUnit === 'IRT'
-                  ? 'bg-light-primary dark:bg-sky-accent text-white dark:text-dark-on-primary'
-                  : 'text-slate-500 dark:text-cool-gray'
-              }`}
-            >
-              تومان
-            </button>
-            <button
-              type="button"
-              onClick={() => onSetCurrencyUnit('IRR')}
-              className={`px-2.5 py-1 rounded-full text-[10.5px] font-bold transition-colors cursor-pointer ${
-                currencyUnit === 'IRR'
-                  ? 'bg-light-primary dark:bg-sky-accent text-white dark:text-dark-on-primary'
-                  : 'text-slate-500 dark:text-cool-gray'
-              }`}
-            >
-              ریال
-            </button>
-          </div>
-        </div>
-
-        <div className="relative z-10 flex items-baseline justify-between gap-2">
-          <div className="text-2xl font-black text-light-on-surface dark:text-crisp-white tabular-nums tracking-tight">
-            {formatMoney(financialSnapshot.totalLiquidityIrr, currencyUnit)}
-          </div>
-          <span className="px-2.5 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold tabular-nums shrink-0">
-            {financialSnapshot.netMarginPct >= 0 ? '+' : ''}
-            {toPersianDigits(financialSnapshot.netMarginPct)}٪ حاشیه
-          </span>
-        </div>
-
-        <div className="relative z-10 flex flex-wrap items-center gap-1.5 text-[10.5px]">
-          <span className={`px-2.5 py-1 rounded-full ${MOBILE_SUBCARD_SURFACE} text-slate-600 dark:text-cool-gray tabular-nums`}>
-            بانک:{' '}
-            <strong className="text-light-on-surface dark:text-crisp-white">
-              {formatCompactMoney(financialSnapshot.bankIrr, currencyUnit)}
-            </strong>
-          </span>
-          <span className={`px-2.5 py-1 rounded-full ${MOBILE_SUBCARD_SURFACE} text-slate-600 dark:text-cool-gray tabular-nums`}>
-            اسناد:{' '}
-            <strong className="text-light-primary dark:text-ice-cyan">
-              {toPersianDigits(vouchersCount)}
-            </strong>
-          </span>
-          <span className={`px-2.5 py-1 rounded-full ${MOBILE_SUBCARD_SURFACE} text-slate-600 dark:text-cool-gray tabular-nums`}>
-            چک فعال:{' '}
-            <strong className="text-amber-600 dark:text-amber-300">
-              {toPersianDigits(financialSnapshot.activeCheques.length)}
-            </strong>
-          </span>
-        </div>
-
-        <div className="relative z-10 grid grid-cols-2 gap-2 pt-0.5">
-          <button
-            type="button"
-            onClick={() => onNavigate('invoices', 'new-sale', 'inv-sale')}
-            className="min-h-[44px] px-3 py-2 rounded-full bg-light-primary dark:bg-sky-accent text-white dark:text-dark-on-primary text-xs font-extrabold cyan-glow inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
-          >
-            <Plus className="w-4 h-4 shrink-0" />
-            <span>فاکتور سریع</span>
-          </button>
-          <button
-            type="button"
-            onClick={onOpenQuickSheet}
-            className="stitch-glass-btn min-h-[44px] px-3 py-2 rounded-full text-light-primary dark:text-ice-cyan text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98]"
-          >
-            <Zap className="w-4 h-4 shrink-0" />
-            <span>ثبت سریع ۱۵ ثانیه‌ای</span>
-          </button>
-        </div>
-      </section>
 
       {/* Stitch PWA widget 2: read-only 30-day cashflow forecast from the financial forecast engine. */}
       <section aria-label="پیش‌بینی جریان نقدینگی" className={`${MOBILE_CARD_SURFACE} stitch-forecast-card rounded-[22px] p-3.5 flex flex-col gap-3`}>
