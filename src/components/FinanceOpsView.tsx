@@ -920,7 +920,7 @@ export const FinanceOpsView: React.FC<{
           {/* Petty Cash Table */}
           <div className="glass-panel rounded-[24px] overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-right text-xs border-collapse">
+              <table className="w-full min-w-[760px] text-right text-xs border-collapse">
                 <thead className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
                   <tr>
                     <th className="py-3 px-4">تاریخ</th>
@@ -1332,7 +1332,7 @@ export const FinanceOpsView: React.FC<{
 
                     {isExpanded && (
                       <div className="border-t border-slate-200/70 dark:border-white/[0.08] overflow-x-auto">
-                        <table className="w-full text-right border-collapse">
+                        <table className="w-full min-w-[760px] text-right border-collapse">
                           <thead className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
                             <tr>
                               <th className="py-2.5 px-3">قسط</th>
@@ -1483,7 +1483,7 @@ export const FinanceOpsView: React.FC<{
               </p>
             ) : (
               <div className="overflow-x-auto rounded-2xl border border-slate-200/70 dark:border-white/[0.08]">
-                <table className="w-full text-right border-collapse">
+                <table className="w-full min-w-[760px] text-right border-collapse">
                   <thead className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
                     <tr>
                       <th className="py-2.5 px-3">سال مالی</th>
