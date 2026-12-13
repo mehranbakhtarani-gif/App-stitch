@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T11:44:34.947Z",
+  "generatedAt": "2026-12-13T11:45:48.815Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -440,8 +440,8 @@
     },
     {
       "path": "src/components/CorporateView.tsx",
-      "bytes": 86166,
-      "sha256": "38dce3f5930c0b87894c86b12ecfa15c2aae86c9fd6a32601209ae43c7a65531"
+      "bytes": 88434,
+      "sha256": "75a518786258287c11a48f63b20be5ff84bdf86dfee540b81bba74a804323133"
     },
     {
       "path": "src/components/CostCenterBudgetVarianceStrip.tsx",
@@ -1845,8 +1845,8 @@
     },
     {
       "path": "tests/ui-controls-and-themes-verification.test.ts",
-      "bytes": 50325,
-      "sha256": "00c80279bc58945cc46c46b16df4d051f30043ac4f0198f918283e14392e1176"
+      "bytes": 51338,
+      "sha256": "2537bc6f08ee47d44d419b30de477d1ac78d825c92d075370bbd17782af1d62c"
     },
     {
       "path": "tests/ui-theme-customizer.test.ts",
