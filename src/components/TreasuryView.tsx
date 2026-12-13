@@ -31,12 +31,15 @@ import { requestFinancialConfirm } from '../context/FinancialConfirmContext';
 import { Cheque, ChequeDirection, ChequeStatus } from '../types/accounting';
 import {
   calculateChequeRasGiri,
+  formatCompactMoney,
   formatMoney,
   getTodayShamsi,
   toPersianDigits,
   normalizeDigitsToAscii,
 } from '../shared/format';
 import { diffShamsiDays, useChequeAlertPreferences } from '../lib/chequeAlerts';
+import { computeFinancialForecast } from '../lib/financialForecastEngine';
+import { addIrr } from '../shared/moneyMath';
 import { fuzzyFilterAndRank } from '../lib/fuzzySearch';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { numberToPersianWords } from '../lib/enterpriseAccounting';
@@ -124,6 +127,8 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
     parties,
     accounts,
     vouchers,
+    invoices,
+    products,
     trialBalance,
     profile,
     addCheque,
@@ -135,6 +140,34 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
     showToast,
   } = useAccounting();
   const unit = profile.currencyUnit;
+  const todayShamsi = useMemo(() => getTodayShamsi(), []);
+  const totalCashBankIrr = useMemo(
+    () => treasuryAccounts.reduce((sum, acc) => addIrr(sum, accountBalanceMap.get(acc.code) ?? 0), 0),
+    [treasuryAccounts, accountBalanceMap]
+  );
+  const nearDueChequeCount = useMemo(
+    () => cheques.filter((cheque) => {
+      if (cheque.status === 'cleared' || cheque.status === 'cancelled') return false;
+      const days = diffShamsiDays(todayShamsi, cheque.dueDate);
+      return typeof days === 'number' && days >= 0 && days <= 7;
+    }).length,
+    [cheques, todayShamsi]
+  );
+  const treasuryForecast = useMemo(
+    () => computeFinancialForecast({ trialBalance, vouchers, invoices, cheques, products }),
+    [trialBalance, vouchers, invoices, cheques, products]
+  );
+  const treasuryForecast30 = treasuryForecast.horizons[0];
+  const treasuryForecastInflow = addIrr(
+    treasuryForecast30.scheduledChequeInflowIrr,
+    treasuryForecast30.expectedArCollectionIrr,
+    Math.round(treasuryForecast30.projectedSalesIrr * 0.35)
+  );
+  const treasuryForecastOutflow = addIrr(
+    treasuryForecast30.scheduledChequeOutflowIrr,
+    treasuryForecast30.expectedApPaymentIrr,
+    Math.round(treasuryForecast30.projectedPurchasesIrr * 0.35)
+  );
   const { prefs: alertPrefs } = useChequeAlertPreferences();
 
   const [tab, setTab] = useState<
@@ -844,7 +877,43 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
 
   return (
     <div className="space-y-6 spatial-treasury-view" dir="rtl">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <section aria-label="خلاصه خزانه‌داری و مدیریت چک صیادی" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-4 flex flex-col gap-3 no-print">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">خزانه‌داری و مدیریت چک صیادی</h1>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">موجودی کل بانک‌ها و صندوق</p>
+          </div>
+          <span className={`shrink-0 px-2.5 py-1 rounded-full border text-[9px] font-bold ${nearDueChequeCount > 0 ? 'bg-amber-500/10 border-amber-400/30 text-amber-700 dark:text-amber-300' : 'bg-emerald-500/10 border-emerald-400/30 text-emerald-700 dark:text-emerald-300'}`}>
+            {nearDueChequeCount > 0 ? `${toPersianDigits(nearDueChequeCount)} چک نزدیک سررسید` : 'بدون سررسید نزدیک'}
+          </span>
+        </div>
+        <div className="text-center py-1">
+          <span className="block text-[10px] text-slate-500 dark:text-[#94A3B8]">موجودی کل خزانه</span>
+          <strong className="block mt-1 text-[25px] leading-tight font-black tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(totalCashBankIrr, unit)}</strong>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={() => setTab('quick')} className="min-h-[46px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> ثبت دریافت / پرداخت</button>
+          <button type="button" onClick={() => setTab('cheques')} className="min-h-[46px] rounded-xl glass-pill text-[#00668A] dark:text-[#67E8F9] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Landmark className="w-4 h-4" /> مدیریت چک صیادی</button>
+        </div>
+      </section>
+
+      <section aria-label="پیش‌بینی جریان نقدینگی خزانه" className="md:hidden glass-panel rounded-[22px] p-3.5 flex flex-col gap-3 no-print">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h2 className="text-xs font-extrabold text-[#141C27] dark:text-[#F8FAFC]">پیش‌بینی جریان نقدینگی</h2>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-0.5">بر پایه دفتر، فاکتورها و سررسید چک‌ها</p>
+          </div>
+          <span className="px-2.5 py-1 rounded-full bg-sky-400/15 border border-cyan-300/30 text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9] shrink-0">۳۰ روز</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          <div className="glass-subcard rounded-xl p-2 min-w-0"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">ورودی برآوردی</span><strong className="block mt-1 text-[11px] font-extrabold tabular-nums text-emerald-700 dark:text-emerald-300 truncate">{formatCompactMoney(treasuryForecastInflow, unit)}</strong></div>
+          <div className="glass-subcard rounded-xl p-2 min-w-0"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">خروجی برآوردی</span><strong className="block mt-1 text-[11px] font-extrabold tabular-nums text-amber-700 dark:text-amber-300 truncate">{formatCompactMoney(treasuryForecastOutflow, unit)}</strong></div>
+          <div className="glass-subcard rounded-xl p-2 min-w-0"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">مانده پیش‌بینی</span><strong className={`block mt-1 text-[11px] font-extrabold tabular-nums truncate ${treasuryForecast30.liquidityWarning ? 'text-rose-600 dark:text-rose-300' : 'text-[#00668A] dark:text-[#67E8F9]'}`}>{formatCompactMoney(treasuryForecast30.projectedEndingCashIrr, unit)}</strong></div>
+        </div>
+        <p className="text-[9px] text-slate-500 dark:text-[#94A3B8]">برآورد تحلیلی و غیرقطعی؛ بدون ثبت سند یا تغییر مانده حساب‌ها.</p>
+      </section>
+
+      <div className="hidden md:flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
             خزانه‌داری، چک صیادی، بانک و راس‌گیری (F7)
@@ -907,6 +976,30 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 label: <span dir="rtl">{t.label}</span>,
               }))}
           />
+        </div>
+      </div>
+
+      <div className="md:hidden flex flex-col gap-2 no-print">
+        <ScrollableSegmentedStrip
+          size="sm"
+          centerWhenFits={false}
+          rtlReversed={true}
+          aria-label="بخش‌های خزانه و چک صیادی"
+          value={tab}
+          onValueChange={(v) => setTab(v as typeof tab)}
+          items={[
+            { value: 'cheques', label: <span dir="rtl">مدیریت چک صیادی</span> },
+            { value: 'calendar', label: <span dir="rtl">تقویم نقدینگی چک‌ها</span> },
+            { value: 'quick', label: <span dir="rtl">دریافت و پرداخت سریع</span> },
+            { value: 'transfer', label: <span dir="rtl">انتقال بین بانکی</span> },
+            { value: 'rasgiri', label: <span dir="rtl">راس‌گیری چک</span> },
+            { value: 'reconciliation', label: <span dir="rtl">مغایرت‌گیری بانکی</span> },
+            { value: 'cheque-print', label: <span dir="rtl">چاپ چک صیادی</span> },
+          ]}
+        />
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={() => setShowSmsParserModal(true)} className="min-h-[42px] px-3 rounded-xl glass-pill text-xs font-bold inline-flex items-center gap-1.5"><MessageSquare className="w-4 h-4" /> تبدیل پیامک بانکی به سند</button>
+          <button type="button" onClick={() => setShowShiftCloseModal(true)} className="min-h-[42px] px-3 rounded-xl glass-pill text-xs font-bold inline-flex items-center gap-1.5"><Wallet className="w-4 h-4" /> بستن شیفت و گزارش Z</button>
         </div>
       </div>
 
