@@ -603,7 +603,7 @@ export const SettingsView: React.FC<{
               <button
                 type="button"
                 onClick={() => setSettingsQuery('')}
-                className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
                 aria-label="پاک کردن جستجو"
               >
                 <X className="w-3.5 h-3.5" />
@@ -1374,7 +1374,7 @@ export const SettingsView: React.FC<{
                         type="button"
                         onClick={() => deleteRbacOperator(op.id)}
                         title="حذف کاربر"
-                        className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-rose-700 dark:hover:text-[#FB7185] hover:bg-rose-500/10 cursor-pointer"
+                        className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-rose-700 dark:hover:text-[#FB7185] hover:bg-rose-500/10 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -1760,7 +1760,7 @@ export const SettingsView: React.FC<{
                           type="button"
                           onClick={() => void removeLocalSnapshot(snap.id)}
                           title="حذف از حافظه دستگاه"
-                          className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-rose-700 dark:hover:text-[#FB7185] hover:bg-rose-500/10 cursor-pointer"
+                          className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-rose-700 dark:hover:text-[#FB7185] hover:bg-rose-500/10 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
