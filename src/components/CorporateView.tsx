@@ -405,7 +405,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-2">
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-4 py-3 sm:py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] px-4 py-3 sm:py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
                 >
                   تأیید و ذخیره پارامترهای سال {toPersianDigits(statutoryDraft.fiscalYear)}
                 </button>
@@ -507,7 +507,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                           <button
                             onClick={() => setEditingEmp({ ...c.employee })}
                             title="ویرایش مشخصات و حقوق پرسنل"
-                            className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] hover:bg-slate-100/80 dark:hover:bg-white/10 cursor-pointer"
+                            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] hover:bg-slate-100/80 dark:hover:bg-white/10 cursor-pointer"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                           </button>
@@ -614,7 +614,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
             </div>
             <button
               type="submit"
-              className="inline-flex w-full sm:w-auto justify-center items-center gap-1.5 px-4 py-3 sm:py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
+              className="inline-flex min-h-[44px] w-full sm:w-auto justify-center items-center gap-1.5 px-4 py-3 sm:py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>افزودن پرسنل</span>
@@ -726,14 +726,14 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                             <button
                               onClick={() => setEditingAsset({ ...a })}
                               title="ویرایش دارایی ثابت"
-                              className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] hover:bg-slate-100/80 dark:hover:bg-white/10 cursor-pointer"
+                              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] hover:bg-slate-100/80 dark:hover:bg-white/10 cursor-pointer"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={() => deleteFixedAsset(a.id)}
                               title="حذف دارایی"
-                              className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-rose-600 dark:hover:text-[#FB7185] hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
+                              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-rose-600 dark:hover:text-[#FB7185] hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -1159,7 +1159,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                   type="button"
                   aria-label="بستن فیش حقوقی"
                   onClick={() => setPayslipEmployeeId(null)}
-                  className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-100/80 dark:hover:bg-white/10 cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-100/80 dark:hover:bg-white/10 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
