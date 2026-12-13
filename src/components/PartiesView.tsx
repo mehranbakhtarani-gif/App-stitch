@@ -834,22 +834,35 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 text-[11px] font-code text-[#00668A] dark:text-[#67E8F9]">
-                          <span className="font-semibold">{toPersianDigits(p.code)}</span>
-                          <span className="text-slate-300 dark:text-white/20">·</span>
-                          <span className="font-sans text-slate-500 dark:text-[#94A3B8] truncate">
-                            {PARTY_LABELS[p.partyType]}
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <div
+                          aria-hidden="true"
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cyan-300/30 bg-sky-400/10 text-xs font-black text-[#00668A] dark:text-[#67E8F9]"
+                        >
+                          {p.name.trim().slice(0, 2)}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 text-[11px] font-code text-[#00668A] dark:text-[#67E8F9]">
+                            <span className="font-semibold">{toPersianDigits(p.code)}</span>
+                            <span className="text-slate-300 dark:text-white/20">·</span>
+                            <span className="font-sans text-slate-500 dark:text-[#94A3B8] truncate">
+                              {PARTY_LABELS[p.partyType]}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setQuickDrawerParty(p)}
+                            title="پیش‌نمایش سریع گردش، قیمت‌ها و چک‌های طرف‌حساب"
+                            className="text-right text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] hover:text-[#00668A] dark:hover:text-[#67E8F9] transition-colors truncate mt-0.5 block max-w-full cursor-pointer"
+                          >
+                            {p.name}
+                          </button>
+                          <span className="mt-0.5 block truncate text-[10px] text-slate-500 dark:text-[#94A3B8]">
+                            {p.creditLimit > 0
+                              ? `مصرف سقف اعتبار: ${toPersianDigits(usedPct)}٪`
+                              : 'بدون سقف اعتبار تعریف‌شده'}
                           </span>
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => setQuickDrawerParty(p)}
-                          title="پیش‌نمایش سریع گردش، قیمت‌ها و چک‌های طرف‌حساب"
-                          className="text-right text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] hover:text-[#00668A] dark:hover:text-[#67E8F9] transition-colors truncate mt-0.5 block max-w-full cursor-pointer"
-                        >
-                          {p.name}
-                        </button>
                       </div>
                       <InlineSparkline
                         values={partySparklines.get(p.id) || []}
