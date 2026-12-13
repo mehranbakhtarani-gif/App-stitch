@@ -57,6 +57,8 @@ import { LiveFxTickerCard } from '../LiveFxTickerCard';
 import { AccountWatchlistCard } from '../dashboard/AccountWatchlistCard';
 import { CashflowSimulatorCard } from '../CashflowSimulatorCard';
 import { BankSmsParserModal } from '../BankSmsParserModal';
+import { computeFinancialForecast } from '../../lib/financialForecastEngine';
+import { addIrr } from '../../shared/moneyMath';
 
 export interface StitchMobileDashboardProps {
   companyName: string;
@@ -198,6 +200,21 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
   const unit = currencyUnit || profile.currencyUnit;
   const currencyLabel = unit === 'IRT' ? 'تومان' : 'ریال';
   const todayShamsi = useMemo(() => getTodayShamsi(), []);
+  const cashflowForecast = useMemo(
+    () => computeFinancialForecast({ trialBalance, vouchers, invoices, cheques, products }),
+    [trialBalance, vouchers, invoices, cheques, products]
+  );
+  const forecast30 = cashflowForecast.horizons[0];
+  const forecast30Inflow = addIrr(
+    forecast30.scheduledChequeInflowIrr,
+    forecast30.expectedArCollectionIrr,
+    Math.round(forecast30.projectedSalesIrr * 0.35)
+  );
+  const forecast30Outflow = addIrr(
+    forecast30.scheduledChequeOutflowIrr,
+    forecast30.expectedApPaymentIrr,
+    Math.round(forecast30.projectedPurchasesIrr * 0.35)
+  );
 
   // 1) Budget Coverage Semi-Circular Arc
   const activeMonthBar = monthlyRevenueBars[hoveredMonthIdx] || monthlyRevenueBars[0];
@@ -683,9 +700,33 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
         </div>
       </section>
 
-      {/* Stitch PWA widget 2: cashflow forecast, calculated from current ledger and open cheques. */}
-      <section aria-label="پیش‌بینی جریان نقدینگی" className={`${MOBILE_CARD_SURFACE} stitch-cashflow-simulator rounded-[22px] p-3`}>
-        <CashflowSimulatorCard />
+      {/* Stitch PWA widget 2: read-only 30-day cashflow forecast from the financial forecast engine. */}
+      <section aria-label="پیش‌بینی جریان نقدینگی" className={`${MOBILE_CARD_SURFACE} stitch-forecast-card rounded-[22px] p-3.5 flex flex-col gap-3`}>
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h2 className="text-xs font-extrabold text-light-on-surface dark:text-crisp-white">پیش‌بینی جریان نقدینگی</h2>
+            <p className="text-[10px] text-slate-500 dark:text-cool-gray mt-0.5">بر پایه روند فاکتورها، مانده دفتر و سررسید چک‌ها</p>
+          </div>
+          <span className="px-2.5 py-1 rounded-full bg-sky-400/15 border border-sky-300/30 text-[10px] font-bold text-light-primary dark:text-ice-cyan shrink-0">۳۰ روز</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          <div className={`${MOBILE_SUBCARD_SURFACE} rounded-xl p-2 min-w-0`}>
+            <span className="block text-[9px] text-slate-500 dark:text-cool-gray">ورودی برآوردی</span>
+            <strong className="block mt-1 text-[11px] font-extrabold tabular-nums text-emerald-700 dark:text-emerald-300 truncate">{formatCompactMoney(forecast30Inflow, unit)}</strong>
+          </div>
+          <div className={`${MOBILE_SUBCARD_SURFACE} rounded-xl p-2 min-w-0`}>
+            <span className="block text-[9px] text-slate-500 dark:text-cool-gray">خروجی برآوردی</span>
+            <strong className="block mt-1 text-[11px] font-extrabold tabular-nums text-amber-700 dark:text-amber-300 truncate">{formatCompactMoney(forecast30Outflow, unit)}</strong>
+          </div>
+          <div className={`${MOBILE_SUBCARD_SURFACE} rounded-xl p-2 min-w-0`}>
+            <span className="block text-[9px] text-slate-500 dark:text-cool-gray">مانده پیش‌بینی</span>
+            <strong className={`block mt-1 text-[11px] font-extrabold tabular-nums truncate ${forecast30.liquidityWarning ? 'text-rose-600 dark:text-rose-300' : 'text-light-primary dark:text-ice-cyan'}`}>{formatCompactMoney(forecast30.projectedEndingCashIrr, unit)}</strong>
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-2 text-[9px] text-slate-500 dark:text-cool-gray">
+          <span>برآورد تحلیلی و غیرقطعی؛ بدون ثبت سند یا تغییر مانده حساب‌ها</span>
+          {forecast30.liquidityWarning && <span className="font-bold text-rose-600 dark:text-rose-300 shrink-0">هشدار نقدینگی</span>}
+        </div>
       </section>
 
       {/* 3. Mobile 2x2 Compact KPI Glass Grid */}
@@ -1237,6 +1278,11 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
             </button>
           ))}
         </div>
+      </section>
+
+      {/* Existing What-If cashflow simulator retained as an operational tool beyond the six reference widgets. */}
+      <section className={`${MOBILE_CARD_SURFACE} stitch-cashflow-simulator rounded-[22px] p-3`}>
+        <CashflowSimulatorCard />
       </section>
 
       {/* 8. RESTORED: Cash & Bank Accounts Breakdown + Quick 1-Tap Treasury */}
