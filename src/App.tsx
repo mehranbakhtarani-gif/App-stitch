@@ -2733,10 +2733,12 @@ export default function App() {
           />
         </div>
 
-        {/* Shared Stitch PWA market strip appears on every mobile module, not only the dashboard. */}
-        <div className="md:hidden px-2.5 sm:px-4 shrink-0 no-print">
-          <LiveFxTickerCard compact onNavigate={navigate} customTitle="نرخ زنده بازار ارز و طلا" />
-        </div>
+        {/* Stitch PWA market strip is present only on the finance, treasury, inventory and currency reference screens. */}
+        {['dashboard', 'invoices', 'treasury', 'inventory', 'currencies'].includes(activeModule) && (
+          <div className="md:hidden px-2.5 sm:px-4 shrink-0 no-print">
+            <LiveFxTickerCard compact onNavigate={navigate} customTitle="نرخ زنده بازار ارز و طلا" />
+          </div>
+        )}
 
         {/* Active Module Viewport (Mobile) */}
         <main
