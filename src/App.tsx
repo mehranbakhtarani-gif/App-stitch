@@ -1580,7 +1580,7 @@ export default function App() {
               onClick={toggleZenTableMode}
               title="خروج از تمام‌عرض و نمایش نوار ناوبری (Alt+F)"
               aria-label="نمایش نوار ناوبری"
-              className="inline-flex h-8 px-3 items-center justify-center gap-1 rounded-full border border-[#00668A]/35 dark:border-cyan-300/45 bg-sky-100/80 dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9] text-[11px] font-semibold cursor-pointer shrink-0 whitespace-nowrap"
+              className="inline-flex min-h-[44px] px-3 items-center justify-center gap-1 rounded-full border border-[#00668A]/35 dark:border-cyan-300/45 bg-sky-100/80 dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9] text-[11px] font-semibold cursor-pointer shrink-0 whitespace-nowrap"
             >
               <PanelRightOpen className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden sm:inline">نمایش منو</span>
@@ -1640,7 +1640,7 @@ export default function App() {
               onClick={() => setShowCommandPalette(true)}
               title="جستجوی هوشمند منوها، اسناد و حساب‌ها (Ctrl+K)"
               aria-label="جستجوی هوشمند منوها، اسناد و حساب‌ها"
-              className="inline-flex lg:hidden h-9 px-2.5 sm:w-9 sm:px-0 items-center justify-center gap-1.5 rounded-full bg-white/70 dark:bg-[#0B131E]/65 border border-slate-300/60 dark:border-white/12 text-slate-600 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] transition-colors cursor-pointer shrink-0"
+              className="inline-flex lg:hidden min-h-[44px] min-w-[44px] px-2.5 sm:w-11 sm:px-0 items-center justify-center gap-1.5 rounded-full bg-white/70 dark:bg-[#0B131E]/65 border border-slate-300/60 dark:border-white/12 text-slate-600 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] transition-colors cursor-pointer shrink-0"
             >
               <Search className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
               <span className="md:hidden text-[11px] font-medium">جستجو</span>
@@ -2445,7 +2445,7 @@ export default function App() {
               title={`${activeOperator.fullName} — حساب کاربری و سال مالی ${toPersianDigits(profile.fiscalYear)}`}
               aria-label="منوی حساب کاربری"
               aria-expanded={showAccountMenu}
-              className="h-9 pl-1.5 sm:pl-3 pr-1 min-w-0 inline-flex items-center gap-2 rounded-full glass-pill hover:border-cyan-300/45 transition-colors cursor-pointer"
+              className="min-h-[44px] pl-1.5 sm:pl-3 pr-1 min-w-0 inline-flex items-center gap-2 rounded-full glass-pill hover:border-cyan-300/45 transition-colors cursor-pointer"
             >
               <span className="block w-7 h-7 shrink-0">
                 {profile.profilePhotoData && !avatarError ? (
