@@ -4473,10 +4473,6 @@ html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventor
     .spatial-import-subcontract-view,
     .spatial-reports-view,
     .spatial-settings-view,
-  .spatial-audit-view,
-  .spatial-currencies-view,
-  .spatial-warehouse-crm-view,
-  .spatial-brand-studio-view,
     .spatial-audit-view,
     .spatial-currencies-view,
     .spatial-warehouse-crm-view,
@@ -4487,6 +4483,7 @@ html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventor
   }
 
   :where(
+    .spatial-dashboard-view,
     .spatial-vouchers-view,
     .spatial-accounts-view,
     .spatial-invoices-view,
@@ -4498,10 +4495,6 @@ html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventor
     .spatial-import-subcontract-view,
     .spatial-reports-view,
     .spatial-settings-view,
-  .spatial-audit-view,
-  .spatial-currencies-view,
-  .spatial-warehouse-crm-view,
-  .spatial-brand-studio-view,
     .spatial-audit-view,
     .spatial-currencies-view,
     .spatial-warehouse-crm-view,
@@ -4511,6 +4504,7 @@ html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventor
   }
 
   :where(
+    .spatial-dashboard-view,
     .spatial-vouchers-view,
     .spatial-accounts-view,
     .spatial-invoices-view,
@@ -4522,12 +4516,10 @@ html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventor
     .spatial-import-subcontract-view,
     .spatial-reports-view,
     .spatial-settings-view,
-  .spatial-audit-view,
-  .spatial-currencies-view,
-  .spatial-warehouse-crm-view,
-  .spatial-brand-studio-view,
     .spatial-audit-view,
-    .spatial-currencies-view
+    .spatial-currencies-view,
+    .spatial-warehouse-crm-view,
+    .spatial-brand-studio-view
   ) :is(form) {
     min-width: 0;
     width: 100%;
@@ -4535,23 +4527,22 @@ html.dark :is(.spatial-treasury-view,.spatial-finance-ops-view,.spatial-inventor
 }
 
 :where(
-  .spatial-vouchers-view,
-  .spatial-accounts-view,
-  .spatial-invoices-view,
-  .spatial-treasury-view,
-  .spatial-finance-ops-view,
-  .spatial-inventory-view,
-  .spatial-parties-view,
-  .spatial-corporate-view,
-  .spatial-import-subcontract-view,
-  .spatial-reports-view,
-  .spatial-settings-view,
-  .spatial-audit-view,
-  .spatial-currencies-view,
-  .spatial-warehouse-crm-view,
-  .spatial-brand-studio-view,
-  .spatial-audit-view,
-  .spatial-currencies-view
+    .spatial-dashboard-view,
+    .spatial-vouchers-view,
+    .spatial-accounts-view,
+    .spatial-invoices-view,
+    .spatial-treasury-view,
+    .spatial-finance-ops-view,
+    .spatial-inventory-view,
+    .spatial-parties-view,
+    .spatial-corporate-view,
+    .spatial-import-subcontract-view,
+    .spatial-reports-view,
+    .spatial-settings-view,
+    .spatial-audit-view,
+    .spatial-currencies-view,
+    .spatial-warehouse-crm-view,
+    .spatial-brand-studio-view
 ) :is(input, select, textarea, button):focus-visible {
   outline: 2px solid var(--color-primary, #0284c7);
   outline-offset: 2px;
