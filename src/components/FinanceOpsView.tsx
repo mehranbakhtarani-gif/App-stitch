@@ -1167,7 +1167,7 @@ export const FinanceOpsView: React.FC<{
         <div className="space-y-5">
           <form
             onSubmit={handleCreateLoan}
-            className="glass-panel rounded-[24px] p-5 space-y-4 text-xs"
+            className="glass-panel rounded-[24px] p-3 sm:p-5 space-y-4 text-xs"
           >
             <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
               ثبت تسهیلات / وام بانکی جدید و محاسبه خودکار جدول اصل و سود
