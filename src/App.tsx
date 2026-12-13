@@ -1362,6 +1362,7 @@ export default function App() {
           <TreasuryView
             initialIntent={moduleIntent}
             clearIntent={() => setModuleIntent(undefined)}
+            onOpenQuickEntry={() => setMobileQuickEntryOpen(true)}
           />
         )}
         {activeModule === 'currencies' && (
