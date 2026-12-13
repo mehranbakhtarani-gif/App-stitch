@@ -697,12 +697,14 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
   );
 
   const financialSnapshot = useMemo(() => {
+    // Keep cash desks/petty cash (101) separate from bank accounts (102).
+    // Including 10102/10103 in bankIrr as well as cashIrr double-counted liquidity.
     const bankIrr = trialBalance
-      .filter((r) => r.accountCode.startsWith('10102') || r.accountCode.startsWith('10103') || r.accountCode.startsWith('102'))
+      .filter((r) => r.accountCode.startsWith('102'))
       .reduce((acc, r) => acc + Math.max(0, r.balanceDebit - r.balanceCredit), 0);
 
     const cashIrr = trialBalance
-      .filter((r) => r.accountCode.startsWith('10101') || r.accountCode.startsWith('10104') || r.accountCode.startsWith('101'))
+      .filter((r) => r.accountCode.startsWith('101'))
       .reduce((acc, r) => acc + Math.max(0, r.balanceDebit - r.balanceCredit), 0);
 
     const receivablesIrr = trialBalance
