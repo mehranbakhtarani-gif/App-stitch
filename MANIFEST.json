@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T13:35:58.525Z",
+  "generatedAt": "2026-12-13T13:39:14.422Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -640,8 +640,8 @@
     },
     {
       "path": "src/components/PartiesView.tsx",
-      "bytes": 79873,
-      "sha256": "304352269838de8cc254ff23568dc53e9e3d64851e0f07a530757073117a5465"
+      "bytes": 82927,
+      "sha256": "f9c032e7bec20150c2d64c2e5e736f3eab61a0bbf6423e6969e54cc4046edfa0"
     },
     {
       "path": "src/components/PartyLedgerDrawer.tsx",
@@ -735,8 +735,8 @@
     },
     {
       "path": "src/components/SettingsView.tsx",
-      "bytes": 97110,
-      "sha256": "a9dd8dff4d8d90b624813fcfd8381041b69e0af0056db1a1955cb9afe6e04280"
+      "bytes": 98926,
+      "sha256": "6e976f6f83daeb5413b175a7a5ccc9a461e278e7041cdc177dc9a23888572c48"
     },
     {
       "path": "src/components/ShortcutHelpModal.tsx",
@@ -1450,8 +1450,8 @@
     },
     {
       "path": "src/types/accounting.ts",
-      "bytes": 17949,
-      "sha256": "df207d9cc95f72a13869d01895b1d263bc36006956a2d6ecb1830eede8ce735c"
+      "bytes": 18027,
+      "sha256": "d494f786c49a202d9b60f8055955fe0b8149ceb7647e088b24a67231e1b06f71"
     },
     {
       "path": "stitch-reference/billion.co_1.html",
@@ -1845,8 +1845,8 @@
     },
     {
       "path": "tests/ui-controls-and-themes-verification.test.ts",
-      "bytes": 64889,
-      "sha256": "922e1a4f636254b7a20b61571625e06194c6dcd7434921c16d508cd5635d4a69"
+      "bytes": 67605,
+      "sha256": "28f5250f71b07754f9ddce9ea872ff943f6939d23e8e854dc59a0e2ffee2df63"
     },
     {
       "path": "tests/ui-theme-customizer.test.ts",
