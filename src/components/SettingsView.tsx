@@ -206,6 +206,8 @@ export const SettingsView: React.FC<{
   const [displayName, setDisplayName] = useState(profile.displayName);
   const [economicCode, setEconomicCode] = useState(profile.economicCode || '');
   const [nationalId, setNationalId] = useState(profile.nationalId || '');
+  const [registrationNumber, setRegistrationNumber] = useState(profile.registrationNumber || '');
+  const [taxMemoryId, setTaxMemoryId] = useState(profile.taxMemoryId || '');
   const [fiscalYear, setFiscalYear] = useState(profile.fiscalYear);
   const [currencyUnit, setCurrencyUnit] = useState(profile.currencyUnit);
   const [deviceNameInput, setDeviceNameInput] = useState(deviceLabel);
@@ -432,6 +434,8 @@ export const SettingsView: React.FC<{
       displayName,
       economicCode,
       nationalId,
+      registrationNumber,
+      taxMemoryId,
       fiscalYear,
       currencyUnit,
     });
@@ -856,8 +860,9 @@ export const SettingsView: React.FC<{
       {/* Company Form */}
       <form
         ref={companyRef}
+        aria-label="فرم مشخصات حقوقی و مالیاتی شرکت"
         onSubmit={handleSave}
-        className={`glass-panel rounded-[24px] p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
+        className={`glass-panel rounded-[24px] p-3 sm:p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
           highlightedSection === 'company' ? 'active-card-glow ring-1 ring-sky-400/40' : ''
         }`}
       >
@@ -950,6 +955,25 @@ export const SettingsView: React.FC<{
               placeholder="ورود کد اقتصادی ۱۲ رقمی سامانه مودیان"
               className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
             />
+          </div>
+          <div>
+            <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">شماره ثبت شرکت</label>
+            <input
+              value={registrationNumber}
+              onChange={(e) => setRegistrationNumber(e.target.value)}
+              placeholder="شماره ثبت مندرج در آگهی رسمی"
+              className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+            />
+          </div>
+          <div>
+            <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">شناسه یکتای حافظه مالیاتی (سامانه مودیان)</label>
+            <input
+              value={taxMemoryId}
+              onChange={(e) => setTaxMemoryId(e.target.value.trimStart())}
+              placeholder="شناسه ثبت‌شده حافظه مالیاتی"
+              className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+            />
+            <p className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">صرفاً اطلاعات ثبتی شرکت است؛ ذخیره آن به‌معنای اتصال یا تأیید سازمان امور مالیاتی نیست.</p>
           </div>
           <div>
             <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">سال مالی فعال</label>
