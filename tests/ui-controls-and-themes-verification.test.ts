@@ -679,6 +679,9 @@ testCase('9. Mobile navigation unification, KPI-first dashboard ordering, compac
   const vouSrc = readRel('src/components/VouchersView.tsx');
   assert.ok(vouSrc.includes('apex_vouchers_detail_view_v1'), 'VouchersView must persist voucher lines table/cards preference');
   assert.ok(vouSrc.includes("voucherDetailViewMode === 'cards'"), 'VouchersView must support responsive voucher lines card view');
+  assert.ok(vouSrc.includes('دفتر روزنامه و اسناد حسابداری</span>'), 'Mobile voucher summary must follow the Stitch compact eyebrow/header hierarchy');
+  assert.ok(vouSrc.includes('{toPersianDigits(vouchers.length)} سند ثبت‌شده</h1>'), 'Mobile voucher hero must show the live ledger count, not reference sample data');
+  assert.ok(vouSrc.includes('{toPersianDigits(getTodayShamsi())}'), 'Mobile voucher hero must use the live Jalali date');
 });
 
 testCase('10. Zero-blur instant card rendering, 15-second MobileQuickEntrySheet, collapsible mobile filters, unified sync/backup bar, and instant cheque actions hold', () => {
