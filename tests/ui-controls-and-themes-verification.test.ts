@@ -619,6 +619,17 @@ testCase('6h. Mobile payroll hero uses live payroll calculations and preserves b
   assert.ok(corporateSrc.includes("payrollCalcs.map((c) => ("), 'Existing per-employee mobile payroll cards must remain available');
 });
 
+testCase('6i. Mobile fixed-assets hero follows Stitch hierarchy and derives book value and depreciation from live assets', () => {
+  const corporateSrc = readRel('src/components/CorporateView.tsx');
+  assert.ok(corporateSrc.includes('aria-label="خلاصه دارایی‌های ثابت"'), 'Assets tab must expose the mobile Stitch summary hero');
+  assert.ok(corporateSrc.includes('assets.reduce((total, asset) => total + Math.max(0, asset.purchaseCost - asset.accumulatedDepreciation), 0)'), 'Book value must be derived from live asset acquisition cost and accumulated depreciation');
+  assert.ok(corporateSrc.includes('assets.reduce((total, asset) => total + calculateMonthlyDepreciation(asset), 0)'), 'Monthly depreciation must be derived from the existing accounting calculation');
+  assert.ok(corporateSrc.includes('onClick={() => postDepreciationVoucher(depPeriod)}'), 'Hero action must preserve the existing permanent depreciation voucher flow');
+  assert.ok(corporateSrc.includes("key={'mobile-asset-' + a.id}"), 'Existing detailed mobile asset cards must remain available');
+  assert.ok(corporateSrc.includes('hidden sm:block glass-panel rounded-[24px] overflow-hidden'), 'Existing desktop fixed-asset table must remain available');
+  assert.ok(corporateSrc.includes('ثبت دارایی ثابت جدید'), 'Existing fixed-asset registration form must remain available');
+});
+
 testCase('6e. Mobile session lock presents the real active operator and workspace without fake biometrics', () => {
   const lockSrc = readRel('src/components/SessionLockModal.tsx');
   assert.ok(lockSrc.includes('aria-label="هویت فضای کاری فعال"'), 'Session lock must expose the active workspace identity card');
