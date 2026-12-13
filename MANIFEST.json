@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-13T04:36:26.221Z",
+  "generatedAt": "2026-12-13T04:47:51.883Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -365,8 +365,8 @@
     },
     {
       "path": "src/components/AccountsView.tsx",
-      "bytes": 30225,
-      "sha256": "8190cff93d9ada3b26406ab3ca5a80df1bb89b24cc33a37cae60382e2e4562b9"
+      "bytes": 30399,
+      "sha256": "2d23fceec6363cf23422a48c6d60f3d08ab7260c5a72dc6cbadfb2ae23a2e03e"
     },
     {
       "path": "src/components/AgingDrilldownBar.tsx",
@@ -730,8 +730,8 @@
     },
     {
       "path": "src/components/SettingsView.tsx",
-      "bytes": 93654,
-      "sha256": "2d8a50230c75cacd3db57453f1ee8c5fe1360a92934925e8d7cde30b174ef743"
+      "bytes": 93757,
+      "sha256": "4179c1e52792730cfada7d6f051400e6db66c847e5f140e21f6fdb6341ce8832"
     },
     {
       "path": "src/components/ShortcutHelpModal.tsx",
@@ -835,8 +835,8 @@
     },
     {
       "path": "src/components/UniversalExcelImportModal.tsx",
-      "bytes": 33214,
-      "sha256": "ddca2465b603a05bccfb3f0a1c48cf10a3c52463c24a7a8ff4353e194c746290"
+      "bytes": 33477,
+      "sha256": "491292320b9e7166cc6f026a09e357af90494e37b606d09c17f7c7746ec4905d"
     },
     {
       "path": "src/components/VatReadinessTracker.tsx",
