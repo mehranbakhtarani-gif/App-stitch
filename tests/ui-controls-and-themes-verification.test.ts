@@ -1347,3 +1347,38 @@ testCase('6z. Stitch voucher and invoice entry forms preserve mobile line-item c
   assert.ok(invoicesSrc.includes('setShowPrintPreviewModal(true)') && invoicesSrc.includes('handleExportSelectedCsv'), 'Print preview and selected invoice export actions must remain connected');
   assert.ok(referenceSrc.includes('فرم‌های کامل ثبت سند حسابداری و فاکتور') && referenceSrc.includes('تراز کردن خودکار'), 'The Stitch source must retain the voucher and invoice entry workflows');
 });
+
+
+testCase('70. Stitch treasury workflow preserves real cheque lifecycle, petty-cash settlement, and auditable bank reconciliation', () => {
+  const treasurySrc = readRel('src/components/TreasuryView.tsx');
+  const financeOpsSrc = readRel('src/components/FinanceOpsView.tsx');
+  const reconciliationEngineSrc = readRel('src/lib/bankReconciliationEngine.ts');
+  const referenceSrc = readRel('stitch-reference/billion.co_33.html');
+
+  // Cheque entry, lifecycle, and batch operations must remain connected to live accounting state.
+  assert.ok(treasurySrc.includes('aria-label="فرم ثبت چک صیادی"') && treasurySrc.includes('onSubmit={handleCreateCheque}'), 'Cheque entry must remain connected to its validated create handler');
+  assert.ok(treasurySrc.includes('updateChequeStatus') && treasurySrc.includes('pendingTransition'), 'Cheque lifecycle transitions must remain available through the protected status flow');
+  assert.ok(treasurySrc.includes('<BatchChequeWizardModal') && treasurySrc.includes('showBatchChequeModal'), 'Batch cheque deposit and clearance must retain the operational wizard');
+  assert.ok(treasurySrc.includes("useState<'table' | 'cards'>") && treasurySrc.includes("'(max-width: 639px)'"), 'Cheque management must preserve a readable mobile cards mode');
+
+  // Petty cash must use the persisted workspace extension and create a real accounting settlement voucher.
+  assert.ok(financeOpsSrc.includes('aria-label="فرم ثبت هزینه تنخواه"') && financeOpsSrc.includes('onSubmit={handleAddPettyCashItem}'), 'Petty-cash entry must remain wired to its validated form handler');
+  assert.ok(financeOpsSrc.includes('pendingPettyItems') && financeOpsSrc.includes('pendingPettyTotal'), 'Petty-cash balances must derive from actual pending items');
+  assert.ok(financeOpsSrc.includes('handleSettlePettyCash') && financeOpsSrc.includes('createVoucher({'), 'Petty-cash settlement must issue an accounting voucher rather than a display-only success message');
+  assert.ok(financeOpsSrc.includes("status: 'settled'") && financeOpsSrc.includes('settlementVoucherId'), 'Settled petty-cash items must retain their settlement voucher reference');
+  assert.ok(financeOpsSrc.includes('grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6'), 'Petty-cash entry controls must reflow from one mobile column to the desktop grid');
+  assert.ok(financeOpsSrc.includes('w-full min-h-[44px]') && financeOpsSrc.includes('overflow-x-auto') && financeOpsSrc.includes('min-w-[760px]'), 'Petty-cash controls must retain touch targets and a usable horizontally scrollable ledger table');
+
+  // Bank reconciliation must parse actual statements, detect duplicates, and require explicit review.
+  assert.ok(treasurySrc.includes('parseBankStatementInput(bankCsvText)') && treasurySrc.includes('runBankReconciliation({'), 'Bank reconciliation must use the statement parser and deterministic matching engine');
+  assert.ok(treasurySrc.includes('applyReconciliationDecision') && treasurySrc.includes('saveBankReconciliationSession'), 'Review decisions must persist as an auditable reconciliation session');
+  assert.ok(treasurySrc.includes('isDuplicateInStatement') && treasurySrc.includes('handlePostBankAdjustment'), 'Duplicate statement rows must be blocked from duplicate adjustment posting');
+  assert.ok(treasurySrc.includes('requestFinancialConfirm') && treasurySrc.includes('صدور سند دائم مغایرت بانکی'), 'Posting a permanent bank adjustment must require explicit financial confirmation');
+  assert.ok(treasurySrc.includes('بارگذاری CSV / JSON بانک') && treasurySrc.includes('accept=".csv,.txt,.tsv,.json"'), 'The reconciliation UI must retain real CSV, TSV, and JSON statement import');
+  assert.ok(reconciliationEngineSrc.includes('exact_ref_amount') && reconciliationEngineSrc.includes('isDuplicateInStatement'), 'The reconciliation engine must preserve match-confidence and duplicate classifications');
+
+  // Reference content is a visual contract only; its demo data and simulated success messages must not leak into runtime.
+  assert.ok(referenceSrc.includes('فرم ثبت و چرخه عمر چک صیادی') && referenceSrc.includes('ثبت هزینه از تنخواه‌گردان'), 'The reference must retain cheque and petty-cash sections');
+  assert.ok(referenceSrc.includes('مغایرت‌گیری بانکی (صورت‌حساب در برابر دفتر)'), 'The reference must retain the bank reconciliation section');
+  assert.ok(!treasurySrc.includes('9842105738914420') && !financeOpsSrc.includes('شرکت مهندسی آفتاب'), 'Reference sample identifiers and parties must not be copied into live ERP forms');
+});
