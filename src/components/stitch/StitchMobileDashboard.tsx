@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   AlertOctagon,
@@ -8,11 +8,15 @@ import {
   BookOpen,
   Calculator,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
+  ChevronUp,
   Clock,
   FileCheck2,
   FileSpreadsheet,
   FileText,
+  Eye,
+  EyeOff,
   HardDrive,
   Landmark,
   Layers,
@@ -58,6 +62,7 @@ import { CashflowSimulatorCard } from '../CashflowSimulatorCard';
 import { BankSmsParserModal } from '../BankSmsParserModal';
 import { computeFinancialForecast } from '../../lib/financialForecastEngine';
 import { addIrr } from '../../shared/moneyMath';
+import { Z_LAYER } from '../../lib/zIndex';
 
 export interface StitchMobileDashboardProps {
   companyName: string;
@@ -128,6 +133,62 @@ const MOBILE_CARD_SURFACE =
 const MOBILE_SUBCARD_SURFACE =
   'backdrop-blur-none bg-slate-50/90 dark:bg-[rgba(22,34,51,0.88)] theme-paper:bg-[#f4edde]/90 border border-slate-200/75 dark:border-white/10';
 
+type MobileDashboardWidgetId =
+  | 'hero-liquidity'
+  | 'cashflow-forecast'
+  | 'kpi-grid'
+  | 'moadian-progress'
+  | 'analytics-chart'
+  | 'bank-sms';
+
+interface MobileDashboardWidgetPreference {
+  id: MobileDashboardWidgetId;
+  title: string;
+  visible: boolean;
+}
+
+const MOBILE_DASHBOARD_WIDGETS_STORAGE_KEY = 'billion_stitch_mobile_widgets_v1';
+
+const DEFAULT_MOBILE_DASHBOARD_WIDGETS: MobileDashboardWidgetPreference[] = [
+  { id: 'hero-liquidity', title: 'وضعیت نقدینگی و فرماندهی', visible: true },
+  { id: 'cashflow-forecast', title: 'پیش‌بینی جریان نقدینگی', visible: true },
+  { id: 'kpi-grid', title: 'شاخص‌های کلیدی (۲×۲)', visible: true },
+  { id: 'moadian-progress', title: 'ارسال دوره‌ای مودیان', visible: true },
+  { id: 'analytics-chart', title: 'روند فروش و ترکیب دارایی', visible: true },
+  { id: 'bank-sms', title: 'پیامک‌های بانکی و هشدارها', visible: true },
+];
+
+const loadMobileDashboardWidgets = (): MobileDashboardWidgetPreference[] => {
+  if (typeof window === 'undefined') return DEFAULT_MOBILE_DASHBOARD_WIDGETS;
+  try {
+    const raw = window.localStorage.getItem(MOBILE_DASHBOARD_WIDGETS_STORAGE_KEY);
+    if (!raw) return DEFAULT_MOBILE_DASHBOARD_WIDGETS;
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return DEFAULT_MOBILE_DASHBOARD_WIDGETS;
+    const savedById = new Map<string, unknown>();
+    parsed.forEach((item) => {
+      if (item && typeof item === 'object' && 'id' in item && typeof item.id === 'string') savedById.set(item.id, item);
+    });
+    const orderedIds = [
+      ...parsed.map((item) => (item && typeof item === 'object' && 'id' in item ? item.id : null)).filter((id): id is string => typeof id === 'string'),
+      ...DEFAULT_MOBILE_DASHBOARD_WIDGETS.map((item) => item.id),
+    ];
+    const seen = new Set<string>();
+    const normalized: MobileDashboardWidgetPreference[] = [];
+    orderedIds.forEach((id) => {
+      if (seen.has(id)) return;
+      const defaultItem = DEFAULT_MOBILE_DASHBOARD_WIDGETS.find((item) => item.id === id);
+      if (!defaultItem) return;
+      seen.add(id);
+      const saved = savedById.get(id);
+      const visible = saved && typeof saved === 'object' && 'visible' in saved && typeof saved.visible === 'boolean' ? saved.visible : defaultItem.visible;
+      normalized.push({ ...defaultItem, visible });
+    });
+    return normalized.length === DEFAULT_MOBILE_DASHBOARD_WIDGETS.length ? normalized : DEFAULT_MOBILE_DASHBOARD_WIDGETS;
+  } catch {
+    return DEFAULT_MOBILE_DASHBOARD_WIDGETS;
+  }
+};
 export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
   companyName,
   currencyUnit,
@@ -195,6 +256,31 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
   const [treasuryQuickNote, setTreasuryQuickNote] = useState('');
   const [treasuryQuickBusy, setTreasuryQuickBusy] = useState(false);
   const [approvalsBusy, setApprovalsBusy] = useState(false);
+  const [mobileDashboardWidgets, setMobileDashboardWidgets] = useState(loadMobileDashboardWidgets);
+  const [widgetCustomizationOpen, setWidgetCustomizationOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(MOBILE_DASHBOARD_WIDGETS_STORAGE_KEY, JSON.stringify(mobileDashboardWidgets));
+    } catch {
+      // The dashboard remains usable when browser storage is unavailable or full.
+    }
+  }, [mobileDashboardWidgets]);
+
+  const getMobileWidgetPreference = (id: MobileDashboardWidgetId) =>
+    mobileDashboardWidgets.find((widget) => widget.id === id) ??
+    DEFAULT_MOBILE_DASHBOARD_WIDGETS.find((widget) => widget.id === id)!;
+
+  const moveMobileDashboardWidget = (id: MobileDashboardWidgetId, direction: -1 | 1) => {
+    setMobileDashboardWidgets((current) => {
+      const index = current.findIndex((widget) => widget.id === id);
+      const targetIndex = index + direction;
+      if (index < 0 || targetIndex < 0 || targetIndex >= current.length) return current;
+      const next = [...current];
+      [next[index], next[targetIndex]] = [next[targetIndex], next[index]];
+      return next;
+    });
+  };
 
   const unit = currencyUnit || profile.currencyUnit;
   const currencyLabel = unit === 'IRT' ? 'تومان' : 'ریال';
@@ -513,8 +599,9 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
 
   return (
     <div dir="rtl" className="lg:hidden flex flex-col gap-3.5 min-w-0 overflow-x-hidden pb-[calc(6rem+env(safe-area-inset-bottom))]">
+      <div className="flex flex-col gap-3.5 min-w-0" aria-label="ویجت‌های اصلی داشبورد">
       {/* 2. Mobile Hero Card: Net Liquidity & Quick Command (from billion.co_pwa.html) */}
-      <section className={`${MOBILE_CARD_SURFACE} active-card-glow rounded-[24px] p-4 relative overflow-hidden flex flex-col gap-3.5`}>
+      <section aria-label="وضعیت نقدینگی و فرماندهی سریع" hidden={!getMobileWidgetPreference('hero-liquidity').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'hero-liquidity') }} className={`${MOBILE_CARD_SURFACE} active-card-glow rounded-[24px] p-4 relative overflow-hidden flex flex-col gap-3.5`}>
         <div className="spatial-grid-pattern absolute inset-0 opacity-60 pointer-events-none" aria-hidden="true" />
         <div className="relative z-10 flex items-center justify-between gap-2">
           <div className="flex flex-col min-w-0">
@@ -612,6 +699,10 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
 
       {showMobileDisplayTools && (
         <div className={`${MOBILE_CARD_SURFACE} rounded-2xl p-2.5 grid grid-cols-2 gap-2`}>
+          <button type="button" onClick={() => setWidgetCustomizationOpen(true)} className="stitch-glass-btn col-span-2 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-light-primary dark:text-ice-cyan cursor-pointer">
+            <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
+            <span>مدیریت و چیدمان ویجت‌ها</span>
+          </button>
           <button
             type="button"
             onClick={onOpenVisionScanner}
@@ -681,7 +772,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
       )}
 
       {/* Stitch PWA widget 2: read-only 30-day cashflow forecast from the financial forecast engine. */}
-      <section aria-label="پیش‌بینی جریان نقدینگی" className={`${MOBILE_CARD_SURFACE} stitch-forecast-card rounded-[22px] p-3.5 flex flex-col gap-3`}>
+      <section aria-label="پیش‌بینی جریان نقدینگی" hidden={!getMobileWidgetPreference('cashflow-forecast').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'cashflow-forecast') }} className={`${MOBILE_CARD_SURFACE} stitch-forecast-card rounded-[22px] p-3.5 flex flex-col gap-3`}>
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <h2 className="text-xs font-extrabold text-light-on-surface dark:text-crisp-white">پیش‌بینی جریان نقدینگی</h2>
@@ -710,7 +801,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
       </section>
 
       {/* 3. Mobile 2x2 Compact KPI Glass Grid */}
-      <section className="grid grid-cols-2 gap-3 min-w-0">
+      <section aria-label="شاخص‌های کلیدی داشبورد" hidden={!getMobileWidgetPreference('kpi-grid').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'kpi-grid') }} className="grid grid-cols-2 gap-3 min-w-0">
         <button
           type="button"
           onClick={() => onNavigate('reports', 'pnl', 'rep-pnl')}
@@ -808,7 +899,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
       </section>
 
       {/* 6. Mobile 4-Step Moadian Progress Strip + Expanded VAT & Tax Readiness Tracker */}
-      <section className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
+      <section aria-label="سامانه مودیان و آمادگی ارزش افزوده" hidden={!getMobileWidgetPreference('moadian-progress').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'moadian-progress') }} className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <FileCheck2 className="w-4 h-4 text-light-primary dark:text-ice-cyan shrink-0" />
@@ -880,7 +971,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
       </section>
 
       {/* 7. Mobile Analytics Switcher Card (Monthly Revenue vs Asset Mix) */}
-      <section className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
+      <section aria-label="روند فروش و ترکیب دارایی" hidden={!getMobileWidgetPreference('analytics-chart').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'analytics-chart') }} className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-xs font-extrabold text-light-on-surface dark:text-crisp-white">
             روند فروش و ترکیب دارایی
@@ -978,7 +1069,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
       </section>
 
       {/* Stitch PWA widget 6: bank SMS and alerts. No fabricated SMS records are shown. */}
-      <section aria-label="پیامک‌های بانکی و هشدارها" className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
+      <section aria-label="پیامک‌های بانکی و هشدارها" hidden={!getMobileWidgetPreference('bank-sms').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'bank-sms') }} className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-sky-400/15 border border-sky-300/30 flex items-center justify-center text-light-primary dark:text-ice-cyan shrink-0"><MessageSquare className="w-4 h-4" /></div>
@@ -996,6 +1087,8 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
           </button>
         </div>
       </section>
+
+      </div>
 
       {/* 4. RESTORED: Morning Smart Briefing & GL Health Bar */}
       <section aria-label="خلاصه هوشمند صبحگاهی" className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
@@ -2055,6 +2148,46 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
           </button>
         </div>
       </section>
+      {widgetCustomizationOpen && (
+        <div
+          className={`fixed inset-0 ${Z_LAYER.modalOverlay} bg-[#0B131E]/75 backdrop-blur-sm flex items-end justify-center`}
+          role="presentation"
+          onClick={() => setWidgetCustomizationOpen(false)}
+        >
+          <section role="dialog" aria-modal="true" aria-label="مدیریت ویجت‌های موبایل" onClick={(event) => event.stopPropagation()} className="w-full max-w-md max-h-[88dvh] overflow-y-auto rounded-t-[24px] border border-cyan-300/25 border-b-0 bg-[#121C2A] text-[#F8FAFC] shadow-2xl p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <div className="min-w-0">
+                <h2 className="text-sm font-extrabold">سفارشی‌سازی ویجت‌های موبایل</h2>
+                <p className="mt-1 text-[10px] text-slate-400">نمایش و ترتیب شش کارت اصلی داشبورد را تنظیم کنید.</p>
+              </div>
+              <button type="button" onClick={() => setWidgetCustomizationOpen(false)} aria-label="بستن مدیریت ویجت‌ها" className="min-h-[44px] min-w-[44px] rounded-xl border border-white/10 inline-flex items-center justify-center text-slate-300">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] text-slate-400">همهٔ کارت‌ها قابل بازگردانی هستند.</span>
+              <button type="button" onClick={() => setMobileDashboardWidgets(DEFAULT_MOBILE_DASHBOARD_WIDGETS)} className="min-h-[44px] px-3 rounded-xl border border-cyan-300/25 text-cyan-200 text-[11px] font-bold">بازنشانی چیدمان</button>
+            </div>
+            <div className="flex flex-col gap-2">
+              {mobileDashboardWidgets.map((widget, index) => (
+                <div key={widget.id} className="rounded-xl border border-white/10 bg-white/[0.04] p-2.5 flex items-center gap-2">
+                  <button type="button" aria-pressed={widget.visible} aria-label={(widget.visible ? 'پنهان کردن ' : 'نمایش ') + widget.title} onClick={() => setMobileDashboardWidgets((current) => current.map((item) => item.id === widget.id ? { ...item, visible: !item.visible } : item))} className="min-h-[44px] min-w-[44px] rounded-lg inline-flex items-center justify-center border border-white/10 text-cyan-200">
+                    {widget.visible ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+                  </button>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-xs font-bold truncate">{widget.title}</div>
+                    <div className="mt-0.5 text-[10px] text-slate-400">{widget.visible ? 'نمایش داده می‌شود' : 'در داشبورد پنهان است'}</div>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <button type="button" disabled={index === 0} aria-label={'انتقال ' + widget.title + ' به بالا'} onClick={() => moveMobileDashboardWidget(widget.id, -1)} className="min-h-[44px] min-w-[44px] rounded-lg border border-white/10 inline-flex items-center justify-center disabled:opacity-30"><ChevronUp className="w-4 h-4" /></button>
+                    <button type="button" disabled={index === mobileDashboardWidgets.length - 1} aria-label={'انتقال ' + widget.title + ' به پایین'} onClick={() => moveMobileDashboardWidget(widget.id, 1)} className="min-h-[44px] min-w-[44px] rounded-lg border border-white/10 inline-flex items-center justify-center disabled:opacity-30"><ChevronDown className="w-4 h-4" /></button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      )}
       <BankSmsParserModal open={bankSmsParserOpen} onClose={() => setBankSmsParserOpen(false)} />
     </div>
   );
