@@ -567,8 +567,8 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
   };
 
   const selectedPrintCheque = useMemo(() => {
-    const target = cheques.find((c) => c.id === printChequeId);
-    return target || cheques.find((c) => c.direction === 'payable') || cheques[0] || null;
+    const target = cheques.find((c) => c.id === printChequeId && c.nature !== 'guarantee');
+    return target || cheques.find((c) => c.nature !== 'guarantee' && c.direction === 'payable') || cheques.find((c) => c.nature !== 'guarantee') || null;
   }, [cheques, printChequeId]);
 
   const scopedCheques = useMemo(
@@ -1182,6 +1182,9 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                   </span>
                 </button>
                 <TableDensityToggle variant="icon-segmented" rowCount={filteredCheques.length} />
+                <select aria-label="فیلتر نوع چک" value={natureFilter} onChange={(e) => setNatureFilter(e.target.value as 'all' | ChequeNature)} className="min-w-0 max-w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]">
+                  <option value="all">همه انواع</option><option value="ordinary">چک عادی</option><option value="guarantee">چک ضمانتی</option>
+                </select>
                 <select
                   value={dirFilter}
                   onChange={(e) => setDirFilter(e.target.value as 'all' | ChequeDirection)}
@@ -1442,10 +1445,10 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             {chequeViewMode === 'cards' ? (
               <div className="p-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 max-h-[640px] overflow-y-auto">
                 {filteredCheques.map((ch) => {
-                  const canBatchSelect = ch.status === 'in_box' || ch.status === 'deposited';
+                  const canBatchSelect = ch.nature !== 'guarantee' && (ch.status === 'in_box' || ch.status === 'deposited');
                   const isChecked = selectedChequeIds.has(ch.id);
                   const days =
-                    ch.status === 'in_box' || ch.status === 'deposited'
+                    ch.nature !== 'guarantee' && (ch.status === 'in_box' || ch.status === 'deposited')
                       ? diffShamsiDays(ch.dueDate)
                       : null;
                   const partyPhone = parties.find((p) => p.id === ch.partyId)?.phone;
@@ -1493,7 +1496,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                                       : 'text-rose-700 dark:text-rose-400 font-semibold'
                                   }
                                 >
-                                  {ch.direction === 'receivable' ? 'دریافتی' : 'پرداختی'}
+                                  {ch.nature === 'guarantee' ? (ch.direction === 'receivable' ? 'ضمانت دریافتی' : 'ضمانت صادرشده') : ch.direction === 'receivable' ? 'دریافتی' : 'پرداختی'}
                                 </span>
                               </div>
                             </div>
@@ -1507,7 +1510,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                                   : 'text-amber-700 dark:text-amber-400'
                             }`}
                           >
-                            {CHEQUE_STATUS_LABELS[ch.status]}
+                            {ch.nature === 'guarantee' ? GUARANTEE_STATUS_LABELS[ch.guaranteeStatus ?? 'held'] : CHEQUE_STATUS_LABELS[ch.status]}
                           </span>
                         </div>
 
@@ -1534,6 +1537,9 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
 
                         {/* Law 16 (Uniform Connectedness): Continuous cheque lifecycle timeline */}
                         <div className="pt-1.5 border-t border-slate-100 dark:border-slate-800/80">
+                          {ch.nature === 'guarantee' ? (
+                            <div className="rounded-xl border border-amber-300/50 bg-amber-400/10 px-3 py-2 text-[11px] text-amber-800 dark:text-amber-300">این سند ضمانتی خارج از چرخه وصول عادی نگهداری می‌شود.</div>
+                          ) : (
                           <ConnectedStatusStepper
                             compact
                             steps={[
@@ -1571,6 +1577,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                               },
                             ]}
                           />
+                          )}
                         </div>
 
                         <div className="pt-2.5 border-t border-slate-200/80 dark:border-slate-800 flex items-end justify-between gap-2">
@@ -1607,7 +1614,11 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
 
                       <div className="pt-2.5 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          {ch.status === 'cleared' ? (
+                          {ch.nature === 'guarantee' ? (
+                            <select aria-label={`وضعیت ضمانت چک ${ch.serial}`} value={ch.guaranteeStatus ?? 'held'} onChange={(e) => void updateGuaranteeStatus(ch.id, e.target.value as GuaranteeChequeStatus)} className="min-h-[40px] px-2 py-1 text-[11px] rounded-lg border border-amber-300/60 bg-white/80 dark:bg-slate-950 text-amber-800 dark:text-amber-300">
+                              {Object.entries(GUARANTEE_STATUS_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                            </select>
+                          ) : ch.status === 'cleared' ? (
                             <button
                               type="button"
                               onClick={() => handleStatusSelectChange(ch, 'in_box')}
@@ -1782,7 +1793,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                               </tr>
                             );
                           }
-                          const canBatchSelect = ch.status === 'in_box' || ch.status === 'deposited';
+                          const canBatchSelect = ch.nature !== 'guarantee' && (ch.status === 'in_box' || ch.status === 'deposited');
                           const isChecked = selectedChequeIds.has(ch.id);
                           return (
                           <motion.tr
@@ -1965,7 +1976,11 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                         </span>
                       </td>
                       <td className="py-3 px-4">
-                        {ch.status === 'cleared' ? (
+                        {ch.nature === 'guarantee' ? (
+                          <select aria-label={`وضعیت ضمانت چک ${ch.serial}`} value={ch.guaranteeStatus ?? 'held'} onChange={(e) => void updateGuaranteeStatus(ch.id, e.target.value as GuaranteeChequeStatus)} className="min-h-[40px] px-2.5 py-1 text-xs rounded border border-amber-300/60 bg-white dark:bg-slate-950 text-amber-800 dark:text-amber-300">
+                            {Object.entries(GUARANTEE_STATUS_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                          </select>
+                        ) : ch.status === 'cleared' ? (
                           <button
                             onClick={() => handleStatusSelectChange(ch, 'in_box')}
                             className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 whitespace-nowrap"
