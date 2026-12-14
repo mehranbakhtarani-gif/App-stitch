@@ -1482,6 +1482,7 @@ testCase('76. Stitch guarantee cheques stay off-ledger and use a separate audita
   const alertsSrc = readRel('src/lib/chequeAlerts.ts');
   const batchSrc = readRel('src/components/BatchChequeWizardModal.tsx');
   const calendarSrc = readRel('src/components/ChequeCashflowCalendar.tsx');
+  const maturitySrc = readRel('src/components/ChequeMaturityTimeline.tsx');
   const referenceSrc = readRel('stitch-reference/billion.co_33.html');
 
   assert.ok(typesSrc.includes("export type ChequeNature = 'ordinary' | 'guarantee'") && typesSrc.includes("export type GuaranteeChequeStatus = 'held' | 'returned' | 'called' | 'expired'"), 'Guarantee instruments must have a backward-compatible nature discriminator and their own lifecycle');
@@ -1493,5 +1494,6 @@ testCase('76. Stitch guarantee cheques stay off-ledger and use a separate audita
   assert.ok(treasurySrc.includes("updateGuaranteeStatus(ch.id") && treasurySrc.includes("c.nature === 'guarantee' || c.status !== statusFilter"), 'Guarantee status changes and filters must not reuse ordinary cheque clearing states');
   assert.ok(forecastSrc.includes("c.nature !== 'guarantee'") && alertsSrc.includes("c.nature !== 'guarantee'"), 'Guarantees must not inflate forecast cashflows or due-cheque alerts');
   assert.ok(batchSrc.includes("if (ch.nature === 'guarantee') return false") && calendarSrc.includes("if (c.nature === 'guarantee') return false"), 'Guarantees must not enter bank batch clearing or ordinary cheque cashflow calendar totals');
+  assert.ok(maturitySrc.includes("ch.nature === 'guarantee'"), 'Guarantees must not be classified into ordinary cheque maturity buckets');
   assert.ok(referenceSrc.includes("['دریافتی', 'پرداختی', 'ضمانتی']"), 'The three cheque categories must remain grounded in the Stitch reference');
 });
