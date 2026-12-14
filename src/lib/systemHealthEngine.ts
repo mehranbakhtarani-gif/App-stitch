@@ -581,10 +581,10 @@ export async function runFullSystemHealthCheck(
         : undefined,
   });
 
-  const bouncedCheques = input.cheques.filter((c) => c.status === 'bounced');
+  const bouncedCheques = input.cheques.filter((c) => c.nature !== 'guarantee' && c.status === 'bounced');
   const invalidSayadi = input.cheques.filter(
     (c) =>
-      (c.status === 'in_box' || c.status === 'deposited') &&
+      c.nature !== 'guarantee' && (c.status === 'in_box' || c.status === 'deposited') &&
       c.sayadiId.replace(/\D/g, '').length !== 16
   );
   checks.push({
