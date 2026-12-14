@@ -130,7 +130,7 @@ export function computeFinancialForecast(params: {
 
   // Open pending cheques scheduled within each horizon
   const openCheques = cheques.filter(
-    (c) => c.status === 'in_box' || c.status === 'deposited'
+    (c) => c.nature !== 'guarantee' && (c.status === 'in_box' || c.status === 'deposited')
   );
 
   const horizons: HorizonForecastBucket[] = ([30, 60, 90] as const).map((days) => {

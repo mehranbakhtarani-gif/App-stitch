@@ -6,6 +6,7 @@ import {
   BarChart3,
   BookOpen,
   Briefcase,
+  CalendarDays,
   Calculator,
   Camera,
   ChevronDown,
@@ -26,6 +27,7 @@ import {
   LayoutGrid,
   Maximize2,
   Minimize2,
+  MessageSquareText,
   Moon,
   Network,
   Package,
@@ -87,6 +89,9 @@ import { Z_LAYER } from '../../lib/zIndex';
 import type { Account, ActiveModule, CurrencyUnit } from '../../types/accounting';
 import type { LocalFirstMeshController } from '../../hooks/useLocalFirstMeshSync';
 import { SmartVisionScannerModal } from '../dashboard/SmartVisionScannerModal';
+import { CashflowSimulatorCard } from '../CashflowSimulatorCard';
+import { ChequeCashflowCalendar } from '../ChequeCashflowCalendar';
+import { BankSmsParserModal } from '../BankSmsParserModal';
 import { MobileQuickEntrySheet } from '../MobileQuickEntrySheet';
 import {
   getBalanceGlowClass,
@@ -135,7 +140,7 @@ type SpatialLayerId = 'overview' | 'cashflow' | 'cheques' | 'inventory';
 type SpatialPinId = 'invoice' | 'treasury' | 'cheques' | 'moadian' | 'inventory';
 type ScenarioMode = 'conservative' | 'normal' | 'aggressive';
 type PeriodFilter = 'all' | 'month' | 'week';
-type BentoWidgetId = 'command-center' | 'financial-overview' | 'asset-donut' | 'monthly-bars' | 'moadian-alerts';
+type BentoWidgetId = 'command-center' | 'monthly-bars' | 'moadian-alerts' | 'cashflow-forecast' | 'financial-overview' | 'asset-donut' | 'bank-sms-alerts' | 'financial-calendar';
 type BentoColSpan = 4 | 6 | 8 | 12;
 
 interface BentoWidgetPref {
@@ -148,11 +153,14 @@ interface BentoWidgetPref {
 const BENTO_LAYOUT_STORAGE_KEY = 'billion_bento_layout_v1';
 
 const DEFAULT_BENTO_LAYOUT: BentoWidgetPref[] = [
-  { id: 'command-center', label: 'مرکز فرماندهی مالی', span: 8, hidden: false },
+  { id: 'command-center', label: 'مرکز فرماندهی مالی و عملیات', span: 8, hidden: false },
   { id: 'financial-overview', label: 'نمای کلی مالی', span: 4, hidden: false },
   { id: 'asset-donut', label: 'ترکیب دارایی و نقدینگی', span: 4, hidden: false },
-  { id: 'monthly-bars', label: 'روند فروش ماهانه', span: 4, hidden: false },
-  { id: 'moadian-alerts', label: 'مودیان، چک‌ها و عملیات روزانه', span: 4, hidden: false },
+  { id: 'monthly-bars', label: 'روند درآمد و فروش ماهانه', span: 4, hidden: false },
+  { id: 'moadian-alerts', label: 'ارسال به سامانه مودیان', span: 4, hidden: false },
+  { id: 'cashflow-forecast', label: 'پیش‌بینی هوشمند جریان نقدینگی', span: 4, hidden: false },
+  { id: 'bank-sms-alerts', label: 'اعلان‌ها و پیامک‌های بانکی', span: 4, hidden: false },
+  { id: 'financial-calendar', label: 'تقویم هوشمند مالی و رویدادها', span: 4, hidden: false },
 ];
 
 function loadBentoLayout(): BentoWidgetPref[] {
@@ -161,16 +169,19 @@ function loadBentoLayout(): BentoWidgetPref[] {
     const raw = window.localStorage.getItem(BENTO_LAYOUT_STORAGE_KEY);
     if (!raw) return DEFAULT_BENTO_LAYOUT;
     const parsed = JSON.parse(raw) as Partial<BentoWidgetPref>[];
-    if (!Array.isArray(parsed) || parsed.length !== DEFAULT_BENTO_LAYOUT.length) {
-      return DEFAULT_BENTO_LAYOUT;
-    }
+    if (!Array.isArray(parsed)) return DEFAULT_BENTO_LAYOUT;
+
     const validIds = new Set(DEFAULT_BENTO_LAYOUT.map((w) => w.id));
     const seen = new Set<string>();
     const hydrated: BentoWidgetPref[] = [];
+
     for (const item of parsed) {
-      if (!item || typeof item.id !== 'string' || !validIds.has(item.id as BentoWidgetId) || seen.has(item.id)) {
-        return DEFAULT_BENTO_LAYOUT;
-      }
+      if (
+        !item ||
+        typeof item.id !== 'string' ||
+        !validIds.has(item.id as BentoWidgetId) ||
+        seen.has(item.id)
+      ) continue;
       seen.add(item.id);
       const fallback = DEFAULT_BENTO_LAYOUT.find((w) => w.id === item.id)!;
       const span: BentoColSpan =
@@ -184,7 +195,11 @@ function loadBentoLayout(): BentoWidgetPref[] {
         hidden: Boolean(item.hidden),
       });
     }
-    return hydrated;
+
+    for (const fallback of DEFAULT_BENTO_LAYOUT) {
+      if (!seen.has(fallback.id)) hydrated.push(fallback);
+    }
+    return hydrated.length ? hydrated : DEFAULT_BENTO_LAYOUT;
   } catch {
     return DEFAULT_BENTO_LAYOUT;
   }
@@ -537,7 +552,8 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
   );
   const [visionScannerOpen, setVisionScannerOpen] = useState(false);
   const [quickSheetOpen, setQuickSheetOpen] = useState(false);
-  const [bentoEditMode, setBentoEditMode] = useState(false);
+  const [bentoEditMode, setBentoEditMode] = useState(true);
+  const [bankSmsParserOpen, setBankSmsParserOpen] = useState(false);
   const [bentoLayout, setBentoLayout] = useState<BentoWidgetPref[]>(loadBentoLayout);
   const [viewMode, setViewMode] = useState<DashboardViewMode>(loadDashboardViewMode);
   const [dashboardLayout, setDashboardLayout] = useState(loadDashboardLayout);
@@ -607,8 +623,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
 
   const getWidgetOrderStyle = (id: BentoWidgetId): React.CSSProperties | undefined => {
     const idx = bentoLayout.findIndex((w) => w.id === id);
-    const isDefault = bentoLayout.every((w, i) => w.id === DEFAULT_BENTO_LAYOUT[i].id);
-    if (isDefault || idx < 0) return undefined;
+    if (idx < 0) return undefined;
     return { order: idx + 1 };
   };
 
@@ -697,12 +712,14 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
   );
 
   const financialSnapshot = useMemo(() => {
+    // Keep cash desks/petty cash (101) separate from bank accounts (102).
+    // Including 10102/10103 in bankIrr as well as cashIrr double-counted liquidity.
     const bankIrr = trialBalance
-      .filter((r) => r.accountCode.startsWith('10102') || r.accountCode.startsWith('10103') || r.accountCode.startsWith('102'))
+      .filter((r) => r.accountCode.startsWith('102'))
       .reduce((acc, r) => acc + Math.max(0, r.balanceDebit - r.balanceCredit), 0);
 
     const cashIrr = trialBalance
-      .filter((r) => r.accountCode.startsWith('10101') || r.accountCode.startsWith('10104') || r.accountCode.startsWith('101'))
+      .filter((r) => r.accountCode.startsWith('101'))
       .reduce((acc, r) => acc + Math.max(0, r.balanceDebit - r.balanceCredit), 0);
 
     const receivablesIrr = trialBalance
@@ -723,7 +740,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
     const totalLiabilitiesIrr = Math.max(0, balanceSheet.totalLiabilities);
 
     const activeCheques = cheques.filter(
-      (ch) => ch.status === 'in_box' || ch.status === 'deposited'
+      (ch) => ch.nature !== 'guarantee' && (ch.status === 'in_box' || ch.status === 'deposited')
     );
     const activeChequesSumIrr = activeCheques.reduce((s, c) => s + (c.amount || 0), 0);
     const receivableChequesSumIrr = activeCheques
@@ -736,23 +753,23 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
     const saleInvoices = invoices.filter((i) => i.invoiceType === 'sale' && i.status !== 'cancelled');
     const totalSalesIrr = saleInvoices.reduce((s, i) => s + (i.grandTotal || 0), 0);
     const confirmedMoadianCount = saleInvoices.filter((i) => Boolean(i.taxSerial)).length;
+    // Never infer Moadian completion from unrelated vouchers: only invoices
+    // carrying a tax serial count as confirmed submissions.
     const moadianPct =
       saleInvoices.length > 0
         ? Math.round((confirmedMoadianCount / saleInvoices.length) * 100)
-        : vouchers.length > 0
-          ? 75
-          : 0;
-    const moadianStep = Math.max(1, Math.min(4, Math.ceil((moadianPct || 25) / 25)));
+        : 0;
+    const moadianStep = Math.min(4, Math.ceil(moadianPct / 25));
 
     const lowStockProducts = products.filter((p) => p.stock <= (p.reorderPoint ?? 5));
 
+    // With no recorded liabilities the coverage ratio is undefined; do not
+    // substitute a fabricated percentage.
     const coverageRatioRaw =
       totalLiabilitiesIrr > 0
         ? Math.round(((totalLiquidityIrr + receivablesIrr) / totalLiabilitiesIrr) * 100)
-        : totalLiquidityIrr > 0
-          ? 86
-          : 0;
-    const budgetCoveragePct = Math.max(0, Math.min(100, coverageRatioRaw));
+        : 0;
+    const liabilityCoveragePct = Math.max(0, Math.min(100, coverageRatioRaw));
 
     const totalRevenueIrr = Math.max(0, incomeStatement.netSales + incomeStatement.otherRevenue);
     const netMarginPct =
@@ -779,7 +796,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
       moadianPct,
       moadianStep,
       lowStockCount: lowStockProducts.length,
-      budgetCoveragePct,
+      liabilityCoveragePct,
       netMarginPct,
     };
   }, [trialBalance, balanceSheet, products, cheques, invoices, vouchers.length, incomeStatement]);
@@ -833,22 +850,30 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
   ]);
 
   const monthlyRevenueBars = useMemo(() => {
+    const fiscalYear = String(profile.fiscalYear);
     const totals = new Array<number>(12).fill(0);
     for (const inv of financialSnapshot.saleInvoices) {
-      const mStr = inv.date?.split('/')[1];
-      const idx = mStr ? Number(mStr) - 1 : -1;
+      const [invoiceYear, mStr] = (inv.date || '').split('/');
+      if (invoiceYear !== fiscalYear) continue;
+      const idx = Number(mStr) - 1;
       if (idx >= 0 && idx < 12) {
         totals[idx] += inv.grandTotal || 0;
       }
     }
     if (totals.every((v) => v === 0)) {
-      for (const v of vouchers) {
-        const mStr = v.date?.split('/')[1];
-        const idx = mStr ? Number(mStr) - 1 : -1;
+      for (const voucher of vouchers) {
+        if (
+          voucher.status !== 'permanent' ||
+          voucher.voucherType === 'opening' ||
+          voucher.voucherType === 'closing'
+        ) continue;
+        const voucherYear = voucher.fiscalYear ? String(voucher.fiscalYear) : voucher.date?.split('/')[0];
+        if (voucherYear !== fiscalYear) continue;
+        const idx = Number(voucher.date?.split('/')[1]) - 1;
         if (idx >= 0 && idx < 12) {
-          const rev = v.lines
-            .filter((l) => l.accountCode.startsWith('4'))
-            .reduce((s, l) => s + Math.max(0, (l.credit || 0) - (l.debit || 0)), 0);
+          const rev = voucher.lines
+            .filter((line) => line.accountCode.startsWith('4'))
+            .reduce((sum, line) => sum + Math.max(0, (line.credit || 0) - (line.debit || 0)), 0);
           totals[idx] += rev;
         }
       }
@@ -859,7 +884,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
       amountIrr: totals[idx],
       pct: totals[idx] > 0 ? Math.max(18, Math.round((totals[idx] / maxVal) * 100)) : 12,
     }));
-  }, [financialSnapshot.saleInvoices, vouchers]);
+  }, [financialSnapshot.saleInvoices, vouchers, profile.fiscalYear]);
 
   useEffect(() => {
     let bestIdx = 0;
@@ -1018,7 +1043,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
           ? 'bg-emerald-400/15 border-emerald-400/35 text-emerald-700 dark:text-emerald-300'
           : 'bg-sky-400/15 border-cyan-300/35 text-[#00668A] dark:text-[#67E8F9]',
         title: `${isSale ? 'فاکتور فروش' : 'فاکتور خرید'} #${toPersianDigits(inv.invoiceNumber)} · ${formatCompactMoney(inv.grandTotal, profile.currencyUnit)}`,
-        sub: `${partyName}${inv.taxSerial ? ' · تایید مودیان' : ''}`,
+        sub: `${partyName}${inv.taxSerial ? ' · دارای شناسه مالیاتی' : ''}`,
         time: toPersianDigits(inv.date),
         onClick: () => onNavigate('invoices', '', 'inv-list'),
       });
@@ -1292,11 +1317,11 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
         title: 'موجودی نقد و بانک',
         amount: formatCompactMoney(financialSnapshot.totalLiquidityIrr, unit),
         unitText: currencyWord,
-        badgeText: `${toPersianDigits(financialSnapshot.budgetCoveragePct)}٪ پوشش`,
+        badgeText: `${toPersianDigits(financialSnapshot.liabilityCoveragePct)}٪ پوشش بدهی`,
         tone: 'indigo',
         amountAccent: 'indigo',
         subtext: `بانک‌ها ${formatCompactMoney(financialSnapshot.bankIrr, unit)} · صندوق ${formatCompactMoney(financialSnapshot.cashIrr, unit)}`,
-        sparkline: [32, 38, 35, 44, 48, 52, 58, Math.max(20, financialSnapshot.budgetCoveragePct)],
+        sparkline: [32, 38, 35, 44, 48, 52, 58, Math.max(20, financialSnapshot.liabilityCoveragePct)],
         onClick: () => onNavigate('treasury', 'quick', 'tr-quick'),
       },
       receivables: {
@@ -1374,39 +1399,79 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
     [vouchers]
   );
 
+  const monthlyLedgerMovement = useMemo(() => {
+    const fiscalYear = String(profile.fiscalYear);
+    const months = Array.from({ length: 12 }, () => ({
+      cashIn: 0,
+      cashOut: 0,
+      revenue: 0,
+      expense: 0,
+    }));
+
+    for (const voucher of vouchers) {
+      if (voucher.status !== 'permanent' || voucher.voucherType === 'opening' || voucher.voucherType === 'closing') {
+        continue;
+      }
+      const voucherYear = voucher.fiscalYear ? String(voucher.fiscalYear) : voucher.date?.split('/')[0];
+      if (voucherYear !== fiscalYear) continue;
+      const monthIndex = Number(voucher.date?.split('/')[1]) - 1;
+      if (!Number.isInteger(monthIndex) || monthIndex < 0 || monthIndex >= 12) continue;
+
+      for (const line of voucher.lines) {
+        const debit = Math.max(0, Number(line.debit) || 0);
+        const credit = Math.max(0, Number(line.credit) || 0);
+        if (line.accountCode.startsWith('101') || line.accountCode.startsWith('102')) {
+          months[monthIndex].cashIn += debit;
+          months[monthIndex].cashOut += credit;
+        }
+        if (line.accountCode.startsWith('4')) {
+          months[monthIndex].revenue += Math.max(0, credit - debit);
+        } else if (line.accountCode.startsWith('5') || line.accountCode.startsWith('6')) {
+          months[monthIndex].expense += Math.max(0, debit - credit);
+        }
+      }
+    }
+    return months;
+  }, [vouchers, profile.fiscalYear]);
+
+  const visibleLedgerMonths = useMemo(() => {
+    const currentMonth = Math.max(0, Math.min(11, Number(getTodayShamsi().split('/')[1]) - 1));
+    return SHAMSI_MONTHS.slice(Math.max(0, currentMonth - 5), currentMonth + 1);
+  }, []);
+
   const cashFlowChartData: CashFlowDatum[] = useMemo(() => {
     const div = unit === 'IRT' ? 10 : 1;
-    let running = Math.round(financialSnapshot.totalLiquidityIrr / div);
-    return monthlyRevenueBars.slice(-6).map((m) => {
-      const inflow = Math.round(m.amountIrr / div);
-      const outflow = Math.round((m.amountIrr * 0.62) / div);
-      running = Math.max(0, running + inflow - outflow);
+    const currentMonthIndex = Math.max(0, Math.min(11, Number(getTodayShamsi().split('/')[1]) - 1));
+    const yearNetMovement = monthlyLedgerMovement
+      .slice(0, currentMonthIndex + 1)
+      .reduce((sum, month) => sum + month.cashIn - month.cashOut, 0);
+    let running = financialSnapshot.totalLiquidityIrr - yearNetMovement;
+    return visibleLedgerMonths.map((month) => {
+      const movement = monthlyLedgerMovement[Number(month.key) - 1];
+      running += movement.cashIn - movement.cashOut;
       return {
-        month: m.full,
-        ورودی: inflow,
-        خروجی: outflow,
-        مانده: running,
+        month: month.full,
+        ورودی: Math.round(movement.cashIn / div),
+        خروجی: Math.round(movement.cashOut / div),
+        مانده: Math.round(running / div),
       };
     });
-  }, [monthlyRevenueBars, financialSnapshot.totalLiquidityIrr, unit]);
+  }, [monthlyLedgerMovement, visibleLedgerMonths, financialSnapshot.totalLiquidityIrr, unit]);
 
   const pnlBarData: PnlBarDatum[] = useMemo(() => {
     const div = unit === 'IRT' ? 10 : 1;
-    const costRatio =
-      incomeStatement.netSales > 0
-        ? Math.max(0.25, Math.min(0.95, 1 - incomeStatement.netProfit / incomeStatement.netSales))
-        : 0.72;
-    return monthlyRevenueBars.slice(-6).map((m) => {
-      const rev = Math.round(m.amountIrr / div);
-      const exp = Math.round(rev * costRatio);
+    return visibleLedgerMonths.map((month) => {
+      const movement = monthlyLedgerMovement[Number(month.key) - 1];
+      const revenue = Math.round(movement.revenue / div);
+      const expense = Math.round(movement.expense / div);
       return {
-        month: m.full,
-        درآمد: rev,
-        هزینه: exp,
-        سود: Math.max(0, rev - exp),
+        month: month.full,
+        درآمد: revenue,
+        هزینه: expense,
+        سود: revenue - expense,
       };
     });
-  }, [monthlyRevenueBars, incomeStatement.netSales, incomeStatement.netProfit, unit]);
+  }, [monthlyLedgerMovement, visibleLedgerMonths, unit]);
 
   const expensePieData: ExpensePieDatum[] = useMemo(() => {
     const colors = ['#38BDF8', '#34D399', '#F59E0B', '#FB7185', '#A78BFA'];
@@ -1608,13 +1673,13 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
 
   const activeMonthBar = monthlyRevenueBars[hoveredMonthIdx] || monthlyRevenueBars[0];
 
-  const budgetArcPath = useMemo(() => {
-    const pctFrac = Math.max(0.05, Math.min(1, financialSnapshot.budgetCoveragePct / 100));
+  const liabilityCoverageArcPath = useMemo(() => {
+    const pctFrac = Math.max(0.05, Math.min(1, financialSnapshot.liabilityCoveragePct / 100));
     const angle = Math.PI * (1 - pctFrac);
     const endX = (60 + 46 * Math.cos(angle)).toFixed(1);
     const endY = (60 - 46 * Math.sin(angle)).toFixed(1);
     return `M 14 60 A 46 46 0 0 1 ${endX} ${endY}`;
-  }, [financialSnapshot.budgetCoveragePct]);
+  }, [financialSnapshot.liabilityCoveragePct]);
 
   const pinToneClasses = (tone: 'cyan' | 'emerald' | 'amber' | 'coral', isSelected: boolean) => {
     if (isSelected) {
@@ -1637,7 +1702,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
   const breadcrumbText = getBreadcrumbLabel(activeModule, activeSubKey ?? null);
 
   const dashboardBody = (
-    <div className={className ? `${className} space-y-4 pb-2` : 'space-y-4 pb-2'} dir="rtl">
+    <div className={className ? `${className} spatial-stitch-dashboard space-y-4 pb-2` : 'spatial-stitch-dashboard space-y-4 pb-2'} dir="rtl">
       {/* MODULAR LAYOUT CONTROL BAR & PRESERVED BILLION.CO FROSTED TOOLS */}
       <div className={`${STITCH_CARD_SURFACE} rounded-full px-4 py-2 flex flex-wrap items-center justify-between gap-2`}>
         <div className="flex items-center gap-2 min-w-0">
@@ -1746,13 +1811,47 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
         </div>
       </div>
 
+      {bentoEditMode && (
+        <section aria-label="پنل مدیریت پویای ویجت‌ها و نمودارها" className={`${STITCH_CARD_SURFACE} rounded-[24px] p-3 sm:p-4 flex flex-col gap-3`}>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <SlidersHorizontal className="w-4 h-4 text-[#38BDF8] shrink-0" />
+              <h2 className="text-xs font-extrabold text-[#141C27] dark:text-[#F8FAFC] truncate">پنل مدیریت پویای ویجت‌ها و نمودارها</h2>
+            </div>
+            <span className="text-[10px] text-slate-500 dark:text-[#94A3B8] shrink-0 tabular-nums">{toPersianDigits(bentoLayout.filter((w) => !w.hidden).length)} از {toPersianDigits(bentoLayout.length)} ویجت فعال</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
+            {bentoLayout.map((widget, idx) => (
+              <div key={widget.id} className={`${STITCH_SUBCARD_SURFACE} rounded-xl px-2.5 py-2 flex items-center justify-between gap-2 min-w-0 ${widget.hidden ? 'opacity-55' : ''}`}>
+                <div className="min-w-0">
+                  <div className="text-[10.5px] font-bold text-slate-800 dark:text-slate-100 truncate">{widget.label}</div>
+                  <div className="text-[9px] text-slate-500 dark:text-slate-400 mt-0.5">{widget.hidden ? 'مخفی' : 'نمایش'} · {toPersianDigits(widget.span)} ستون</div>
+                </div>
+                <div className="flex items-center gap-0.5 shrink-0">
+                  <button type="button" onClick={() => toggleWidgetHidden(widget.id)} aria-label={widget.hidden ? `نمایش ${widget.label}` : `مخفی کردن ${widget.label}`} title={widget.hidden ? 'نمایش ویجت' : 'مخفی کردن ویجت'} className="w-7 h-7 rounded-lg stitch-glass-btn inline-flex items-center justify-center">
+                    {widget.hidden ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                  </button>
+                  <button type="button" onClick={() => moveWidget(widget.id, -1)} disabled={idx === 0} aria-label={`جابجایی ${widget.label} به قبل`} className="w-7 h-7 rounded-lg stitch-glass-btn inline-flex items-center justify-center disabled:opacity-30">
+                    <ArrowRight className="w-3 h-3" />
+                  </button>
+                  <button type="button" onClick={() => moveWidget(widget.id, 1)} disabled={idx === bentoLayout.length - 1} aria-label={`جابجایی ${widget.label} به بعد`} className="w-7 h-7 rounded-lg stitch-glass-btn inline-flex items-center justify-center disabled:opacity-30">
+                    <ArrowLeft className="w-3 h-3" />
+                  </button>
+                  <button type="button" onClick={() => cycleWidgetSpan(widget.id)} aria-label={`تغییر عرض ${widget.label}`} title="تغییر عرض ویجت" className="min-w-7 h-7 px-1 rounded-lg stitch-glass-btn text-[9px] font-bold tabular-nums">{toPersianDigits(widget.span)}</button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* ASYMMETRIC TWO-ZONE BENTO GRID (Matches stitch-reference/billion.co_1.html) */}
       <div className="grid grid-cols-12 gap-4 items-stretch">
         {/* ZONE A (8 cols): INTERACTIVE SPATIAL COMMAND CENTER */}
         {!getWidgetMeta('command-center').hidden && (
           <section
             style={getWidgetOrderStyle('command-center')}
-            className={`${getBentoSpanClass(getWidgetMeta('command-center').span, false, true)} ${STITCH_CARD_SURFACE} rounded-[26px] p-5 relative overflow-hidden flex flex-col justify-between gap-4 min-h-[455px] ${
+            className={`${getBentoSpanClass(getWidgetMeta('command-center').span, false, true)} spatial-command-center-card ${STITCH_CARD_SURFACE} rounded-[26px] p-5 relative overflow-hidden flex flex-col justify-between gap-4 min-h-[455px] ${
               bentoEditMode ? 'ring-1 ring-cyan-300/50' : ''
             }`}
           >
@@ -1899,7 +1998,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
                   <div className="h-1.5 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
                     <div
                       className="h-full rounded-full bg-gradient-to-l from-cyan-300 to-sky-400"
-                      style={{ width: `${Math.max(12, Math.min(100, financialSnapshot.budgetCoveragePct))}%` }}
+                      style={{ width: `${Math.max(12, Math.min(100, financialSnapshot.liabilityCoveragePct))}%` }}
                     />
                   </div>
                 </div>
@@ -2156,7 +2255,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
                 className={`${STITCH_SUBCARD_SURFACE} rounded-2xl p-3.5 flex flex-col justify-between gap-1 text-right hover:border-cyan-300/45 transition-colors cursor-pointer`}
               >
                 <span className="text-[11px] text-slate-500 dark:text-[#94A3B8]">
-                  سقف نقدینگی / بودجه
+                  نسبت نقدینگی و مطالبات به بدهی‌ها
                 </span>
                 <div className="relative flex flex-col items-center justify-center pt-1">
                   <svg className="w-28 h-16" viewBox="0 0 120 68" aria-hidden="true">
@@ -2169,7 +2268,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
                       strokeDasharray="3 5"
                     />
                     <path
-                      d={budgetArcPath}
+                      d={liabilityCoverageArcPath}
                       fill="none"
                       stroke="#67E8F9"
                       strokeWidth="8"
@@ -2178,7 +2277,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
                     />
                   </svg>
                   <span className="text-lg font-black text-[#00668A] dark:text-[#67E8F9] tabular-nums -mt-5">
-                    {toPersianDigits(financialSnapshot.budgetCoveragePct)}٪
+                    {toPersianDigits(financialSnapshot.liabilityCoveragePct)}٪
                   </span>
                 </div>
               </button>
@@ -2491,6 +2590,37 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
             </section>
           </div>
         )}
+      {!getWidgetMeta('cashflow-forecast').hidden && (
+        <section style={getWidgetOrderStyle('cashflow-forecast')} className={`${getBentoSpanClass(getWidgetMeta('cashflow-forecast').span)} ${STITCH_CARD_SURFACE} rounded-[24px] p-3 sm:p-4 flex flex-col gap-3 ${bentoEditMode ? 'ring-1 ring-cyan-300/50' : ''}`}>
+          {renderWidgetEditBar('cashflow-forecast')}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2"><Activity className="w-4 h-4 text-[#38BDF8]" /><h3 className="text-xs font-extrabold text-slate-900 dark:text-white">پیش‌بینی هوشمند جریان نقدینگی</h3></div>
+            <span className="text-[10px] font-bold text-sky-700 dark:text-sky-300">What-If</span>
+          </div>
+          <div className="stitch-cashflow-simulator"><CashflowSimulatorCard /></div>
+        </section>
+      )}
+
+      {!getWidgetMeta('bank-sms-alerts').hidden && (
+        <section style={getWidgetOrderStyle('bank-sms-alerts')} aria-label="اعلان‌ها و پیامک‌های بانکی" className={`${getBentoSpanClass(getWidgetMeta('bank-sms-alerts').span)} ${STITCH_CARD_SURFACE} rounded-[24px] p-4 flex flex-col justify-between gap-3 ${bentoEditMode ? 'ring-1 ring-cyan-300/50' : ''}`}>
+          {renderWidgetEditBar('bank-sms-alerts')}
+          <div className="flex items-center gap-2">
+            <div className="w-9 h-9 rounded-xl bg-sky-400/15 border border-sky-300/30 text-sky-600 dark:text-sky-300 flex items-center justify-center"><MessageSquareText className="w-4 h-4" /></div>
+            <div className="min-w-0"><h3 className="text-xs font-extrabold text-slate-900 dark:text-white">اعلان‌ها و پیامک‌های بانکی</h3><p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">تبدیل پیامک واقعی بانک به گردش خزانه</p></div>
+          </div>
+          <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">برای جلوگیری از نمایش تراکنش ساختگی، فقط پیامک واردشده توسط کاربر پردازش می‌شود.</p>
+          <button type="button" onClick={() => setBankSmsParserOpen(true)} className="stitch-glass-btn min-h-[44px] rounded-xl px-3 text-xs font-bold text-sky-700 dark:text-sky-300 inline-flex items-center justify-center gap-2"><MessageSquareText className="w-4 h-4" /> تحلیل پیامک بانکی</button>
+        </section>
+      )}
+
+      {!getWidgetMeta('financial-calendar').hidden && (
+        <section style={getWidgetOrderStyle('financial-calendar')} aria-label="تقویم هوشمند مالی و رویدادها" className={`${getBentoSpanClass(getWidgetMeta('financial-calendar').span)} ${STITCH_CARD_SURFACE} rounded-[24px] p-3 sm:p-4 flex flex-col gap-3 ${bentoEditMode ? 'ring-1 ring-cyan-300/50' : ''}`}>
+          {renderWidgetEditBar('financial-calendar')}
+          <div className="flex items-center gap-2"><CalendarDays className="w-4 h-4 text-[#38BDF8]" /><h3 className="text-xs font-extrabold text-slate-900 dark:text-white">تقویم هوشمند مالی و رویدادها</h3></div>
+          <div className="max-h-[520px] overflow-y-auto overscroll-contain"><ChequeCashflowCalendar /></div>
+        </section>
+      )}
+
       </div>
 
       {/* QUICK-ACCESS MODULE CAPSULE BAR */}
@@ -2753,6 +2883,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
         onClose={() => setVisionScannerOpen(false)}
         onCommitted={(msg) => showToast(msg)}
       />
+      <BankSmsParserModal open={bankSmsParserOpen} onClose={() => setBankSmsParserOpen(false)} />
       <MobileQuickEntrySheet
         isOpen={quickSheetOpen}
         onClose={() => setQuickSheetOpen(false)}

@@ -20,7 +20,7 @@ interface ChequeMaturityTimelineProps {
 }
 
 export function classifyChequeMaturity(ch: Cheque): Exclude<ChequeMaturityBucketKey, 'all'> | null {
-  if (ch.status !== 'in_box' && ch.status !== 'deposited') return null;
+  if (ch.nature === 'guarantee' || (ch.status !== 'in_box' && ch.status !== 'deposited')) return null;
   const days = diffShamsiDays(ch.dueDate);
   if (days === null) return null;
   if (days < 0) return 'overdue';

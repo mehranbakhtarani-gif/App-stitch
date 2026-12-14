@@ -98,8 +98,10 @@ export interface CompanyProfile {
   email?: string;
   profilePhotoData?: string;
   companyName: string;
+  registrationNumber?: string;
   economicCode?: string;
   nationalId?: string;
+  taxMemoryId?: string;
   fiscalYear: string;
   currencyUnit: CurrencyUnit;
   role: 'accountant';
@@ -131,6 +133,7 @@ export interface Account {
 }
 
 export type PartyType = 'customer' | 'vendor' | 'both' | 'intermediary';
+export type PartyEntityKind = 'individual' | 'legal';
 
 export type PartyPricingTier = 'standard' | 'wholesale' | 'factory' | 'cash_vip';
 
@@ -140,9 +143,11 @@ export interface Party {
   code: string;
   name: string;
   partyType: PartyType;
+  entityKind?: PartyEntityKind; // حقیقی / حقوقی; optional for backward compatibility
   nationalId?: string;
   economicCode?: string;
   phone?: string;
+  postalCode?: string;
   address?: string;
   creditLimit: number;
   openingBalance: number; // Positive = debtor (بدهکار), Negative = creditor (بستانکار)
@@ -309,6 +314,8 @@ export interface Invoice {
 }
 
 export type ChequeDirection = 'receivable' | 'payable';
+export type ChequeNature = 'ordinary' | 'guarantee';
+export type GuaranteeChequeStatus = 'held' | 'returned' | 'called' | 'expired';
 export type ChequeStatus = 'in_box' | 'deposited' | 'endorsed' | 'cleared' | 'bounced' | 'cancelled';
 
 export interface Cheque {
@@ -317,6 +324,10 @@ export interface Cheque {
   sayadiId: string;
   serial: string;
   direction: ChequeDirection;
+  /** Guarantee instruments are tracked off-ledger; omitted legacy values mean ordinary cheque. */
+  nature?: ChequeNature;
+  /** Separate lifecycle for guarantee instruments; never maps to cheque clearing status. */
+  guaranteeStatus?: GuaranteeChequeStatus;
   partyId: string;
   partyName: string;
   bankName: string;

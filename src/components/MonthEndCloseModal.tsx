@@ -133,7 +133,7 @@ export const MonthEndCloseModal: React.FC<MonthEndCloseModalProps> = ({
       if (inv.status === 'cancelled' || inv.invoiceType !== 'sale') continue;
       if (fyPrefix && inv.date && !inv.date.startsWith(fyPrefix)) continue;
       const link = moadianLinks[inv.id];
-      if (!link || link.submissionStatus === 'ready') {
+      if (!link || link.submissionStatus === 'not_submitted' || link.submissionStatus === 'ready') {
         unsubmittedMoadian += 1;
       }
     }

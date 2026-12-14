@@ -60,7 +60,6 @@ import {
 } from '../lib/smartIntelligence';
 import {
   buildSmsUrl,
-  generateMoadianTaxId22,
 } from '../lib/apexExtensions';
 import { detectInvoiceEntryAnomalies } from '../lib/offlineIntelligence';
 import {
@@ -68,6 +67,7 @@ import {
   buildWhatsAppShareUrl,
   exportToCsv,
   formatInvoiceShareText,
+  formatCompactMoney,
   formatMoney,
   formatNumber,
   formatWeight,
@@ -78,7 +78,8 @@ import {
 } from '../shared/format';
 import { fuzzyFilterAndRank, normalizeFuzzyText } from '../lib/fuzzySearch';
 import { isValidJalaliDate } from '../shared/jalaliCalendar';
-import { mulQtyByIrr, parseUiIrrDraftOrZero, percentOfIrr } from '../shared/moneyMath';
+import { addIrr, mulQtyByIrr, parseUiIrrDraftOrZero, percentOfIrr } from '../shared/moneyMath';
+import { computeFinancialForecast } from '../lib/financialForecastEngine';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { useVirtualList } from '../hooks/useVirtualList';
 import { usePinnedRows } from '../hooks/usePinnedRows';
@@ -216,6 +217,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
   const {
     invoices,
     vouchers,
+    trialBalance,
     accounts,
     parties,
     products,
@@ -232,6 +234,31 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
     showToast,
   } = useAccounting();
   const unit = profile.currencyUnit;
+  const currentShamsiMonth = useMemo(() => getTodayShamsi().slice(0, 7), []);
+  const currentMonthSales = useMemo(
+    () => invoices.filter((inv) => inv.date.slice(0, 7) === currentShamsiMonth && inv.invoiceType === 'sale' && inv.status !== 'cancelled'),
+    [invoices, currentShamsiMonth]
+  );
+  const currentMonthSalesIrr = useMemo(
+    () => currentMonthSales.reduce((sum, inv) => addIrr(sum, inv.grandTotal), 0),
+    [currentMonthSales]
+  );
+  const currentMonthInvoiceCount = currentMonthSales.length;
+  const invoiceCashflowForecast = useMemo(
+    () => computeFinancialForecast({ trialBalance, vouchers, invoices, cheques, products }),
+    [trialBalance, vouchers, invoices, cheques, products]
+  );
+  const invoiceForecast30 = invoiceCashflowForecast.horizons[0];
+  const invoiceForecastInflow = addIrr(
+    invoiceForecast30.scheduledChequeInflowIrr,
+    invoiceForecast30.expectedArCollectionIrr,
+    Math.round(invoiceForecast30.projectedSalesIrr * 0.35)
+  );
+  const invoiceForecastOutflow = addIrr(
+    invoiceForecast30.scheduledChequeOutflowIrr,
+    invoiceForecast30.expectedApPaymentIrr,
+    Math.round(invoiceForecast30.projectedPurchasesIrr * 0.35)
+  );
   const prefersReducedMotion = Boolean(useReducedMotion());
   const { effectiveTier: perfTier } = useAdaptivePerformance();
   const { settings: printSettings, updateSettings: updatePrintSettings } = useInvoiceSettings();
@@ -1154,6 +1181,27 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
     [typeScopedInvoices, attentionMap]
   );
 
+  const mobileMoadianQueue = useMemo(
+    () =>
+      invoices
+        .filter((inv) => inv.invoiceType === 'sale' && inv.status !== 'cancelled')
+        .sort((a, b) => b.date.localeCompare(a.date) || b.invoiceNumber.localeCompare(a.invoiceNumber))
+        .slice(0, 3),
+    [invoices]
+  );
+
+  const mobileMoadianCounts = useMemo(() => {
+    const sales = invoices.filter((inv) => inv.invoiceType === 'sale' && inv.status !== 'cancelled');
+    return {
+      total: sales.length,
+      locallyRecorded: sales.filter((inv) => moadianLinks[inv.id]?.submissionStatus === 'sent').length,
+      ready: sales.filter((inv) => moadianLinks[inv.id]?.submissionStatus === 'ready').length,
+      notSubmitted: sales.filter((inv) => !moadianLinks[inv.id] || moadianLinks[inv.id]?.submissionStatus === 'not_submitted').length,
+    };
+  }, [invoices, moadianLinks]);
+
+
+
   const inspectedInvoice = useMemo(
     () => (inspectedInvoiceId ? invoices.find((i) => i.id === inspectedInvoiceId) ?? null : null),
     [invoices, inspectedInvoiceId]
@@ -1582,16 +1630,12 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
     }, 100);
     const seq = Math.max(101, maxExistingSeq + 1);
     const invoiceNumber = `${numberPrefix}${seq}`;
-    const taxId22 = generateMoadianTaxId22(invoiceNumber, date, profile.economicCode);
-    const taxSerial = taxId22;
-
     const selectedBroker = brokerParties.find((b) => b.id === intermediaryId);
 
     setIsSavingInvoice(true);
     try {
       const createdInvoice = await createInvoice({
         invoiceNumber,
-        taxSerial,
         invoiceType,
         date,
         partyId: party.id,
@@ -1640,37 +1684,14 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
         });
       }
 
-      // Record Moadian 22-char Tax ID & optional corrective linkage
+      // Keep local tracking explicit: no tax-authority submission occurs here.
       if (createdInvoice?.id) {
-        if (correctiveRefInvoice) {
-          const parentTaxId =
-            moadianLinks[correctiveRefInvoice.id]?.taxId22 ||
-            generateMoadianTaxId22(
-              correctiveRefInvoice.invoiceNumber,
-              correctiveRefInvoice.date,
-              profile.economicCode
-            );
-          upsertMoadianMeta(createdInvoice.id, {
-            taxId22,
-            submissionStatus: 'ready',
-            subject: 'corrective',
-            referenceInvoiceId: correctiveRefInvoice.id,
-            referenceTaxId22: parentTaxId,
-          });
-          upsertMoadianMeta(correctiveRefInvoice.id, {
-            ...(moadianLinks[correctiveRefInvoice.id] || {
-              taxId22: parentTaxId,
-              subject: 'original' as const,
-            }),
-            submissionStatus: 'corrected',
-          });
-        } else {
-          upsertMoadianMeta(createdInvoice.id, {
-            taxId22,
-            submissionStatus: 'ready',
-            subject: invoiceType === 'sale_return' ? 'return' : 'original',
-          });
-        }
+        upsertMoadianMeta(createdInvoice.id, {
+          taxId22: '',
+          submissionStatus: 'not_submitted',
+          subject: correctiveRefInvoice ? 'corrective' : invoiceType === 'sale_return' ? 'return' : 'original',
+          ...(correctiveRefInvoice ? { referenceInvoiceId: correctiveRefInvoice.id } : {}),
+        });
       }
 
       setCorrectiveRefInvoice(null);
@@ -1720,14 +1741,12 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
       }
     }
 
-    const existingTaxId =
-      moadianLinks[inv.id]?.taxId22 ||
-      generateMoadianTaxId22(inv.invoiceNumber, inv.date, profile.economicCode);
+    const existingTaxId = moadianLinks[inv.id]?.taxId22 || inv.taxSerial || '';
     upsertMoadianMeta(inv.id, {
       taxId22: existingTaxId,
-      submissionStatus: 'cancelled',
+      submissionStatus: 'not_submitted',
       subject: 'cancellation',
-      referenceTaxId22: existingTaxId,
+      ...(existingTaxId ? { referenceTaxId22: existingTaxId } : {}),
     });
   };
 
@@ -1905,7 +1924,110 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
         optimizeLabel="بازنشانی لیست مجازی"
         onDismiss={dismissMemoryAlert}
       />
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+      <section aria-label="خلاصه فروش و وضعیت مودیان" className="lg:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">فاکتورهای فروش و سامانه مودیان</h1>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">جمع فروش ماه جاری · {toPersianDigits(currentShamsiMonth)} · {toPersianDigits(currentMonthInvoiceCount)} فاکتور</p>
+          </div>
+          <div className="flex items-center gap-1 shrink-0">
+            <span className={`px-2 py-1 rounded-full border text-[9px] font-bold ${needsActionCount > 0 ? 'bg-amber-500/10 border-amber-400/30 text-amber-700 dark:text-amber-300' : 'bg-emerald-500/10 border-emerald-400/30 text-emerald-700 dark:text-emerald-300'}`}>
+              {needsActionCount > 0 ? `${toPersianDigits(needsActionCount)} مورد نیازمند اقدام` : 'بدون مورد نیازمند اقدام'}
+            </span>
+            <GlisseMenu aria-label="ابزارها و خروجی‌های فاکتور" align="end" items={[
+              { label: 'فاکتورهای رزرو', icon: <Bookmark className="w-4 h-4" />, onSelect: () => setShowReservedDrawer((p) => !p) },
+              { label: 'صدور صورتحساب تجمیعی', icon: <FileSpreadsheet className="w-4 h-4" />, onSelect: () => setShowConsolidatedModal(true) },
+              { label: 'خروجی اکسل (CSV)', icon: <Download className="w-4 h-4" />, onSelect: handleExportCsv },
+              { label: 'ثبت فاکتور خرید (F4)', icon: <Plus className="w-4 h-4" />, onSelect: () => openComposerWithType('purchase') },
+              { label: 'ثبت سریع ۱۵ ثانیه‌ای', icon: <Zap className="w-4 h-4" />, onSelect: () => setQuickEntrySheetOpen(true) },
+            ]} />
+          </div>
+        </div>
+        <div className="text-center py-1">
+          <span className="block text-[10px] text-slate-500 dark:text-[#94A3B8]">مجموع فاکتورهای فروش</span>
+          <strong className="block mt-1 text-[22px] leading-tight font-black tracking-tight tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(currentMonthSalesIrr, unit)}</strong>
+        </div>
+        <div className="grid grid-cols-2 gap-2" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
+          <GlisseButton type="button" size="md" variant="filled" tint="#0284c7" icon={<Plus className="w-4 h-4" />} className="min-h-[44px] whitespace-nowrap" onClick={() => openComposerWithType('sale')}>صدور فاکتور جدید</GlisseButton>
+          <GlisseButton type="button" size="md" variant="glass" icon={<FileCheck2 className="w-4 h-4" />} className="min-h-[44px] whitespace-nowrap" onClick={() => { setOnlyNeedsAction(true); setFilterType('sale'); setSearch(''); }}>پیگیری مودیان</GlisseButton>
+        </div>
+      </section>
+
+      <section aria-label="کارپوشه سامانه مودیان" className="lg:hidden glass-panel rounded-[22px] border border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <span className="block text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9]">کارپوشه سامانه مودیان</span>
+            <h2 className="mt-1 text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">پیگیری صورتحساب‌های فروش</h2>
+            <p className="mt-0.5 text-[9px] text-slate-500 dark:text-[#94A3B8]">وضعیت‌های زیر، ثبت داخلی برنامه‌اند و به‌معنای تأیید سازمان امور مالیاتی نیستند.</p>
+          </div>
+          <span className="shrink-0 rounded-full border border-sky-400/30 bg-sky-400/10 px-2 py-1 text-[9px] font-bold text-sky-700 dark:text-sky-300">{toPersianDigits(mobileMoadianCounts.total)} صورتحساب</span>
+        </div>
+        <div className="grid grid-cols-3 gap-1.5">
+          <div className="glass-subcard min-w-0 rounded-xl p-2">
+            <span className="block text-[8px] text-slate-500 dark:text-[#94A3B8]">ثبت ارسال محلی</span>
+            <strong className="mt-1 block text-base font-black tabular-nums text-emerald-700 dark:text-emerald-300">{toPersianDigits(mobileMoadianCounts.locallyRecorded)}</strong>
+          </div>
+          <div className="glass-subcard min-w-0 rounded-xl p-2">
+            <span className="block text-[8px] text-slate-500 dark:text-[#94A3B8]">آماده ارسال</span>
+            <strong className="mt-1 block text-base font-black tabular-nums text-amber-700 dark:text-amber-300">{toPersianDigits(mobileMoadianCounts.ready)}</strong>
+          </div>
+          <div className="glass-subcard min-w-0 rounded-xl p-2">
+            <span className="block text-[8px] text-slate-500 dark:text-[#94A3B8]">ارسال‌نشده</span>
+            <strong className="mt-1 block text-base font-black tabular-nums text-[#00668A] dark:text-[#67E8F9]">{toPersianDigits(mobileMoadianCounts.notSubmitted)}</strong>
+          </div>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          {mobileMoadianQueue.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-slate-300/70 p-3 text-center text-[10px] text-slate-500 dark:border-white/10 dark:text-[#94A3B8]">هنوز صورتحساب فروش فعالی برای پیگیری ثبت نشده است.</p>
+          ) : mobileMoadianQueue.map((inv) => {
+            const localStatus = moadianLinks[inv.id]?.submissionStatus;
+            const statusLabel = localStatus === 'sent'
+              ? 'ثبت ارسال در برنامه'
+              : localStatus === 'ready'
+                ? 'آماده ارسال'
+                : localStatus === 'corrected'
+                  ? 'اصلاح‌شده در ثبت محلی'
+                  : localStatus === 'cancelled'
+                    ? 'ابطال‌شده در ثبت محلی'
+                    : 'ارسال‌نشده';
+            const statusTone = localStatus === 'sent' ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border-emerald-400/25' : 'text-amber-700 dark:text-amber-300 bg-amber-500/10 border-amber-400/25';
+            return (
+              <article key={inv.id} className="glass-subcard rounded-xl border border-white/10 p-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="truncate font-code text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9]">{inv.invoiceNumber}</span>
+                  <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-bold ${statusTone}`}>{statusLabel}</span>
+                </div>
+                <div className="mt-1 truncate text-xs font-bold text-[#141C27] dark:text-[#F8FAFC]">{inv.partyName || 'طرف‌حساب ثبت‌نشده'}</div>
+                <div className="mt-1 flex items-center justify-between gap-2 text-[9px] text-slate-500 dark:text-[#94A3B8]">
+                  <span>{toPersianDigits(inv.date)}</span>
+                  <span className="truncate">{inv.taxSerial ? `شناسه مالیاتی: ${inv.taxSerial}` : 'شناسه مالیاتی ثبت نشده'}</span>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <GlisseButton type="button" size="md" variant="filled" tint="#0284c7" icon={<FileCheck2 className="w-4 h-4" />} className="min-h-[44px] whitespace-nowrap" onClick={() => { setOnlyNeedsAction(true); setFilterType('sale'); setSearch(''); }}>
+          مشاهده صورتحساب‌های نیازمند اقدام
+        </GlisseButton>
+      </section>
+
+      <section aria-label="پیش‌بینی جریان نقدینگی فاکتورها" className="lg:hidden glass-panel rounded-[22px] p-3 flex flex-col gap-2 no-print">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h2 className="text-xs font-extrabold text-[#141C27] dark:text-[#F8FAFC]">پیش‌بینی جریان نقدینگی</h2>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-0.5">بر پایه دفتر، فاکتورها و سررسید چک‌ها</p>
+          </div>
+          <span className="px-2.5 py-1 rounded-full bg-sky-400/15 border border-cyan-300/30 text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9] shrink-0">۳۰ روز</span>
+        </div>
+        <div className="grid grid-cols-3 gap-1.5" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
+          <div className="glass-subcard rounded-xl p-1.5 min-w-0"><span className="block text-[8px] text-slate-500 dark:text-[#94A3B8]">ورودی برآوردی</span><strong className="block mt-0.5 text-[10px] font-extrabold tabular-nums text-emerald-700 dark:text-emerald-300 truncate">{formatCompactMoney(invoiceForecastInflow, unit)}</strong></div>
+          <div className="glass-subcard rounded-xl p-1.5 min-w-0"><span className="block text-[8px] text-slate-500 dark:text-[#94A3B8]">خروجی برآوردی</span><strong className="block mt-0.5 text-[10px] font-extrabold tabular-nums text-amber-700 dark:text-amber-300 truncate">{formatCompactMoney(invoiceForecastOutflow, unit)}</strong></div>
+          <div className="glass-subcard rounded-xl p-1.5 min-w-0"><span className="block text-[8px] text-slate-500 dark:text-[#94A3B8]">مانده پیش‌بینی</span><strong className={`block mt-0.5 text-[10px] font-extrabold tabular-nums truncate ${invoiceForecast30.liquidityWarning ? 'text-rose-600 dark:text-rose-300' : 'text-[#00668A] dark:text-[#67E8F9]'}`}>{formatCompactMoney(invoiceForecast30.projectedEndingCashIrr, unit)}</strong></div>
+        </div>
+        <p className="text-[9px] text-slate-500 dark:text-[#94A3B8]">برآورد تحلیلی و غیرقطعی؛ بدون ثبت سند یا تغییر مانده حساب‌ها.</p>
+      </section>
+
+      <div className="hidden lg:flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
         <div>
           <h1 className="text-xl font-extrabold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
             خرید، فروش چندواحدی نخ، پیش‌فاکتور و سامانه مودیان
@@ -1921,7 +2043,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
             variant={reservedInvoices.length > 0 ? 'filled' : 'glass'}
             tint={reservedInvoices.length > 0 ? '#d97706' : undefined}
             icon={<Bookmark className="w-4 h-4" />}
-            className="whitespace-nowrap"
+            className="min-h-[44px] whitespace-nowrap"
             onClick={() => setShowReservedDrawer((p) => !p)}
           >
             فاکتورهای رزرو ({toPersianDigits(reservedInvoices.length)})
@@ -1983,7 +2105,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
             <button
               type="button"
               onClick={() => setShowReservedDrawer(false)}
-              className="p-1.5 rounded-xl glass-pill text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
+              className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl glass-pill text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -2022,7 +2144,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     <button
                       type="button"
                       onClick={() => handleDeleteReservedInvoice(res.id)}
-                      className="p-1.5 rounded-xl text-slate-500 dark:text-[#94A3B8] hover:text-rose-600 dark:hover:text-[#FB7185] cursor-pointer"
+                      className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-slate-500 dark:text-[#94A3B8] hover:text-rose-600 dark:hover:text-[#FB7185] cursor-pointer"
                       title="حذف فاکتور رزرو"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -2135,7 +2257,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
           }}
           className={
             zenMode
-              ? 'fixed inset-0 z-[72] overflow-y-auto spatial-canvas-bg p-4 sm:p-6 no-print'
+              ? 'fixed inset-0 z-[72] overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch] spatial-canvas-bg p-4 sm:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] no-print'
               : 'glass-panel active-card-glow rounded-[24px] overflow-hidden no-print'
           }
         >
@@ -2147,7 +2269,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
             }
           >
           {/* Holoo Apex 9.6 Classic Window Title Bar */}
-          <div className="px-5 py-3.5 bg-[#0B131E]/95 text-[#F8FAFC] border-b border-cyan-300/20 flex flex-wrap items-center justify-between gap-3">
+          <div className="px-3 sm:px-5 py-3.5 bg-[#0B131E]/95 text-[#F8FAFC] border-b border-cyan-300/20 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-xs">
               <div className="w-7 h-7 rounded-xl bg-sky-400/15 border border-cyan-300/35 flex items-center justify-center shrink-0">
                 <FileCheck2 className="w-4 h-4 text-[#67E8F9]" />
@@ -2213,14 +2335,14 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 onClick={() => {
                   void requestCloseInvoiceComposer();
                 }}
-                className="p-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
           </div>
 
-          <div className="p-5 space-y-4">
+          <div className="p-3 sm:p-5 space-y-4">
             {/* Multi-Device Concurrent Edit Warning */}
             {invoiceConflictingDevices.length > 0 && (
               <div className="p-3 rounded-2xl bg-amber-50/85 dark:bg-amber-400/12 border border-amber-300/70 dark:border-amber-400/35 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
@@ -2258,7 +2380,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
             {/* Multimodal Gemini AI Invoice / Proforma Scanner + Persian Voice Input */}
             {showAiScanner && (
               <div className="p-3.5 rounded-2xl glass-subcard border-[#00668A]/30 dark:border-cyan-300/30 space-y-2.5 text-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2">
                   <div className="font-bold text-[#00668A] dark:text-[#67E8F9] flex items-center gap-1.5">
                     <Sparkles className="w-4 h-4" />
                     <span>تکمیل خودکار فاکتور از صدا، پیام واتساپ مشتری یا عکس فاکتور کاغذی (AI)</span>
@@ -3155,7 +3277,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                           onClick={() =>
                             setDraftItems((prev) => prev.filter((_, i) => i !== idx))
                           }
-                          className="p-1 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded"
+                          className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded"
                           title="حذف ردیف"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -3955,7 +4077,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                           type="button"
                           onClick={() => handleDeleteCustomPreset(preset.id)}
                           title="حذف فیلتر ذخیره‌شده"
-                          className="p-1 text-slate-500 dark:text-[#94A3B8] hover:text-rose-500 dark:hover:text-[#FB7185] cursor-pointer shrink-0"
+                          className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-slate-500 dark:text-[#94A3B8] hover:text-rose-500 dark:hover:text-[#FB7185] cursor-pointer shrink-0"
                         >
                           <X className="w-3 h-3" />
                         </button>
@@ -4002,7 +4124,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     <button
                       type="button"
                       onClick={() => setShowSavePresetInput(false)}
-                      className="p-1 text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer shrink-0"
+                      className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer shrink-0"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -4109,9 +4231,9 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
         >
         <div
           ref={invoiceVirtualList.containerRef}
-          className={`${invoiceListViewMode === 'cards' ? 'hidden ' : ''}apex-autohide-scroll overflow-x-auto max-h-[640px] overflow-y-auto`}
+          className={`${invoiceListViewMode === 'cards' ? 'hidden ' : ''}apex-autohide-scroll overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] max-h-[640px] overflow-y-auto`}
         >
-          <table className="w-full text-right border-collapse">
+          <table className="w-full min-w-[980px] text-right border-collapse">
             <thead className="sticky top-0 z-10">
               <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-xs text-slate-600 dark:text-[#94A3B8]">
                 <th className={`${tableDensity === 'compact' ? 'py-2 px-2.5' : 'py-3 px-3'} w-9 text-center`}>
@@ -4508,7 +4630,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                                 <span>{inv.taxSerial || (isProforma ? 'بدون کد مالیاتی' : '-')}</span>
                                 {attention?.missingMoadian && (
                                   <span className="font-sans font-semibold text-amber-700 dark:text-amber-400">
-                                    · آماده ارسال مودیان
+                                    · نیازمند بررسی وضعیت مودیان
                                   </span>
                                 )}
                               </div>
@@ -4707,7 +4829,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                                         setInspectorAutoSettle(true);
                                         setInspectedInvoiceId(inv.id);
                                       }}
-                                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer"
+                                      className="inline-flex min-h-[40px] items-center gap-1 px-2.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer"
                                     >
                                       <Wallet className="w-3.5 h-3.5" />
                                       <span>تسویه سریع نسیه</span>
@@ -4721,7 +4843,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                                       setSwipedInvoiceId(null);
                                       showToast('خلاصه فاکتور برای ارسال در واتساپ آماده شد.');
                                     }}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-700 hover:bg-teal-600 text-white font-semibold cursor-pointer"
+                                    className="inline-flex min-h-[40px] items-center gap-1 px-2.5 py-2 rounded-lg bg-teal-700 hover:bg-teal-600 text-white font-semibold cursor-pointer"
                                   >
                                     <MessageSquare className="w-3.5 h-3.5" />
                                     <span>ارسال واتساپ</span>
@@ -5262,8 +5384,8 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
 
       {/* Customizable Official Printable & Shareable Invoice Modal */}
       {printInvoice && printShare && typeof document !== 'undefined' && createPortal(
-        <div dir="rtl" className="apex-invoice-print-portal fixed inset-0 z-[80] flex items-start justify-center bg-[#0B131E]/80 backdrop-blur-md p-3 md:p-6 overflow-y-auto">
-          <div className="w-full max-w-5xl space-y-3 my-auto">
+        <div dir="rtl" className="apex-invoice-print-portal fixed inset-0 z-[80] flex items-start justify-center bg-[#0B131E]/80 backdrop-blur-md p-2 sm:p-3 md:p-6 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] overflow-x-hidden overflow-y-auto overscroll-y-contain">
+          <div className="w-full min-w-0 max-w-5xl space-y-3 my-0 sm:my-auto">
             {/* Top Live Customizer & Quick Actions Bar (no-print) */}
             <div className="glass-panel active-card-glow rounded-[22px] p-3.5 space-y-3 no-print">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -5285,7 +5407,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     {UNIT_MODE_LABELS[printSettings.unitDisplayMode].title}
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                   <MessengerShareActions
                     text={printShare.text}
                     phone={printParty?.phone}
@@ -5327,15 +5449,15 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                       const url = URL.createObjectURL(blob);
                       const a = document.createElement('a');
                       a.href = url;
-                      a.download = `moadian-${printInvoice.invoiceNumber}.json`;
+                      a.download = `moadian-draft-${printInvoice.invoiceNumber}.json`;
                       a.click();
                       URL.revokeObjectURL(url);
-                      showToast(`فایل JSON سامانه مودیان فاکتور ${printInvoice.invoiceNumber} دانلود شد.`);
+                      showToast(`پیش‌نویس داخلی JSON فاکتور ${printInvoice.invoiceNumber} دانلود شد؛ این فایل برای ارسال رسمی تأیید نشده است.`);
                     }}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl glass-pill text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
-                    <span>JSON مودیان</span>
+                    <span>JSON پیش‌نویس مودیان</span>
                   </button>
                   <button
                     type="button"
@@ -5348,7 +5470,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                   <button
                     type="button"
                     onClick={() => setPrintInvoice(null)}
-                    className="p-1.5 rounded-xl glass-pill text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
+                    className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl glass-pill text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
                     aria-label="بستن"
                   >
                     <X className="w-4 h-4" />
@@ -5557,12 +5679,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                       <div className="text-[10.5px] opacity-95">
                         شناسه ۲۲ رقمی مودیان:{' '}
                         <strong>
-                          {moadianLinks[printInvoice.id]?.taxId22 ||
-                            generateMoadianTaxId22(
-                              printInvoice.invoiceNumber,
-                              printInvoice.date,
-                              profile.economicCode
-                            )}
+                          {moadianLinks[printInvoice.id]?.taxId22 || printInvoice.taxSerial || 'ثبت نشده'}
                         </strong>
                       </div>
                     )}
@@ -5576,12 +5693,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     <div className="bg-white p-1 rounded border border-slate-300 shrink-0">
                       <MoadianQrCode
                         value={`MOADIAN|${
-                          moadianLinks[printInvoice.id]?.taxId22 ||
-                          generateMoadianTaxId22(
-                            printInvoice.invoiceNumber,
-                            printInvoice.date,
-                            profile.economicCode
-                          )
+                          moadianLinks[printInvoice.id]?.taxId22 || printInvoice.taxSerial || ''
                         }|${profile.economicCode || ''}|${printInvoice.grandTotal}|${printInvoice.date}`}
                         size={64}
                       />
@@ -5657,7 +5769,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
 
                 return (
                   <div className="overflow-x-auto">
-                    <table className="w-full text-right text-xs border border-slate-300 border-collapse">
+                    <table className="w-full min-w-[760px] text-right text-xs border border-slate-300 border-collapse">
                       <thead>
                         <tr className="bg-slate-100 border-b border-slate-300 text-slate-700">
                           {activeCols.map((col, colIdx) => (

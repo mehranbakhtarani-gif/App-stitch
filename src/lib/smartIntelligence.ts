@@ -318,10 +318,10 @@ export function computeCashFlowLiquidityRadar(params: {
   const today = params.todayShamsi || getTodayShamsi();
   const todayIdx = shamsiToRoughDayIndex(today);
   const activeCheques = params.cheques.filter(
-    (c) => c.status === 'in_box' || c.status === 'deposited'
+    (c) => c.nature !== 'guarantee' && (c.status === 'in_box' || c.status === 'deposited')
   );
   const bouncedChequesTotal = params.cheques
-    .filter((c) => c.status === 'bounced')
+    .filter((c) => c.nature !== 'guarantee' && c.status === 'bounced')
     .reduce((s, c) => s + c.amount, 0);
 
   const makeHorizon = (days: 7 | 14 | 30, label: string): LiquidityHorizonPoint => {
@@ -492,7 +492,7 @@ export function computePartyInvoiceIntelligence(params: {
   const creditUtilizationPct =
     party.creditLimit > 0 ? Math.round((Math.max(0, projected) / party.creditLimit) * 100) : 0;
 
-  const bounced = cheques.filter((c) => c.partyId === party.id && c.status === 'bounced');
+  const bounced = cheques.filter((c) => c.nature !== 'guarantee' && c.partyId === party.id && c.status === 'bounced');
   const bouncedChequesTotal = bounced.reduce((s, c) => s + c.amount, 0);
   const openCreditInvoices = invoices.filter(
     (inv) =>
@@ -854,7 +854,7 @@ export function buildCopilotFinancialSnapshot(params: {
       name: p.name,
       balanceIrr: partyBalances.get(p.id) ?? 0,
       creditLimitIrr: p.creditLimit,
-      bouncedChequesCount: cheques.filter((c) => c.partyId === p.id && c.status === 'bounced').length,
+      bouncedChequesCount: cheques.filter((c) => c.nature !== 'guarantee' && c.partyId === p.id && c.status === 'bounced').length,
     }))
     .filter((x) => x.balanceIrr > 0)
     .sort((a, b) => b.balanceIrr - a.balanceIrr)
@@ -947,15 +947,15 @@ export function buildCopilotFinancialSnapshot(params: {
 
   // Cheques breakdown (overdue, upcoming 7d, bounced list)
   const overdueCheques = cheques.filter(
-    (c) => (c.status === 'in_box' || c.status === 'deposited') && shamsiToRoughDayIndex(c.dueDate) < todayDayIdx
+    (c) => c.nature !== 'guarantee' && (c.status === 'in_box' || c.status === 'deposited') && shamsiToRoughDayIndex(c.dueDate) < todayDayIdx
   );
   const upcoming7dCheques = cheques.filter((c) => {
-    if (c.status !== 'in_box' && c.status !== 'deposited') return false;
+    if (c.nature === 'guarantee' || (c.status !== 'in_box' && c.status !== 'deposited')) return false;
     const diff = shamsiToRoughDayIndex(c.dueDate) - todayDayIdx;
     return diff >= 0 && diff <= 7;
   });
   const bouncedChequesList = cheques
-    .filter((c) => c.status === 'bounced')
+    .filter((c) => c.nature !== 'guarantee' && c.status === 'bounced')
     .slice(0, 5)
     .map((c) => ({ partyName: c.partyName, amountIrr: c.amount, dueDate: c.dueDate, sayadiId: c.sayadiId }));
 
@@ -1087,7 +1087,7 @@ export function buildCopilotFinancialSnapshot(params: {
     partyType: p.partyType,
     balanceIrr: partyBalances.get(p.id) ?? 0,
     creditLimitIrr: p.creditLimit,
-    bouncedChequesCount: cheques.filter((c) => c.partyId === p.id && c.status === 'bounced').length,
+    bouncedChequesCount: cheques.filter((c) => c.nature !== 'guarantee' && c.partyId === p.id && c.status === 'bounced').length,
   }));
   const entityProducts = products.slice(0, 60).map((p) => {
     const forecast = invIntel.get(p.id);
@@ -1161,8 +1161,8 @@ export function buildCopilotFinancialSnapshot(params: {
       cancelledInvoices: cancelledInvoicesCount,
       productsTotal: products.length,
       partiesTotal: parties.length,
-      activeCheques: cheques.filter((c) => c.status === 'in_box' || c.status === 'deposited').length,
-      bouncedCheques: cheques.filter((c) => c.status === 'bounced').length,
+      activeCheques: cheques.filter((c) => c.nature !== 'guarantee' && (c.status === 'in_box' || c.status === 'deposited')).length,
+      bouncedCheques: cheques.filter((c) => c.nature !== 'guarantee' && c.status === 'bounced').length,
       openSalesOrders: effectiveOpenOrders,
       dispatchedUninvoicedOrders: effectiveDispatchedOrders,
       openImportDossiers: effectiveOpenImports,

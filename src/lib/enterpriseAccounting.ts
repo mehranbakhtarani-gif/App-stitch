@@ -983,13 +983,9 @@ export function buildMoadianInvoiceJson(
   party?: Party
 ): string {
   const cleanTaxSerial = (invoice.taxSerial || '').trim().toUpperCase();
-  const taxid = /^[A-Z0-9]{22}$/.test(cleanTaxSerial)
-    ? cleanTaxSerial
-    : generateMoadianTaxId22(
-        invoice.invoiceNumber,
-        invoice.date,
-        profile.economicCode || profile.nationalId
-      );
+  // A 22-character shape check cannot prove that the tax authority issued this ID.
+  // Never synthesize an official-looking identifier for an export.
+  const taxid = /^[A-Z0-9]{22}$/.test(cleanTaxSerial) ? cleanTaxSerial : '';
   const ins =
     invoice.status === 'cancelled'
       ? 3 // 3=ابطالی
@@ -1005,8 +1001,15 @@ export function buildMoadianInvoiceJson(
   const setm = creditAmt > 0 && paidNonCredit > 0 ? 3 : creditAmt > 0 ? 2 : 1;
 
   const payload = {
-    schema: 'IR-MOADIAN-TPIS-V2',
+    schema: 'INTERNAL-MOADIAN-DRAFT-NOT-OFFICIAL',
     generatedAt: new Date().toISOString(),
+    submissionReady: false,
+    submissionStatus: 'not_submitted',
+    limitations: [
+      'این فایل پیش‌نویس داخلی است و قالب رسمی تأییدشده سامانه مودیان نیست.',
+      'ارسال به سامانه مودیان یا دریافت شناسه مالیاتی معتبر از این فایل انجام نمی‌شود.',
+      'شناسه مالیاتی فقط در صورت ثبت دستی شناسه واقعی و صادرشده توسط مرجع، درج می‌شود.',
+    ],
     header: {
       taxid,
       indatim: invoice.date,
@@ -1014,7 +1017,7 @@ export function buildMoadianInvoiceJson(
       inno: invoice.invoiceNumber,
       inp: 1, // الگوی فروش کالا
       ins,
-      tins: profile.economicCode || profile.nationalId || '411589203411',
+      tins: profile.economicCode || profile.nationalId || '',
       sellerName: profile.companyName,
       tinb: party?.economicCode || party?.nationalId || '',
       buyerName: invoice.partyName,

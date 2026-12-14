@@ -40,7 +40,7 @@ export const CashflowSimulatorCard: React.FC = () => {
     ];
 
     const openCheques = cheques.filter(
-      (c) => c.status !== 'cleared' && c.status !== 'cancelled' && c.status !== 'endorsed'
+      (c) => c.nature !== 'guarantee' && c.status !== 'cleared' && c.status !== 'cancelled' && c.status !== 'endorsed'
     );
 
     const points = horizons.map((h) => {

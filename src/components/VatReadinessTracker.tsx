@@ -61,7 +61,7 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
           missingEconomicCode.push(inv);
         }
         const link = moadianLinks[inv.id];
-        if (!link || link.submissionStatus === 'ready') {
+        if (!link || link.submissionStatus === 'not_submitted' || link.submissionStatus === 'ready') {
           unsubmittedMoadian.push(inv);
         }
       } else if (inv.invoiceType === 'sale_return') {
@@ -97,11 +97,11 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
       {
         id: 'moadian-sent',
         passed: unsubmittedMoadian.length === 0,
-        label: 'ارسال فاکتورهای فروش رسمی فصل به سامانه مودیان',
+        label: 'ثبت وضعیت ارسال فاکتورهای فروش رسمی فصل در پرونده مودیان',
         detail:
           unsubmittedMoadian.length === 0
-            ? 'همه فاکتورهای فروش این فصل ارسال شده‌اند'
-            : `${toPersianDigits(unsubmittedMoadian.length)} فاکتور فروش هنوز به مودیان ارسال نشده`,
+            ? 'برای همه فاکتورهای فروش این فصل وضعیت ارسال ثبت شده است'
+            : `${toPersianDigits(unsubmittedMoadian.length)} فاکتور فروش فاقد وضعیت ثبت‌شده ارسال است`,
       },
     ];
 
@@ -121,16 +121,16 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
   }, [invoices, parties, moadianLinks, auditReport.reconciliation, profile.fiscalYear, season]);
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 no-print">
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 sm:p-5 space-y-4 no-print">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
-        <div className="flex items-center gap-2">
+        <div className="flex items-start gap-2 min-w-0">
           <ShieldCheck className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
           <div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">
               تابلوی آمادگی اظهارنامه ارزش افزوده فصلی
             </h3>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              پایش زنده نواقص کد اقتصادی خریداران، ارسال مودیان و تطابق دفاتر پیش از ارسال اظهارنامه
+              پایش نواقص شناسه خریداران، وضعیت ثبت‌شده مودیان و تطابق دفاتر پیش از اظهارنامه
             </p>
           </div>
         </div>
@@ -141,7 +141,7 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
               key={key}
               type="button"
               onClick={() => setSeason(key)}
-              className={`px-2.5 py-1 rounded-md font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`min-h-[40px] px-2.5 py-2 rounded-md font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                 season === key
                   ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -151,6 +151,10 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
             </button>
           ))}
         </div>
+      </div>
+
+      <div className="rounded-lg border border-sky-200 dark:border-sky-900/70 bg-sky-50/70 dark:bg-sky-950/25 px-3 py-2 text-[11px] leading-relaxed text-sky-900 dark:text-sky-200">
+        این پنل ابزار کنترل داخلی و گزارش وضعیت ثبت‌شده در پرونده فاکتورهاست؛ ارسال مستقیم صورتحساب به سامانه مودیان یا دریافت پاسخ آن از این صفحه انجام نمی‌شود.
       </div>
 
       {/* Season KPI Summary */}
@@ -214,7 +218,7 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
                     chk.id === 'moadian-sent' ? 'filter-needs-action' : undefined
                   )
                 }
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-[11px] font-semibold cursor-pointer whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center gap-1 px-2.5 py-2 rounded-md border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-[11px] font-semibold cursor-pointer whitespace-nowrap"
               >
                 <span>رفع نقص</span>
                 <ArrowLeft className="w-3 h-3" />
@@ -247,9 +251,9 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
                 return (
                   <div
                     key={inv.id}
-                    className="px-3 py-1.5 flex items-center justify-between gap-2 bg-slate-50/40 dark:bg-slate-950/40"
+                    className="px-3 py-2 flex flex-wrap items-start justify-between gap-2 bg-slate-50/40 dark:bg-slate-950/40"
                   >
-                    <div className="truncate">
+                    <div className="min-w-0 flex-1 truncate">
                       <span className="font-code font-bold text-slate-900 dark:text-white ml-1.5">
                         {inv.invoiceNumber}
                       </span>
@@ -258,8 +262,8 @@ export const VatReadinessTracker: React.FC<VatReadinessTrackerProps> = ({ onNavi
                         · {toPersianDigits(inv.date)}
                       </span>
                     </div>
-                    <div className="text-amber-700 dark:text-amber-400 font-medium shrink-0">
-                      {[missEcon ? 'کد اقتصادی ناقص' : '', missMoad ? 'ارسال‌نشده به مودیان' : '']
+                    <div className="text-amber-700 dark:text-amber-400 font-medium shrink-0 max-w-[44%] text-right break-words">
+                      {[missEcon ? 'کد اقتصادی ناقص' : '', missMoad ? 'فاقد وضعیت ارسال' : '']
                         .filter(Boolean)
                         .join(' · ')}
                     </div>

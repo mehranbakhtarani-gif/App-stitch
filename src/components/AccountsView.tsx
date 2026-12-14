@@ -72,6 +72,16 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
   const [nature, setNature] = useState<AccountNature>('debit');
   const requiredParentLevel: AccountLevel | null = level === 'kol' ? 'group' : level === 'moein' ? 'kol' : level === 'tafsili' ? 'moein' : null;
   const parentOptions = requiredParentLevel ? accounts.filter((account) => account.level === requiredParentLevel) : [];
+  const hierarchyPath = useMemo(() => {
+    const path: Account[] = [];
+    let cursor = parentCode ? accounts.find((account) => account.code === parentCode) : undefined;
+    while (cursor && path.length < 4) {
+      path.unshift(cursor);
+      const nextParentCode = cursor.parentCode;
+      cursor = nextParentCode ? accounts.find((account) => account.code === nextParentCode) : undefined;
+    }
+    return path;
+  }, [accounts, parentCode]);
 
   useEffect(() => {
     if (!initialIntent) return;
@@ -266,7 +276,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
         </div>
         <button
           onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-white dark:text-[#00354A] bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 rounded-xl cyan-glow whitespace-nowrap cursor-pointer transition-colors"
+          className="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-4 py-3 sm:py-2.5 text-xs font-bold text-white dark:text-[#00354A] bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 rounded-xl cyan-glow whitespace-nowrap cursor-pointer transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span>تعریف حساب / بانک جدید</span>
@@ -293,23 +303,33 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
       />
 
       {showForm && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <form
           onSubmit={handleSubmit}
-          className="glass-panel active-card-glow rounded-[22px] p-5 space-y-4"
+          className="lg:col-span-8 glass-panel active-card-glow rounded-[22px] p-3 sm:p-5 space-y-4"
         >
-          <div className="flex items-center justify-between border-b border-slate-200/70 dark:border-white/[0.10] pb-3">
+          <div className="flex items-start sm:items-center justify-between gap-3 border-b border-slate-200/70 dark:border-white/[0.10] pb-3">
             <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
               {editingAccount
                 ? `ویرایش سرفصل کد ${editingAccount.code}`
                 : 'افزودن حساب یا حساب بانکی جدید به کدینگ'}
             </h2>
+            {!editingAccount && accounts.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setCode(accounts[0].code)}
+                className="hidden sm:inline-flex min-h-[36px] items-center rounded-full border border-amber-400/30 bg-amber-400/10 px-3 text-[10px] font-semibold text-amber-700 dark:text-amber-300"
+              >
+                تست خطای کد تکراری
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {
                 setShowForm(false);
                 setEditingAccount(null);
               }}
-              className="p-1.5 rounded-xl glass-pill text-slate-600 dark:text-slate-300 hover:text-[#00668A] dark:hover:text-[#67E8F9] cursor-pointer"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl glass-pill text-slate-600 dark:text-slate-300 hover:text-[#00668A] dark:hover:text-[#67E8F9] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -322,7 +342,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 disabled={!!editingAccount}
                 onChange={(e) => setCode(e.target.value)}
                 placeholder="ورود کد عددی سرفصل"
-                className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35 disabled:opacity-60"
+                className="w-full min-h-[44px] px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35 disabled:opacity-60"
               />
               <div className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">کد یکتا در درخت کدینگ</div>
             </div>
@@ -332,7 +352,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="ورود نام حساب یا بانک"
-                className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
               <div className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">عنوان نمایشی در اسناد و دفاتر</div>
             </div>
@@ -342,7 +362,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 value={level}
                 disabled={!!editingAccount}
                 onChange={(e) => setLevel(e.target.value as AccountLevel)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35 disabled:opacity-60"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35 disabled:opacity-60"
               >
                 {Object.entries(LEVEL_LABELS).map(([k, v]) => (
                   <option key={k} value={k}>
@@ -378,15 +398,15 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
               </select>
             </div>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200/60 dark:border-white/[0.08]">
-            <div className="flex items-center gap-2 text-xs">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-slate-200/60 dark:border-white/[0.08]">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-xs min-w-0">
               <label className="text-slate-600 dark:text-[#94A3B8]" htmlFor="account-parent-code">حساب والد:</label>
               <select
                 id="account-parent-code"
                 value={parentCode}
                 disabled={!requiredParentLevel}
                 onChange={(e) => setParentCode(e.target.value)}
-                className="w-52 max-w-full px-2.5 py-1.5 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] disabled:opacity-60"
+                className="w-full sm:w-52 max-w-full min-h-[44px] px-2.5 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] disabled:opacity-60"
               >
                 <option value="">{requiredParentLevel ? 'انتخاب حساب والد' : 'بدون والد (حساب گروه)'}</option>
                 {parentOptions.map((parent) => (
@@ -396,12 +416,68 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
             </div>
             <button
               type="submit"
-              className="px-5 py-2 text-xs font-bold text-white dark:text-[#00354A] bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 rounded-xl cyan-glow cursor-pointer transition-colors"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-3 sm:py-2 text-xs font-bold text-white dark:text-[#00354A] bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 rounded-xl cyan-glow cursor-pointer transition-colors"
             >
               {editingAccount ? 'ذخیره تغییرات' : 'ذخیره در کدینگ'}
             </button>
           </div>
         </form>
+
+        <aside
+          aria-label="پیش‌نمایش زنده درخت کدینگ"
+          className="lg:col-span-4 glass-panel rounded-[22px] p-4 sm:p-5 space-y-4"
+        >
+          <div className="flex items-center justify-between gap-2 border-b border-slate-200/70 dark:border-white/[0.10] pb-3">
+            <div>
+              <h3 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">پیش‌نمایش درخت کدینگ حسابداری</h3>
+              <p className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">مسیر حساب بر اساس والد انتخاب‌شده</p>
+            </div>
+            <span className="rounded-full border border-cyan-400/25 bg-cyan-400/10 px-2 py-1 text-[10px] text-cyan-700 dark:text-cyan-200">
+              زنده
+            </span>
+          </div>
+
+          <div className="space-y-2">
+            {hierarchyPath.length > 0 ? hierarchyPath.map((node) => (
+              <div key={node.id} className="rounded-xl border border-white/10 bg-white/40 dark:bg-[#0B131E]/45 p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-code text-xs font-bold text-[#00668A] dark:text-[#67E8F9]">{toPersianDigits(node.code)}</span>
+                  <span className="text-[10px] text-slate-500 dark:text-[#94A3B8]">{LEVEL_LABELS[node.level]}</span>
+                </div>
+                <p className="mt-1 text-xs font-semibold text-[#141C27] dark:text-[#F8FAFC]">{node.title}</p>
+              </div>
+            )) : (
+              <div className="rounded-xl border border-dashed border-slate-300/70 dark:border-white/15 p-3 text-[11px] text-slate-500 dark:text-[#94A3B8]">
+                {requiredParentLevel
+                  ? `برای نمایش مسیر سطح ${LEVEL_LABELS[level]}، حساب والد را انتخاب کنید.`
+                  : 'این حساب در سطح گروه قرار می‌گیرد و والد ندارد.'}
+              </div>
+            )}
+
+            <div className="rounded-xl border border-cyan-400/40 bg-cyan-400/10 p-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-code text-xs font-bold text-[#00668A] dark:text-[#67E8F9]">
+                  {code.trim() ? toPersianDigits(normalizeDigitsToAscii(code).replace(/\D/g, '')) : '—'}
+                </span>
+                <span className="rounded-full bg-cyan-400/15 px-2 py-0.5 text-[10px] text-cyan-700 dark:text-cyan-200">
+                  {LEVEL_LABELS[level]}
+                </span>
+              </div>
+              <p className="mt-1 text-xs font-bold text-[#141C27] dark:text-[#F8FAFC]">
+                {title.trim() || 'عنوان حساب جدید'}
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] text-slate-600 dark:text-[#94A3B8]">
+                <span>{CATEGORY_LABELS[category]}</span>
+                <span>·</span>
+                <span>{nature === 'debit' ? 'بدهکار' : nature === 'credit' ? 'بستانکار' : 'دوطرفه'}</span>
+              </div>
+            </div>
+          </div>
+          <p className="text-[10px] leading-5 text-slate-500 dark:text-[#94A3B8]">
+            این پیش‌نمایش فقط ساختار حساب‌های ثبت‌شده و مقادیر فرم جاری را نشان می‌دهد؛ تا زمان ذخیره، تغییری در کدینگ ثبت نمی‌شود.
+          </p>
+        </aside>
+        </div>
       )}
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">

@@ -1135,17 +1135,17 @@ export function computeAuditReport(input: {
 
   const subChequesReceivableBoxBig = sumIrrBigInt(
     cheques
-      .filter((c) => c.direction === 'receivable' && c.status === 'in_box')
+      .filter((c) => c.nature !== 'guarantee' && c.direction === 'receivable' && c.status === 'in_box')
       .map((c) => toExactIrr(c.amount || 0))
   );
   const subChequesReceivableBankBig = sumIrrBigInt(
     cheques
-      .filter((c) => c.direction === 'receivable' && c.status === 'deposited')
+      .filter((c) => c.nature !== 'guarantee' && c.direction === 'receivable' && c.status === 'deposited')
       .map((c) => toExactIrr(c.amount || 0))
   );
   const subChequesPayableBig = sumIrrBigInt(
     cheques
-      .filter((c) => c.direction === 'payable' && c.status === 'in_box')
+      .filter((c) => c.nature !== 'guarantee' && c.direction === 'payable' && c.status === 'in_box')
       .map((c) => toExactIrr(c.amount || 0))
   );
 
@@ -1443,7 +1443,7 @@ export function computeAuditReport(input: {
 
   // 16. Draft vouchers, bounced cheques & credit limit breaches
   const draftVouchers = scopedVouchers.filter((v) => v.status === 'draft');
-  const bouncedCheques = cheques.filter((c) => c.status === 'bounced');
+  const bouncedCheques = cheques.filter((c) => c.nature !== 'guarantee' && c.status === 'bounced');
   const overLimitParties = parties.filter((p) => {
     const bal = partyBalances.get(p.id) ?? 0;
     return p.creditLimit > 0 && bal > p.creditLimit;
@@ -3194,6 +3194,9 @@ export function planChequeStatusTransition(input: {
   endorsePartyId?: string;
 }): ChequeTransitionPlan {
   const { cheque, newStatus, accounts, parties, bankAccountCode = '10201', endorsePartyId } = input;
+  if (cheque.nature === 'guarantee') {
+    return { ok: false, error: 'چک ضمانتی از چرخه وصول عادی جداست و باید با وضعیت اختصاصی ضمانت مدیریت شود.', description: '', lines: [] };
+  }
   if (cheque.status === newStatus) {
     return { ok: false, error: 'وضعیت جدید چک با وضعیت فعلی آن یکسان است.', description: '', lines: [] };
   }
@@ -4336,6 +4339,7 @@ export function planInvoiceCancellation(input: {
     : null;
   const linkedCheques = cheques.filter(
     (c) =>
+      c.nature !== 'guarantee' &&
       c.status !== 'cancelled' &&
       (c.id === `chq_inv_${invoice.id}` ||
         (Boolean(exactInvNoteRe) && Boolean(c.notes) && exactInvNoteRe!.test(c.notes!)))

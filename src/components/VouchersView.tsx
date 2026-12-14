@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Menu as GlisseMenu } from 'glisse';
 import { requestFinancialConfirm } from '../context/FinancialConfirmContext';
 import {
   MODAL_BACKDROP_TRANSITION,
@@ -169,6 +170,11 @@ export const VouchersView: React.FC<{
   } = useAccounting();
   const { setEditingLock, getConflictingDevices } = useWorkspaceExtensions();
   const unit = profile.currencyUnit;
+  const voucherJournalTotals = useMemo(() => {
+    const totalDebit = sumIrr(vouchers.map((voucher) => voucher.totalDebit));
+    const totalCredit = sumIrr(vouchers.map((voucher) => voucher.totalCredit));
+    return { totalDebit, totalCredit, difference: totalDebit - totalCredit };
+  }, [vouchers]);
 
   const [viewMode, setViewMode] = useState<'journal' | 'cartable'>('journal');
   const [selectedId, setSelectedId] = useState<string | null>(
@@ -1459,8 +1465,43 @@ export const VouchersView: React.FC<{
         onDismiss={dismissMemoryAlert}
       />
       {/* Header & Holoo Apex 9.6 Mode Switcher */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
-        <div>
+      <section aria-label="خلاصه دفتر روزنامه و اسناد حسابداری" className="md:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[10px] font-bold text-sky-700 dark:text-cyan-300">دفتر روزنامه و اسناد حسابداری</span>
+          <div className="flex items-center gap-1 shrink-0">
+            <span className={`px-2 py-1 rounded-full border text-[9px] font-bold ${Math.abs(voucherJournalTotals.difference) < 1 ? 'bg-emerald-500/10 border-emerald-400/30 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/10 border-rose-400/30 text-rose-700 dark:text-rose-300'}`}>
+              {Math.abs(voucherJournalTotals.difference) < 1 ? 'تراز کل برقرار' : `اختلاف تراز ${formatMoney(Math.abs(voucherJournalTotals.difference), unit)}`}
+            </span>
+            <GlisseMenu aria-label="ابزارهای دفتر روزنامه" align="end" items={[
+              ...(draftCount > 0 ? [{ label: `دائم‌سازی همه اسناد موقت (${toPersianDigits(draftCount)})`, icon: <Lock className="w-4 h-4" />, onSelect: () => { void requestFinancialConfirm({ title: 'دائم‌سازی کلیه اسناد موقت', message: `تمام ${toPersianDigits(draftCount)} سند موقت دائم و قطعی شوند؟ اصلاح بعدی فقط با سند معکوس ممکن است.`, confirmLabel: 'تأیید دائم‌سازی همه', tone: 'warning', irreversible: true, details: [{ label: 'تعداد اسناد موقت', value: `${toPersianDigits(draftCount)} سند` }] }).then((ok) => { if (ok) void finalizeAllDraftVouchers(); }); } }] : []),
+              { label: 'مرتب‌سازی شماره‌گذاری اسناد', icon: <ListOrdered className="w-4 h-4" />, onSelect: () => { void requestFinancialConfirm({ title: 'مرتب‌سازی شماره‌گذاری اسناد', message: 'شماره اسناد بر اساس تاریخ دوباره مرتب شود؟ این عملیات شماره‌های فعلی را تغییر می‌دهد.', confirmLabel: 'مرتب‌سازی شماره‌ها', tone: 'warning' }).then((ok) => { if (ok) void renumberVouchersChronologically(); }); } },
+              { label: 'خروجی اکسل دفتر روزنامه', icon: <Download className="w-4 h-4" />, onSelect: handleExportJournal },
+              { label: 'اسناد تکرارشونده', icon: <Repeat className="w-4 h-4" />, onSelect: () => setShowRecurringModal(true) },
+              { label: 'مدیریت قالب‌ها', icon: <LayoutTemplate className="w-4 h-4" />, onSelect: () => { setManagerInitialTemplateId(null); setShowTemplateManager(true); } },
+              { label: 'مقایسه دو سند', icon: <GitCompareArrows className="w-4 h-4" />, onSelect: () => setShowSplitCompare(true) },
+              { label: 'بستن دوره', icon: <ClipboardCheck className="w-4 h-4" />, onSelect: () => setShowCloseChecklist(true) },
+            ]} />
+          </div>
+        </div>
+        <div className="flex items-baseline justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-lg font-extrabold text-[#141C27] dark:text-[#F8FAFC] tabular-nums">{toPersianDigits(vouchers.length)} سند ثبت‌شده</h1>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">{toPersianDigits(draftCount)} سند موقت</p>
+          </div>
+          <span className="shrink-0 text-[10px] text-slate-500 dark:text-[#94A3B8] tabular-nums">{toPersianDigits(getTodayShamsi())}</span>
+        </div>
+        <div className="grid grid-cols-2 gap-2" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
+          <div className="glass-subcard rounded-xl p-2"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">جمع بدهکار</span><strong className="block mt-1 text-[13px] font-extrabold tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(voucherJournalTotals.totalDebit, unit)}</strong></div>
+          <div className="glass-subcard rounded-xl p-2"><span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">جمع بستانکار</span><strong className="block mt-1 text-[13px] font-extrabold tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(voucherJournalTotals.totalCredit, unit)}</strong></div>
+        </div>
+        <div className="grid grid-cols-2 gap-2" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
+          <button type="button" onClick={() => { setViewMode('journal'); resetComposer('general'); setShowForm(true); }} className="min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> ثبت سند جدید</button>
+          <button type="button" onClick={() => setPreviewVoucherIds(vouchers.map((voucher) => voucher.id))} disabled={vouchers.length === 0} className="min-h-[44px] rounded-xl glass-pill text-[#00668A] dark:text-[#67E8F9] text-xs font-extrabold inline-flex items-center justify-center gap-1.5 disabled:opacity-40"><Printer className="w-4 h-4" /> پیش‌نمایش روزنامه</button>
+        </div>
+      </section>
+
+      <div className="hidden md:flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+        <div className="hidden md:block">
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
             اسناد حسابداری، دفتر روزنامه و کارتابل اسناد (F3)
           </h1>
@@ -1612,6 +1653,11 @@ export const VouchersView: React.FC<{
         </div>
       </div>
 
+      <div className="md:hidden flex items-center gap-1 p-1 rounded-xl glass-subcard no-print">
+        <button type="button" onClick={() => setViewMode('journal')} className={`flex-1 min-h-[40px] rounded-lg text-[11px] font-bold ${viewMode === 'journal' ? 'bg-sky-400/15 border border-cyan-300/30 text-[#00668A] dark:text-[#67E8F9]' : 'text-slate-500 dark:text-[#94A3B8]'}`}>دفتر روزنامه ({toPersianDigits(vouchers.length)})</button>
+        <button type="button" onClick={() => setViewMode('cartable')} className={`flex-1 min-h-[40px] rounded-lg text-[11px] font-bold ${viewMode === 'cartable' ? 'bg-sky-400/15 border border-cyan-300/30 text-[#00668A] dark:text-[#67E8F9]' : 'text-slate-500 dark:text-[#94A3B8]'}`}>کارتابل اسناد ({toPersianDigits(cartableTotalCount)})</button>
+      </div>
+
       {/* Live Accounting Health Strip */}
       <AccountingHealthStrip
         className="no-print"
@@ -1627,7 +1673,7 @@ export const VouchersView: React.FC<{
           onKeyDown={handleFormKeyDown}
           className={
             zenMode
-              ? 'fixed inset-0 z-[72] overflow-y-auto spatial-canvas-bg p-4 sm:p-6 no-print'
+              ? 'fixed inset-0 z-[72] overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch] spatial-canvas-bg p-4 sm:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] no-print'
               : 'glass-panel active-card-glow rounded-[24px] overflow-hidden no-print'
           }
         >
@@ -1639,7 +1685,7 @@ export const VouchersView: React.FC<{
             }
           >
           {/* Spatial Title Bar */}
-          <div className="px-5 py-3.5 bg-[#0B131E]/95 dark:bg-[#070F19]/95 border-b border-cyan-300/25 text-[#F8FAFC] flex flex-wrap items-center justify-between gap-3">
+          <div className="px-3 sm:px-5 py-3.5 bg-[#0B131E]/95 dark:bg-[#070F19]/95 border-b border-cyan-300/25 text-[#F8FAFC] flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-xs">
               <ClipboardList className="w-4 h-4 text-[#67E8F9]" />
               <span className="font-bold text-sm">
@@ -1671,7 +1717,7 @@ export const VouchersView: React.FC<{
                 onClick={() => {
                   void requestCloseVoucherComposer();
                 }}
-                className="p-1.5 rounded-lg text-slate-300 hover:bg-white/15 cursor-pointer"
+                className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-300 hover:bg-white/15 cursor-pointer"
                 aria-label="بستن فرم سند"
               >
                 <X className="w-4 h-4" />
@@ -1761,7 +1807,7 @@ export const VouchersView: React.FC<{
             );
           })()}
 
-          <div className="p-5 space-y-4">
+          <div className="p-3 sm:p-5 space-y-4">
             {/* Multi-Device Concurrent Edit Warning Banner */}
             {conflictingDevices.length > 0 && (
               <div className="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
@@ -2085,7 +2131,7 @@ export const VouchersView: React.FC<{
                           type="button"
                           onClick={() => autoBalanceRow(idx)}
                           title="تراز خودکار اختلاف روی این ردیف (F9)"
-                          className="p-1 rounded-lg text-[#00668A] dark:text-[#67E8F9] hover:bg-sky-100/80 dark:hover:bg-sky-400/15 cursor-pointer"
+                          className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-[#00668A] dark:text-[#67E8F9] hover:bg-sky-100/80 dark:hover:bg-sky-400/15 cursor-pointer"
                         >
                           <Scale className="w-3 h-3" />
                         </button>
@@ -2099,7 +2145,7 @@ export const VouchersView: React.FC<{
                             ])
                           }
                           title="کپی این ردیف"
-                          className="p-1 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/10 cursor-pointer"
+                          className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/10 cursor-pointer"
                         >
                           <Copy className="w-3 h-3" />
                         </button>
@@ -2108,7 +2154,7 @@ export const VouchersView: React.FC<{
                             type="button"
                             onClick={() => setLines((prev) => prev.filter((_, i) => i !== idx))}
                             title="حذف ردیف"
-                            className="p-1 rounded-lg text-rose-600 dark:text-[#FB7185] hover:bg-rose-50 dark:hover:bg-rose-500/15 cursor-pointer"
+                            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-rose-600 dark:text-[#FB7185] hover:bg-rose-50 dark:hover:bg-rose-500/15 cursor-pointer"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -3609,8 +3655,8 @@ export const VouchersView: React.FC<{
                     </div>
                   </div>
                 ) : (
-                <div className="overflow-auto max-h-[540px] scroll-pt-2 mt-3">
-                  <table className="w-full text-right text-xs border-collapse">
+                <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] overflow-y-auto max-h-[540px] scroll-pt-2 mt-3">
+                  <table className="w-full min-w-[900px] text-right text-xs border-collapse">
                     <thead className="sticky top-0 z-10 bg-white/90 dark:bg-[#0B131E]/90 backdrop-blur-md">
                       <tr className="border-b border-slate-200/70 dark:border-white/[0.10] text-slate-600 dark:text-[#94A3B8]">
                         <th className="py-2.5 px-4 whitespace-nowrap">کد معین</th>
@@ -3969,7 +4015,7 @@ export const VouchersView: React.FC<{
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={MODAL_BACKDROP_TRANSITION}
-            className="fixed inset-0 z-[80] bg-[#0B131E]/75 backdrop-blur-md flex items-center justify-center p-4 no-print"
+            className="fixed inset-0 z-[80] bg-[#0B131E]/75 backdrop-blur-md flex items-start sm:items-center justify-center overflow-y-auto overscroll-y-contain p-2 sm:p-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] no-print"
             onClick={() => !bulkDeleting && setShowBulkDeleteConfirm(false)}
           >
             <motion.div
@@ -3981,7 +4027,7 @@ export const VouchersView: React.FC<{
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-[24px] glass-panel active-card-glow shadow-2xl p-5 space-y-4 text-right"
+              className="w-full max-w-md max-h-[calc(100dvh-1rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain touch-pan-y rounded-[24px] glass-panel active-card-glow shadow-2xl p-3 sm:p-5 space-y-4 text-right"
             >
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-400/35 flex items-center justify-center text-rose-600 dark:text-[#FB7185] shrink-0">
@@ -4024,12 +4070,12 @@ export const VouchersView: React.FC<{
                 )}
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-1">
+              <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-1">
                 <button
                   type="button"
                   disabled={bulkDeleting}
                   onClick={() => setShowBulkDeleteConfirm(false)}
-                  className="px-3.5 py-2 rounded-xl glass-pill text-xs font-medium text-slate-700 dark:text-[#F8FAFC] cursor-pointer"
+                  className="w-full sm:w-auto px-3.5 py-3 sm:py-2 rounded-xl glass-pill text-xs font-medium text-slate-700 dark:text-[#F8FAFC] cursor-pointer"
                 >
                   انصراف
                 </button>
@@ -4037,7 +4083,7 @@ export const VouchersView: React.FC<{
                   type="button"
                   disabled={bulkDeleting || selectedVouchersBulkSummary.draftIds.length === 0}
                   onClick={() => void handleConfirmBulkDeleteSelected()}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-bold cursor-pointer"
+                  className="inline-flex w-full sm:w-auto justify-center items-center gap-1.5 px-4 py-3 sm:py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-bold cursor-pointer"
                 >
                   {bulkDeleting ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />

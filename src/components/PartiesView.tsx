@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Menu as GlisseMenu } from 'glisse';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import {
@@ -27,7 +28,7 @@ import {
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { requestFinancialConfirm } from '../context/FinancialConfirmContext';
-import { Party, PartyPricingTier, PartyType } from '../types/accounting';
+import { Party, PartyEntityKind, PartyPricingTier, PartyType } from '../types/accounting';
 import { computePartyLedger } from '../lib/accountingEngine';
 import { PRICING_TIER_LABELS } from '../lib/enterpriseAccounting';
 import {
@@ -43,9 +44,11 @@ import {
   formatPartyStatementShareText,
   getTodayShamsi,
   numberToPersianWords,
+  normalizeDigitsToAscii,
   shamsiToDayIndex,
   toPersianDigits,
 } from '../shared/format';
+import { addIrr } from '../shared/moneyMath';
 import { fuzzyFilterAndRank } from '../lib/fuzzySearch';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { useVirtualList } from '../hooks/useVirtualList';
@@ -98,6 +101,20 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
     showToast,
   } = useAccounting();
   const unit = profile.currencyUnit;
+  const partyExposureTotals = useMemo(() => {
+    let receivablesIrr = 0;
+    let payablesIrr = 0;
+    for (const party of parties) {
+      const balance = partyBalances.get(party.id) ?? 0;
+      if (party.partyType === 'customer' || party.partyType === 'both') {
+        receivablesIrr = addIrr(receivablesIrr, Math.max(0, balance));
+      }
+      if (party.partyType === 'vendor' || party.partyType === 'both') {
+        payablesIrr = addIrr(payablesIrr, Math.max(0, -balance));
+      }
+    }
+    return { receivablesIrr, payablesIrr };
+  }, [parties, partyBalances]);
 
   const customerTierMap = useMemo(() => {
     const report = computeAbcIntelligence({
@@ -131,10 +148,14 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
   const [search, setSearch] = useState('');
   const [viewMode, setViewMode] = useState<'table' | 'cards'>(() => {
     try {
-      return localStorage.getItem('apex_parties_view_v1') === 'cards' ? 'cards' : 'table';
+      const savedView = localStorage.getItem('apex_parties_view_v1');
+      if (savedView === 'cards' || savedView === 'table') return savedView;
     } catch {
-      return 'table';
+      // Fall back to a viewport-aware default when storage is unavailable.
     }
+    return typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches
+      ? 'cards'
+      : 'table';
   });
   const setPersistedViewMode = (mode: 'table' | 'cards') => {
     setViewMode(mode);
@@ -155,11 +176,15 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
 
   const [name, setName] = useState('');
   const [partyType, setPartyType] = useState<PartyType>('customer');
+  const [partyEntityKind, setPartyEntityKind] = useState<PartyEntityKind>('legal');
   const [nationalId, setNationalId] = useState('');
   const [economicCode, setEconomicCode] = useState('');
   const [phone, setPhone] = useState('');
+  const [postalCode, setPostalCode] = useState('');
   const [address, setAddress] = useState('');
   const [creditLimit, setCreditLimit] = useState(0);
+  const [openingBalanceAmount, setOpeningBalanceAmount] = useState(0);
+  const [openingBalanceType, setOpeningBalanceType] = useState<'debit' | 'credit'>('debit');
   const [showFollowupDrawer, setShowFollowupDrawer] = useState(false);
   const [showCommissionModal, setShowCommissionModal] = useState(false);
   const [showSplitCompare, setShowSplitCompare] = useState(false);
@@ -175,11 +200,15 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
     setEditingParty(null);
     setName('');
     setPartyType('customer');
+    setPartyEntityKind('legal');
     setNationalId('');
     setEconomicCode('');
     setPhone('');
+    setPostalCode('');
     setAddress('');
     setCreditLimit(0);
+    setOpeningBalanceAmount(0);
+    setOpeningBalanceType('debit');
     setCommissionRate(0);
     setPricingTier('standard');
     setTierDiscountPct(0);
@@ -190,11 +219,16 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
     setEditingParty(p);
     setName(p.name);
     setPartyType(p.partyType);
+    const legacyNationalIdLength = normalizeDigitsToAscii(p.nationalId || '').replace(/\D/g, '').length;
+    setPartyEntityKind(p.entityKind ?? (legacyNationalIdLength === 11 ? 'legal' : 'individual'));
     setNationalId(p.nationalId || '');
     setEconomicCode(p.economicCode || '');
     setPhone(p.phone || '');
+    setPostalCode(p.postalCode || '');
     setAddress(p.address || '');
     setCreditLimit(p.creditLimit);
+    setOpeningBalanceAmount(Math.abs(p.openingBalance || 0));
+    setOpeningBalanceType((p.openingBalance || 0) < 0 ? 'credit' : 'debit');
     setCommissionRate(p.commissionRate || 0);
     setPricingTier(p.pricingTier || 'standard');
     setTierDiscountPct(p.tierDiscountPct ?? PRICING_TIER_LABELS[p.pricingTier || 'standard'].defaultDiscountPct);
@@ -360,17 +394,33 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
       return;
     }
 
+    const normalizedNationalId = normalizeDigitsToAscii(nationalId).replace(/\D/g, '');
+    const expectedNationalIdLength = partyEntityKind === 'legal' ? 11 : 10;
+    if (normalizedNationalId && normalizedNationalId.length !== expectedNationalIdLength) {
+      showToast(partyEntityKind === 'legal'
+        ? 'شناسه ملی شخص حقوقی باید ۱۱ رقم باشد.'
+        : 'کد ملی شخص حقیقی باید ۱۰ رقم باشد.');
+      return;
+    }
+
     const safeTierDiscount = Math.max(0, Math.min(50, Number(tierDiscountPct) || 0));
+    const signedOpeningBalance =
+      openingBalanceType === 'credit'
+        ? -Math.abs(openingBalanceAmount)
+        : Math.abs(openingBalanceAmount);
 
     if (editingParty) {
       await updateParty(editingParty.id, {
         name: name.trim(),
         partyType,
+        entityKind: partyEntityKind,
         nationalId: nationalId.trim(),
         economicCode: economicCode.trim(),
         phone: phone.trim(),
+        postalCode: postalCode.trim(),
         address: address.trim(),
         creditLimit,
+        openingBalance: signedOpeningBalance,
         accountCode: partyType === 'vendor' ? '30101' : '10401',
         commissionRate: partyType === 'intermediary' ? commissionRate : 0,
         pricingTier: partyType === 'customer' || partyType === 'both' ? pricingTier : 'standard',
@@ -389,12 +439,14 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
       code: nextCode,
       name: name.trim(),
       partyType,
+      entityKind: partyEntityKind,
       nationalId: nationalId.trim() || undefined,
       economicCode: economicCode.trim() || undefined,
       phone: phone.trim() || undefined,
+      postalCode: postalCode.trim() || undefined,
       address: address.trim() || undefined,
       creditLimit,
-      openingBalance: 0,
+      openingBalance: signedOpeningBalance,
       accountCode: partyType === 'vendor' ? '30101' : '10401',
       commissionRate: partyType === 'intermediary' ? commissionRate : undefined,
       pricingTier: partyType === 'customer' || partyType === 'both' ? pricingTier : undefined,
@@ -405,8 +457,39 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
 
   return (
     <div className="space-y-6 spatial-parties-view" dir="rtl">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
-        <div>
+      <section aria-label="خلاصه مدیریت طرف‌حساب‌ها و اعتبار مشتریان" className="lg:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
+        <div className="flex items-center justify-between gap-2">
+          <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">مدیریت طرف‌حساب‌ها و اعتبار مشتریان</h1>
+          <span className="text-[9px] font-bold text-slate-500 dark:text-[#94A3B8]">{toPersianDigits(parties.length)} طرف‌حساب</span>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <div className="glass-subcard rounded-xl p-2.5 min-w-0">
+            <span className="block text-[10px] text-slate-500 dark:text-[#94A3B8]">مطالبات از مشتریان</span>
+            <strong className="block mt-1 text-[15px] font-black tabular-nums text-emerald-700 dark:text-emerald-300 truncate">{formatMoney(partyExposureTotals.receivablesIrr, unit)}</strong>
+          </div>
+          <div className="glass-subcard rounded-xl p-2.5 min-w-0">
+            <span className="block text-[10px] text-slate-500 dark:text-[#94A3B8]">بدهی به تأمین‌کنندگان</span>
+            <strong className="block mt-1 text-[15px] font-black tabular-nums text-amber-700 dark:text-amber-300 truncate">{formatMoney(partyExposureTotals.payablesIrr, unit)}</strong>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={openCreate} className="min-h-[44px] px-3 rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> افزودن طرف‌حساب جدید</button>
+          <button type="button" onClick={() => { setFollowupPartyId(null); setShowFollowupDrawer(true); }} className="min-h-[44px] px-3 rounded-xl glass-pill text-xs font-bold inline-flex items-center justify-center gap-1.5"><CalendarClock className="w-4 h-4" /> پیگیری مطالبات ({toPersianDigits(dueFollowupsCount)})</button>
+          <GlisseMenu
+            aria-label="ابزارهای مدیریت طرف‌حساب‌ها"
+            align="end"
+            items={[
+              { label: 'مقایسه دوتایی', icon: <Columns2 className="w-4 h-4" />, onSelect: () => setShowSplitCompare(true) },
+              { label: 'خروجی CSV', icon: <Download className="w-4 h-4" />, onSelect: () => exportToCsv('billion-parties.csv', ['کد', 'نام طرف‌حساب', 'نوع', 'شناسه ملی', 'کد اقتصادی', 'تلفن', 'کد پستی', 'نشانی', 'سقف اعتبار (ریال)', 'مانده اول دوره (ریال)', 'مانده جاری (ریال)'], filtered.map((p) => [p.code, p.name, PARTY_LABELS[p.partyType], p.nationalId || '-', p.economicCode || '-', p.phone || '-', p.postalCode || '-', p.address || '-', p.creditLimit, p.openingBalance, partyBalances.get(p.id) ?? 0])) },
+              { label: 'تسویه پورسانت بازاریاب‌ها', icon: <Percent className="w-4 h-4" />, onSelect: () => setShowCommissionModal(true) },
+              { label: 'صورتحساب تجمیعی', icon: <FileSpreadsheet className="w-4 h-4" />, onSelect: () => setConsolidatedPartyId('') },
+            ]}
+          />
+        </div>
+      </section>
+
+      <div className="hidden lg:flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+        <div className="hidden lg:block">
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
             مدیریت طرف‌حساب‌ها و اشخاص (F5)
           </h1>
@@ -490,7 +573,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
           </button>
           <button
             onClick={openCreate}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl whitespace-nowrap transition-colors cursor-pointer"
+            className="hidden lg:inline-flex items-center gap-2 px-4 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl whitespace-nowrap transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>طرف‌حساب جدید</span>
@@ -500,8 +583,9 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
 
       {showForm && (
         <form
+          aria-label="فرم تعریف طرف‌حساب"
           onSubmit={handleSubmit}
-          className="glass-panel active-card-glow rounded-[24px] p-5 space-y-4 no-print"
+          className="glass-panel active-card-glow rounded-[24px] p-3 sm:p-5 space-y-4 no-print"
         >
           <div className="flex items-center justify-between border-b border-slate-200/70 dark:border-white/[0.10] pb-3">
             <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
@@ -546,13 +630,33 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               </select>
             </div>
             <div>
-              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">شناسه ملی / کد ملی</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">نوع شخصیت</label>
+              <select
+                aria-label="نوع شخصیت طرف‌حساب"
+                value={partyEntityKind}
+                onChange={(e) => setPartyEntityKind(e.target.value as PartyEntityKind)}
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+              >
+                <option value="individual">شخص حقیقی</option>
+                <option value="legal">شخص حقوقی</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">
+                {partyEntityKind === 'legal' ? 'شناسه ملی (۱۱ رقمی)' : 'کد ملی (۱۰ رقمی)'}
+              </label>
               <input
                 value={nationalId}
                 onChange={(e) => setNationalId(e.target.value)}
-                placeholder="ورود ۱۰ یا ۱۱ رقم شناسه"
-                className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                inputMode="numeric"
+                maxLength={partyEntityKind === 'legal' ? 11 : 10}
+                placeholder={partyEntityKind === 'legal' ? 'ورود شناسه ملی ۱۱ رقمی' : 'ورود کد ملی ۱۰ رقمی'}
+                aria-invalid={Boolean(normalizeDigitsToAscii(nationalId).replace(/\D/g, '') && normalizeDigitsToAscii(nationalId).replace(/\D/g, '').length !== (partyEntityKind === 'legal' ? 11 : 10))}
+                className="w-full min-h-[44px] px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
+              <div className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">
+                {partyEntityKind === 'legal' ? 'شناسه ملی اشخاص حقوقی باید ۱۱ رقم باشد.' : 'کد ملی اشخاص حقیقی باید ۱۰ رقم باشد.'}
+              </div>
               <div className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">جهت صدور فاکتور رسمی مودیان</div>
             </div>
             <div>
@@ -575,6 +679,17 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               <div className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">جهت ارسال یادآور چک و صورتحساب</div>
             </div>
             <div>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">کد پستی (۱۰ رقمی)</label>
+              <input
+                value={postalCode}
+                onChange={(e) => setPostalCode(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                inputMode="numeric"
+                maxLength={10}
+                placeholder="کد پستی اختیاری"
+                className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+              />
+            </div>
+            <div>
               <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">سقف اعتبار مجاز (ریال)</label>
               <MoneyInput
                 value={creditLimit}
@@ -584,6 +699,28 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                 hint="حداکثر مانده بدهکاری مجاز مشتری"
                 className="py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
               />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">مانده اول دوره (بدهکار / بستانکار)</label>
+              <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_132px] gap-2">
+                <MoneyInput
+                  value={openingBalanceAmount}
+                  onValueChange={(n) => setOpeningBalanceAmount(Math.max(0, n))}
+                  placeholder="مبلغ مانده اول دوره"
+                  unitLabel="ریال"
+                  hint="مانده بدهکار مثبت و مانده بستانکار منفی در حساب طرف‌حساب ذخیره می‌شود."
+                  className="py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
+                />
+                <select
+                  value={openingBalanceType}
+                  onChange={(e) => setOpeningBalanceType(e.target.value as 'debit' | 'credit')}
+                  aria-label="ماهیت مانده اول دوره"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
+                >
+                  <option value="debit">بدهکار</option>
+                  <option value="credit">بستانکار</option>
+                </select>
+              </div>
             </div>
             <div className="md:col-span-2">
               <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">نشانی کامل</label>
@@ -643,20 +780,20 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               </>
             )}
           </div>
-          <div className="flex justify-end gap-2">
+          <div className="flex flex-col-reverse sm:flex-row justify-end gap-2">
             <button
               type="button"
               onClick={() => {
                 setShowForm(false);
                 setEditingParty(null);
               }}
-              className="glass-pill px-4 py-2 text-xs rounded-xl text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] glass-pill px-4 py-3 sm:py-2 text-xs rounded-xl text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
             >
               انصراف
             </button>
             <button
               type="submit"
-              className="px-5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-3 sm:py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors cursor-pointer"
             >
               {editingParty ? 'ذخیره تغییرات' : 'ثبت طرف‌حساب'}
             </button>
@@ -674,7 +811,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                   key={t}
                   type="button"
                   onClick={() => setFilter(t)}
-                  className={`relative px-3 py-1.5 text-xs font-medium rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  className={`relative min-h-[40px] px-3 py-2 text-xs font-medium rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     isActive
                       ? 'text-[#00668A] dark:text-[#00354A] font-bold'
                       : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
@@ -693,9 +830,9 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
             })}
           </div>
         </LayoutGroup>
-        <div className="flex items-center gap-2.5 w-full md:w-auto min-w-0">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto min-w-0">
           <TableDensityToggle variant="segmented" rowCount={filtered.length} />
-          <div className="flex-1 md:w-80">
+          <div className="w-full sm:flex-1 md:w-80 min-w-0">
             <FuzzyTableSearch
               options={partySearchOptions}
               query={search}
@@ -735,7 +872,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
             <button
               type="button"
               onClick={() => setPersistedViewMode('table')}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+              className={`inline-flex min-h-[40px] items-center gap-1 px-2.5 py-2 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                 viewMode === 'table'
                   ? 'bg-white/95 dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9] shadow-xs'
                   : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
@@ -747,7 +884,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
             <button
               type="button"
               onClick={() => setPersistedViewMode('cards')}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+              className={`inline-flex min-h-[40px] items-center gap-1 px-2.5 py-2 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                 viewMode === 'cards'
                   ? 'bg-white/95 dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9] shadow-xs'
                   : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC]'
@@ -783,22 +920,35 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 text-[11px] font-code text-[#00668A] dark:text-[#67E8F9]">
-                          <span className="font-semibold">{toPersianDigits(p.code)}</span>
-                          <span className="text-slate-300 dark:text-white/20">·</span>
-                          <span className="font-sans text-slate-500 dark:text-[#94A3B8] truncate">
-                            {PARTY_LABELS[p.partyType]}
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <div
+                          aria-hidden="true"
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cyan-300/30 bg-sky-400/10 text-xs font-black text-[#00668A] dark:text-[#67E8F9]"
+                        >
+                          {p.name.trim().slice(0, 2)}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 text-[11px] font-code text-[#00668A] dark:text-[#67E8F9]">
+                            <span className="font-semibold">{toPersianDigits(p.code)}</span>
+                            <span className="text-slate-300 dark:text-white/20">·</span>
+                            <span className="font-sans text-slate-500 dark:text-[#94A3B8] truncate">
+                              {PARTY_LABELS[p.partyType]}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setQuickDrawerParty(p)}
+                            title="پیش‌نمایش سریع گردش، قیمت‌ها و چک‌های طرف‌حساب"
+                            className="text-right text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] hover:text-[#00668A] dark:hover:text-[#67E8F9] transition-colors truncate mt-0.5 block max-w-full cursor-pointer"
+                          >
+                            {p.name}
+                          </button>
+                          <span className="mt-0.5 block truncate text-[10px] text-slate-500 dark:text-[#94A3B8]">
+                            {p.creditLimit > 0
+                              ? `مصرف سقف اعتبار: ${toPersianDigits(usedPct)}٪`
+                              : 'بدون سقف اعتبار تعریف‌شده'}
                           </span>
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => setQuickDrawerParty(p)}
-                          title="پیش‌نمایش سریع گردش، قیمت‌ها و چک‌های طرف‌حساب"
-                          className="text-right text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] hover:text-[#00668A] dark:hover:text-[#67E8F9] transition-colors truncate mt-0.5 block max-w-full cursor-pointer"
-                        >
-                          {p.name}
-                        </button>
                       </div>
                       <InlineSparkline
                         values={partySparklines.get(p.id) || []}
@@ -879,12 +1029,12 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                     )}
                   </div>
 
-                  <div className="pt-2.5 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px]">
+                  <div className="pt-2.5 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => setStatementParty(p)}
-                        className="inline-flex items-center gap-1 text-teal-700 dark:text-teal-400 hover:underline font-medium cursor-pointer"
+                        className="inline-flex min-h-[44px] items-center gap-1 px-2 text-teal-700 dark:text-teal-400 hover:underline font-medium cursor-pointer"
                       >
                         <FileSpreadsheet className="w-3.5 h-3.5" />
                         <span>صورتحساب</span>
@@ -893,7 +1043,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                         <button
                           type="button"
                           onClick={() => setConsolidatedPartyId(p.id)}
-                          className="text-emerald-700 dark:text-emerald-400 hover:underline font-medium cursor-pointer"
+                          className="inline-flex min-h-[44px] items-center px-2 text-emerald-700 dark:text-emerald-400 hover:underline font-medium cursor-pointer"
                         >
                           تجمیعی
                         </button>
@@ -905,7 +1055,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                             setFollowupPartyId(p.id);
                             setShowFollowupDrawer(true);
                           }}
-                          className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-400 hover:underline font-medium cursor-pointer"
+                          className="inline-flex min-h-[44px] items-center gap-1 px-2 text-amber-700 dark:text-amber-400 hover:underline font-medium cursor-pointer"
                         >
                           <CalendarClock className="w-3.5 h-3.5" />
                           <span>وعده</span>
@@ -923,7 +1073,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                         type="button"
                         onClick={() => openEdit(p)}
                         title="ویرایش"
-                        className="p-1 rounded text-slate-500 hover:text-teal-700 cursor-pointer"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-500 hover:text-teal-700 cursor-pointer"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
                       </button>
@@ -944,7 +1094,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                           });
                         }}
                         title="حذف"
-                        className="p-1 rounded text-slate-500 hover:text-rose-700 cursor-pointer"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-500 hover:text-rose-700 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -1287,7 +1437,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               aria-modal="true"
               aria-label="صورتحساب تفصیلی طرف‌حساب"
               onClick={() => setStatementParty(null)}
-              className="apex-invoice-print-portal fixed inset-0 z-[80] flex items-center justify-center bg-[#0B131E]/75 backdrop-blur-md p-3 sm:p-4 overflow-y-auto"
+              className="apex-invoice-print-portal fixed inset-0 z-[80] flex items-start sm:items-center justify-center bg-[#0B131E]/75 backdrop-blur-md p-2 sm:p-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain"
             >
               <motion.div
                 initial={MODAL_DIALOG_INITIAL}
@@ -1295,7 +1445,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                 exit={MODAL_DIALOG_EXIT}
                 transition={MODAL_SPRING_TRANSITION}
                 onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-4xl max-h-[90dvh] overflow-y-auto glass-panel active-card-glow rounded-[24px] text-[#141C27] dark:text-[#F8FAFC] p-4 sm:p-6 space-y-5 print-container"
+                className="w-full max-w-4xl max-h-[calc(100dvh-1rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain touch-pan-y glass-panel active-card-glow rounded-[20px] sm:rounded-[24px] text-[#141C27] dark:text-[#F8FAFC] p-3 sm:p-6 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-5 print-container"
               >
             <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-200/70 dark:border-white/[0.10] pb-4">
               <div>
@@ -1483,7 +1633,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={MODAL_BACKDROP_TRANSITION}
-            className="fixed inset-0 z-[75] bg-[#0B131E]/75 backdrop-blur-md flex items-center justify-center p-4"
+            className="fixed inset-0 z-[75] bg-[#0B131E]/75 backdrop-blur-md flex items-start sm:items-center justify-center p-2 sm:p-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain"
             onClick={() => setShowCommissionModal(false)}
           >
             <motion.div
@@ -1492,7 +1642,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-6xl max-h-[90vh] glass-panel active-card-glow rounded-[24px] shadow-2xl overflow-hidden flex flex-col"
+              className="w-full max-w-6xl max-h-[calc(100dvh-1rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] glass-panel active-card-glow rounded-[20px] sm:rounded-[24px] shadow-2xl overflow-hidden flex flex-col"
             >
               <div className="px-5 py-3.5 bg-slate-100/80 dark:bg-[#0B131E]/85 border-b border-slate-200/70 dark:border-white/[0.10] flex items-center justify-between">
                 <div className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
@@ -1507,7 +1657,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                   <X className="w-4 h-4" />
                 </button>
               </div>
-              <div className="p-4 overflow-y-auto">
+              <div className="p-3 sm:p-4 overflow-y-auto overscroll-y-contain touch-pan-y pb-[calc(1rem+env(safe-area-inset-bottom))]">
                 <BrokerCommissionSettlementPanel compactModal />
               </div>
             </motion.div>

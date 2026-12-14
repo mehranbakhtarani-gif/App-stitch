@@ -78,6 +78,8 @@ export interface LiveFxTickerCardProps {
   customTitle?: string;
   toneClassName?: string;
   onCustomizeCard?: () => void;
+  compact?: boolean;
+  tickerOnly?: boolean;
 }
 
 const DEFAULT_CURRENCY_CODES = ['USD', 'CNY', 'AED', 'EUR'] as const;
@@ -288,7 +290,10 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = React.memo(({
   customTitle,
   toneClassName = '',
   onCustomizeCard,
+  compact = false,
+  tickerOnly = false,
 }) => {
+  const [compactExpanded, setCompactExpanded] = useState(false);
   const {
     profile,
     currencies,
@@ -764,6 +769,105 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = React.memo(({
           ? 'grid-cols-1 sm:grid-cols-3'
           : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
 
+  if (compact && tickerOnly && !compactExpanded) {
+    return (
+      <section aria-label="نوار نرخ زنده بازار ارز و طلا" className={`stitch-mobile-fx-ticker glass-panel rounded-full px-2.5 py-2 min-w-0 ${toneClassName}`}>
+        <div className="flex items-center gap-2 min-w-0 overflow-x-auto no-scrollbar">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/25 px-2 py-1 text-[9px] font-bold text-emerald-600 dark:text-emerald-300 shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            زنده
+          </span>
+          {displayedItems.slice(0, 4).map((item) => (
+            <div key={item.code} className="flex items-center gap-1.5 shrink-0 px-1.5">
+              <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400">{item.code}</span>
+              <span className="text-[9px] font-extrabold tabular-nums text-slate-800 dark:text-slate-100">
+                {item.hasLivePrice && item.priceIrr > 0 ? formatMoney(item.priceIrr, unit) : '—'}
+              </span>
+              {item.hasLivePrice && (
+                <span className={`text-[8px] font-bold tabular-nums ${item.direction === 'up' ? 'text-emerald-600 dark:text-emerald-300' : item.direction === 'down' ? 'text-rose-600 dark:text-rose-300' : 'text-slate-500'}`}>
+                  {item.changePercent > 0 ? '+' : ''}{toPersianDigits(item.changePercent.toFixed(1))}٪
+                </span>
+              )}
+            </div>
+          ))}
+          <button type="button" onClick={() => setCompactExpanded(true)} aria-label="مدیریت منابع نرخ زنده" className="w-7 h-7 rounded-full stitch-glass-btn inline-flex items-center justify-center shrink-0">
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </section>
+    );
+  }
+
+  if (compact && !compactExpanded) {
+    return (
+      <section
+        aria-label="نرخ زنده بازار ارز و طلا"
+        className={`stitch-mobile-fx glass-panel rounded-[22px] p-3 flex flex-col gap-2.5 ${toneClassName}`}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/25 px-2 py-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-300 shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              زنده
+            </span>
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+              {isOfflineFallback ? 'آخرین نرخ ذخیره‌شده / دفتر محلی' : activeSourceDef?.label || customTitle || 'نرخ بازار'}
+            </span>
+          </div>
+          <div className="flex items-center gap-1 shrink-0">
+            <span className="text-[9px] text-slate-500 dark:text-slate-400 tabular-nums">
+              {fetchedTimeLabel ? toPersianDigits(fetchedTimeLabel) : ''}
+            </span>
+            <button type="button" onClick={() => setCompactExpanded(true)} aria-label="مدیریت منابع نرخ زنده" className="w-7 h-7 rounded-lg stitch-glass-btn inline-flex items-center justify-center">
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+            </button>
+            <button type="button" onClick={() => onNavigate('currencies', 'rates', 'tr-fx-reval')} aria-label="مدیریت ارزها" className="h-7 px-2 rounded-lg stitch-glass-btn text-[9px] font-bold">
+              ارزها
+            </button>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          {displayedItems.slice(0, 4).map((item) => (
+            <div key={item.code} className="flex items-center gap-1.5 shrink-0 rounded-full bg-slate-100/80 dark:bg-slate-950/45 border border-slate-200/70 dark:border-white/10 px-2.5 py-1.5">
+              <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400">{item.code}</span>
+              <span className="text-[10px] font-extrabold tabular-nums text-slate-800 dark:text-slate-100">
+                {item.hasLivePrice && item.priceIrr > 0 ? formatMoney(item.priceIrr, unit) : '—'}
+              </span>
+              {item.hasLivePrice && (
+                <span className={`text-[9px] font-bold tabular-nums ${item.direction === 'up' ? 'text-emerald-600 dark:text-emerald-300' : item.direction === 'down' ? 'text-rose-600 dark:text-rose-300' : 'text-slate-500'}`}>
+                  {item.changePercent > 0 ? '+' : ''}{toPersianDigits(item.changePercent.toFixed(2))}٪
+                </span>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
+          {displayedItems.slice(0, 2).map((item) => (
+            <div key={item.code} className="glass-subcard rounded-[18px] border border-slate-200/70 dark:border-white/10 p-2.5 min-w-0">
+              <div className="flex items-center justify-between gap-1">
+                <span className="text-[10px] font-extrabold text-slate-700 dark:text-slate-200 truncate">{item.name}</span>
+                <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400 shrink-0">{item.code}</span>
+              </div>
+              <div className="mt-1.5 flex items-center justify-between gap-1">
+                <span className="text-sm font-black tabular-nums text-slate-900 dark:text-white truncate">
+                  {item.hasLivePrice && item.priceIrr > 0 ? formatMoney(item.priceIrr, unit) : 'نرخ ثبت‌نشده'}
+                </span>
+                {item.hasLivePrice && (
+                  <span className={`text-[9px] font-bold tabular-nums shrink-0 ${item.direction === 'up' ? 'text-emerald-600 dark:text-emerald-300' : item.direction === 'down' ? 'text-rose-600 dark:text-rose-300' : 'text-slate-500'}`}>
+                    {item.changePercent > 0 ? '+' : ''}{toPersianDigits(item.changePercent.toFixed(2))}٪
+                  </span>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+
+      </section>
+    );
+  }
+
   return (
     <section
       aria-label="تابلوی زنده قیمت روز ارز"
@@ -920,6 +1024,11 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = React.memo(({
           >
             مدیریت ارزها
           </button>
+          {compact && (
+            <button type="button" onClick={() => setCompactExpanded(false)} className="text-xs font-semibold text-sky-700 dark:text-sky-300 hover:underline px-1 whitespace-nowrap cursor-pointer">
+              نمایش فشرده
+            </button>
+          )}
         </div>
       </div>
 

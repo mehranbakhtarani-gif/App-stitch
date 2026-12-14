@@ -487,7 +487,7 @@ export const ImportAndSubcontractView: React.FC<{
                   <div className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
                     اقلام نخ وارداتی و بهای تمام‌شده هر کیلوگرم پس از سرشکن
                   </div>
-                  <table className="w-full text-right text-xs border-collapse">
+                  <table className="w-full min-w-[820px] text-right text-xs border-collapse">
                     <thead>
                       <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/80 dark:bg-[#0B131E]/85 text-slate-600 dark:text-[#94A3B8]">
                         <th className="py-2.5 px-2.5">شرح نخ و لات</th>
@@ -669,8 +669,8 @@ export const ImportAndSubcontractView: React.FC<{
                   </div>
                 </div>
 
-                <div className="overflow-x-auto">
-                  <table className="w-full text-right text-xs border-collapse">
+                <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+                  <table className="w-full min-w-[820px] text-right text-xs border-collapse">
                     <thead>
                       <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/80 dark:bg-[#0B131E]/85 text-slate-600 dark:text-[#94A3B8]">
                         <th className="py-2.5 px-2.5">شرح نخ و لات</th>

@@ -95,3 +95,88 @@ assert.ok(treasurySrc.includes('ConnectedStatusStepper'), 'Expected ConnectedSta
 assert.ok(treasurySrc.includes('InlineActiveUserHint'), 'Expected InlineActiveUserHint in TreasuryView');
 
 console.log('ALL 20 DESIGN LAWS UI VERIFICATION TESTS PASSED');
+
+// 8. Invoice reference 16: mobile multi-unit entry remains fully usable and print preview
+// keeps the selected invoice, paper presets, and phone-sized controls.
+const printPreviewSrc = readProjectFile('src/components/PrintPreviewModal.tsx');
+for (const marker of [
+  'className="p-3 grid grid-cols-1 lg:grid-cols-12',
+  'تعداد به {prod?.secondaryUnit || \'کارتن\'}',
+  'تعداد به {prod?.bobbinUnit || \'بوبین\'}',
+  'مقدار / وزن به {prod?.unit || \'کیلوگرم\'}',
+  'فی هر',
+  'تخفیف',
+  '{formatMoney(comp?.lineTotal ?? 0, unit)}',
+  'showCartonCol &&',
+  'showBobbinCol &&',
+  'Settlement & Totals',
+]) {
+  assert.ok(invoicesSrc.includes(marker), `Invoice composer must retain mobile field ${marker}`);
+}
+for (const marker of [
+  'initialMode="invoices"',
+  'initialInvoiceIds=',
+  'selectedInvoicesList.map((i) => i.id)',
+  'setShowPrintPreviewModal(true)',
+]) {
+  assert.ok(invoicesSrc.includes(marker), `Invoice print flow must preserve ${marker}`);
+}
+for (const marker of [
+  "paperSize === 'a4-landscape'",
+  "paperSize === 'invoice-a5'",
+  "@page { size: A5 portrait;",
+  "@page { size: A4 portrait;",
+  'showMobileControls || orderedPages.length === 0',
+  'setZoomPct(fit)',
+  'disabled={orderedPages.length === 0}',
+  'چاپ / PDF',
+  'min-h-[44px]',
+]) {
+  assert.ok(printPreviewSrc.includes(marker), `Print preview must preserve responsive print feature ${marker}`);
+}
+
+// 9. Treasury reference 17: mobile summary, cashflow preview and navigation
+// must remain visible through the tablet range while the desktop header waits
+// until the lg shell breakpoint (the bottom dock is still active below lg).
+const treasuryMobileSummary = 'aria-label="خلاصه خزانه‌داری و مدیریت چک صیادی"';
+const treasuryCashflowSummary = 'aria-label="پیش‌بینی جریان نقدینگی خزانه"';
+assert.ok(treasurySrc.includes(treasuryMobileSummary), 'Treasury must retain the mobile cash/cheque summary');
+assert.ok(treasurySrc.includes(treasuryCashflowSummary), 'Treasury must retain the mobile cashflow summary');
+assert.ok(treasurySrc.includes('className="lg:hidden glass-panel rounded-[26px]'), 'Treasury mobile summary must remain visible below lg');
+assert.ok(treasurySrc.includes('className="lg:hidden glass-panel rounded-[22px]'), 'Treasury mobile cashflow card must remain visible below lg');
+assert.ok(treasurySrc.includes('className="hidden lg:flex flex-col lg:flex-row'), 'Treasury desktop header must start at lg');
+assert.ok(treasurySrc.includes('className="lg:hidden flex flex-col gap-2 no-print"'), 'Treasury mobile navigation/actions must remain visible below lg');
+
+// 10. Every Stitch mobile workspace follows the shell's lg breakpoint so
+// the mobile dock never coexists with prematurely hidden mobile summaries.
+const inventoryResponsiveSrc = readProjectFile('src/components/InventoryView.tsx');
+const partiesResponsiveSrc = readProjectFile('src/components/PartiesView.tsx');
+const settingsResponsiveSrc = readProjectFile('src/components/SettingsView.tsx');
+const reportsResponsiveSrc = readProjectFile('src/components/ReportsView.tsx');
+for (const [label, source, markers] of [
+  ['Inventory', inventoryResponsiveSrc, [
+    'className="lg:hidden glass-panel rounded-[26px]',
+    'className="lg:hidden glass-panel rounded-2xl',
+    'className="hidden lg:flex flex-col lg:flex-row',
+    'className="hidden lg:block"',
+  ]],
+  ['Parties', partiesResponsiveSrc, [
+    'className="lg:hidden glass-panel rounded-[26px]',
+    'className="hidden lg:flex flex-col sm:flex-row',
+    'className="hidden lg:block"',
+    'className="hidden lg:inline-flex items-center gap-2',
+  ]],
+  ['Settings', settingsResponsiveSrc, [
+    'className="lg:hidden glass-panel rounded-[24px]',
+    '<div className="hidden lg:block">',
+  ]],
+  ['Reports', reportsResponsiveSrc, [
+    'className="lg:hidden glass-panel rounded-[24px]',
+    '<div className="lg:hidden flex flex-col gap-2 no-print">',
+    '<div className="hidden lg:block">',
+  ]],
+] as const) {
+  for (const marker of markers) {
+    assert.ok(source.includes(marker), `${label} mobile/tablet layout must retain ${marker}`);
+  }
+}

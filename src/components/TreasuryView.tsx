@@ -28,15 +28,18 @@ import {
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { requestFinancialConfirm } from '../context/FinancialConfirmContext';
-import { Cheque, ChequeDirection, ChequeStatus } from '../types/accounting';
+import { Cheque, ChequeDirection, ChequeStatus, ChequeNature, GuaranteeChequeStatus } from '../types/accounting';
 import {
   calculateChequeRasGiri,
+  formatCompactMoney,
   formatMoney,
   getTodayShamsi,
   toPersianDigits,
   normalizeDigitsToAscii,
 } from '../shared/format';
 import { diffShamsiDays, useChequeAlertPreferences } from '../lib/chequeAlerts';
+import { computeFinancialForecast } from '../lib/financialForecastEngine';
+import { addIrr } from '../shared/moneyMath';
 import { fuzzyFilterAndRank } from '../lib/fuzzySearch';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { numberToPersianWords } from '../lib/enterpriseAccounting';
@@ -113,22 +116,33 @@ const CHEQUE_STATUS_LABELS: Record<ChequeStatus, string> = {
   cancelled: 'ابطال‌شده',
 };
 
+const GUARANTEE_STATUS_LABELS: Record<GuaranteeChequeStatus, string> = {
+  held: 'نزد شرکت / ذینفع',
+  returned: 'عودت‌شده',
+  called: 'مطالبه‌شده',
+  expired: 'منقضی‌شده',
+};
+
 interface TreasuryViewProps {
   initialIntent?: string;
   clearIntent?: () => void;
+  onOpenQuickEntry?: () => void;
 }
 
-export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clearIntent }) => {
+export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clearIntent, onOpenQuickEntry }) => {
   const {
     cheques,
     parties,
     accounts,
     vouchers,
+    invoices,
+    products,
     trialBalance,
     profile,
     addCheque,
     updateCheque,
     updateChequeStatus,
+    updateGuaranteeStatus,
     recordQuickTreasury,
     recordBankTransfer,
     createVoucher,
@@ -147,10 +161,16 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
   const [savingTransition, setSavingTransition] = useState(false);
   const [chequeViewMode, setChequeViewMode] = useState<'table' | 'cards'>(() => {
     try {
-      return localStorage.getItem('apex_cheques_view_v1') === 'cards' ? 'cards' : 'table';
+      const savedView = localStorage.getItem('apex_cheques_view_v1');
+      if (savedView === 'cards' || savedView === 'table') return savedView;
     } catch {
-      return 'table';
+      // Continue with a viewport-aware default when storage is unavailable.
     }
+    // Dense cheque tables are difficult to operate on phones; keep the user's
+    // explicit preference when present, otherwise start with readable cards.
+    return typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches
+      ? 'cards'
+      : 'table';
   });
   const setPersistedChequeViewMode = (mode: 'table' | 'cards') => {
     setChequeViewMode(mode);
@@ -190,6 +210,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
   const [printOffsetYmm, setPrintOffsetYmm] = useState<number>(0);
   const [printNationalId, setPrintNationalId] = useState<string>('14008912345');
   const [dirFilter, setDirFilter] = useState<'all' | ChequeDirection>('all');
+  const [natureFilter, setNatureFilter] = useState<'all' | ChequeNature>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | ChequeStatus>('all');
   const [onlyNeedsActionCheques, setOnlyNeedsActionCheques] = useState(false);
   const [minChequeAmount, setMinChequeAmount] = useState(0);
@@ -256,13 +277,42 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
     return map;
   }, [trialBalance]);
 
+  const todayShamsi = useMemo(() => getTodayShamsi(), []);
+  const totalCashBankIrr = useMemo(
+    () => treasuryAccounts.reduce((sum, acc) => addIrr(sum, accountBalanceMap.get(acc.code) ?? 0), 0),
+    [treasuryAccounts, accountBalanceMap]
+  );
+  const nearDueChequeCount = useMemo(
+    () => cheques.filter((cheque) => {
+      if (cheque.nature === 'guarantee' || cheque.status === 'cleared' || cheque.status === 'cancelled') return false;
+      const days = diffShamsiDays(todayShamsi, cheque.dueDate);
+      return typeof days === 'number' && days >= 0 && days <= 7;
+    }).length,
+    [cheques, todayShamsi]
+  );
+  const treasuryForecast = useMemo(
+    () => computeFinancialForecast({ trialBalance, vouchers, invoices, cheques, products }),
+    [trialBalance, vouchers, invoices, cheques, products]
+  );
+  const treasuryForecast30 = treasuryForecast.horizons[0];
+  const treasuryForecastInflow = addIrr(
+    treasuryForecast30.scheduledChequeInflowIrr,
+    treasuryForecast30.expectedArCollectionIrr,
+    Math.round(treasuryForecast30.projectedSalesIrr * 0.35)
+  );
+  const treasuryForecastOutflow = addIrr(
+    treasuryForecast30.scheduledChequeOutflowIrr,
+    treasuryForecast30.expectedApPaymentIrr,
+    Math.round(treasuryForecast30.projectedPurchasesIrr * 0.35)
+  );
+
   // Global Fuzzy Search options for Cheques
   const chequeSearchOptions: FuzzyTableOption[] = useMemo(
     () =>
       cheques.map((c) => ({
         id: c.id,
         code: toPersianDigits(c.sayadiId),
-        label: `${c.partyName} — ${c.direction === 'receivable' ? 'دریافتی' : 'پرداختی'} (${CHEQUE_STATUS_LABELS[c.status]})`,
+        label: `${c.partyName} — ${c.nature === 'guarantee' ? 'ضمانتی' : c.direction === 'receivable' ? 'دریافتی' : 'پرداختی'} (${c.nature === 'guarantee' ? GUARANTEE_STATUS_LABELS[c.guaranteeStatus ?? 'held'] : CHEQUE_STATUS_LABELS[c.status]})`,
         sublabel: `سریال ${c.serial} · ${c.bankName} · سررسید ${toPersianDigits(c.dueDate)}`,
         meta: formatMoney(c.amount, unit),
         metaTone:
@@ -303,6 +353,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
 
   // Add Cheque state (no pre-filled sample values)
   const [direction, setDirection] = useState<ChequeDirection>('receivable');
+  const [chequeNature, setChequeNature] = useState<ChequeNature>('ordinary');
   const [sayadiId, setSayadiId] = useState('');
   const [serial, setSerial] = useState('');
   const [partyId, setPartyId] = useState(parties[0]?.id ?? '');
@@ -516,23 +567,25 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
   };
 
   const selectedPrintCheque = useMemo(() => {
-    const target = cheques.find((c) => c.id === printChequeId);
-    return target || cheques.find((c) => c.direction === 'payable') || cheques[0] || null;
+    const target = cheques.find((c) => c.id === printChequeId && c.nature !== 'guarantee');
+    return target || cheques.find((c) => c.nature !== 'guarantee' && c.direction === 'payable') || cheques.find((c) => c.nature !== 'guarantee') || null;
   }, [cheques, printChequeId]);
 
   const scopedCheques = useMemo(
     () =>
       cheques.filter((c) => {
+        if (natureFilter !== 'all' && (c.nature ?? 'ordinary') !== natureFilter) return false;
         if (dirFilter !== 'all' && c.direction !== dirFilter) return false;
-        if (statusFilter !== 'all' && c.status !== statusFilter) return false;
+        if (statusFilter !== 'all' && (c.nature === 'guarantee' || c.status !== statusFilter)) return false;
         return true;
       }),
-    [cheques, dirFilter, statusFilter]
+    [cheques, natureFilter, dirFilter, statusFilter]
   );
 
   const debouncedChequeSearch = useDebouncedValue(chequeSearch, 90);
 
   const isChequeNeedsAction = (c: Cheque): boolean => {
+    if (c.nature === 'guarantee') return (c.guaranteeStatus ?? 'held') === 'called';
     if (c.status === 'bounced') return true;
     if (c.status === 'in_box' || c.status === 'deposited') {
       const days = diffShamsiDays(c.dueDate);
@@ -556,7 +609,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
       { text: c.bankName, weight: 1.0 },
       { text: c.dueDate, weight: 1.05 },
       { text: String(c.amount), weight: 0.9 },
-      { text: CHEQUE_STATUS_LABELS[c.status], weight: 0.85 },
+      { text: c.nature === 'guarantee' ? GUARANTEE_STATUS_LABELS[c.guaranteeStatus ?? 'held'] : CHEQUE_STATUS_LABELS[c.status], weight: 0.85 },
       { text: c.notes, weight: 0.8 },
     ]);
     const list = ranked.map((r) => r.item).filter((c) => {
@@ -577,7 +630,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
   ]);
 
   const selectableCheques = useMemo(
-    () => filteredCheques.filter((c) => c.status === 'in_box' || c.status === 'deposited'),
+    () => filteredCheques.filter((c) => c.nature !== 'guarantee' && (c.status === 'in_box' || c.status === 'deposited')),
     [filteredCheques]
   );
 
@@ -613,6 +666,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
     for (const c of filteredCheques) {
       if (c.status === 'cancelled') continue;
       activeCount += 1;
+      if (c.nature === 'guarantee') continue;
       if (c.direction === 'receivable') receivableTotal += c.amount;
       else payableTotal += c.amount;
     }
@@ -662,6 +716,8 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
       sayadiId: cleanSayadiId,
       serial: cleanSerial,
       direction,
+      nature: chequeNature,
+      guaranteeStatus: chequeNature === 'guarantee' ? 'held' : undefined,
       partyId: p.id,
       partyName: p.name,
       bankName,
@@ -680,6 +736,8 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
     }
     setSayadiId('');
     setSerial('');
+    setChequeNature('ordinary');
+    setDirection('receivable');
     setNotes('');
     setShowAddCheque(false);
   };
@@ -830,15 +888,51 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
   };
 
   const receivableTotal = cheques
-    .filter((c) => c.direction === 'receivable' && c.status !== 'cleared' && c.status !== 'cancelled')
+    .filter((c) => c.nature !== 'guarantee' && c.direction === 'receivable' && c.status !== 'cleared' && c.status !== 'cancelled')
     .reduce((s, c) => s + c.amount, 0);
   const payableTotal = cheques
-    .filter((c) => c.direction === 'payable' && c.status !== 'cleared' && c.status !== 'cancelled')
+    .filter((c) => c.nature !== 'guarantee' && c.direction === 'payable' && c.status !== 'cleared' && c.status !== 'cancelled')
     .reduce((s, c) => s + c.amount, 0);
 
   return (
     <div className="space-y-6 spatial-treasury-view" dir="rtl">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <section aria-label="خلاصه خزانه‌داری و مدیریت چک صیادی" className="lg:hidden glass-panel rounded-[26px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">خزانه‌داری و مدیریت چک صیادی</h1>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">موجودی کل بانک‌ها و صندوق</p>
+          </div>
+          <span className={`shrink-0 px-2.5 py-1 rounded-full border text-[9px] font-bold ${nearDueChequeCount > 0 ? 'bg-amber-500/10 border-amber-400/30 text-amber-700 dark:text-amber-300' : 'bg-emerald-500/10 border-emerald-400/30 text-emerald-700 dark:text-emerald-300'}`}>
+            {nearDueChequeCount > 0 ? `${toPersianDigits(nearDueChequeCount)} چک نزدیک سررسید` : 'بدون سررسید نزدیک'}
+          </span>
+        </div>
+        <div className="text-center py-1">
+          <span className="block text-[10px] text-slate-500 dark:text-[#94A3B8]">موجودی کل خزانه</span>
+          <strong className="block mt-1 text-[22px] leading-tight font-black tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(totalCashBankIrr, unit)}</strong>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={() => (onOpenQuickEntry ? onOpenQuickEntry() : setTab('quick'))} className="min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Plus className="w-4 h-4" /> ثبت دریافت / پرداخت</button>
+          <button type="button" onClick={() => setTab('cheques')} className="min-h-[44px] rounded-xl glass-pill text-[#00668A] dark:text-[#67E8F9] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><Landmark className="w-4 h-4" /> مدیریت چک صیادی</button>
+        </div>
+      </section>
+
+      <section aria-label="پیش‌بینی جریان نقدینگی خزانه" className="lg:hidden glass-panel rounded-[22px] p-3 flex flex-col gap-2 no-print">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h2 className="text-xs font-extrabold text-[#141C27] dark:text-[#F8FAFC]">پیش‌بینی جریان نقدینگی</h2>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-0.5">بر پایه دفتر، فاکتورها و سررسید چک‌ها</p>
+          </div>
+          <span className="px-2.5 py-1 rounded-full bg-sky-400/15 border border-cyan-300/30 text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9] shrink-0">۳۰ روز</span>
+        </div>
+        <div className="grid grid-cols-3 gap-1.5" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
+          <div className="glass-subcard rounded-xl p-1.5 min-w-0"><span className="block text-[8px] text-slate-500 dark:text-[#94A3B8]">ورودی برآوردی</span><strong className="block mt-0.5 text-[10px] font-extrabold tabular-nums text-emerald-700 dark:text-emerald-300 truncate">{formatCompactMoney(treasuryForecastInflow, unit)}</strong></div>
+          <div className="glass-subcard rounded-xl p-1.5 min-w-0"><span className="block text-[8px] text-slate-500 dark:text-[#94A3B8]">خروجی برآوردی</span><strong className="block mt-0.5 text-[10px] font-extrabold tabular-nums text-amber-700 dark:text-amber-300 truncate">{formatCompactMoney(treasuryForecastOutflow, unit)}</strong></div>
+          <div className="glass-subcard rounded-xl p-1.5 min-w-0"><span className="block text-[8px] text-slate-500 dark:text-[#94A3B8]">مانده پیش‌بینی</span><strong className={`block mt-0.5 text-[10px] font-extrabold tabular-nums truncate ${treasuryForecast30.liquidityWarning ? 'text-rose-600 dark:text-rose-300' : 'text-[#00668A] dark:text-[#67E8F9]'}`}>{formatCompactMoney(treasuryForecast30.projectedEndingCashIrr, unit)}</strong></div>
+        </div>
+        <p className="text-[9px] text-slate-500 dark:text-[#94A3B8]">برآورد تحلیلی و غیرقطعی؛ بدون ثبت سند یا تغییر مانده حساب‌ها.</p>
+      </section>
+
+      <div className="hidden lg:flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
             خزانه‌داری، چک صیادی، بانک و راس‌گیری (F7)
@@ -929,6 +1023,30 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             </div>
           );
         })}
+      </div>
+
+      <div className="lg:hidden flex flex-col gap-2 no-print">
+        <ScrollableSegmentedStrip
+          size="sm"
+          centerWhenFits={false}
+          rtlReversed={true}
+          aria-label="بخش‌های خزانه و چک صیادی"
+          value={tab}
+          onValueChange={(v) => setTab(v as typeof tab)}
+          items={[
+            { value: 'cheques', label: <span dir="rtl">مدیریت چک صیادی</span> },
+            { value: 'calendar', label: <span dir="rtl">تقویم نقدینگی چک‌ها</span> },
+            { value: 'quick', label: <span dir="rtl">دریافت و پرداخت سریع</span> },
+            { value: 'transfer', label: <span dir="rtl">انتقال بین بانکی</span> },
+            { value: 'rasgiri', label: <span dir="rtl">راس‌گیری چک</span> },
+            { value: 'reconciliation', label: <span dir="rtl">مغایرت‌گیری بانکی</span> },
+            { value: 'cheque-print', label: <span dir="rtl">چاپ چک صیادی</span> },
+          ]}
+        />
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={() => setShowSmsParserModal(true)} className="min-h-[42px] px-3 rounded-xl glass-pill text-xs font-bold inline-flex items-center gap-1.5"><MessageSquare className="w-4 h-4" /> تبدیل پیامک بانکی به سند</button>
+          <button type="button" onClick={() => setShowShiftCloseModal(true)} className="min-h-[42px] px-3 rounded-xl glass-pill text-xs font-bold inline-flex items-center gap-1.5"><Wallet className="w-4 h-4" /> بستن شیفت و گزارش Z</button>
+        </div>
       </div>
 
       {/* Interactive 30/60-Day What-If Cashflow Liquidity Simulator */}
@@ -1064,6 +1182,9 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                   </span>
                 </button>
                 <TableDensityToggle variant="icon-segmented" rowCount={filteredCheques.length} />
+                <select aria-label="فیلتر نوع چک" value={natureFilter} onChange={(e) => setNatureFilter(e.target.value as 'all' | ChequeNature)} className="min-w-0 max-w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]">
+                  <option value="all">همه انواع</option><option value="ordinary">چک عادی</option><option value="guarantee">چک ضمانتی</option>
+                </select>
                 <select
                   value={dirFilter}
                   onChange={(e) => setDirFilter(e.target.value as 'all' | ChequeDirection)}
@@ -1138,32 +1259,40 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
 
           {showAddCheque && (
             <form
+              aria-label="فرم ثبت چک صیادی"
               onSubmit={handleCreateCheque}
-              className="glass-panel active-card-glow rounded-[24px] p-5 space-y-4 text-xs"
+              className="glass-panel active-card-glow rounded-[24px] p-3 sm:p-5 space-y-4 text-xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
                 <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
-                  ثبت چک صیادی با صدور سند دوبل اتوماتیک
+                  {chequeNature === 'guarantee' ? 'ثبت چک ضمانتی خارج از دفاتر مالی' : 'ثبت چک صیادی با صدور سند دوبل اتوماتیک'}
                 </h2>
                 <button
                   type="button"
                   onClick={() => setShowAddCheque(false)}
-                  className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer"
+                  className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3">
-                <div>
-                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">نوع چک</label>
-                  <select
-                    value={direction}
-                    onChange={(e) => setDirection(e.target.value as ChequeDirection)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
-                  >
-                    <option value="receivable">چک دریافتی از مشتری</option>
-                    <option value="payable">چک پرداختی به تأمین‌کننده</option>
-                  </select>
+                <div className="md:col-span-3 lg:col-span-4">
+                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-2">نوع ابزار چک</label>
+                  <div className="grid grid-cols-3 gap-2">
+                    <button type="button" aria-pressed={chequeNature === 'ordinary' && direction === 'receivable'} onClick={() => { setChequeNature('ordinary'); setDirection('receivable'); }} className={`min-h-[44px] rounded-xl border px-2 py-2 font-semibold ${chequeNature === 'ordinary' && direction === 'receivable' ? 'bg-sky-400/20 border-sky-400/60 text-[#00668A] dark:text-[#67E8F9]' : 'glass-pill border-slate-300/70 dark:border-white/[0.14] text-slate-600 dark:text-[#94A3B8]'}`}>چک دریافتی</button>
+                    <button type="button" aria-pressed={chequeNature === 'ordinary' && direction === 'payable'} onClick={() => { setChequeNature('ordinary'); setDirection('payable'); }} className={`min-h-[44px] rounded-xl border px-2 py-2 font-semibold ${chequeNature === 'ordinary' && direction === 'payable' ? 'bg-sky-400/20 border-sky-400/60 text-[#00668A] dark:text-[#67E8F9]' : 'glass-pill border-slate-300/70 dark:border-white/[0.14] text-slate-600 dark:text-[#94A3B8]'}`}>چک پرداختی</button>
+                    <button type="button" aria-pressed={chequeNature === 'guarantee'} onClick={() => setChequeNature('guarantee')} className={`min-h-[44px] rounded-xl border px-2 py-2 font-semibold ${chequeNature === 'guarantee' ? 'bg-amber-400/20 border-amber-400/60 text-amber-800 dark:text-amber-300' : 'glass-pill border-slate-300/70 dark:border-white/[0.14] text-slate-600 dark:text-[#94A3B8]'}`}>چک ضمانتی</button>
+                  </div>
+                  {chequeNature === 'guarantee' && (
+                    <div className="mt-2">
+                      <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">جهت ضمانت</label>
+                      <select value={direction} onChange={(e) => setDirection(e.target.value as ChequeDirection)} className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]">
+                        <option value="receivable">ضمانت دریافتی از طرف‌حساب</option>
+                        <option value="payable">ضمانت صادرشده برای طرف‌حساب</option>
+                      </select>
+                      <p className="mt-1 text-[10px] text-amber-700 dark:text-amber-300">چک ضمانتی به‌صورت تعهد خارج از دفتر ثبت می‌شود و در مانده‌های مالی، پیش‌بینی نقدینگی یا وصول گروهی اثر ندارد.</p>
+                    </div>
+                  )}
                 </div>
                 <div>
                   <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">شناسه ۱۶ رقمی صیادی</label>
@@ -1252,11 +1381,11 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                   />
                 </div>
               </div>
-              <div className="flex justify-end">
+              <div className="flex flex-col sm:flex-row justify-end">
                 <button
                   type="submit"
                   disabled={savingCheque}
-                  className="px-5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
+                  className="w-full sm:w-auto px-5 py-3 sm:py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
                 >
                   {savingCheque ? 'در حال ثبت چک...' : 'ثبت چک و صدور سند خزانه'}
                 </button>
@@ -1316,10 +1445,10 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             {chequeViewMode === 'cards' ? (
               <div className="p-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 max-h-[640px] overflow-y-auto">
                 {filteredCheques.map((ch) => {
-                  const canBatchSelect = ch.status === 'in_box' || ch.status === 'deposited';
+                  const canBatchSelect = ch.nature !== 'guarantee' && (ch.status === 'in_box' || ch.status === 'deposited');
                   const isChecked = selectedChequeIds.has(ch.id);
                   const days =
-                    ch.status === 'in_box' || ch.status === 'deposited'
+                    ch.nature !== 'guarantee' && (ch.status === 'in_box' || ch.status === 'deposited')
                       ? diffShamsiDays(ch.dueDate)
                       : null;
                   const partyPhone = parties.find((p) => p.id === ch.partyId)?.phone;
@@ -1367,7 +1496,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                                       : 'text-rose-700 dark:text-rose-400 font-semibold'
                                   }
                                 >
-                                  {ch.direction === 'receivable' ? 'دریافتی' : 'پرداختی'}
+                                  {ch.nature === 'guarantee' ? (ch.direction === 'receivable' ? 'ضمانت دریافتی' : 'ضمانت صادرشده') : ch.direction === 'receivable' ? 'دریافتی' : 'پرداختی'}
                                 </span>
                               </div>
                             </div>
@@ -1381,7 +1510,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                                   : 'text-amber-700 dark:text-amber-400'
                             }`}
                           >
-                            {CHEQUE_STATUS_LABELS[ch.status]}
+                            {ch.nature === 'guarantee' ? GUARANTEE_STATUS_LABELS[ch.guaranteeStatus ?? 'held'] : CHEQUE_STATUS_LABELS[ch.status]}
                           </span>
                         </div>
 
@@ -1408,6 +1537,9 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
 
                         {/* Law 16 (Uniform Connectedness): Continuous cheque lifecycle timeline */}
                         <div className="pt-1.5 border-t border-slate-100 dark:border-slate-800/80">
+                          {ch.nature === 'guarantee' ? (
+                            <div className="rounded-xl border border-amber-300/50 bg-amber-400/10 px-3 py-2 text-[11px] text-amber-800 dark:text-amber-300">این سند ضمانتی خارج از چرخه وصول عادی نگهداری می‌شود.</div>
+                          ) : (
                           <ConnectedStatusStepper
                             compact
                             steps={[
@@ -1445,6 +1577,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                               },
                             ]}
                           />
+                          )}
                         </div>
 
                         <div className="pt-2.5 border-t border-slate-200/80 dark:border-slate-800 flex items-end justify-between gap-2">
@@ -1481,7 +1614,11 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
 
                       <div className="pt-2.5 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          {ch.status === 'cleared' ? (
+                          {ch.nature === 'guarantee' ? (
+                            <select aria-label={`وضعیت ضمانت چک ${ch.serial}`} value={ch.guaranteeStatus ?? 'held'} onChange={(e) => void updateGuaranteeStatus(ch.id, e.target.value as GuaranteeChequeStatus)} className="min-h-[40px] px-2 py-1 text-[11px] rounded-lg border border-amber-300/60 bg-white/80 dark:bg-slate-950 text-amber-800 dark:text-amber-300">
+                              {Object.entries(GUARANTEE_STATUS_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                            </select>
+                          ) : ch.status === 'cleared' ? (
                             <button
                               type="button"
                               onClick={() => handleStatusSelectChange(ch, 'in_box')}
@@ -1536,7 +1673,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                           )}
                         </div>
                         <div className="flex items-center gap-1">
-                          {ch.status !== 'cleared' && ch.status !== 'cancelled' && (
+                          {ch.nature !== 'guarantee' && ch.status !== 'cleared' && ch.status !== 'cancelled' && (
                             <MessengerShareActions
                               text={reminderMsg}
                               phone={partyPhone}
@@ -1548,7 +1685,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                             type="button"
                             onClick={() => openEditCheque(ch)}
                             title="ویرایش مشخصات چک"
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-teal-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-500 hover:text-teal-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                           </button>
@@ -1656,7 +1793,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                               </tr>
                             );
                           }
-                          const canBatchSelect = ch.status === 'in_box' || ch.status === 'deposited';
+                          const canBatchSelect = ch.nature !== 'guarantee' && (ch.status === 'in_box' || ch.status === 'deposited');
                           const isChecked = selectedChequeIds.has(ch.id);
                           return (
                           <motion.tr
@@ -1717,7 +1854,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                               : 'text-rose-700 dark:text-rose-400 font-medium'
                           }
                         >
-                          {ch.direction === 'receivable' ? 'دریافتی' : 'پرداختی'}
+                          {ch.nature === 'guarantee' ? (ch.direction === 'receivable' ? 'ضمانت دریافتی' : 'ضمانت صادرشده') : ch.direction === 'receivable' ? 'دریافتی' : 'پرداختی'}
                         </span>
                       </td>
                       <td className="py-3 px-4">
@@ -1791,7 +1928,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                             }}
                           />
                         </div>
-                        {(ch.status === 'in_box' || ch.status === 'deposited') && (() => {
+                        {ch.nature !== 'guarantee' && (ch.status === 'in_box' || ch.status === 'deposited') && (() => {
                           const days = diffShamsiDays(ch.dueDate);
                           if (days === null) return null;
                           if (days < 0) {
@@ -1835,11 +1972,15 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                                 : 'text-amber-700 dark:text-amber-400'
                           }`}
                         >
-                          {CHEQUE_STATUS_LABELS[ch.status]}
+                          {ch.nature === 'guarantee' ? GUARANTEE_STATUS_LABELS[ch.guaranteeStatus ?? 'held'] : CHEQUE_STATUS_LABELS[ch.status]}
                         </span>
                       </td>
                       <td className="py-3 px-4">
-                        {ch.status === 'cleared' ? (
+                        {ch.nature === 'guarantee' ? (
+                          <select aria-label={`وضعیت ضمانت چک ${ch.serial}`} value={ch.guaranteeStatus ?? 'held'} onChange={(e) => void updateGuaranteeStatus(ch.id, e.target.value as GuaranteeChequeStatus)} className="min-h-[40px] px-2.5 py-1 text-xs rounded border border-amber-300/60 bg-white dark:bg-slate-950 text-amber-800 dark:text-amber-300">
+                            {Object.entries(GUARANTEE_STATUS_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                          </select>
+                        ) : ch.status === 'cleared' ? (
                           <button
                             onClick={() => handleStatusSelectChange(ch, 'in_box')}
                             className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 whitespace-nowrap"
@@ -1872,7 +2013,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                       </td>
                       <td className="py-3 px-4 text-center">
                         <div className="inline-flex items-center gap-1">
-                          {ch.status !== 'cleared' && ch.status !== 'cancelled' && (() => {
+                          {ch.nature !== 'guarantee' && ch.status !== 'cleared' && ch.status !== 'cancelled' && (() => {
                             const partyPhone = parties.find((p) => p.id === ch.partyId)?.phone;
                             const reminderMsg = formatChequeReminderShareMessage({
                               cheque: ch,
@@ -2048,7 +2189,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
       {tab === 'quick' && (
         <form
           onSubmit={handleQuickTx}
-          className="max-w-2xl glass-panel rounded-[24px] p-6 space-y-4 text-xs"
+          className="w-full max-w-2xl glass-panel rounded-[24px] p-3 sm:p-6 space-y-4 text-xs"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
             <h2 className="text-base font-bold text-[#141C27] dark:text-[#F8FAFC]">
@@ -2116,11 +2257,11 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               />
             </div>
           </div>
-          <div className="flex justify-end pt-2">
+          <div className="flex flex-col sm:flex-row justify-end pt-2">
             <button
               type="submit"
               disabled={savingQuickTx}
-              className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
+              className="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-5 py-3 sm:py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>{savingQuickTx ? 'در حال ثبت...' : 'ثبت در خزانه و صدور سند دوبل'}</span>
@@ -2132,7 +2273,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
       {tab === 'transfer' && (
         <form
           onSubmit={handleTransfer}
-          className="max-w-2xl glass-panel rounded-[24px] p-6 space-y-4 text-xs"
+          className="w-full max-w-2xl glass-panel rounded-[24px] p-3 sm:p-6 space-y-4 text-xs"
         >
           <div className="flex items-center gap-2 border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
             <ArrowLeftRight className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
@@ -2190,11 +2331,11 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               />
             </div>
           </div>
-          <div className="flex justify-end pt-2">
+          <div className="flex flex-col sm:flex-row justify-end pt-2">
             <button
               type="submit"
               disabled={savingTransfer}
-              className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
+              className="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-5 py-3 sm:py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
             >
               <ArrowLeftRight className="w-4 h-4" />
               <span>{savingTransfer ? 'در حال ثبت انتقال...' : 'ثبت انتقال وجه و صدور سند حسابداری'}</span>
@@ -2216,7 +2357,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 <input
                   value={baseDate}
                   onChange={(e) => setBaseDate(e.target.value)}
-                  className="w-28 px-2.5 py-1.5 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                  className="w-full sm:w-28 min-w-0 min-h-[44px] px-2.5 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               </div>
             </div>
@@ -2339,8 +2480,8 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
 
       {tab === 'reconciliation' && (
         <div className="space-y-4 text-xs">
-          <div className="glass-panel rounded-[24px] p-5 space-y-4">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="glass-panel rounded-[20px] sm:rounded-[24px] p-3 sm:p-5 space-y-4 min-w-0">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 min-w-0">
               <div>
                 <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC] flex items-center gap-2">
                   <FileSpreadsheet className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
@@ -2350,11 +2491,11 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                   فرمت پیشنهادی: <span className="font-code">تاریخ,شرح,واریز,برداشت[,مانده,شماره پیگیری]</span> یا آرایه JSON. هیچ تطبیق خودکاری بدون تأیید صریح کاربر نهایی نمی‌شود.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2 min-w-0">
                 <select
                   value={reconBankCode}
                   onChange={(e) => setReconBankCode(e.target.value)}
-                  className="px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                  className="w-full sm:w-auto min-w-0 px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 >
                   {bankAccounts.map((b) => (
                     <option key={b.id} value={b.code}>
@@ -2362,7 +2503,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                     </option>
                   ))}
                 </select>
-                <label className="glass-pill cursor-pointer px-3 py-2 rounded-xl font-semibold text-[#141C27] dark:text-[#F8FAFC] hover:text-[#00668A] dark:hover:text-[#67E8F9] transition-colors">
+                <label className="glass-pill cursor-pointer w-full sm:w-auto inline-flex items-center justify-center px-3 py-2 rounded-xl font-semibold text-[#141C27] dark:text-[#F8FAFC] hover:text-[#00668A] dark:hover:text-[#67E8F9] transition-colors">
                   <span>بارگذاری CSV / JSON بانک</span>
                   <input
                     type="file"
@@ -2385,11 +2526,11 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               dir="ltr"
               value={bankCsvText}
               onChange={(e) => setBankCsvText(e.target.value)}
-              className="w-full p-3 font-code text-xs rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] text-left focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+              className="w-full min-w-0 min-h-28 p-3 font-code text-xs rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] text-left focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               placeholder="1405/08/22,کارمزد حواله ساتنا,0,18500000"
             />
 
-            <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 p-3.5 rounded-2xl glass-subcard">
+            <div aria-label="خلاصه مغایرت بانکی" className="grid grid-cols-2 lg:grid-cols-5 gap-3 p-3.5 rounded-2xl glass-subcard">
               <div>
                 <div className="text-[11px] text-slate-600 dark:text-[#94A3B8]">مانده دفتر بانک ({toPersianDigits(reconBankCode)})</div>
                 <div className="font-code font-bold text-[#141C27] dark:text-[#F8FAFC] mt-0.5 tabular-nums">
@@ -2764,7 +2905,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             role="dialog"
             aria-modal="true"
             aria-label="ویرایش مشخصات چک صیادی"
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0B131E]/75 backdrop-blur-md p-4 overflow-y-auto"
+            className="fixed inset-0 z-[80] flex items-start sm:items-center justify-center bg-[#0B131E]/75 backdrop-blur-md p-2 sm:p-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain"
           >
             <motion.form
               initial={MODAL_DIALOG_INITIAL}
@@ -2773,7 +2914,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
               onSubmit={handleSaveChequeEdit}
-              className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-[24px] glass-panel active-card-glow p-5 space-y-4 text-xs"
+              className="w-full max-w-md max-h-[calc(100dvh-1rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain touch-pan-y rounded-[20px] sm:rounded-[24px] glass-panel active-card-glow p-4 sm:p-5 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-4 text-xs"
             >
             <div className="flex items-center justify-between border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
               <h3 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
@@ -2783,7 +2924,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 type="button"
                 aria-label="بستن"
                 onClick={() => setEditingCheque(null)}
-                className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer"
+                className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2822,11 +2963,11 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 />
               </div>
             </div>
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setEditingCheque(null)}
-                className="glass-pill px-4 py-2 rounded-xl font-semibold text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
+                className="w-full sm:w-auto glass-pill px-4 py-3 sm:py-2 rounded-xl font-semibold text-[#141C27] dark:text-[#F8FAFC] cursor-pointer"
               >
                 انصراف
               </button>
@@ -2854,7 +2995,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             role="dialog"
             aria-modal="true"
             aria-label="تغییر وضعیت چک"
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0B131E]/75 backdrop-blur-md p-4 overflow-y-auto"
+            className="fixed inset-0 z-[80] flex items-start sm:items-center justify-center bg-[#0B131E]/75 backdrop-blur-md p-2 sm:p-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain"
           >
             <motion.form
               initial={MODAL_DIALOG_INITIAL}
@@ -2863,7 +3004,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
               onSubmit={confirmPendingTransition}
-              className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-[24px] glass-panel active-card-glow p-5 space-y-4 text-xs"
+              className="w-full max-w-md max-h-[calc(100dvh-1rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain touch-pan-y rounded-[20px] sm:rounded-[24px] glass-panel active-card-glow p-4 sm:p-5 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-4 text-xs"
             >
             <div className="flex items-center justify-between border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
               <h3 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
@@ -2879,7 +3020,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 type="button"
                 aria-label="بستن"
                 onClick={() => setPendingTransition(null)}
-                className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer"
+                className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2931,7 +3072,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               </div>
             )}
 
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setPendingTransition(null)}
@@ -2942,7 +3083,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               <button
                 type="submit"
                 disabled={savingTransition}
-                className="px-5 py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-5 py-3 sm:py-2 font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
               >
                 {savingTransition ? 'در حال ثبت وضعیت...' : 'تایید و صدور سند حسابداری'}
               </button>

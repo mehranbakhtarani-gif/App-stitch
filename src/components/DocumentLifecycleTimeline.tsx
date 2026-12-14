@@ -102,14 +102,18 @@ export const InvoiceLifecycleTimeline: React.FC<{
       label: 'سامانه مودیان',
       detail: !isOfficialSale
         ? 'غیرمشمول ارسال'
-        : moadianStatus === 'confirmed' || moadianStatus === 'sent'
-          ? `ارسال‌شده ${invoice.taxSerial ? `(${invoice.taxSerial})` : ''}`
-          : 'آماده ارسال',
+        : isCancelled
+          ? 'ابطال داخلی؛ لغو در سامانه باید جداگانه تأیید شود'
+          : moadianStatus === 'confirmed'
+            ? `پاسخ تأییدشده مرجع ${invoice.taxSerial ? `(${invoice.taxSerial})` : ''}`
+            : moadianStatus === 'sent'
+              ? 'وضعیت محلی ارسال‌شده؛ پاسخ تأیید مرجع ثبت نشده'
+              : 'ارسال یا تأیید مرجع ثبت نشده',
       state: isCancelled
         ? 'cancelled'
         : !isOfficialSale
           ? 'done'
-          : moadianStatus === 'confirmed' || moadianStatus === 'sent'
+          : moadianStatus === 'confirmed'
             ? 'done'
             : 'active',
       Icon: Send,

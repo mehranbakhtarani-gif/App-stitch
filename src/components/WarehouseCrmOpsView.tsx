@@ -726,7 +726,7 @@ export const WarehouseCrmOpsView: React.FC<{
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 spatial-warehouse-crm-view">
       <div>
         <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
           انبار تخصصی لات/BOM و فروش اقساطی

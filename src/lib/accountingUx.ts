@@ -138,7 +138,7 @@ export function getInvoiceAttentionInfo(
   const moadianMeta = moadianLinks[inv.id];
   const missingMoadian =
     inv.invoiceType === 'sale' &&
-    (!moadianMeta || moadianMeta.submissionStatus === 'ready');
+    (!moadianMeta || moadianMeta.submissionStatus === 'not_submitted' || moadianMeta.submissionStatus === 'ready');
   if (missingMoadian) {
     reasons.push('ارسال‌نشده به سامانه مودیان');
   }

@@ -10,6 +10,7 @@ on:
       - "audit/fix-holo-1.12"
       - "fix/full-accounting-remediation"
       - "fix/profile-photo-on-main"
+      - "feat/full-app-spatial-responsive-redesign"
 
 permissions:
   contents: write

@@ -54,6 +54,7 @@ import {
 } from './components/stitch/StitchAtmosphericBackdropModal';
 import { StitchFloatingAiOrb } from './components/stitch/StitchFloatingAiOrb';
 import { StitchDesktopView } from './components/stitch/StitchDesktopView';
+import { LiveFxTickerCard } from './components/LiveFxTickerCard';
 import { ModuleSkeletonFallback, DrawerSkeletonFallback } from './components/UnifiedSkeletons';
 import { useGlobalTableCrosshairEngine } from './components/TableFocusWrapper';
 import { SmartBreadcrumbBar, VisitedNavEntry } from './components/SmartBreadcrumbBar';
@@ -1095,10 +1096,10 @@ export default function App() {
   });
 
   const [mobileOpenSectionGroups, setMobileOpenSectionGroups] = useState<Record<string, boolean>>({
-    analytics: false,
-    finance: false,
-    commerce: false,
-    workspace: false,
+    analytics: true,
+    finance: true,
+    commerce: true,
+    workspace: true,
   });
 
   const toggleSectionGroup = useCallback((groupId: string) => {
@@ -1227,7 +1228,7 @@ export default function App() {
               aria-expanded={isOpen}
               aria-controls={`mobile-menu-group-${group.id}`}
               onClick={() => toggleMobileSectionGroup(group.id)}
-              className="w-full min-h-[32px] px-2 py-1 rounded-lg flex items-center justify-between text-[10px] font-bold tracking-[0.03em] text-slate-500 dark:text-[#788DB8] hover:text-slate-700 dark:hover:text-[#A5BCFF] active:bg-slate-200/60 dark:active:bg-white/[0.06] transition-colors cursor-pointer select-none touch-manipulation"
+              className="w-full min-h-[40px] px-2 py-1.5 rounded-lg flex items-center justify-between text-[10px] font-bold tracking-[0.03em] text-slate-500 dark:text-[#788DB8] hover:text-slate-700 dark:hover:text-[#A5BCFF] active:bg-slate-200/60 dark:active:bg-white/[0.06] transition-colors cursor-pointer select-none touch-manipulation"
             >
               <span>{group.title}</span>
               <ChevronDown
@@ -1242,7 +1243,7 @@ export default function App() {
               aria-hidden={!isOpen}
               className="apex-mobile-accordion"
             >
-              <div className="apex-mobile-accordion-inner space-y-0.5">
+              <div className="apex-mobile-accordion-inner grid grid-cols-2 gap-2 pb-2">
                 {group.items.map((item) => {
                   const Icon = item.icon;
                   const active = isSidebarItemActive(item);
@@ -1256,46 +1257,36 @@ export default function App() {
                       onMouseEnter={() => prefetchModule(item.module)}
                       onFocus={() => prefetchModule(item.module)}
                       onClick={() => navigate(item.module, item.intent, item.subKey)}
-                      className={`group relative w-full min-h-[36px] flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-[11.5px] transition-transform duration-100 active:scale-[0.985] cursor-pointer touch-manipulation ${
+                      aria-current={active ? 'page' : undefined}
+                      className={`group relative min-w-0 min-h-[84px] flex flex-col items-center justify-center gap-2 px-2 py-2 rounded-2xl border text-center transition-transform duration-100 active:scale-[0.975] cursor-pointer touch-manipulation ${
                         active
-                          ? 'bg-sky-100/85 dark:bg-sky-400/20 border border-[#00668A]/30 dark:border-cyan-300/50 text-[#00668A] dark:text-[#67E8F9] font-semibold'
-                          : 'border border-transparent text-slate-600 dark:text-[#94A3B8] active:bg-slate-200/70 dark:active:bg-white/[0.08] hover:bg-slate-200/55 dark:hover:bg-white/[0.06] hover:text-[#141C27] dark:hover:text-[#F8FAFC] font-medium'
+                          ? 'bg-sky-100/90 dark:bg-sky-400/20 border-[#00668A]/35 dark:border-cyan-300/55 text-[#00668A] dark:text-[#67E8F9] shadow-sm'
+                          : 'border-slate-200/70 dark:border-white/[0.08] bg-white/55 dark:bg-white/[0.035] text-slate-600 dark:text-[#94A3B8] active:bg-slate-200/70 dark:active:bg-white/[0.08] hover:bg-slate-100/80 dark:hover:bg-white/[0.07]'
                       }`}
                     >
                       {active && (
                         <span
                           aria-hidden="true"
-                          className="absolute right-0 top-1/2 -translate-y-1/2 w-[2.5px] h-3.5 rounded-l-full bg-[#00668A] dark:bg-cyan-300"
+                          className="absolute right-0 top-3 bottom-3 w-[2.5px] rounded-l-full bg-[#00668A] dark:bg-cyan-300"
                         />
                       )}
-                      <span className="flex items-center gap-2 min-w-0">
+                      <span className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100/90 dark:bg-white/[0.06]">
                         <Icon
-                          className={`w-3.5 h-3.5 shrink-0 ${
+                          className={`w-[18px] h-[18px] shrink-0 ${
                             active
                               ? 'text-[#00668A] dark:text-[#67E8F9]'
-                              : 'text-slate-500 dark:text-[#64748B]'
+                              : 'text-slate-500 dark:text-[#94A3B8]'
                           }`}
                         />
-                        <span className="truncate">{item.label}</span>
-                      </span>
-                      <span className="flex items-center gap-1 shrink-0">
                         {badge > 0 ? (
-                          <span
-                            className={`font-code tabular-nums text-[9.5px] font-bold px-1.5 py-0.5 rounded-md leading-none ${
-                              active
-                                ? 'bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A]'
-                                : 'bg-sky-100 dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9]'
-                            }`}
-                          >
+                          <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 inline-flex items-center justify-center rounded-full bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] font-code text-[9px] font-bold tabular-nums ring-2 ring-white dark:ring-[#0B131E]">
                             {toPersianDigits(badge)}
                           </span>
                         ) : item.dotAccent ? (
-                          <span
-                            aria-hidden="true"
-                            className="w-1.5 h-1.5 rounded-full bg-[#00668A] dark:bg-[#67E8F9]"
-                          />
+                          <span aria-hidden="true" className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#00668A] dark:bg-[#67E8F9] ring-2 ring-white dark:ring-[#0B131E]" />
                         ) : null}
                       </span>
+                      <span className="w-full text-[10.5px] leading-4 font-semibold line-clamp-2 break-words">{item.label}</span>
                     </button>
                   );
                 })}
@@ -1371,6 +1362,7 @@ export default function App() {
           <TreasuryView
             initialIntent={moduleIntent}
             clearIntent={() => setModuleIntent(undefined)}
+            onOpenQuickEntry={() => setMobileQuickEntryOpen(true)}
           />
         )}
         {activeModule === 'currencies' && (
@@ -1580,7 +1572,7 @@ export default function App() {
               onClick={toggleZenTableMode}
               title="خروج از تمام‌عرض و نمایش نوار ناوبری (Alt+F)"
               aria-label="نمایش نوار ناوبری"
-              className="inline-flex h-8 px-3 items-center justify-center gap-1 rounded-full border border-[#00668A]/35 dark:border-cyan-300/45 bg-sky-100/80 dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9] text-[11px] font-semibold cursor-pointer shrink-0 whitespace-nowrap"
+              className="inline-flex min-h-[44px] px-3 items-center justify-center gap-1 rounded-full border border-[#00668A]/35 dark:border-cyan-300/45 bg-sky-100/80 dark:bg-sky-400/20 text-[#00668A] dark:text-[#67E8F9] text-[11px] font-semibold cursor-pointer shrink-0 whitespace-nowrap"
             >
               <PanelRightOpen className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden sm:inline">نمایش منو</span>
@@ -1640,7 +1632,7 @@ export default function App() {
               onClick={() => setShowCommandPalette(true)}
               title="جستجوی هوشمند منوها، اسناد و حساب‌ها (Ctrl+K)"
               aria-label="جستجوی هوشمند منوها، اسناد و حساب‌ها"
-              className="inline-flex lg:hidden h-9 px-2.5 sm:w-9 sm:px-0 items-center justify-center gap-1.5 rounded-full bg-white/70 dark:bg-[#0B131E]/65 border border-slate-300/60 dark:border-white/12 text-slate-600 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] transition-colors cursor-pointer shrink-0"
+              className="inline-flex lg:hidden min-h-[44px] min-w-[44px] px-2.5 sm:w-11 sm:px-0 items-center justify-center gap-1.5 rounded-full bg-white/70 dark:bg-[#0B131E]/65 border border-slate-300/60 dark:border-white/12 text-slate-600 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] transition-colors cursor-pointer shrink-0"
             >
               <Search className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
               <span className="md:hidden text-[11px] font-medium">جستجو</span>
@@ -1844,7 +1836,7 @@ export default function App() {
               }}
               title="مرکز اعلان‌های هوشمند (چک‌ها، تراز و ردپای آخرین اسناد)"
               aria-label="مرکز اعلان‌های مالی و اقدامات اخیر"
-              className="relative h-9 w-9 inline-flex items-center justify-center rounded-full glass-pill text-slate-600 dark:text-slate-200 hover:border-cyan-300/45 transition-colors cursor-pointer shrink-0"
+              className="relative h-11 w-11 min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full glass-pill text-slate-600 dark:text-slate-200 hover:border-cyan-300/45 transition-colors cursor-pointer shrink-0"
             >
               <Bell className="w-[17px] h-[17px]" />
               {chequeAlertSummary.urgentAlerts.length + auditReport.errorCount > 0 ? (
@@ -2445,7 +2437,7 @@ export default function App() {
               title={`${activeOperator.fullName} — حساب کاربری و سال مالی ${toPersianDigits(profile.fiscalYear)}`}
               aria-label="منوی حساب کاربری"
               aria-expanded={showAccountMenu}
-              className="h-9 pl-1.5 sm:pl-3 pr-1 min-w-0 inline-flex items-center gap-2 rounded-full glass-pill hover:border-cyan-300/45 transition-colors cursor-pointer"
+              className="min-h-[44px] pl-1.5 sm:pl-3 pr-1 min-w-0 inline-flex items-center gap-2 rounded-full glass-pill hover:border-cyan-300/45 transition-colors cursor-pointer"
             >
               <span className="block w-7 h-7 shrink-0">
                 {profile.profilePhotoData && !avatarError ? (
@@ -2598,6 +2590,13 @@ export default function App() {
         </div>
       )}
 
+      {/* Stitch PWA market strip is present only on the finance, treasury, inventory and currency reference screens. */}
+      {['dashboard', 'invoices', 'treasury', 'inventory', 'currencies'].includes(activeModule) && (
+        <div className="md:hidden px-2.5 sm:px-4 shrink-0 no-print">
+          <LiveFxTickerCard compact tickerOnly={activeModule === 'currencies'} onNavigate={navigate} customTitle="نرخ زنده بازار ارز و طلا" />
+        </div>
+      )}
+
       {/* MAIN MOBILE WORKSPACE ROW: Slide-Over Menu Drawer + Main Viewport */}
       <div className="flex-1 flex min-w-0 min-h-0 gap-4 overflow-hidden relative">
         {/* Slide-Over Full Menu Drawer for Viewports < 768px */}
@@ -2615,7 +2614,7 @@ export default function App() {
             onTouchMove={handleMobileDrawerTouchMove}
             onTouchEnd={handleMobileDrawerTouchEnd}
             onTouchCancel={handleMobileDrawerTouchEnd}
-            className="apex-spatial-mobile-drawer apex-mobile-drawer-panel w-64 sm:w-72 max-w-[78vw] glass-panel !border-y-0 !border-r-0 h-full border-l border-slate-300/65 dark:border-white/[0.14] flex flex-col shadow-2xl"
+            className="apex-spatial-mobile-drawer apex-mobile-drawer-panel w-full max-w-none glass-panel !border-0 h-full pt-[env(safe-area-inset-top,0px)] flex flex-col shadow-2xl"
           >
             <div className="h-14 px-3 flex items-center justify-between gap-2 border-b border-slate-200/75 dark:border-white/[0.10] shrink-0">
               <div className="flex items-center gap-2 min-w-0">
@@ -2635,14 +2634,26 @@ export default function App() {
                 type="button"
                 tabIndex={mobileMenuOpen ? undefined : -1}
                 onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex items-center gap-1 px-2.5 min-h-[34px] py-1 rounded-full glass-pill text-[11px] font-semibold text-slate-700 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] active:scale-95 transition-transform cursor-pointer shrink-0 touch-manipulation"
+                className="inline-flex items-center gap-1 px-2.5 min-h-[44px] py-1 rounded-full glass-pill text-[11px] font-semibold text-slate-700 dark:text-[#94A3B8] hover:text-[#00668A] dark:hover:text-[#67E8F9] active:scale-95 transition-transform cursor-pointer shrink-0 touch-manipulation"
                 aria-label="بستن منو"
               >
                 <X className="w-3.5 h-3.5 shrink-0" />
                 <span>بستن</span>
               </button>
             </div>
-            <nav className="no-scrollbar relative z-10 apex-mobile-drawer-scroll flex-1 min-h-0 overflow-y-auto p-2.5">
+            <div className="mx-3 mt-3 mb-1 rounded-2xl border border-slate-200/75 dark:border-white/[0.10] bg-white/65 dark:bg-white/[0.035] p-3 shrink-0">
+  <div className="flex items-center justify-between gap-3">
+    <div className="min-w-0">
+      <div className="text-[11px] font-medium text-slate-500 dark:text-[#94A3B8]">فضای کاری فعال</div>
+      <div className="mt-1 text-sm font-bold text-slate-900 dark:text-[#F8FAFC] truncate">{profile.companyName || 'شرکت انتخاب‌شده'}</div>
+      <div className="mt-1 text-[11px] text-slate-500 dark:text-[#94A3B8] truncate">{profile.displayName || activeOperator.fullName}</div>
+    </div>
+    <div className="w-10 h-10 rounded-xl bg-sky-400/15 border border-cyan-300/30 flex items-center justify-center text-[#00668A] dark:text-[#67E8F9] font-bold shrink-0">
+      {(profile.displayName || activeOperator.fullName || 'B').trim().slice(0, 1)}
+    </div>
+  </div>
+</div>
+<nav className="no-scrollbar relative z-10 apex-mobile-drawer-scroll flex-1 min-h-0 overflow-y-auto p-2.5">
               {renderMobileDrawerNav()}
             </nav>
             <div className="p-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] border-t border-slate-200/80 dark:border-white/[0.10] bg-white/45 dark:bg-[#0B131E]/65 space-y-2 shrink-0">
@@ -2663,7 +2674,7 @@ export default function App() {
                   type="button"
                   tabIndex={mobileMenuOpen ? undefined : -1}
                   onClick={cycleThemeMode}
-                  className="flex-1 min-w-0 min-h-[36px] inline-flex items-center justify-center gap-1 py-1.5 px-1.5 text-[11px] font-semibold rounded-full glass-pill text-slate-700 dark:text-slate-200 active:scale-95 transition-transform cursor-pointer whitespace-nowrap touch-manipulation"
+                  className="flex-1 min-w-0 min-h-[44px] inline-flex items-center justify-center gap-1 py-1.5 px-1.5 text-[11px] font-semibold rounded-full glass-pill text-slate-700 dark:text-slate-200 active:scale-95 transition-transform cursor-pointer whitespace-nowrap touch-manipulation"
                   aria-label="تغییر پوسته"
                 >
                   {themeMode === 'dark' ? (
@@ -2681,7 +2692,7 @@ export default function App() {
                   type="button"
                   tabIndex={mobileMenuOpen ? undefined : -1}
                   onClick={() => setCurrencyUnit(profile.currencyUnit === 'IRT' ? 'IRR' : 'IRT')}
-                  className="flex-1 min-w-0 min-h-[36px] inline-flex items-center justify-center gap-1 py-1.5 px-1.5 text-[11px] font-semibold rounded-full glass-pill text-slate-700 dark:text-slate-200 active:scale-95 transition-transform cursor-pointer whitespace-nowrap touch-manipulation"
+                  className="flex-1 min-w-0 min-h-[44px] inline-flex items-center justify-center gap-1 py-1.5 px-1.5 text-[11px] font-semibold rounded-full glass-pill text-slate-700 dark:text-slate-200 active:scale-95 transition-transform cursor-pointer whitespace-nowrap touch-manipulation"
                 >
                   <span className="truncate">واحد: {profile.currencyUnit === 'IRT' ? 'تومان' : 'ریال'}</span>
                 </button>
@@ -2689,7 +2700,7 @@ export default function App() {
                   type="button"
                   tabIndex={mobileMenuOpen ? undefined : -1}
                   onClick={() => setAudioEnabled(!audioEnabled)}
-                  className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center p-2 rounded-full glass-pill text-slate-600 dark:text-slate-300 active:scale-95 transition-transform cursor-pointer touch-manipulation"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 rounded-full glass-pill text-slate-600 dark:text-slate-300 active:scale-95 transition-transform cursor-pointer touch-manipulation"
                   aria-label={audioEnabled ? 'قطع صدای برنامه' : 'وصل صدای برنامه'}
                 >
                   {audioEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
@@ -2747,18 +2758,18 @@ export default function App() {
           id="main-accounting-viewport"
           data-tour="main-viewport"
           tabIndex={-1}
-          className={`apex-autohide-scroll flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-clip overscroll-y-contain px-0.5 sm:px-1 pt-0.5 scroll-pt-4 pb-[calc(7.5rem+env(safe-area-inset-bottom,0px))] md:pb-4 ${
+          className={`apex-autohide-scroll flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-clip overscroll-y-contain px-0.5 sm:px-1 pt-0.5 scroll-pt-4 pb-[calc(7.5rem+env(safe-area-inset-bottom,0px))] lg:pb-4 ${
             zenTableMode ? 'max-w-none' : 'max-w-[1600px]'
           } w-full mx-auto focus:outline-none`}
         >
           {renderActiveModuleViewport()}
         </main>
 
-        {/* Stitch Spatial Floating Glassmorphic Mobile Bottom Tab Dock (< md only) */}
+        {/* Stitch Spatial Floating Glassmorphic Mobile Bottom Tab Dock (< lg only) */}
         <nav
           aria-label="دسترسی سریع موبایل"
           data-bar-glass={topBarPrefs.glassStyle}
-          className={`apex-spatial-mobile-dock md:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+18px)] sm:bottom-[calc(env(safe-area-inset-bottom,0px)+22px)] left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[420px] ${Z_LAYER.mobileDock} rounded-[28px] apex-glass-bar apex-floating-mobile-dock p-1.5 no-print`}
+          className={`apex-spatial-mobile-dock lg:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+12px)] left-3 right-3 w-auto max-w-none ${Z_LAYER.mobileDock} rounded-xl apex-glass-bar apex-floating-mobile-dock p-1.5 no-print`}
         >
           <LayoutGroup id="mobile-bottom-dock">
             <div className="grid grid-cols-5 items-center gap-1 min-w-0">
@@ -2780,17 +2791,16 @@ export default function App() {
                   onClick: () => navigate('invoices', 'new-sale', 'inv-sale'),
                 },
                 {
-                  id: 'quick_entry_fab' as const,
-                  label: 'ثبت سریع',
-                  icon: Plus,
-                  prefetchMod: undefined,
-                  isActive: mobileQuickEntryOpen,
-                  isFab: true,
-                  onClick: () => setMobileQuickEntryOpen(true),
+                  id: 'inventory' as const,
+                  label: 'انبار و کالا',
+                  icon: Package,
+                  prefetchMod: 'inventory' as ActiveModule,
+                  isActive: !mobileMenuOpen && activeModule === 'inventory',
+                  onClick: () => navigate('inventory', 'inv-products', 'inv-products'),
                 },
                 {
                   id: 'treasury' as const,
-                  label: 'خزانه',
+                  label: 'خزانه و چک',
                   icon: Landmark,
                   prefetchMod: 'treasury' as ActiveModule,
                   isActive: !mobileMenuOpen && activeModule === 'treasury',
@@ -2798,7 +2808,7 @@ export default function App() {
                 },
                 {
                   id: 'menus' as const,
-                  label: 'منوها',
+                  label: 'منو و ماژول‌ها',
                   icon: Menu,
                   prefetchMod: undefined,
                   isActive:

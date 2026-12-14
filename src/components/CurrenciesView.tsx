@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Menu as GlisseMenu } from 'glisse';
 import { AnimatedTabPanel } from './ui/AnimatedTabPanel';
 import { ScrollableSegmentedStrip } from './ui/ScrollableSegmentedStrip';
 import { SearchableSelectModal } from './ui/SearchableSelectModal';
@@ -43,6 +44,7 @@ import {
   RATE_TYPE_LABELS,
 } from '../lib/currency';
 import { computeFxRevaluationReport } from '../lib/enterpriseAccounting';
+import { InlineSparkline } from './InlineSparkline';
 import { MoneyInput } from './ui/MoneyInput';
 import { isValidJalaliDate } from '../shared/jalaliCalendar';
 
@@ -123,6 +125,7 @@ export const CurrenciesView: React.FC<{
   const [rateType, setRateType] = useState<ExchangeRateType>('exchange_center');
   const [rateNotes, setRateNotes] = useState<string>('');
   const [historyFilterCode, setHistoryFilterCode] = useState<string>('all');
+  const [mobileRateFilter, setMobileRateFilter] = useState<'all' | 'priced' | 'missing'>('all');
 
   const [selectedFxSource, setSelectedFxSource] = useState<'chand_app' | 'nerkhara' | 'chand' | 'tgju'>('chand_app');
   const [isFetchingLiveRates, setIsFetchingLiveRates] = useState(false);
@@ -196,6 +199,15 @@ export const CurrenciesView: React.FC<{
   const snapshots = useMemo(
     () => foreignCurrencies.map((c) => getCurrencyRateSnapshot(c, exchangeRates)),
     [foreignCurrencies, exchangeRates]
+  );
+
+  const mobileRateSnapshots = useMemo(
+    () => snapshots.filter((snapshot) => {
+      if (mobileRateFilter === 'priced') return snapshot.latestRateToIrr > 0;
+      if (mobileRateFilter === 'missing') return snapshot.latestRateToIrr <= 0;
+      return true;
+    }),
+    [snapshots, mobileRateFilter]
   );
 
   const usdSnapshot = useMemo(
@@ -429,9 +441,56 @@ export const CurrenciesView: React.FC<{
   }, [activeDualPartyId, vouchers]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 spatial-currencies-view">
+      {/* Stitch mobile summary: no fabricated portfolio value; show actual market rate and operational counts. */}
+      <section aria-label="خلاصه مدیریت ارز، طلا و تسعیر" className="md:hidden glass-panel rounded-[24px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">مدیریت ارز، طلا و تسعیر</h1>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">ارز پایه دفاتر: {baseCurrency?.code || 'IRR'} · {toPersianDigits(activeForeignCurrencies.length)} ارز عملیاتی فعال</p>
+          </div>
+          <span className="shrink-0 px-2.5 py-1 rounded-full border border-emerald-400/30 bg-emerald-500/10 text-[9px] font-bold text-emerald-700 dark:text-emerald-300">تابلوی نرخ</span>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <div className="glass-subcard rounded-xl p-2.5 min-w-0">
+            <span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">آخرین نرخ مرجع {usdSnapshot?.currency.code || 'USD'}</span>
+            <strong className="block mt-1 text-[15px] font-black tabular-nums text-[#141C27] dark:text-[#F8FAFC] truncate">{usdSnapshot ? formatMoney(usdSnapshot.latestRateToIrr, profile.currencyUnit) : '—'}</strong>
+          </div>
+          <div className="glass-subcard rounded-xl p-2.5 min-w-0">
+            <span className="block text-[9px] text-slate-500 dark:text-[#94A3B8]">اسناد ارزی ثبت‌شده</span>
+            <strong className="block mt-1 text-[15px] font-black tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{toPersianDigits(fxStats.totalFxDocs)} فقره</strong>
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => setTab('revaluation')} className="flex-1 min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5"><RefreshCw className="w-4 h-4" /> ورود به تسعیر ارز</button>
+          <GlisseMenu aria-label="اقدامات ارزی" align="end" items={[
+            { label: 'صدور فاکتور ارزی', icon: <FileText className="w-4 h-4" />, onSelect: () => onNavigate?.('invoices', 'new-sale', 'inv-sale') },
+            { label: 'ثبت سند ارزی', icon: <BookOpen className="w-4 h-4" />, onSelect: () => onNavigate?.('vouchers', 'new-voucher', 'voucher-new') },
+          ]} />
+        </div>
+      </section>
+
+      {/* Stitch mobile market strip: values are the latest locally recorded rates, never simulated live quotes. */}
+      <section aria-label="نوار آخرین نرخ‌های ثبت‌شده" className="md:hidden glass-panel rounded-xl px-3 py-2 flex items-center gap-3 overflow-x-auto no-print">
+        <span className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-sky-400/25 bg-sky-500/10 px-2 py-1 text-[9px] font-bold text-sky-700 dark:text-sky-300">
+          <span className="w-1.5 h-1.5 rounded-full bg-sky-400" /> آخرین ثبت
+        </span>
+        {snapshots.filter((snapshot) => snapshot.currency.active && snapshot.latestRateToIrr > 0).map((snapshot) => (
+          <div key={snapshot.currency.code} className="shrink-0 flex items-center gap-1.5 text-[10px]">
+            <span className="font-black text-[#00668A] dark:text-[#67E8F9]">{snapshot.currency.code}</span>
+            <span className="font-bold tabular-nums text-[#141C27] dark:text-[#F8FAFC]">{formatMoney(snapshot.latestRateToIrr, profile.currencyUnit, false)}</span>
+            {snapshot.deltaPercent !== null && snapshot.deltaPercent !== undefined && (
+              <span className={snapshot.deltaPercent >= 0 ? 'text-rose-600 dark:text-rose-300' : 'text-emerald-700 dark:text-emerald-300'}>{snapshot.deltaPercent >= 0 ? '+' : ''}{toPersianDigits(snapshot.deltaPercent.toFixed(2))}٪</span>
+            )}
+          </div>
+        ))}
+        {snapshots.every((snapshot) => !snapshot.currency.active || snapshot.latestRateToIrr <= 0) && (
+          <span className="text-[10px] text-slate-500 dark:text-[#94A3B8]">هنوز نرخ روزی ثبت نشده است</span>
+        )}
+      </section>
+
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="hidden md:flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-extrabold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
             تعریف ارزها و نرخ برابری روزانه
@@ -441,7 +500,7 @@ export const CurrenciesView: React.FC<{
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full flex-col sm:w-auto sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
           {onNavigate && (
             <>
               <button
@@ -465,8 +524,63 @@ export const CurrenciesView: React.FC<{
         </div>
       </div>
 
+      {tab === 'rates' && (
+        <>
+        <div className="md:hidden flex items-center gap-2 overflow-x-auto no-print" aria-label="فیلتر کارت‌های نرخ">
+          {([
+            { value: 'all', label: 'همه ارزها' },
+            { value: 'priced', label: 'دارای نرخ ثبت‌شده' },
+            { value: 'missing', label: 'بدون نرخ' },
+          ] as const).map((filter) => (
+            <button key={filter.value} type="button" aria-pressed={mobileRateFilter === filter.value} onClick={() => setMobileRateFilter(filter.value)} className={`shrink-0 min-h-[36px] rounded-full border px-3 text-[10px] font-bold transition-colors ${mobileRateFilter === filter.value ? 'border-cyan-300/60 bg-cyan-400/15 text-[#00668A] dark:text-[#67E8F9]' : 'border-slate-300/70 dark:border-white/10 bg-white/50 dark:bg-white/[0.03] text-slate-600 dark:text-[#94A3B8]'}`}>
+              {filter.label}
+            </button>
+          ))}
+        </div>
+        <div className="md:hidden grid grid-cols-2 gap-3 no-print">
+          {activeForeignCurrencies.length === 0 ? (
+            <div className="col-span-2 glass-panel rounded-[20px] p-4 flex flex-col items-center text-center gap-2">
+              <Coins className="w-6 h-6 text-sky-500" />
+              <strong className="text-xs font-extrabold text-[#141C27] dark:text-[#F8FAFC]">هنوز ارز عملیاتی تعریف نشده است</strong>
+              <p className="text-[10px] text-slate-500 dark:text-[#94A3B8]">برای نمایش کارت‌های نرخ، ابتدا ارزهای موردنیاز را در سیستم تعریف کنید.</p>
+              <button type="button" onClick={() => setTab('definitions')} className="min-h-[40px] px-3 rounded-xl glass-pill text-[10px] font-bold text-[#00668A] dark:text-[#67E8F9]">تعریف ارز عملیاتی</button>
+            </div>
+          ) : mobileRateSnapshots.filter((snapshot) => snapshot.currency.active).map((snapshot) => {
+            const historyValues = sortedHistory
+              .filter((entry) => normalizeCurrencyCode(entry.currencyCode) === normalizeCurrencyCode(snapshot.currency.code))
+              .slice(0, 6)
+              .reverse()
+              .map((entry) => entry.rateToIrr);
+            return (
+              <article key={snapshot.currency.code} className="glass-panel rounded-[20px] border border-white/10 p-3 min-w-0 flex flex-col gap-2">
+                <div className="flex items-start justify-between gap-1">
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-black tracking-wide text-[#00668A] dark:text-[#67E8F9]">{snapshot.currency.code}</span>
+                    <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] truncate mt-0.5">{snapshot.currency.name}</p>
+                  </div>
+                  {snapshot.deltaPercent !== null && snapshot.deltaPercent !== undefined && (
+                    <span className={`shrink-0 text-[9px] font-bold tabular-nums px-1.5 py-0.5 rounded-full ${snapshot.deltaPercent >= 0 ? 'bg-rose-500/10 text-rose-600 dark:text-rose-300' : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'}`}>
+                      {snapshot.deltaPercent >= 0 ? '+' : ''}{toPersianDigits(Math.abs(snapshot.deltaPercent).toFixed(2))}٪
+                    </span>
+                  )}
+                </div>
+                <strong className="text-[14px] leading-tight font-black tabular-nums text-[#141C27] dark:text-[#F8FAFC] truncate">
+                  {snapshot.latestRateToIrr > 0 ? formatMoney(snapshot.latestRateToIrr, profile.currencyUnit) : 'نرخ ثبت نشده'}
+                </strong>
+                {historyValues.length > 1 && <InlineSparkline values={historyValues} unit={profile.currencyUnit} width={120} height={26} />}
+                <div className="flex items-center justify-between gap-1 border-t border-slate-200/70 dark:border-white/10 pt-2">
+                  <span className="text-[8px] text-slate-500 dark:text-[#94A3B8] truncate">{snapshot.latestDate ? toPersianDigits(snapshot.latestDate) : 'بدون سابقه نرخ'}</span>
+                  <button type="button" onClick={() => { setRateCurrencyCode(snapshot.currency.code); setRateValueIrr(snapshot.latestRateToIrr); }} className="text-[9px] font-bold text-[#00668A] dark:text-[#67E8F9] shrink-0">ویرایش نرخ</button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        </>
+      )}
+
       {/* KPI Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="hidden md:grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div className="glass-panel rounded-[22px] p-4">
           <div className="flex items-center justify-between text-xs text-slate-600 dark:text-[#94A3B8]">
             <span>ارز پایه دفاتر قانونی</span>
@@ -614,7 +728,7 @@ export const CurrenciesView: React.FC<{
               <button
                 type="button"
                 onClick={() => setIsFxSourceModalOpen(true)}
-                className="px-3.5 py-2 text-xs rounded-xl border border-teal-300 dark:border-teal-700 bg-teal-50/50 dark:bg-teal-950/40 text-teal-900 dark:text-teal-200 font-bold flex items-center gap-2 shadow-xs hover:bg-teal-100/50 dark:hover:bg-teal-900/40 transition-colors cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] justify-center px-3.5 py-2 text-xs rounded-xl border border-teal-300 dark:border-teal-700 bg-teal-50/50 dark:bg-teal-950/40 text-teal-900 dark:text-teal-200 font-bold flex items-center gap-2 shadow-xs hover:bg-teal-100/50 dark:hover:bg-teal-900/40 transition-colors cursor-pointer"
               >
                 <span>
                   {selectedFxSource === 'chand_app' && 'Chand.app (چند)'}
@@ -776,8 +890,8 @@ export const CurrenciesView: React.FC<{
               </span>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-right border-collapse">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+              <table className="w-full min-w-[760px] text-right border-collapse">
                 <thead>
                   <tr className="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                     <th className="py-2.5 px-4">ارز</th>
@@ -903,8 +1017,8 @@ export const CurrenciesView: React.FC<{
               </div>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-right border-collapse">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+              <table className="w-full min-w-[820px] text-right border-collapse">
                 <thead>
                   <tr className="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                     <th className="py-2.5 px-4">تاریخ شمسی</th>
@@ -1152,8 +1266,8 @@ export const CurrenciesView: React.FC<{
               </h2>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-right border-collapse">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+              <table className="w-full min-w-[900px] text-right border-collapse">
                 <thead>
                   <tr className="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                     <th className="py-2.5 px-4">کد ارز</th>
@@ -1397,15 +1511,15 @@ export const CurrenciesView: React.FC<{
                   مقایسه مانده تاریخی ریالی حساب‌های ارزی با نرخ روز ملاک و صدور سند خودکار سود (۶۰۹۰۱) یا زیان تسعیر (۸۰۹۰۱)
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="flex items-center gap-1.5 text-xs">
+              <div className="flex w-full flex-col sm:w-auto sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
+                <div className="flex w-full flex-col sm:w-auto sm:flex-row sm:items-center gap-1.5 text-xs">
                   <span className="text-slate-500">تاریخ ملاک تسعیر:</span>
                   <input
                     type="text"
                     dir="ltr"
                     value={revalDate}
                     onChange={(e) => setRevalDate(e.target.value)}
-                    className="w-28 px-2.5 py-1.5 text-xs font-code rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full sm:w-28 min-w-0 min-h-[44px] px-2.5 py-2 text-xs font-code rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
                   />
 
               {!isValidJalaliDate(revalDate) && <p className="mt-1 text-[11px] text-rose-600 dark:text-rose-400">تاریخ تسعیر معتبر نیست؛ گزارش تا اصلاح تاریخ محاسبه نمی‌شود.</p>}
@@ -1420,7 +1534,7 @@ export const CurrenciesView: React.FC<{
                 void postFxRevaluationVoucher(revaluationRows, revalDate);
               }}
                   disabled={revaluationRows.every((r) => Math.abs(r.revaluationDiffIrr) < 1)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 transition-colors"
+                  className="inline-flex w-full sm:w-auto min-h-[44px] justify-center items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 transition-colors"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>صدور سند تسعیر ارز پایان دوره</span>
@@ -1456,8 +1570,8 @@ export const CurrenciesView: React.FC<{
               </div>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-right text-xs border-collapse">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+              <table className="w-full min-w-[900px] text-right text-xs border-collapse">
                 <thead>
                   <tr className="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500">
                     <th className="py-2.5 px-4">حساب / طرف‌حساب</th>
@@ -1544,8 +1658,8 @@ export const CurrenciesView: React.FC<{
                 ))}
               </select>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-right text-xs border-collapse">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+              <table className="w-full min-w-[980px] text-right text-xs border-collapse">
                 <thead>
                   <tr className="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500">
                     <th className="py-2.5 px-3">سند</th>

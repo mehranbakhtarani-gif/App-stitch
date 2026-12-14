@@ -422,7 +422,7 @@ export function evaluateSmartRules(input: EvaluateSmartRulesInput): SmartRuleTri
         .sort((a, b) => b.balance - a.balance);
 
       const activePayables = input.cheques.filter(
-        (c) => c.direction === 'payable' && (c.status === 'in_box' || c.status === 'deposited')
+        (c) => c.nature !== 'guarantee' && c.direction === 'payable' && (c.status === 'in_box' || c.status === 'deposited')
       );
       const totalPayableIrr = activePayables.reduce((s, c) => s + (c.amount || 0), 0);
       const primaryBank = bankRows[bankRows.length - 1] ?? bankRows[0];

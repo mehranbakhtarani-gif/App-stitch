@@ -299,12 +299,13 @@ export const DashboardView: React.FC<{
   );
 
   const financialSnapshot = useMemo(() => {
+    // Keep bank accounts and cash accounts mutually exclusive.
     const bankIrr = trialBalance
-      .filter((r) => r.accountCode.startsWith('10102') || r.accountCode.startsWith('10103') || r.accountCode.startsWith('102'))
+      .filter((r) => r.accountCode.startsWith('102'))
       .reduce((acc, r) => acc + Math.max(0, r.balanceDebit - r.balanceCredit), 0);
 
     const cashIrr = trialBalance
-      .filter((r) => r.accountCode.startsWith('10101') || r.accountCode.startsWith('10104') || r.accountCode.startsWith('101'))
+      .filter((r) => r.accountCode.startsWith('101'))
       .reduce((acc, r) => acc + Math.max(0, r.balanceDebit - r.balanceCredit), 0);
 
     const receivablesIrr = trialBalance
@@ -324,29 +325,27 @@ export const DashboardView: React.FC<{
     const totalLiabilitiesIrr = Math.max(0, balanceSheet.totalLiabilities);
 
     const activeCheques = cheques.filter(
-      (ch) => ch.status === 'in_box' || ch.status === 'deposited'
+      (ch) => ch.nature !== 'guarantee' && (ch.status === 'in_box' || ch.status === 'deposited')
     );
     const activeChequesSumIrr = activeCheques.reduce((s, c) => s + (c.amount || 0), 0);
 
     const saleInvoices = invoices.filter((i) => i.invoiceType === 'sale' && i.status !== 'cancelled');
     const totalSalesIrr = saleInvoices.reduce((s, i) => s + (i.grandTotal || 0), 0);
     const confirmedMoadianCount = saleInvoices.filter((i) => Boolean(i.taxSerial)).length;
+    // Only invoices with a tax serial count as confirmed Moadian submissions.
     const moadianPct =
       saleInvoices.length > 0
         ? Math.round((confirmedMoadianCount / saleInvoices.length) * 100)
-        : vouchers.length > 0
-          ? 75
-          : 0;
-    const moadianStep = Math.max(1, Math.min(4, Math.ceil((moadianPct || 25) / 25)));
+        : 0;
+    const moadianStep = Math.min(4, Math.ceil(moadianPct / 25));
     const lowStockProducts = products.filter((p) => p.stock <= (p.reorderPoint ?? 5));
 
+    // Coverage is undefined when no liabilities have been recorded.
     const coverageRatioRaw =
       totalLiabilitiesIrr > 0
         ? Math.round(((totalLiquidityIrr + receivablesIrr) / totalLiabilitiesIrr) * 100)
-        : totalLiquidityIrr > 0
-          ? 86
-          : 0;
-    const budgetCoveragePct = Math.max(0, Math.min(100, coverageRatioRaw));
+        : 0;
+    const liabilityCoveragePct = Math.max(0, Math.min(100, coverageRatioRaw));
 
     const totalRevenueIrr = Math.max(0, incomeStatement.netSales + incomeStatement.otherRevenue);
     const netMarginPct =
@@ -368,7 +367,7 @@ export const DashboardView: React.FC<{
       moadianPct,
       moadianStep,
       lowStockCount: lowStockProducts.length,
-      budgetCoveragePct,
+      liabilityCoveragePct,
       netMarginPct,
     };
   }, [trialBalance, balanceSheet.totalLiabilities, products, cheques, invoices, vouchers.length, incomeStatement]);
@@ -379,23 +378,29 @@ export const DashboardView: React.FC<{
   );
 
   const monthlyRevenueBars = useMemo(() => {
+    const fiscalYear = String(profile.fiscalYear);
     const totals = new Array<number>(12).fill(0);
     for (const inv of financialSnapshot.saleInvoices) {
-      const mStr = inv.date?.split('/')[1];
-      const idx = mStr ? Number(mStr) - 1 : -1;
-      if (idx >= 0 && idx < 12) {
-        totals[idx] += inv.grandTotal || 0;
-      }
+      const [invoiceYear, month] = (inv.date || '').split('/');
+      if (invoiceYear !== fiscalYear) continue;
+      const idx = Number(month) - 1;
+      if (idx >= 0 && idx < 12) totals[idx] += inv.grandTotal || 0;
     }
     if (totals.every((v) => v === 0)) {
-      for (const v of vouchers) {
-        const mStr = v.date?.split('/')[1];
-        const idx = mStr ? Number(mStr) - 1 : -1;
+      for (const voucher of vouchers) {
+        if (
+          voucher.status !== 'permanent' ||
+          voucher.voucherType === 'opening' ||
+          voucher.voucherType === 'closing'
+        ) continue;
+        const voucherYear = voucher.fiscalYear ? String(voucher.fiscalYear) : voucher.date?.split('/')[0];
+        if (voucherYear !== fiscalYear) continue;
+        const idx = Number(voucher.date?.split('/')[1]) - 1;
         if (idx >= 0 && idx < 12) {
-          const rev = v.lines
-            .filter((l) => l.accountCode.startsWith('4'))
-            .reduce((s, l) => s + Math.max(0, (l.credit || 0) - (l.debit || 0)), 0);
-          totals[idx] += rev;
+          const revenue = voucher.lines
+            .filter((line) => line.accountCode.startsWith('4'))
+            .reduce((sum, line) => sum + Math.max(0, (line.credit || 0) - (line.debit || 0)), 0);
+          totals[idx] += revenue;
         }
       }
     }
@@ -405,7 +410,7 @@ export const DashboardView: React.FC<{
       amountIrr: totals[idx],
       pct: totals[idx] > 0 ? Math.max(18, Math.round((totals[idx] / maxVal) * 100)) : 12,
     }));
-  }, [financialSnapshot.saleInvoices, vouchers]);
+  }, [financialSnapshot.saleInvoices, vouchers, profile.fiscalYear]);
 
   useEffect(() => {
     let bestIdx = 0;
@@ -561,7 +566,7 @@ export const DashboardView: React.FC<{
         />
       </div>
 
-      {/* DESKTOP DASHBOARD (>= md) — Renders StitchDesktopView directly instead of legacy desktop layout */}
+      {/* DESKTOP DASHBOARD (>= lg / 1024px) — Renders StitchDesktopView directly instead of legacy desktop layout */}
       <div className="spatial-dashboard-desktop hidden lg:block">
         <StitchDesktopView
           showShell={false}

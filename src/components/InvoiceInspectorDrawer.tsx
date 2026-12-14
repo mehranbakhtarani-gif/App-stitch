@@ -379,7 +379,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
 
   const renderDrawerBody = () =>
     invoice ? (
-      <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain p-5 space-y-5 text-xs">
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y p-3 sm:p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] space-y-5 text-xs">
         {/* Visual Audit Lifecycle Timeline */}
         <InvoiceLifecycleTimeline
           invoice={invoice}
@@ -806,7 +806,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
                             : 'text-amber-700 dark:text-amber-400'
                       }
                     >
-                      {CHEQUE_STATUS_LABELS[ch.status]}
+                      {ch.nature === 'guarantee' ? ({ held: 'ضمانت نزد ذینفع', returned: 'ضمانت عودت‌شده', called: 'ضمانت مطالبه‌شده', expired: 'ضمانت منقضی‌شده' }[ch.guaranteeStatus ?? 'held']) : CHEQUE_STATUS_LABELS[ch.status]}
                     </span>
                   </div>
                   <span className="font-code tabular-nums font-semibold text-[#141C27] dark:text-[#F8FAFC]">
@@ -822,7 +822,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
 
   const renderFooterBar = () =>
     invoice ? (
-      <div className="px-5 py-3.5 border-t border-slate-200/70 dark:border-white/[0.10] bg-white/55 dark:bg-[#0B131E]/65 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="px-3 sm:px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:py-3.5 border-t border-slate-200/70 dark:border-white/[0.10] bg-white/55 dark:bg-[#0B131E]/65 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-2">
           <GlisseButton
             type="button"
@@ -968,7 +968,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
               className="hidden sm:block apex-pane-resizer absolute top-0 bottom-0 right-0 z-30"
             />
             {/* Header */}
-            <div className="px-5 py-4 border-b border-slate-200/70 dark:border-white/[0.10] flex items-start justify-between gap-3 bg-white/55 dark:bg-[#0B131E]/65">
+            <div className="px-3 sm:px-5 pt-[calc(0.75rem+env(safe-area-inset-top))] sm:pt-4 pb-3 sm:pb-4 border-b border-slate-200/70 dark:border-white/[0.10] flex items-start justify-between gap-3 bg-white/55 dark:bg-[#0B131E]/65">
               <div className="min-w-0">
                 <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-[#94A3B8]">
                   <span>{TYPE_LABELS[invoice.invoiceType]}</span>

@@ -852,8 +852,38 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
         optimizeLabel="بازگشت به نمای خلاصه تراز"
         onDismiss={dismissMemoryAlert}
       />
+      <section aria-label="خلاصه گزارشات جامع مدیریتی و مالی" className="lg:hidden glass-panel rounded-[24px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">گزارشات جامع مدیریتی و مالی</h1>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">حاشیه سود خالص دوره مالی {toPersianDigits(profile.fiscalYear)}</p>
+          </div>
+          <span className="shrink-0 px-2 py-1 rounded-full border border-cyan-300/30 bg-cyan-500/10 text-[9px] font-bold text-[#00668A] dark:text-[#67E8F9]">{includeDraftsInReports ? 'شامل اسناد موقت' : 'فقط اسناد قطعی'}</span>
+        </div>
+        <div className="text-center py-1">
+          <strong className="block text-[27px] leading-tight font-black tabular-nums text-[#141C27] dark:text-[#F8FAFC]">
+            {toPersianDigits(incomeStatement.netMarginPct.toFixed(1))}٪
+          </strong>
+          <span className="text-[9px] text-slate-500 dark:text-[#94A3B8]">سود خالص ÷ فروش خالص</span>
+        </div>
+        <button type="button" onClick={() => setTab('balance')} className="min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5">مشاهده جداول کامل ترازنامه</button>
+      </section>
+      <div className="lg:hidden flex flex-col gap-2 no-print">
+        <button type="button" onClick={() => setTab('pnl')} className="glass-panel rounded-[18px] border border-white/10 p-3 flex items-center justify-between gap-3 text-right">
+          <div className="flex items-center gap-3 min-w-0"><span className="w-9 h-9 rounded-xl bg-sky-400/15 text-sky-600 dark:text-sky-300 flex items-center justify-center shrink-0"><BarChart3 className="w-4 h-4" /></span><span className="min-w-0"><strong className="block text-xs font-extrabold text-[#141C27] dark:text-[#F8FAFC]">صورت سود و زیان دوره</strong><small className="block text-[9px] text-slate-500 dark:text-[#94A3B8] mt-0.5">سود خالص: {formatMoney(incomeStatement.netProfit, unit)} · حاشیه: {toPersianDigits(incomeStatement.netMarginPct.toFixed(1))}٪</small></span></div>
+          <ChevronLeft className="w-4 h-4 text-slate-400 shrink-0" />
+        </button>
+        <button type="button" onClick={() => setTab('balance')} className="glass-panel rounded-[18px] border border-white/10 p-3 flex items-center justify-between gap-3 text-right">
+          <div className="flex items-center gap-3 min-w-0"><span className="w-9 h-9 rounded-xl bg-cyan-400/15 text-cyan-600 dark:text-cyan-300 flex items-center justify-center shrink-0"><CheckCircle2 className="w-4 h-4" /></span><span className="min-w-0"><strong className="block text-xs font-extrabold text-[#141C27] dark:text-[#F8FAFC]">ترازنامه کل</strong><small className="block text-[9px] text-slate-500 dark:text-[#94A3B8] mt-0.5">دارایی: {formatMoney(balanceSheet.totalAssets, unit)} · بدهی: {formatMoney(balanceSheet.totalLiabilities, unit)}</small></span></div>
+          <ChevronLeft className="w-4 h-4 text-slate-400 shrink-0" />
+        </button>
+        <button type="button" onClick={() => setTab('vat')} className="glass-panel rounded-[18px] border border-white/10 p-3 flex items-center justify-between gap-3 text-right">
+          <div className="flex items-center gap-3 min-w-0"><span className="w-9 h-9 rounded-xl bg-amber-400/15 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0"><FileText className="w-4 h-4" /></span><span className="min-w-0"><strong className="block text-xs font-extrabold text-[#141C27] dark:text-[#F8FAFC]">گزارش ارزش افزوده</strong><small className="block text-[9px] text-slate-500 dark:text-[#94A3B8] mt-0.5">مانده محاسباتی: {formatMoney(vatSummary.netPayableVat, unit)} · بر اساس صورتحساب‌های ثبت‌شده</small></span></div>
+          <ChevronLeft className="w-4 h-4 text-slate-400 shrink-0" />
+        </button>
+      </div>
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
-        <div>
+        <div className="hidden lg:block">
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
             گزارش‌گیری مالی پیشرفته و دفاتر قانونی (F9)
           </h1>
@@ -884,7 +914,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             type="button"
             onClick={() => setShowMobileReportTools((prev) => !prev)}
             aria-expanded={showMobileReportTools}
-            className={`sm:hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-xl transition-colors whitespace-nowrap cursor-pointer ${
+            className={`sm:hidden inline-flex min-h-[44px] items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-xl transition-colors whitespace-nowrap cursor-pointer ${
               showMobileReportTools || showPeriodComparison
                 ? 'bg-sky-500/15 border border-cyan-500/35 text-[#00668A] dark:text-[#67E8F9]'
                 : 'glass-pill text-[#141C27] dark:text-[#F8FAFC]'
@@ -910,7 +940,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             <button
               type="button"
               onClick={() => setShowCloseChecklist(true)}
-              className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border-indigo-400/30 text-indigo-700 dark:text-indigo-300 transition-colors whitespace-nowrap cursor-pointer"
+              className="glass-pill inline-flex min-h-[44px] items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border-indigo-400/30 text-indigo-700 dark:text-indigo-300 transition-colors whitespace-nowrap cursor-pointer"
             >
               <ClipboardCheck className="w-4 h-4" />
               <span>چک‌لیست بستن دوره</span>
@@ -918,7 +948,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             <button
               type="button"
               onClick={() => setShowSplitCompare(true)}
-              className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border-cyan-500/30 dark:border-cyan-400/30 text-[#00668A] dark:text-[#67E8F9] transition-colors whitespace-nowrap cursor-pointer"
+              className="glass-pill inline-flex min-h-[44px] items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border-cyan-500/30 dark:border-cyan-400/30 text-[#00668A] dark:text-[#67E8F9] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Columns2 className="w-4 h-4" />
               <span>مقایسه دوتایی (Split)</span>
@@ -926,7 +956,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             <button
               type="button"
               onClick={() => setShowAuditPrintPreview(true)}
-              className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl text-[#141C27] dark:text-[#F8FAFC] transition-colors whitespace-nowrap cursor-pointer"
+              className="glass-pill inline-flex min-h-[44px] items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl text-[#141C27] dark:text-[#F8FAFC] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Printer className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
               <span>پیش‌نمایش چاپ / بسته حسابرسی</span>
@@ -946,7 +976,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             <button
               type="button"
               onClick={handleExportCurrentReport}
-              className="glass-pill inline-flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-xl text-[#141C27] dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer"
+              className="glass-pill inline-flex min-h-[44px] items-center gap-2 px-3 py-2 text-xs font-medium rounded-xl text-[#141C27] dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>خروجی اکسل (CSV)</span>
@@ -955,7 +985,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           <button
             type="button"
             onClick={() => setPrintModalOpen(true)}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] rounded-xl cyan-glow whitespace-nowrap transition-colors cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-2 px-3.5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] rounded-xl cyan-glow whitespace-nowrap transition-colors cursor-pointer"
           >
             <FileText className="w-4 h-4" />
             <span>PDF و چاپ استاندارد</span>
@@ -968,7 +998,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
             type="button"
             onClick={handleQuickStandardPrint}
             title="چاپ فوری همین گزارش با ستون‌های ذخیره‌شده و سربرگ رسمی حسابداری"
-            className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border-cyan-500/35 dark:border-cyan-400/35 text-[#00668A] dark:text-[#67E8F9] whitespace-nowrap cursor-pointer"
+            className="glass-pill inline-flex min-h-[44px] items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border-cyan-500/35 dark:border-cyan-400/35 text-[#00668A] dark:text-[#67E8F9] whitespace-nowrap cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             <span>چاپ فوری</span>
@@ -1099,7 +1129,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                   value={fromDate}
                   onChange={(e) => setFromDate(e.target.value)}
                   placeholder="1404/01/01"
-                  className="w-28 px-2.5 py-1.5 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
+                  className="w-full sm:w-28 min-w-0 min-h-[44px] px-2.5 py-2 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
                 />
               </div>
               <div className="flex items-center gap-1.5">
@@ -1109,7 +1139,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                   value={toDate}
                   onChange={(e) => setToDate(e.target.value)}
                   placeholder="1404/12/29"
-                  className="w-28 px-2.5 py-1.5 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
+                  className="w-full sm:w-28 min-w-0 min-h-[44px] px-2.5 py-2 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
                 />
               </div>
               {(fromDate || toDate) && (
@@ -1128,9 +1158,9 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
 
           <div
             ref={moroorVirtualList.containerRef}
-            className="overflow-x-auto max-h-[600px] overflow-y-auto"
+            className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] max-h-[600px] overflow-y-auto"
           >
-            <table className="w-full text-right text-xs border-collapse">
+            <table className="w-full min-w-[760px] text-right text-xs border-collapse">
               <thead className="sticky top-0 z-10">
                 <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
                   <th className="py-3 px-4">کد</th>
@@ -1273,9 +1303,9 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
 
           <div
             ref={trialVirtualList.containerRef}
-            className="overflow-x-auto max-h-[620px] overflow-y-auto"
+            className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] max-h-[620px] overflow-y-auto"
           >
-            <table className="w-full text-right text-xs border-collapse">
+            <table className="w-full min-w-[760px] text-right text-xs border-collapse">
               <thead className="sticky top-0 z-10">
                 <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
                   <th className="py-3 px-3 apex-sticky-col">کد</th>
@@ -1890,8 +1920,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               </div>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-right text-xs border-collapse">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+              <table className="w-full min-w-[760px] text-right text-xs border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
                     <th className="py-2.5 px-3">شماره سند</th>
@@ -1966,7 +1996,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs no-print">
-              <div className="w-64">
+              <div className="w-full sm:w-64 min-w-0">
                 <SmartSearchCombobox
                   mode="picker"
                   compact
@@ -1984,22 +2014,22 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 value={fromDate}
                 onChange={(e) => setFromDate(e.target.value)}
                 placeholder="از تاریخ 1404/01/01"
-                className="w-32 px-2.5 py-1.5 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
+                className="w-full sm:w-32 min-w-0 min-h-[44px] px-2.5 py-2 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
               />
               <input
                 dir="ltr"
                 value={toDate}
                 onChange={(e) => setToDate(e.target.value)}
                 placeholder="تا تاریخ 1404/12/29"
-                className="w-32 px-2.5 py-1.5 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
+                className="w-full sm:w-32 min-w-0 min-h-[44px] px-2.5 py-2 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
               />
             </div>
           </div>
           <div
             ref={ledgerVirtualList.containerRef}
-            className="overflow-x-auto max-h-[620px] overflow-y-auto"
+            className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] max-h-[620px] overflow-y-auto"
           >
-            <table className="w-full text-right text-xs border-collapse">
+            <table className="w-full min-w-[760px] text-right text-xs border-collapse">
               <thead className="sticky top-0 z-10">
                 <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
                   <th className="py-3 px-4">شماره سند</th>
@@ -2155,15 +2185,15 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                   type="button"
                   onClick={() => setSplitVoucherNum(null)}
                   aria-label="بستن پیش‌نمایش سند"
-                  className="p-1 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            <div className="overflow-x-auto max-h-[460px] overflow-y-auto">
-              <table className="w-full text-right text-[11.5px] border-collapse">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] max-h-[460px] overflow-y-auto">
+              <table className="w-full min-w-[760px] text-right text-[11.5px] border-collapse">
                 <thead className="bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8] border-b border-slate-200/70 dark:border-white/[0.10] sticky top-0">
                   <tr>
                     <th className="py-2 px-3 font-semibold">سرفصل</th>
@@ -2256,14 +2286,14 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 value={fromDate}
                 onChange={(e) => setFromDate(e.target.value)}
                 placeholder="از تاریخ"
-                className="w-28 px-2.5 py-1.5 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
+                className="w-full sm:w-28 min-w-0 min-h-[44px] px-2.5 py-2 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
               />
               <input
                 dir="ltr"
                 value={toDate}
                 onChange={(e) => setToDate(e.target.value)}
                 placeholder="تا تاریخ"
-                className="w-28 px-2.5 py-1.5 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
+                className="w-full sm:w-28 min-w-0 min-h-[44px] px-2.5 py-2 font-code text-left rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]"
               />
               <label className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 cursor-pointer">
                 <input
@@ -2277,9 +2307,9 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           </div>
           <div
             ref={partyLedgerVirtualList.containerRef}
-            className="overflow-x-auto max-h-[620px] overflow-y-auto"
+            className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] max-h-[620px] overflow-y-auto"
           >
-            <table className="w-full text-right text-xs border-collapse">
+            <table className="w-full min-w-[760px] text-right text-xs border-collapse">
               <thead className="sticky top-0 z-10">
                 <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
                   <th className="py-3 px-4">شماره سند</th>
@@ -2492,8 +2522,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               تجمیع خالص خرید و فروش و مالیات ارزش افزوده به تفکیک هر طرف‌حساب همراه با شناسه ملی و کد اقتصادی (پس از کسر برگشتی‌ها و حذف فاکتورهای ابطالی)
             </p>
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-right text-xs border-collapse">
+          <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+            <table className="w-full min-w-[760px] text-right text-xs border-collapse">
               <thead>
                 <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
                   <th className="py-3 px-4">کد</th>
@@ -2613,8 +2643,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           </div>
 
           {profitMode === 'product' ? (
-            <div className="overflow-x-auto">
-              <table className="w-full text-right text-xs border-collapse">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+              <table className="w-full min-w-[760px] text-right text-xs border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
                     <th className="py-3 px-4">کد کالا</th>
@@ -2711,9 +2741,9 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           ) : (
             <div
               ref={invoiceProfitVirtualList.containerRef}
-              className="overflow-x-auto max-h-[620px] overflow-y-auto"
+              className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] max-h-[620px] overflow-y-auto"
             >
-              <table className="w-full text-right text-xs border-collapse">
+              <table className="w-full min-w-[760px] text-right text-xs border-collapse">
                 <thead className="sticky top-0 z-10">
                   <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
                     <th className="py-3 px-4">شماره فاکتور</th>
@@ -2828,8 +2858,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               تفکیک مانده بدهی مشتریان به بازه‌های ۰ تا ۳۰ روز، ۳۱ تا ۶۰ روز، ۶۱ تا ۹۰ روز و معوقات بالای ۹۰ روز همراه با یادآوری مستقیم واتس‌اپ و تلگرام
             </p>
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-right text-xs border-collapse">
+          <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+            <table className="w-full min-w-[760px] text-right text-xs border-collapse">
               <thead>
                 <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
                   <th className="py-3 px-4">مشتری</th>
@@ -3081,8 +3111,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 رده A: ۷۰٪ درآمد اول · رده B: ۲۰٪ بعدی · رده C: ۱۰٪ پایانی
               </span>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-right border-collapse">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+              <table className="w-full min-w-[760px] text-right border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
                     <th className="py-2.5 px-4">کد</th>
@@ -3151,8 +3181,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                 رتبه‌بندی هوشمند ABC و امتیاز اعتباری مشتریان
               </h2>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-right border-collapse">
+            <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+              <table className="w-full min-w-[760px] text-right border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
                     <th className="py-2.5 px-4">کد</th>
@@ -3248,7 +3278,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
               {drillVoucher.status === 'permanent' ? 'دائم و قطعی' : 'موقت'}
             </p>
             <div className="glass-subcard overflow-auto rounded-2xl">
-              <table className="w-full text-right border-collapse">
+              <table className="w-full min-w-[760px] text-right border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 text-slate-600 dark:text-[#94A3B8]">
                     <th className="py-2.5 px-4">کد معین</th>

@@ -225,7 +225,7 @@ export const SmartAlertsActivityDrawer: React.FC<SmartAlertsActivityDrawerProps>
       feed.push({
         id: `act-c-${ch.id}`,
         kind: 'cheque',
-        title: `چک ${ch.direction === 'receivable' ? 'دریافتی' : 'پرداختی'} — ${ch.partyName}`,
+        title: `چک ${ch.nature === 'guarantee' ? 'ضمانتی' : ch.direction === 'receivable' ? 'دریافتی' : 'پرداختی'} — ${ch.partyName}`,
         subtitle: `سررسید ${toPersianDigits(ch.dueDate)} · شماره ${toPersianDigits(ch.serial || ch.sayadiId || ch.id.slice(-4))}`,
         date: ch.issueDate || ch.dueDate,
         amountIrr: ch.amount,

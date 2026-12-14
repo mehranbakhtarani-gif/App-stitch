@@ -206,6 +206,8 @@ export const SettingsView: React.FC<{
   const [displayName, setDisplayName] = useState(profile.displayName);
   const [economicCode, setEconomicCode] = useState(profile.economicCode || '');
   const [nationalId, setNationalId] = useState(profile.nationalId || '');
+  const [registrationNumber, setRegistrationNumber] = useState(profile.registrationNumber || '');
+  const [taxMemoryId, setTaxMemoryId] = useState(profile.taxMemoryId || '');
   const [fiscalYear, setFiscalYear] = useState(profile.fiscalYear);
   const [currencyUnit, setCurrencyUnit] = useState(profile.currencyUnit);
   const [deviceNameInput, setDeviceNameInput] = useState(deviceLabel);
@@ -432,6 +434,8 @@ export const SettingsView: React.FC<{
       displayName,
       economicCode,
       nationalId,
+      registrationNumber,
+      taxMemoryId,
       fiscalYear,
       currencyUnit,
     });
@@ -576,9 +580,27 @@ export const SettingsView: React.FC<{
   };
 
 
+  const isDarkMode = typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
+
   return (
     <div className="space-y-6 max-w-5xl spatial-settings-view" dir="rtl">
-      <div>
+      <section aria-label="خلاصه تنظیمات هسته موبایل" className="lg:hidden glass-panel rounded-[24px] border border-cyan-300/30 dark:border-cyan-300/25 p-3 flex flex-col gap-2 no-print">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-sm font-extrabold text-[#141C27] dark:text-[#F8FAFC]">تنظیمات هسته موبایل</h1>
+            <p className="text-[10px] font-semibold text-slate-700 dark:text-slate-200 mt-1 truncate">{profile.displayName || 'کاربر فعال'}</p>
+            <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-0.5 truncate">{profile.companyName || 'شرکت ثبت‌نشده'}</p>
+          </div>
+          <span className="shrink-0 w-9 h-9 rounded-xl bg-sky-400/15 border border-cyan-300/25 text-[#00668A] dark:text-[#67E8F9] flex items-center justify-center"><Smartphone className="w-4 h-4" /></span>
+        </div>
+        <div className="divide-y divide-slate-200/70 dark:divide-white/10">
+          <div className="py-2 flex items-center justify-between gap-3"><span className="text-xs font-semibold text-slate-700 dark:text-slate-200">حالت نمایش (روز / شب)</span><span className="text-[10px] font-bold text-sky-700 dark:text-sky-300">{isDarkMode ? 'حالت شب (Dark)' : 'حالت روز (Light)'}</span></div>
+          <div className="py-2 flex items-center justify-between gap-3"><span className="text-xs font-semibold text-slate-700 dark:text-slate-200">واحد پول پیش‌فرض</span><span className="text-[10px] font-bold text-slate-700 dark:text-slate-200">{currencyUnit === 'IRR' ? 'ریال' : 'تومان'}</span></div>
+          <div className="py-2 flex items-center justify-between gap-3"><span className="text-xs font-semibold text-slate-700 dark:text-slate-200">قفل نشست PIN</span><span className={`text-[10px] font-bold ${hasConfiguredSessionPin() ? 'text-emerald-600 dark:text-emerald-300' : 'text-amber-600 dark:text-amber-300'}`}>{hasConfiguredSessionPin() ? 'فعال ✓' : 'غیرفعال'}</span></div>
+        </div>
+        <button type="button" onClick={() => jumpToSettingsSection('company')} className="min-h-[44px] rounded-xl bg-[#38BDF8] text-[#00354A] text-xs font-extrabold inline-flex items-center justify-center gap-1.5">تنظیمات پیشرفته شرکت و کلیدهای مودیان</button>
+      </section>
+      <div className="hidden lg:block">
         <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC] tracking-tight">
           تنظیمات شرکتی، طراحی قالب فاکتور، پشتیبان‌گیری و نصب اپلیکیشن
         </h1>
@@ -603,7 +625,7 @@ export const SettingsView: React.FC<{
               <button
                 type="button"
                 onClick={() => setSettingsQuery('')}
-                className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-slate-500 dark:text-[#94A3B8] hover:text-[#141C27] dark:hover:text-[#F8FAFC] cursor-pointer"
                 aria-label="پاک کردن جستجو"
               >
                 <X className="w-3.5 h-3.5" />
@@ -838,8 +860,9 @@ export const SettingsView: React.FC<{
       {/* Company Form */}
       <form
         ref={companyRef}
+        aria-label="فرم مشخصات حقوقی و مالیاتی شرکت"
         onSubmit={handleSave}
-        className={`glass-panel rounded-[24px] p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
+        className={`glass-panel rounded-[24px] p-3 sm:p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
           highlightedSection === 'company' ? 'active-card-glow ring-1 ring-sky-400/40' : ''
         }`}
       >
@@ -932,6 +955,25 @@ export const SettingsView: React.FC<{
               placeholder="ورود کد اقتصادی ۱۲ رقمی سامانه مودیان"
               className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
             />
+          </div>
+          <div>
+            <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">شماره ثبت شرکت</label>
+            <input
+              value={registrationNumber}
+              onChange={(e) => setRegistrationNumber(e.target.value)}
+              placeholder="شماره ثبت مندرج در آگهی رسمی"
+              className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+            />
+          </div>
+          <div>
+            <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">شناسه یکتای حافظه مالیاتی (سامانه مودیان)</label>
+            <input
+              value={taxMemoryId}
+              onChange={(e) => setTaxMemoryId(e.target.value.trimStart())}
+              placeholder="شناسه ثبت‌شده حافظه مالیاتی"
+              className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+            />
+            <p className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">صرفاً اطلاعات ثبتی شرکت است؛ ذخیره آن به‌معنای اتصال یا تأیید سازمان امور مالیاتی نیست.</p>
           </div>
           <div>
             <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">سال مالی فعال</label>
@@ -1030,7 +1072,7 @@ export const SettingsView: React.FC<{
         {pendingSwitchOpId && (
           <form
             onSubmit={handleConfirmSwitchPin}
-            className="glass-subcard p-3.5 rounded-2xl border-amber-400/40 bg-amber-50/70 dark:bg-amber-950/30 flex flex-wrap items-center gap-2.5"
+            className="glass-subcard p-3.5 rounded-2xl border-amber-400/40 bg-amber-50/70 dark:bg-amber-950/30 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5"
           >
             <span className="font-semibold text-amber-900 dark:text-amber-300">
               تأیید پین امنیتی برای ورود به نقش «
@@ -1043,11 +1085,11 @@ export const SettingsView: React.FC<{
               placeholder="پین امنیتی مدیر"
               dir="ltr"
               autoFocus
-              className="px-3 py-1.5 rounded-xl border border-amber-400/50 bg-white/85 dark:bg-[#0B131E]/80 text-[#141C27] dark:text-[#F8FAFC] font-code w-40 focus:outline-none focus:ring-2 focus:ring-amber-400/35"
+              className="w-full sm:w-40 min-h-[44px] px-3 py-2 rounded-xl border border-amber-400/50 bg-white/85 dark:bg-[#0B131E]/80 text-[#141C27] dark:text-[#F8FAFC] font-code focus:outline-none focus:ring-2 focus:ring-amber-400/35"
             />
             <button
               type="submit"
-              className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold cursor-pointer"
             >
               تأیید و ورود
             </button>
@@ -1058,7 +1100,7 @@ export const SettingsView: React.FC<{
                 setSwitchPinInput('');
                 setSwitchPinError(null);
               }}
-              className="glass-pill px-3 py-1.5 rounded-xl text-slate-700 dark:text-[#CBD5E1] cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] px-3 py-2 rounded-xl glass-pill text-slate-700 dark:text-[#CBD5E1] cursor-pointer"
             >
               انصراف
             </button>
@@ -1084,7 +1126,7 @@ export const SettingsView: React.FC<{
             </div>
           </div>
           {activeOperator.permissions.canManageSettings && (
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex w-full flex-col sm:w-auto sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
               {rbacPinEnabled && (
                 <input
                   type="password"
@@ -1092,7 +1134,7 @@ export const SettingsView: React.FC<{
                   onChange={(e) => setRbacCurrentPin(e.target.value)}
                   placeholder="پین فعلی"
                   dir="ltr"
-                  className="px-2.5 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code w-28 focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                  className="w-full sm:w-28 min-h-[44px] px-2.5 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               )}
               <input
@@ -1101,7 +1143,7 @@ export const SettingsView: React.FC<{
                 onChange={(e) => setRbacNewPin(e.target.value)}
                 placeholder="پین جدید (۴ تا ۲۴)"
                 dir="ltr"
-                className="px-2.5 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code w-36 focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                className="w-full sm:w-36 min-h-[44px] px-2.5 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
               <button
                 type="button"
@@ -1115,7 +1157,7 @@ export const SettingsView: React.FC<{
                     showToast(res.error, 'error');
                   }
                 }}
-                className="px-3.5 py-1.5 rounded-xl bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] font-bold cyan-glow transition-colors cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] px-3.5 py-2 rounded-xl bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] font-bold cyan-glow transition-colors cursor-pointer"
               >
                 {rbacPinEnabled ? 'تغییر پین' : 'فعال‌سازی پین'}
               </button>
@@ -1132,7 +1174,7 @@ export const SettingsView: React.FC<{
                       showToast(res.error, 'error');
                     }
                   }}
-                  className="glass-pill px-2.5 py-1.5 rounded-xl border-rose-400/40 text-rose-700 dark:text-[#FB7185] font-semibold hover:bg-rose-500/10 cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] glass-pill px-2.5 py-2 rounded-xl border-rose-400/40 text-rose-700 dark:text-[#FB7185] font-semibold hover:bg-rose-500/10 cursor-pointer"
                 >
                   حذف پین
                 </button>
@@ -1202,7 +1244,7 @@ export const SettingsView: React.FC<{
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex w-full flex-col sm:w-auto sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
               {hasConfiguredSessionPin(sessionLockCfg) && (
                 <input
                   type="password"
@@ -1210,7 +1252,7 @@ export const SettingsView: React.FC<{
                   onChange={(e) => setSessionCurrentPin(e.target.value)}
                   placeholder="پین قفل فعلی"
                   dir="ltr"
-                  className="px-2.5 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code w-28 focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                  className="w-full sm:w-28 min-h-[44px] px-2.5 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
                 />
               )}
               <input
@@ -1219,7 +1261,7 @@ export const SettingsView: React.FC<{
                 onChange={(e) => setSessionNewPin(e.target.value)}
                 placeholder="پین قفل جدید (۴ تا ۲۴)"
                 dir="ltr"
-                className="px-2.5 py-1.5 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code w-36 focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                className="w-full sm:w-36 min-h-[44px] px-2.5 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] font-code focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
               <button
                 type="button"
@@ -1234,7 +1276,7 @@ export const SettingsView: React.FC<{
                     showToast(res.error, 'error');
                   }
                 }}
-                className="px-3.5 py-1.5 rounded-xl bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] font-bold cyan-glow transition-colors cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] px-3.5 py-2 rounded-xl bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] font-bold cyan-glow transition-colors cursor-pointer"
               >
                 {hasConfiguredSessionPin(sessionLockCfg) ? 'تغییر پین قفل' : 'تنظیم پین قفل'}
               </button>
@@ -1252,7 +1294,7 @@ export const SettingsView: React.FC<{
                       showToast(res.error, 'error');
                     }
                   }}
-                  className="glass-pill px-2.5 py-1.5 rounded-xl border-rose-400/40 text-rose-700 dark:text-[#FB7185] font-semibold hover:bg-rose-500/10 cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] glass-pill px-2.5 py-2 rounded-xl border-rose-400/40 text-rose-700 dark:text-[#FB7185] font-semibold hover:bg-rose-500/10 cursor-pointer"
                 >
                   حذف پین قفل
                 </button>
@@ -1374,7 +1416,7 @@ export const SettingsView: React.FC<{
                         type="button"
                         onClick={() => deleteRbacOperator(op.id)}
                         title="حذف کاربر"
-                        className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-rose-700 dark:hover:text-[#FB7185] hover:bg-rose-500/10 cursor-pointer"
+                        className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-rose-700 dark:hover:text-[#FB7185] hover:bg-rose-500/10 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -1411,7 +1453,7 @@ export const SettingsView: React.FC<{
       {/* Live Audit Activity Log (گزارش ممیزی و تاریخچه عملیات کاربران) */}
       <div
         ref={auditLogRef}
-        className={`glass-panel rounded-[24px] p-6 space-y-4 text-xs scroll-mt-20 transition-all ${
+        className={`glass-panel rounded-[24px] p-3 sm:p-6 space-y-4 text-xs scroll-mt-20 transition-all ${
           highlightedSection === 'audit-log' ? 'active-card-glow ring-1 ring-sky-400/40' : ''
         }`}
       >
@@ -1427,7 +1469,7 @@ export const SettingsView: React.FC<{
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex w-full flex-col sm:w-auto sm:flex-row items-stretch sm:items-center gap-2 min-w-0">
             <SearchField
               size="sm"
               aria-label="جستجو در گزارش ممیزی"
@@ -1452,7 +1494,7 @@ export const SettingsView: React.FC<{
                   ])
                 )
               }
-              className="glass-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[#141C27] dark:text-[#F8FAFC] font-semibold whitespace-nowrap cursor-pointer"
+              className="glass-pill inline-flex w-full sm:w-auto justify-center items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl text-[#141C27] dark:text-[#F8FAFC] font-semibold whitespace-nowrap cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 text-[#00668A] dark:text-[#67E8F9]" />
               <span>خروجی CSV</span>
@@ -1460,8 +1502,8 @@ export const SettingsView: React.FC<{
           </div>
         </div>
 
-        <div className="overflow-x-auto max-h-80 overflow-y-auto border border-slate-200/70 dark:border-white/[0.10] rounded-2xl">
-          <table className="w-full text-right text-xs border-collapse">
+        <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] max-h-80 overflow-y-auto border border-slate-200/70 dark:border-white/[0.10] rounded-2xl">
+          <table className="w-full min-w-[720px] text-right text-xs border-collapse">
             <thead className="sticky top-0 border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
               <tr>
                 <th className="py-2.5 px-3 font-semibold">زمان ثبت</th>
@@ -1693,8 +1735,8 @@ export const SettingsView: React.FC<{
         </div>
 
         {/* Local Device Snapshots Table */}
-        <div className="overflow-x-auto border border-slate-200/70 dark:border-white/[0.10] rounded-2xl">
-          <table className="w-full text-right text-xs border-collapse">
+        <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] border border-slate-200/70 dark:border-white/[0.10] rounded-2xl">
+          <table className="w-full min-w-[760px] text-right text-xs border-collapse">
             <thead className="border-b border-slate-200/70 dark:border-white/[0.10] bg-slate-100/85 dark:bg-[#0B131E]/90 backdrop-blur-md text-slate-600 dark:text-[#94A3B8]">
               <tr>
                 <th className="py-2.5 px-3 font-semibold">تاریخ و ساعت ذخیره</th>
@@ -1760,7 +1802,7 @@ export const SettingsView: React.FC<{
                           type="button"
                           onClick={() => void removeLocalSnapshot(snap.id)}
                           title="حذف از حافظه دستگاه"
-                          className="p-1.5 rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-rose-700 dark:hover:text-[#FB7185] hover:bg-rose-500/10 cursor-pointer"
+                          className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-[#94A3B8] hover:text-rose-700 dark:hover:text-[#FB7185] hover:bg-rose-500/10 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1794,11 +1836,11 @@ export const SettingsView: React.FC<{
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex w-full sm:w-auto flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={handleDownloadBackup}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors whitespace-nowrap cursor-pointer"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-bold bg-[#00668A] hover:bg-[#0284C7] dark:bg-sky-400 dark:hover:bg-cyan-300 text-white dark:text-[#00354A] cyan-glow rounded-xl transition-colors whitespace-nowrap cursor-pointer"
           >
             <Download className="w-4 h-4" />
             <span>دریافت پشتیبان</span>
@@ -1806,7 +1848,7 @@ export const SettingsView: React.FC<{
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="glass-pill inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl text-[#141C27] dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer"
+            className="w-full sm:w-auto min-h-[44px] glass-pill inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl text-[#141C27] dark:text-[#F8FAFC] whitespace-nowrap cursor-pointer"
           >
             <Upload className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9]" />
             <span>بازیابی فایل</span>

@@ -279,7 +279,7 @@ export const AuditView: React.FC<{
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 spatial-audit-view">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
         <div>
           <h1 className="text-xl font-bold text-[#141C27] dark:text-[#F8FAFC]">
@@ -433,8 +433,8 @@ export const AuditView: React.FC<{
             ماتریس تطبیق دفتر کل و معین با تفصیلی و سامانه مودیان
           </h2>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-right text-xs border-collapse">
+        <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+          <table className="w-full min-w-[760px] text-right text-xs border-collapse">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500">
                 <th className="py-3 px-4 font-medium">محور تطبیق حسابرسی</th>
@@ -686,7 +686,7 @@ export const AuditView: React.FC<{
 
               {/* Field-by-Field Diff Table */}
               <div className="overflow-x-auto rounded-lg border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
-                <table className="w-full text-right text-[11px] border-collapse">
+                <table className="w-full min-w-[620px] text-right text-[11px] border-collapse">
                   <thead>
                     <tr className="bg-slate-100/80 dark:bg-slate-950 text-slate-500 border-b border-slate-200 dark:border-slate-800">
                       <th className="py-1.5 px-3 font-semibold">فیلد / سرفصل حسابرسی</th>

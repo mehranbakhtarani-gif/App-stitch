@@ -130,7 +130,7 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
       .filter((i) => i.invoiceType === 'purchase')
       .reduce((s, i) => s + i.grandTotal, 0);
     const openCheques = cheques.filter(
-      (c) => c.partyId === party.id && (c.status === 'in_box' || c.status === 'deposited')
+      (c) => c.nature !== 'guarantee' && c.partyId === party.id && (c.status === 'in_box' || c.status === 'deposited')
     );
     const openChequesTotal = openCheques.reduce((s, c) => s + c.amount, 0);
     const ledger = computePartyLedger(party.id, vouchers).slice(-6).reverse();

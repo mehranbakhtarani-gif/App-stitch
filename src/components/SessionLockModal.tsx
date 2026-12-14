@@ -159,7 +159,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
-          className="fixed inset-0 z-[88] bg-slate-950/75 backdrop-blur-2xl flex items-center justify-center p-4 no-print"
+          className="fixed inset-0 z-[88] bg-slate-950/75 backdrop-blur-2xl flex items-start sm:items-center justify-center p-2 sm:p-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain no-print"
         >
           <motion.div
             key="session-lock-dialog"
@@ -167,7 +167,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
             animate={MODAL_DIALOG_ANIMATE}
             exit={MODAL_DIALOG_EXIT}
             transition={MODAL_SPRING_TRANSITION}
-            className="w-full max-w-md rounded-3xl apex-glass-popover border border-white/25 dark:border-white/10 p-5 sm:p-6 shadow-2xl space-y-4 text-right"
+            className="spatial-session-lock-dialog w-full max-w-md max-h-[calc(100dvh-1rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-y-auto overscroll-y-contain touch-pan-y rounded-[20px] sm:rounded-3xl apex-glass-popover border border-white/25 dark:border-white/10 p-3 sm:p-6 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-2xl space-y-4 text-right"
           >
             {/* Header */}
         <div className="flex items-start justify-between gap-3">
@@ -196,8 +196,23 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
           </span>
         </div>
 
-        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-          نشست کاری برای حفظ محرمانگی اسناد مالی قفل شده است. فرم‌ها و پیش‌نویس‌های باز در پس‌زمینه محفوظ هستند.
+        <section aria-label="هویت فضای کاری فعال" className="rounded-2xl border border-cyan-300/25 bg-sky-400/[0.06] dark:bg-cyan-300/[0.05] px-4 py-5 flex flex-col items-center text-center gap-2">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-cyan-300/50 bg-sky-400/10 text-lg font-black text-[#00668A] dark:text-[#67E8F9] shadow-[0_0_24px_rgba(56,189,248,0.12)]">
+            {activeOperator.fullName.trim().slice(0, 2)}
+          </div>
+          <div className="min-w-0">
+            <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">خوش آمدید، {activeOperator.fullName}</h3>
+            <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">فضای کاری فعال</p>
+            <p className="mt-0.5 truncate text-xs font-bold text-[#00668A] dark:text-[#67E8F9]">{profile.companyName}</p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+            <ShieldCheck className="h-3 w-3" />
+            محافظت نشست با کنترل دسترسی
+          </span>
+        </section>
+
+        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed text-center">
+          برای ادامه، قفل نشست را با پین امنیتی باز کنید یا در صورت نیاز اپراتور فعال را تغییر دهید. فرم‌ها و پیش‌نویس‌های باز محفوظ هستند.
         </p>
 
         {/* Tabs */}
@@ -291,7 +306,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowInlinePinSetup(true)}
-                    className="w-full text-center text-[11.5px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline py-1 cursor-pointer"
+                    className="w-full min-h-[44px] text-center text-[11.5px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline py-2 cursor-pointer touch-manipulation"
                   >
                     تنظیم پین قفل شخصی برای دفعات بعد
                   </button>
@@ -319,7 +334,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
                         {setupError}
                       </div>
                     )}
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-col sm:flex-row items-stretch gap-2">
                       <GlisseButton
                         type="submit"
                         size="sm"
@@ -333,7 +348,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setShowInlinePinSetup(false)}
-                        className="px-3 py-1.5 rounded-xl text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
+                        className="min-h-[44px] px-3 py-2 rounded-xl text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer touch-manipulation"
                       >
                         انصراف
                       </button>
@@ -354,7 +369,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
                     key={op.id}
                     type="button"
                     onClick={() => handleRequestSwitch(op.id)}
-                    className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl border text-right transition-colors cursor-pointer ${
+                    className={`w-full min-h-[56px] flex items-center justify-between gap-2 px-3 py-3 rounded-2xl border text-right transition-colors cursor-pointer touch-manipulation ${
                       isCurrent
                         ? 'border-teal-500/70 bg-teal-50/70 dark:bg-teal-950/35'
                         : 'border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-white/[0.04] hover:bg-white/90 dark:hover:bg-white/[0.09]'
@@ -411,7 +426,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
                     dir="ltr"
                     autoFocus
                     placeholder="پین RBAC"
-                    className="flex-1 px-3 py-1.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 font-code text-xs"
+                    className="w-full sm:flex-1 min-h-[44px] px-3 py-2 rounded-xl border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 font-code text-xs"
                   />
                   <GlisseButton type="submit" size="sm" variant="filled" tint="#d97706">
                     تأیید

@@ -405,7 +405,7 @@ export const BrandStudioView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 min-w-0 max-w-full">
+    <div className="space-y-6 min-w-0 max-w-full spatial-brand-studio-view">
       <Glass
         className="p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85 flex flex-col lg:flex-row lg:items-center justify-between gap-3 min-w-0 max-w-full overflow-hidden"
       >
