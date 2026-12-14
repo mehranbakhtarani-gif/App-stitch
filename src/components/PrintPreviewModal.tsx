@@ -396,7 +396,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
     }).length;
     const drafts = vouchers.filter((v) => v.status === 'draft').length;
     const negStock = products.filter((p) => Number(p.stock) < 0).length;
-    const bouncedCheques = cheques.filter((c) => c.status === 'bounced').length;
+    const bouncedCheques = cheques.filter((c) => c.nature !== 'guarantee' && c.status === 'bounced').length;
     return {
       totalVouchers: vouchers.length,
       unbalanced,
