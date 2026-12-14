@@ -492,7 +492,7 @@ export function computePartyInvoiceIntelligence(params: {
   const creditUtilizationPct =
     party.creditLimit > 0 ? Math.round((Math.max(0, projected) / party.creditLimit) * 100) : 0;
 
-  const bounced = cheques.filter((c) => c.nature !== 'guarantee' && c.partyId === party.id && c.status === 'bounced'));
+  const bounced = cheques.filter((c) => c.nature !== 'guarantee' && c.partyId === party.id && c.status === 'bounced');
   const bouncedChequesTotal = bounced.reduce((s, c) => s + c.amount, 0);
   const openCreditInvoices = invoices.filter(
     (inv) =>
