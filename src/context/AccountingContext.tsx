@@ -9,6 +9,7 @@ import {
   AuditActivityLog,
   Cheque,
   ChequeStatus,
+  GuaranteeChequeStatus,
   CompanyProfile,
   CostCenter,
   CurrencyDefinition,
@@ -297,6 +298,7 @@ interface AccountingContextValue {
     newStatus: ChequeStatus,
     options?: { bankAccountCode?: string; endorsePartyId?: string }
   ) => Promise<boolean>;
+  updateGuaranteeStatus: (chequeId: string, newStatus: GuaranteeChequeStatus) => Promise<boolean>;
   recordQuickTreasury: (payload: {
     direction: 'receipt' | 'payment';
     accountCode: string;
@@ -2291,7 +2293,9 @@ export const AccountingProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         updatedByDevice: deviceId.slice(0, 64),
       };
 
-      if (!skipVoucher) {
+      // Guarantee instruments are collateral records, not ordinary receivable/payable instruments.
+      // They must never create a GL voucher at registration.
+      if (!skipVoucher && payload.nature !== 'guarantee') {
         const lines: VoucherLine[] =
           payload.direction === 'receivable'
             ? [
@@ -2388,6 +2392,10 @@ export const AccountingProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       if (!assertPermission('canManageTreasury')) return false;
       const chq = cheques.find((c) => c.id === chequeId);
       if (!chq || chq.status === newStatus) return false;
+      if (chq.nature === 'guarantee') {
+        showToast('چرخه وصول و واگذاری برای چک ضمانتی مجاز نیست؛ وضعیت ضمانت را از مسیر اختصاصی تغییر دهید.', 'error');
+        return false;
+      }
 
       const plan = planChequeStatusTransition({
         cheque: chq,
@@ -2439,6 +2447,33 @@ export const AccountingProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       return true;
     },
     [cheques, accounts, parties, deviceId, createVoucher, showToast, assertPermission]
+  );
+
+  const updateGuaranteeStatus = useCallback(
+    async (chequeId: string, newStatus: GuaranteeChequeStatus) => {
+      if (!assertPermission('canManageTreasury')) return false;
+      const cheque = cheques.find((item) => item.id === chequeId);
+      if (!cheque || cheque.nature !== 'guarantee') return false;
+      if ((cheque.guaranteeStatus ?? 'held') === newStatus) return false;
+      const nowIso = new Date().toISOString();
+      setCheques((prev) =>
+        prev.map((item) =>
+          item.id === chequeId
+            ? {
+                ...item,
+                guaranteeStatus: newStatus,
+                _version: (item._version ?? 1) + 1,
+                updatedAt: nowIso,
+                deviceId: deviceId.slice(0, 64),
+                updatedByDevice: deviceId.slice(0, 64),
+              }
+            : item
+        )
+      );
+      showToast('وضعیت ضمانت به‌روزرسانی شد؛ هیچ سند مالی صادر نشد.');
+      return true;
+    },
+    [cheques, deviceId, showToast, assertPermission]
   );
 
   const recordQuickTreasury = useCallback(
@@ -6326,6 +6361,7 @@ export const AccountingProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       addCheque,
       updateCheque,
       updateChequeStatus,
+      updateGuaranteeStatus,
       recordQuickTreasury,
       recordBankTransfer,
       addEmployee,
@@ -6455,6 +6491,7 @@ export const AccountingProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       addCheque,
       updateCheque,
       updateChequeStatus,
+      updateGuaranteeStatus,
       recordQuickTreasury,
       recordBankTransfer,
       addEmployee,
