@@ -1458,3 +1458,20 @@ testCase('72. Stitch party and company settings preserve legal-entity identity, 
   assert.ok(referenceSrc.includes('فرم تعریف طرف‌حساب جدید') && referenceSrc.includes('تنظیمات شرکتی، دوره مالی و سامانه مودیان'), 'The Stitch reference must retain the party and company/tax settings sections');
   assert.ok(!partySrc.includes('411589201432') && !settingsSrc.includes('هلدینگ فناوری و تجارت نوین'), 'Reference sample identifiers and company names must not enter runtime forms');
 });
+
+
+testCase('73. Stitch global shell preserves the desktop workspace and the five-item safe-area mobile dock', () => {
+  const appSrc = readRel('src/App.tsx');
+  const cssSrc = readRel('src/index.css');
+  const mainSrc = readRel('src/main.tsx');
+
+  assert.ok(appSrc.includes('StitchDesktopView') && appSrc.includes('renderActiveModuleViewport()'), 'The desktop spatial workspace and active module viewport must remain mounted in the global shell');
+  assert.ok(appSrc.includes('aria-label="دسترسی سریع موبایل"') && appSrc.includes('apex-floating-mobile-dock'), 'The global mobile navigation dock must remain present and accessible');
+  assert.ok(appSrc.includes('lg:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+12px)]'), 'The mobile dock must stay viewport-fixed and respect device safe-area insets');
+  assert.ok(appSrc.includes('grid grid-cols-5 items-center gap-1'), 'The dock must preserve all five navigation slots');
+  assert.ok(appSrc.includes('label: \'داشبورد\'') && appSrc.includes('label: \'فاکتورها\'') && appSrc.includes('label: \'انبار و کالا\'') && appSrc.includes('label: \'خزانه و چک\'') && appSrc.includes('label: \'منو و ماژول‌ها\''), 'Dashboard, invoices, inventory, treasury, and module navigation must all remain available');
+  assert.ok(appSrc.includes('min-h-[46px]') && appSrc.includes('handleToggleSidebarMode'), 'Dock items must retain touch-sized navigation and the module drawer action');
+  assert.ok(cssSrc.includes('.apex-floating-mobile-dock') && cssSrc.includes('.apex-mobile-dock-item'), 'The floating dock must retain its Stitch glass surface and individual item treatments');
+  assert.ok(cssSrc.includes('@media screen and (max-width: 1023px)') && cssSrc.includes('env(safe-area-inset-bottom'), 'The mobile viewport guard and safe-area spacing must remain in the global stylesheet');
+  assert.ok(mainSrc.includes("document.documentElement.lang = 'fa'") && mainSrc.includes("document.documentElement.dir = 'rtl'"), 'The app document must retain Persian language and RTL semantics');
+});
