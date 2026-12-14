@@ -1422,44 +1422,6 @@ testCase('72. Stitch party and company settings preserve legal-entity identity, 
 });
 
 
-testCase('71. Stitch inventory forms preserve mobile catalog, barcode, transfer, and voucher-backed stocktaking', () => {
-  const inventorySrc = readRel('src/components/InventoryView.tsx');
-  const referenceSrc = readRel('stitch-reference/billion.co_34.html');
-
-  assert.ok(inventorySrc.includes('aria-label="فرم تعریف و ارزش‌گذاری کالا"') && inventorySrc.includes('onSubmit={handleSubmit}'), 'Product definition must remain connected to the validated inventory form');
-  assert.ok(inventorySrc.includes('generateSmartBarcode') && inventorySrc.includes('barcode.trim()'), 'Barcode entry and safe barcode generation must remain available');
-  assert.ok(inventorySrc.includes('parseBulkProductsCsv') && inventorySrc.includes('bulkImportProducts'), 'Bulk product import must remain connected to the real product import path');
-  assert.ok(inventorySrc.includes('catalogViewMode') && inventorySrc.includes("(max-width: 639px)"), 'Inventory catalog must retain a mobile-first cards mode');
-  assert.ok(inventorySrc.includes('transferProductWarehouse') && inventorySrc.includes('ثبت حواله انتقال به انبار مقصد'), 'Warehouse transfers must remain connected to the inventory transfer action');
-  assert.ok(inventorySrc.includes('bulkStocktakingWithVoucher') && inventorySrc.includes('adjustProductStockWithVoucher'), 'Stocktaking must preserve its accounting-voucher adjustment paths');
-  assert.ok(inventorySrc.includes('ثبت انبارگردانی و صدور سند تعدیل'), 'The stocktaking review and posting action must remain available');
-  assert.ok(inventorySrc.includes('min-h-[44px]') && inventorySrc.includes('showMobileInventoryTools'), 'Inventory mobile actions and touch-sized controls must remain accessible');
-  assert.ok(referenceSrc.includes('فرم تعریف کالا و ارزش‌گذاری موجودی') && referenceSrc.includes('حواله انتقال بین انبارها') && referenceSrc.includes('انبارگردانی و تعدیل موجودی'), 'The Stitch reference must retain product, transfer, and stocktaking sections');
-  assert.ok(!inventorySrc.includes('SKU-88412') && !inventorySrc.includes('6260001849201'), 'Reference demo SKU and barcode must not be copied into live inventory forms');
-});
-
-
-testCase('72. Stitch party and company settings preserve legal-entity identity, statutory VAT, and mobile controls', () => {
-  const partySrc = readRel('src/components/PartiesView.tsx');
-  const accountingTypesSrc = readRel('src/types/accounting.ts');
-  const settingsSrc = readRel('src/components/SettingsView.tsx');
-  const corporateSrc = readRel('src/components/CorporateView.tsx');
-  const referenceSrc = readRel('stitch-reference/billion.co_35.html');
-
-  assert.ok(accountingTypesSrc.includes("export type PartyEntityKind = 'individual' | 'legal'") && accountingTypesSrc.includes('entityKind?: PartyEntityKind'), 'Party legal identity must be stored separately from its commercial role and remain backward-compatible');
-  assert.ok(partySrc.includes('aria-label="نوع شخصیت طرف‌حساب"') && partySrc.includes('value={partyEntityKind}'), 'Party entry must expose a distinct individual/legal selector');
-  assert.ok(partySrc.includes('entityKind: partyEntityKind') && partySrc.includes('p.entityKind ??'), 'New and edited parties must persist legal identity while older records receive a safe inferred default');
-  assert.ok(partySrc.includes('expectedNationalIdLength') && partySrc.includes('normalizeDigitsToAscii(nationalId)'), 'National identifier validation must enforce 10 digits for individuals and 11 for legal entities');
-  assert.ok(partySrc.includes('aria-label="فرم تعریف طرف‌حساب"') && partySrc.includes('grid grid-cols-1 md:grid-cols-3') && partySrc.includes('min-h-[44px]'), 'Party entry must retain its responsive form and mobile touch targets');
-  assert.ok(settingsSrc.includes('aria-label="فرم مشخصات حقوقی و مالیاتی شرکت"') && settingsSrc.includes('updateCompanyProfile({'), 'Company identity and tax registration details must remain connected to the persisted profile');
-  assert.ok(settingsSrc.includes('taxMemoryId') && settingsSrc.includes('صرفاً اطلاعات ثبتی شرکت است؛ ذخیره آن به‌معنای اتصال یا تأیید سازمان امور مالیاتی نیست.'), 'Taxpayer memory identifiers must not imply a live tax-authority connection or approval');
-  assert.ok(settingsSrc.includes('aria-label="خلاصه تنظیمات هسته موبایل"') && settingsSrc.includes('min-h-[44px]'), 'Company settings must retain their mobile summary and touch-sized navigation');
-  assert.ok(corporateSrc.includes('statutoryDraft.vatRate') && corporateSrc.includes('vatRate: Math.max(0, Math.min(0.5, n / 100))'), 'VAT rate must remain configurable through statutory parameters rather than a demo-only field');
-  assert.ok(referenceSrc.includes('فرم تعریف طرف‌حساب جدید') && referenceSrc.includes('تنظیمات شرکتی، دوره مالی و سامانه مودیان'), 'The Stitch reference must retain the party and company/tax settings sections');
-  assert.ok(!partySrc.includes('411589201432') && !settingsSrc.includes('هلدینگ فناوری و تجارت نوین'), 'Reference sample identifiers and company names must not enter runtime forms');
-});
-
-
 testCase('73. Stitch global shell preserves the desktop workspace and the five-item safe-area mobile dock', () => {
   const appSrc = readRel('src/App.tsx');
   const cssSrc = readRel('src/index.css');
@@ -1495,4 +1457,18 @@ testCase('74. Stitch mobile PWA widgets retain persisted visibility, ordering, a
   assert.ok(mobileSrc.includes('min-h-[44px] min-w-[44px]') && mobileSrc.includes('بازنشانی چیدمان'), 'Widget controls must retain mobile touch targets and a reset action');
   assert.ok(mobileSrc.includes('خلاصه هوشمند صبحگاهی') && mobileSrc.includes('تفکیک موجودی صندوق و بانک‌ها') && mobileSrc.includes('هشدار سررسید چک‌های صیادی') && mobileSrc.includes('آخرین فاکتورها و اسناد') && mobileSrc.includes('کارت واحد سلامت بکاپ و همگام‌سازی سه‌دستگاهه'), 'Additional operational cards must remain outside the six customizable reference widgets');
   assert.ok(referenceSrc.includes('DEFAULT_PWA_WIDGETS') && referenceSrc.includes('togglePwaWidgetVisible') && referenceSrc.includes('movePwaWidget') && referenceSrc.includes('مدیریت ویجت‌های موبایل'), 'The React implementation must preserve the reference PWA customization workflow');
+});
+
+testCase('75. Stitch inventory valuation exposes the persisted FIFO and moving-weighted-average default', () => {
+  const inventorySrc = readRel('src/components/InventoryView.tsx');
+  const accountingContextSrc = readRel('src/context/AccountingContext.tsx');
+  const referenceSrc = readRel('stitch-reference/billion.co_34.html');
+
+  assert.ok(inventorySrc.includes('aria-label="روش قیمت‌گذاری پیش‌فرض موجودی"'), 'Inventory pricing must expose an accessible global costing-method control');
+  assert.ok(inventorySrc.includes("profile.defaultCostingMethod ?? 'fifo'"), 'The active costing method must derive from the persisted company profile with a safe FIFO fallback');
+  assert.ok(inventorySrc.includes("updateCompanyProfile({ defaultCostingMethod: method.value })"), 'Changing the costing method must persist through the company-profile update path');
+  assert.ok(inventorySrc.includes("value: 'fifo', label: 'FIFO'") && inventorySrc.includes("value: 'moving_average', label: 'میانگین موزون'"), 'The reference FIFO and weighted-average choices must map to supported costing methods');
+  assert.ok(accountingContextSrc.includes('costingMethod: profile.defaultCostingMethod ?? \'fifo\''), 'Inventory voucher adjustments must consume the same persisted default costing method');
+  assert.ok(referenceSrc.includes('روش قیمت‌گذاری:') && referenceSrc.includes('میانگین موزون'), 'The Stitch inventory reference must retain its costing-method selector');
+  assert.ok(!inventorySrc.includes('SKU-88412') && !inventorySrc.includes('6260001849201'), 'Reference-only sample product data must not be copied into live inventory state');
 });
