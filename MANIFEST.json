@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/App-stitch",
   "repositoryIdentity": "mehranbakhtarani-gif/App-stitch",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-14T07:42:29.413Z",
+  "generatedAt": "2026-12-14T07:44:51.055Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -640,8 +640,8 @@
     },
     {
       "path": "src/components/PartiesView.tsx",
-      "bytes": 83056,
-      "sha256": "93555df13dc3ca52a649ba965aaf8f7f4b449a7fc3604f007a7c09e8fe1af122"
+      "bytes": 85524,
+      "sha256": "3c81d82c6a64d86757b5f39783db550f646ab54757bfef5a0a597d1901c426ba"
     },
     {
       "path": "src/components/PartyLedgerDrawer.tsx",
@@ -1450,8 +1450,8 @@
     },
     {
       "path": "src/types/accounting.ts",
-      "bytes": 18027,
-      "sha256": "d494f786c49a202d9b60f8055955fe0b8149ceb7647e088b24a67231e1b06f71"
+      "bytes": 18177,
+      "sha256": "ca513bc4eb87fe53ab7e6cc7cfef8f94362776ed11be98700c8b8a17dc61e654"
     },
     {
       "path": "stitch-reference/billion.co_1.html",
@@ -1845,8 +1845,8 @@
     },
     {
       "path": "tests/ui-controls-and-themes-verification.test.ts",
-      "bytes": 89553,
-      "sha256": "80ae63e529f013d03f015fddc230736bfcd10f656db6690283017cf8d67c74d1"
+      "bytes": 100373,
+      "sha256": "c1e726b0588d86f2bb0ba7cf13eafab1cf1d73e51203db4b89e47613f6a0eb49"
     },
     {
       "path": "tests/ui-theme-customizer.test.ts",
