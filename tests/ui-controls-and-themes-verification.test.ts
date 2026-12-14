@@ -1475,3 +1475,24 @@ testCase('73. Stitch global shell preserves the desktop workspace and the five-i
   assert.ok(cssSrc.includes('@media screen and (max-width: 1023px)') && cssSrc.includes('env(safe-area-inset-bottom'), 'The mobile viewport guard and safe-area spacing must remain in the global stylesheet');
   assert.ok(mainSrc.includes("document.documentElement.lang = 'fa'") && mainSrc.includes("document.documentElement.dir = 'rtl'"), 'The app document must retain Persian language and RTL semantics');
 });
+
+
+testCase('74. Stitch mobile PWA widgets retain persisted visibility, ordering, and a reachable customization sheet', () => {
+  const mobileSrc = readRel('src/components/stitch/StitchMobileDashboard.tsx');
+  const referenceSrc = readRel('stitch-reference/billion.co_pwa.html');
+
+  const widgetIds = ['hero-liquidity', 'cashflow-forecast', 'kpi-grid', 'moadian-progress', 'analytics-chart', 'bank-sms'];
+  for (const id of widgetIds) {
+    assert.ok(mobileSrc.includes(`id: '${id}'`) && mobileSrc.includes(`getMobileWidgetPreference('${id}')`), `Mobile PWA widget ${id} must be configurable without removing its implementation`);
+  }
+
+  assert.ok(mobileSrc.includes("MOBILE_DASHBOARD_WIDGETS_STORAGE_KEY = 'billion_stitch_mobile_widgets_v1'") && mobileSrc.includes('window.localStorage.getItem(MOBILE_DASHBOARD_WIDGETS_STORAGE_KEY)'), 'Mobile widget preferences must load from persistent local storage');
+  assert.ok(mobileSrc.includes('window.localStorage.setItem(MOBILE_DASHBOARD_WIDGETS_STORAGE_KEY'), 'Mobile widget visibility and order must persist across sessions');
+  assert.ok(mobileSrc.includes('moveMobileDashboardWidget') && mobileSrc.includes('setMobileDashboardWidgets((current)'), 'Users must be able to reorder the six primary widgets');
+  assert.ok(mobileSrc.includes('hidden={!getMobileWidgetPreference') && mobileSrc.includes('style={{ order: mobileDashboardWidgets.findIndex'), 'Visibility and order controls must affect the actual rendered widget sections');
+  assert.ok(mobileSrc.includes('aria-label="ویجت‌های اصلی داشبورد"') && mobileSrc.includes('aria-label="مدیریت ویجت‌های موبایل"') && mobileSrc.includes('role="dialog"') && mobileSrc.includes('aria-modal="true"'), 'The widget group and customization sheet must expose accessible semantics');
+  assert.ok(mobileSrc.includes('مدیریت و چیدمان ویجت‌ها') && mobileSrc.includes('aria-label="ابزارهای عملیاتی و میانبر ماژول‌ها"'), 'Widget management must remain reachable even when the hero widget is hidden');
+  assert.ok(mobileSrc.includes('min-h-[44px] min-w-[44px]') && mobileSrc.includes('بازنشانی چیدمان'), 'Widget controls must retain mobile touch targets and a reset action');
+  assert.ok(mobileSrc.includes('خلاصه هوشمند صبحگاهی') && mobileSrc.includes('تفکیک موجودی صندوق و بانک‌ها') && mobileSrc.includes('هشدار سررسید چک‌های صیادی') && mobileSrc.includes('آخرین فاکتورها و اسناد') && mobileSrc.includes('کارت واحد سلامت بکاپ و همگام‌سازی سه‌دستگاهه'), 'Additional operational cards must remain outside the six customizable reference widgets');
+  assert.ok(referenceSrc.includes('DEFAULT_PWA_WIDGETS') && referenceSrc.includes('togglePwaWidgetVisible') && referenceSrc.includes('movePwaWidget') && referenceSrc.includes('مدیریت ویجت‌های موبایل'), 'The React implementation must preserve the reference PWA customization workflow');
+});
