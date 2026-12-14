@@ -585,7 +585,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
   const debouncedChequeSearch = useDebouncedValue(chequeSearch, 90);
 
   const isChequeNeedsAction = (c: Cheque): boolean => {
-    if (c.nature === 'guarantee') return false;
+    if (c.nature === 'guarantee') return (c.guaranteeStatus ?? 'held') === 'called';
     if (c.status === 'bounced') return true;
     if (c.status === 'in_box' || c.status === 'deposited') {
       const days = diffShamsiDays(c.dueDate);
@@ -609,7 +609,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
       { text: c.bankName, weight: 1.0 },
       { text: c.dueDate, weight: 1.05 },
       { text: String(c.amount), weight: 0.9 },
-      { text: CHEQUE_STATUS_LABELS[c.status], weight: 0.85 },
+      { text: c.nature === 'guarantee' ? GUARANTEE_STATUS_LABELS[c.guaranteeStatus ?? 'held'] : CHEQUE_STATUS_LABELS[c.status], weight: 0.85 },
       { text: c.notes, weight: 0.8 },
     ]);
     const list = ranked.map((r) => r.item).filter((c) => {
@@ -1265,7 +1265,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 dark:border-white/[0.08] pb-3">
                 <h2 className="text-sm font-bold text-[#141C27] dark:text-[#F8FAFC]">
-                  ثبت چک صیادی با صدور سند دوبل اتوماتیک
+                  {chequeNature === 'guarantee' ? 'ثبت چک ضمانتی خارج از دفاتر مالی' : 'ثبت چک صیادی با صدور سند دوبل اتوماتیک'}
                 </h2>
                 <button
                   type="button"
