@@ -1327,3 +1327,23 @@ testCase('6y. Stitch accounting chart form preserves responsive hierarchy, paren
   assert.ok(accountsSrc.includes('requestFinancialConfirm') && accountsSrc.includes('deleteAccount'), 'Protected account deletion must retain its financial confirmation flow');
   assert.ok(referenceSrc.includes('پیش‌نمایش درخت کدینگ حسابداری') && referenceSrc.includes('مرکز هزینه'), 'The Stitch reference must retain the account hierarchy and cost-center context');
 });
+
+
+testCase('6z. Stitch voucher and invoice entry forms preserve mobile line-item controls and accounting safeguards', () => {
+  const vouchersSrc = readRel('src/components/VouchersView.tsx');
+  const invoicesSrc = readRel('src/components/InvoicesView.tsx');
+  const referenceSrc = readRel('stitch-reference/billion.co_32.html');
+
+  assert.ok(vouchersSrc.includes('aria-label="بستن فرم سند"'), 'The voucher composer must retain an accessible close action');
+  assert.ok(vouchersSrc.includes('aria-label="نوار پیشرفت تراز سند زنده"'), 'The live debit-credit balance indicator must remain available');
+  assert.ok(vouchersSrc.includes('autoBalanceRow') && vouchersSrc.includes('تراز خودکار اختلاف (F9)'), 'The per-row and whole-voucher auto-balance actions must remain wired');
+  assert.ok(vouchersSrc.includes('handleSave(e, \'draft\', false)') && vouchersSrc.includes('handleSave(e, \'permanent\', true)'), 'Draft and permanent voucher save paths must remain distinct');
+  assert.ok(vouchersSrc.includes('lg:hidden block text-[11px]') && vouchersSrc.includes('تفصیلی / مرکز هزینه'), 'Voucher line items must expose field labels on narrow screens');
+  assert.ok(vouchersSrc.includes('requestFinancialConfirm') && vouchersSrc.includes('اصلاح فقط با سند معکوس'), 'Irreversible voucher finalization must retain financial confirmation');
+  assert.ok(invoicesSrc.includes('onSubmit={handleSaveInvoice}'), 'Invoice creation must remain connected to its validated save handler');
+  assert.ok(invoicesSrc.includes('lg:hidden block text-[11px] text-slate-500 mb-1'), 'Invoice line-item fields must have mobile labels instead of relying on desktop column headers');
+  assert.ok(invoicesSrc.includes('aria-label="نوع فاکتور"') && invoicesSrc.includes('aria-label="ارز صدور فاکتور"'), 'Invoice type and currency selectors must remain accessible');
+  assert.ok(invoicesSrc.includes('aria-label="محاسبه ۱۰٪ مالیات ارزش افزوده"') && invoicesSrc.includes('aria-label="جلوگیری از فروش منفی انبار"'), 'VAT and negative-stock safeguards must remain available');
+  assert.ok(invoicesSrc.includes('setShowPrintPreviewModal(true)') && invoicesSrc.includes('handleExportSelectedCsv'), 'Print preview and selected invoice export actions must remain connected');
+  assert.ok(referenceSrc.includes('فرم‌های کامل ثبت سند حسابداری و فاکتور') && referenceSrc.includes('تراز کردن خودکار'), 'The Stitch source must retain the voucher and invoice entry workflows');
+});
