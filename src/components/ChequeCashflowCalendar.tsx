@@ -93,6 +93,7 @@ export const ChequeCashflowCalendar: React.FC<ChequeCashflowCalendarProps> = ({
 
   const scopedCheques = useMemo(() => {
     return cheques.filter((c) => {
+      if (c.nature === 'guarantee') return false;
       if (c.status === 'cancelled') return false;
       if (onlyOpenCheques) {
         return c.status === 'in_box' || c.status === 'deposited' || c.status === 'bounced';
