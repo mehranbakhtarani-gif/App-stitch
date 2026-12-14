@@ -66,6 +66,7 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
 
   const eligibleCheques = useMemo(() => {
     return cheques.filter((ch) => {
+      if (ch.nature === 'guarantee') return false;
       if (targetStatus === 'deposited') {
         return ch.direction === 'receivable' && ch.status === 'in_box';
       }
