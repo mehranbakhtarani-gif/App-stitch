@@ -578,7 +578,7 @@ export function runIndependentAuditMode(input: IndependentAuditInput): Independe
     subIrr(baseAudit.reconciliation.glChequesPayable, baseAudit.reconciliation.subChequesPayable)
   );
   const invalidSayadi = cheques.filter(
-    (c) => (c.status === 'in_box' || c.status === 'deposited') && c.sayadiId.replace(/\D/g, '').length !== 16
+    (c) => c.nature !== 'guarantee' && (c.status === 'in_box' || c.status === 'deposited') && c.sayadiId.replace(/\D/g, '').length !== 16
   );
   if (recBoxDiff >= 1 || payChqDiff >= 1 || invalidSayadi.length > 0) {
     addFinding({
