@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { useWorkspaceExtensions } from '../context/WorkspaceExtensionsContext';
-import { Product } from '../types/accounting';
+import { Product, type InventoryCostingMethod } from '../types/accounting';
 import {
   exportToCsv,
   formatMoney,
@@ -139,6 +139,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
     bulkStocktakingWithVoucher,
     bulkUpdateProductPrices,
     transferProductWarehouse,
+    updateCompanyProfile,
     showToast,
   } = useAccounting();
   const unit = profile.currencyUnit;
@@ -1411,6 +1412,44 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
 
             {formTab === 'pricing' && (
               <div className="space-y-4">
+                <section
+                  role="group"
+                  aria-label="روش قیمت‌گذاری پیش‌فرض موجودی"
+                  className="glass-subcard flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-2xl border border-sky-200/70 dark:border-sky-400/25"
+                >
+                  <div className="min-w-0">
+                    <div className="font-semibold text-[#141C27] dark:text-[#F8FAFC]">روش قیمت‌گذاری موجودی</div>
+                    <p className="text-[10px] text-slate-500 dark:text-[#94A3B8] mt-1">
+                      روش پیش‌فرض محاسبه بهای تمام‌شده برای عملیات موجودی و اسناد جدید
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 shrink-0">
+                    {(
+                      [
+                        { value: 'fifo', label: 'FIFO' },
+                        { value: 'moving_average', label: 'میانگین موزون' },
+                      ] as const
+                    ).map((method) => {
+                      const activeMethod: InventoryCostingMethod = profile.defaultCostingMethod ?? 'fifo';
+                      const active = activeMethod === method.value;
+                      return (
+                        <button
+                          key={method.value}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => void updateCompanyProfile({ defaultCostingMethod: method.value })}
+                          className={`min-h-[44px] px-3 py-2 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-sky-400/20 border-sky-400/60 text-[#00668A] dark:text-[#67E8F9]'
+                              : 'glass-pill border-slate-300/70 dark:border-white/[0.14] text-slate-600 dark:text-[#94A3B8]'
+                          }`}
+                        >
+                          {method.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
                 <div className="glass-subcard flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl border border-sky-200/70 dark:border-sky-400/25">
                   <div className="flex items-center gap-1.5 font-semibold text-[#00668A] dark:text-[#67E8F9]">
                     <Calculator className="w-4 h-4" />
