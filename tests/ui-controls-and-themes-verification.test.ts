@@ -1309,3 +1309,21 @@ testCase('6x. Mobile official print preview keeps Stitch invoice hierarchy, resp
   assert.ok(referenceSrc.includes('پیش‌نمایش رسمی فاکتور'), 'The mobile reference title must remain present in the source contract');
   assert.ok(printCss.includes('apex-print-sheets-wrap'), 'The paginated print sheets must retain their isolated print layout styles');
 });
+
+
+testCase('6y. Stitch accounting chart form preserves responsive hierarchy, parent validation, and live ledger actions', () => {
+  const accountsSrc = readRel('src/components/AccountsView.tsx');
+  const referenceSrc = readRel('stitch-reference/billion.co_31.html');
+
+  assert.ok(accountsSrc.includes('grid grid-cols-1 lg:grid-cols-12 gap-4 items-start'), 'The account form and hierarchy preview must stack on mobile and use the two-column desktop composition');
+  assert.ok(accountsSrc.includes('lg:col-span-8') && accountsSrc.includes('lg:col-span-4'), 'The form and live account tree must preserve the reference 8/4 desktop grid');
+  assert.ok(accountsSrc.includes('aria-label="پیش‌نمایش زنده درخت کدینگ"'), 'The live hierarchy preview must remain accessible');
+  assert.ok(accountsSrc.includes('requiredParentLevel') && accountsSrc.includes('parentOptions'), 'Parent account options must follow the selected account level');
+  assert.ok(accountsSrc.includes('برای سطح') && accountsSrc.includes('یک حساب نمی‌تواند والد خودش باشد'), 'Invalid hierarchy and self-parent assignments must be rejected');
+  assert.ok(accountsSrc.includes('فیلتر سرفصل‌های حسابداری') && accountsSrc.includes('ScrollableSegmentedStrip'), 'The account category quick filters must remain available');
+  assert.ok(accountsSrc.includes('computeAccountLedger(selectedCode, vouchers)'), 'Selecting an account must continue to show its actual voucher ledger');
+  assert.ok(accountsSrc.includes('useVirtualList') && accountsSrc.includes('accountsVirtualList'), 'Large account trees must retain their virtualized list behavior');
+  assert.ok(accountsSrc.includes('تعریف حساب / بانک جدید') && accountsSrc.includes('ذخیره در کدینگ'), 'Account creation and save actions must remain available');
+  assert.ok(accountsSrc.includes('requestFinancialConfirm') && accountsSrc.includes('deleteAccount'), 'Protected account deletion must retain its financial confirmation flow');
+  assert.ok(referenceSrc.includes('پیش‌نمایش درخت کدینگ حسابداری') && referenceSrc.includes('مرکز هزینه'), 'The Stitch reference must retain the account hierarchy and cost-center context');
+});
