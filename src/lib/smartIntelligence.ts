@@ -1087,7 +1087,7 @@ export function buildCopilotFinancialSnapshot(params: {
     partyType: p.partyType,
     balanceIrr: partyBalances.get(p.id) ?? 0,
     creditLimitIrr: p.creditLimit,
-    bouncedChequesCount: cheques.filter((c) => c.partyId === p.id && c.status === 'bounced').length,
+    bouncedChequesCount: cheques.filter((c) => c.nature !== 'guarantee' && c.partyId === p.id && c.status === 'bounced').length,
   }));
   const entityProducts = products.slice(0, 60).map((p) => {
     const forecast = invIntel.get(p.id);
