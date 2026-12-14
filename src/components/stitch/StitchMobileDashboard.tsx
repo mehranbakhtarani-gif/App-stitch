@@ -391,7 +391,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
       .reduce((acc, r) => acc + Math.max(0, r.balanceCredit - r.balanceDebit), 0);
 
     const activeCheques = cheques.filter(
-      (c) => c.status === 'in_box' || c.status === 'deposited'
+      (c) => c.nature !== 'guarantee' && (c.status === 'in_box' || c.status === 'deposited')
     );
     const receivableChequesIrr = activeCheques
       .filter((c) => c.direction === 'receivable')
