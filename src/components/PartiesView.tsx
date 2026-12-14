@@ -28,7 +28,7 @@ import {
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { requestFinancialConfirm } from '../context/FinancialConfirmContext';
-import { Party, PartyPricingTier, PartyType } from '../types/accounting';
+import { Party, PartyEntityKind, PartyPricingTier, PartyType } from '../types/accounting';
 import { computePartyLedger } from '../lib/accountingEngine';
 import { PRICING_TIER_LABELS } from '../lib/enterpriseAccounting';
 import {
@@ -44,6 +44,7 @@ import {
   formatPartyStatementShareText,
   getTodayShamsi,
   numberToPersianWords,
+  normalizeDigitsToAscii,
   shamsiToDayIndex,
   toPersianDigits,
 } from '../shared/format';
@@ -175,6 +176,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
 
   const [name, setName] = useState('');
   const [partyType, setPartyType] = useState<PartyType>('customer');
+  const [partyEntityKind, setPartyEntityKind] = useState<PartyEntityKind>('legal');
   const [nationalId, setNationalId] = useState('');
   const [economicCode, setEconomicCode] = useState('');
   const [phone, setPhone] = useState('');
@@ -198,6 +200,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
     setEditingParty(null);
     setName('');
     setPartyType('customer');
+    setPartyEntityKind('legal');
     setNationalId('');
     setEconomicCode('');
     setPhone('');
@@ -216,6 +219,8 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
     setEditingParty(p);
     setName(p.name);
     setPartyType(p.partyType);
+    const legacyNationalIdLength = normalizeDigitsToAscii(p.nationalId || '').replace(/\D/g, '').length;
+    setPartyEntityKind(p.entityKind ?? (legacyNationalIdLength === 11 ? 'legal' : 'individual'));
     setNationalId(p.nationalId || '');
     setEconomicCode(p.economicCode || '');
     setPhone(p.phone || '');
@@ -389,6 +394,15 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
       return;
     }
 
+    const normalizedNationalId = normalizeDigitsToAscii(nationalId).replace(/\D/g, '');
+    const expectedNationalIdLength = partyEntityKind === 'legal' ? 11 : 10;
+    if (normalizedNationalId && normalizedNationalId.length !== expectedNationalIdLength) {
+      showToast(partyEntityKind === 'legal'
+        ? 'شناسه ملی شخص حقوقی باید ۱۱ رقم باشد.'
+        : 'کد ملی شخص حقیقی باید ۱۰ رقم باشد.');
+      return;
+    }
+
     const safeTierDiscount = Math.max(0, Math.min(50, Number(tierDiscountPct) || 0));
     const signedOpeningBalance =
       openingBalanceType === 'credit'
@@ -399,6 +413,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
       await updateParty(editingParty.id, {
         name: name.trim(),
         partyType,
+        entityKind: partyEntityKind,
         nationalId: nationalId.trim(),
         economicCode: economicCode.trim(),
         phone: phone.trim(),
@@ -424,6 +439,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
       code: nextCode,
       name: name.trim(),
       partyType,
+      entityKind: partyEntityKind,
       nationalId: nationalId.trim() || undefined,
       economicCode: economicCode.trim() || undefined,
       phone: phone.trim() || undefined,
@@ -614,13 +630,33 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               </select>
             </div>
             <div>
-              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">شناسه ملی / کد ملی</label>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">نوع شخصیت</label>
+              <select
+                aria-label="نوع شخصیت طرف‌حساب"
+                value={partyEntityKind}
+                onChange={(e) => setPartyEntityKind(e.target.value as PartyEntityKind)}
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+              >
+                <option value="individual">شخص حقیقی</option>
+                <option value="legal">شخص حقوقی</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">
+                {partyEntityKind === 'legal' ? 'شناسه ملی (۱۱ رقمی)' : 'کد ملی (۱۰ رقمی)'}
+              </label>
               <input
                 value={nationalId}
                 onChange={(e) => setNationalId(e.target.value)}
-                placeholder="ورود ۱۰ یا ۱۱ رقم شناسه"
-                className="w-full px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
+                inputMode="numeric"
+                maxLength={partyEntityKind === 'legal' ? 11 : 10}
+                placeholder={partyEntityKind === 'legal' ? 'ورود شناسه ملی ۱۱ رقمی' : 'ورود کد ملی ۱۰ رقمی'}
+                aria-invalid={Boolean(normalizeDigitsToAscii(nationalId).replace(/\D/g, '') && normalizeDigitsToAscii(nationalId).replace(/\D/g, '').length !== (partyEntityKind === 'legal' ? 11 : 10))}
+                className="w-full min-h-[44px] px-3 py-2 font-code rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
+              <div className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">
+                {partyEntityKind === 'legal' ? 'شناسه ملی اشخاص حقوقی باید ۱۱ رقم باشد.' : 'کد ملی اشخاص حقیقی باید ۱۰ رقم باشد.'}
+              </div>
               <div className="mt-1 text-[10px] text-slate-500 dark:text-[#94A3B8]">جهت صدور فاکتور رسمی مودیان</div>
             </div>
             <div>
