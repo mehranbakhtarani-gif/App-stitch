@@ -28,7 +28,7 @@ import {
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { requestFinancialConfirm } from '../context/FinancialConfirmContext';
-import { Cheque, ChequeDirection, ChequeStatus } from '../types/accounting';
+import { Cheque, ChequeDirection, ChequeStatus, ChequeNature, GuaranteeChequeStatus } from '../types/accounting';
 import {
   calculateChequeRasGiri,
   formatCompactMoney,
@@ -116,6 +116,13 @@ const CHEQUE_STATUS_LABELS: Record<ChequeStatus, string> = {
   cancelled: 'ابطال‌شده',
 };
 
+const GUARANTEE_STATUS_LABELS: Record<GuaranteeChequeStatus, string> = {
+  held: 'نزد شرکت / ذینفع',
+  returned: 'عودت‌شده',
+  called: 'مطالبه‌شده',
+  expired: 'منقضی‌شده',
+};
+
 interface TreasuryViewProps {
   initialIntent?: string;
   clearIntent?: () => void;
@@ -135,6 +142,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
     addCheque,
     updateCheque,
     updateChequeStatus,
+    updateGuaranteeStatus,
     recordQuickTreasury,
     recordBankTransfer,
     createVoucher,
@@ -202,6 +210,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
   const [printOffsetYmm, setPrintOffsetYmm] = useState<number>(0);
   const [printNationalId, setPrintNationalId] = useState<string>('14008912345');
   const [dirFilter, setDirFilter] = useState<'all' | ChequeDirection>('all');
+  const [natureFilter, setNatureFilter] = useState<'all' | ChequeNature>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | ChequeStatus>('all');
   const [onlyNeedsActionCheques, setOnlyNeedsActionCheques] = useState(false);
   const [minChequeAmount, setMinChequeAmount] = useState(0);
@@ -275,7 +284,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
   );
   const nearDueChequeCount = useMemo(
     () => cheques.filter((cheque) => {
-      if (cheque.status === 'cleared' || cheque.status === 'cancelled') return false;
+      if (cheque.nature === 'guarantee' || cheque.status === 'cleared' || cheque.status === 'cancelled') return false;
       const days = diffShamsiDays(todayShamsi, cheque.dueDate);
       return typeof days === 'number' && days >= 0 && days <= 7;
     }).length,
@@ -303,7 +312,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
       cheques.map((c) => ({
         id: c.id,
         code: toPersianDigits(c.sayadiId),
-        label: `${c.partyName} — ${c.direction === 'receivable' ? 'دریافتی' : 'پرداختی'} (${CHEQUE_STATUS_LABELS[c.status]})`,
+        label: `${c.partyName} — ${c.nature === 'guarantee' ? 'ضمانتی' : c.direction === 'receivable' ? 'دریافتی' : 'پرداختی'} (${c.nature === 'guarantee' ? GUARANTEE_STATUS_LABELS[c.guaranteeStatus ?? 'held'] : CHEQUE_STATUS_LABELS[c.status]})`,
         sublabel: `سریال ${c.serial} · ${c.bankName} · سررسید ${toPersianDigits(c.dueDate)}`,
         meta: formatMoney(c.amount, unit),
         metaTone:
@@ -344,6 +353,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
 
   // Add Cheque state (no pre-filled sample values)
   const [direction, setDirection] = useState<ChequeDirection>('receivable');
+  const [chequeNature, setChequeNature] = useState<ChequeNature>('ordinary');
   const [sayadiId, setSayadiId] = useState('');
   const [serial, setSerial] = useState('');
   const [partyId, setPartyId] = useState(parties[0]?.id ?? '');
@@ -564,16 +574,18 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
   const scopedCheques = useMemo(
     () =>
       cheques.filter((c) => {
+        if (natureFilter !== 'all' && (c.nature ?? 'ordinary') !== natureFilter) return false;
         if (dirFilter !== 'all' && c.direction !== dirFilter) return false;
         if (statusFilter !== 'all' && c.status !== statusFilter) return false;
         return true;
       }),
-    [cheques, dirFilter, statusFilter]
+    [cheques, natureFilter, dirFilter, statusFilter]
   );
 
   const debouncedChequeSearch = useDebouncedValue(chequeSearch, 90);
 
   const isChequeNeedsAction = (c: Cheque): boolean => {
+    if (c.nature === 'guarantee') return false;
     if (c.status === 'bounced') return true;
     if (c.status === 'in_box' || c.status === 'deposited') {
       const days = diffShamsiDays(c.dueDate);
@@ -618,7 +630,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
   ]);
 
   const selectableCheques = useMemo(
-    () => filteredCheques.filter((c) => c.status === 'in_box' || c.status === 'deposited'),
+    () => filteredCheques.filter((c) => c.nature !== 'guarantee' && (c.status === 'in_box' || c.status === 'deposited')),
     [filteredCheques]
   );
 
@@ -654,6 +666,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
     for (const c of filteredCheques) {
       if (c.status === 'cancelled') continue;
       activeCount += 1;
+      if (c.nature === 'guarantee') continue;
       if (c.direction === 'receivable') receivableTotal += c.amount;
       else payableTotal += c.amount;
     }
@@ -703,6 +716,8 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
       sayadiId: cleanSayadiId,
       serial: cleanSerial,
       direction,
+      nature: chequeNature,
+      guaranteeStatus: chequeNature === 'guarantee' ? 'held' : undefined,
       partyId: p.id,
       partyName: p.name,
       bankName,
@@ -721,6 +736,8 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
     }
     setSayadiId('');
     setSerial('');
+    setChequeNature('ordinary');
+    setDirection('receivable');
     setNotes('');
     setShowAddCheque(false);
   };
@@ -871,10 +888,10 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
   };
 
   const receivableTotal = cheques
-    .filter((c) => c.direction === 'receivable' && c.status !== 'cleared' && c.status !== 'cancelled')
+    .filter((c) => c.nature !== 'guarantee' && c.direction === 'receivable' && c.status !== 'cleared' && c.status !== 'cancelled')
     .reduce((s, c) => s + c.amount, 0);
   const payableTotal = cheques
-    .filter((c) => c.direction === 'payable' && c.status !== 'cleared' && c.status !== 'cancelled')
+    .filter((c) => c.nature !== 'guarantee' && c.direction === 'payable' && c.status !== 'cleared' && c.status !== 'cancelled')
     .reduce((s, c) => s + c.amount, 0);
 
   return (
@@ -1256,16 +1273,23 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 </button>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3">
-                <div>
-                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">نوع چک</label>
-                  <select
-                    value={direction}
-                    onChange={(e) => setDirection(e.target.value as ChequeDirection)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
-                  >
-                    <option value="receivable">چک دریافتی از مشتری</option>
-                    <option value="payable">چک پرداختی به تأمین‌کننده</option>
-                  </select>
+                <div className="md:col-span-3 lg:col-span-4">
+                  <label className="block text-slate-600 dark:text-[#94A3B8] mb-2">نوع ابزار چک</label>
+                  <div className="grid grid-cols-3 gap-2">
+                    <button type="button" aria-pressed={chequeNature === 'ordinary' && direction === 'receivable'} onClick={() => { setChequeNature('ordinary'); setDirection('receivable'); }} className={`min-h-[44px] rounded-xl border px-2 py-2 font-semibold ${chequeNature === 'ordinary' && direction === 'receivable' ? 'bg-sky-400/20 border-sky-400/60 text-[#00668A] dark:text-[#67E8F9]' : 'glass-pill border-slate-300/70 dark:border-white/[0.14] text-slate-600 dark:text-[#94A3B8]'}`}>چک دریافتی</button>
+                    <button type="button" aria-pressed={chequeNature === 'ordinary' && direction === 'payable'} onClick={() => { setChequeNature('ordinary'); setDirection('payable'); }} className={`min-h-[44px] rounded-xl border px-2 py-2 font-semibold ${chequeNature === 'ordinary' && direction === 'payable' ? 'bg-sky-400/20 border-sky-400/60 text-[#00668A] dark:text-[#67E8F9]' : 'glass-pill border-slate-300/70 dark:border-white/[0.14] text-slate-600 dark:text-[#94A3B8]'}`}>چک پرداختی</button>
+                    <button type="button" aria-pressed={chequeNature === 'guarantee'} onClick={() => setChequeNature('guarantee')} className={`min-h-[44px] rounded-xl border px-2 py-2 font-semibold ${chequeNature === 'guarantee' ? 'bg-amber-400/20 border-amber-400/60 text-amber-800 dark:text-amber-300' : 'glass-pill border-slate-300/70 dark:border-white/[0.14] text-slate-600 dark:text-[#94A3B8]'}`}>چک ضمانتی</button>
+                  </div>
+                  {chequeNature === 'guarantee' && (
+                    <div className="mt-2">
+                      <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">جهت ضمانت</label>
+                      <select value={direction} onChange={(e) => setDirection(e.target.value as ChequeDirection)} className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300/70 dark:border-white/[0.14] bg-white/80 dark:bg-[#0B131E]/75 text-[#141C27] dark:text-[#F8FAFC]">
+                        <option value="receivable">ضمانت دریافتی از طرف‌حساب</option>
+                        <option value="payable">ضمانت صادرشده برای طرف‌حساب</option>
+                      </select>
+                      <p className="mt-1 text-[10px] text-amber-700 dark:text-amber-300">چک ضمانتی به‌صورت تعهد خارج از دفتر ثبت می‌شود و در مانده‌های مالی، پیش‌بینی نقدینگی یا وصول گروهی اثر ندارد.</p>
+                    </div>
+                  )}
                 </div>
                 <div>
                   <label className="block text-slate-600 dark:text-[#94A3B8] mb-1">شناسه ۱۶ رقمی صیادی</label>
