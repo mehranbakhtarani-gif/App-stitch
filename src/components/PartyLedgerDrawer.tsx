@@ -128,7 +128,7 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
   const openCheques = useMemo(
     () =>
       partyCheques.filter(
-        (c) => c.status === 'in_box' || c.status === 'deposited' || c.status === 'bounced'
+        (c) => c.nature !== 'guarantee' && (c.status === 'in_box' || c.status === 'deposited' || c.status === 'bounced')
       ),
     [partyCheques]
   );
