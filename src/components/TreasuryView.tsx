@@ -576,7 +576,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
       cheques.filter((c) => {
         if (natureFilter !== 'all' && (c.nature ?? 'ordinary') !== natureFilter) return false;
         if (dirFilter !== 'all' && c.direction !== dirFilter) return false;
-        if (statusFilter !== 'all' && c.status !== statusFilter) return false;
+        if (statusFilter !== 'all' && (c.nature === 'guarantee' || c.status !== statusFilter)) return false;
         return true;
       }),
     [cheques, natureFilter, dirFilter, statusFilter]
@@ -1928,7 +1928,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                             }}
                           />
                         </div>
-                        {(ch.status === 'in_box' || ch.status === 'deposited') && (() => {
+                        {ch.nature !== 'guarantee' && (ch.status === 'in_box' || ch.status === 'deposited') && (() => {
                           const days = diffShamsiDays(ch.dueDate);
                           if (days === null) return null;
                           if (days < 0) {
