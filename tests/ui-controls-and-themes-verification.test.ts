@@ -1286,3 +1286,26 @@ testCase('6w. Invoice mobile workspace remains complete through the tablet break
   assert.ok(invoicesSrc.includes('aria-label="فیلتر نوع فاکتورها"') && invoicesSrc.includes('aria-label="نوع صورتحساب مودیان"') && invoicesSrc.includes('aria-label="محاسبه ۱۰٪ مالیات ارزش افزوده"'), 'Invoice type, tax pattern, and VAT controls must remain present');
   assert.ok(invoicesSrc.includes('handleSaveInvoice') && invoicesSrc.includes('handleExportSelectedCsv') && invoicesSrc.includes('setShowPrintPreviewModal(true)'), 'Invoice save, selected export, and print-preview actions must remain wired');
 });
+
+
+testCase('6x. Mobile official print preview keeps Stitch invoice hierarchy, responsive sheet fitting, and real selectable documents', () => {
+  const printSrc = readRel('src/components/PrintPreviewModal.tsx');
+  const printCss = readRel('src/index.css');
+  const referenceSrc = readRel('stitch-reference/billion.co_30.html');
+
+  assert.ok(printSrc.includes('aria-label="پیش‌نمایش چاپ و انتخاب صفحات"'), 'The print preview must expose an accessible modal identity');
+  assert.ok(printSrc.includes('پیش‌نمایش رسمی فاکتور'), 'Invoice entry must retain the official invoice preview heading');
+  assert.ok(printSrc.includes("setShowMobileControls((v) => !v)") && printSrc.includes("'sm:hidden"), 'Phone users must be able to open and close the print settings panel');
+  assert.ok(printSrc.includes('max-h-[48dvh] sm:max-h-none'), 'Mobile print controls must remain bounded while desktop controls use the full available height');
+  assert.ok(printSrc.includes('stageRef.current?.clientWidth || window.innerWidth') && printSrc.includes('new ResizeObserver(computeFit)'), 'The preview sheet must re-fit when the phone or tablet preview stage changes size');
+  assert.ok(printSrc.includes("paperSize === 'a4-landscape' ? 1048 : paperSize === 'invoice-a5' ? 560 : 794"), 'A4 portrait, A4 landscape, and A5 invoice widths must each be measured independently');
+  assert.ok(printSrc.includes("setPaperSize('invoice-a5')") && printSrc.includes("setPaperSize('a4-portrait')"), 'Invoice and accounting print presets must remain selectable');
+  assert.ok(printSrc.includes('recentInvoices.slice(0, 3).map((i) => i.id)'), 'Batch invoice printing must select real recent invoice IDs');
+  assert.ok(printSrc.includes('recentVouchers[0].id') && printSrc.includes('selectedVoucherList'), 'Voucher printing must use persisted voucher records');
+  assert.ok(printSrc.includes('onClick={handleDirectPrint}') && printSrc.includes('window.print()'), 'The existing print/PDF action must remain connected to the browser print flow');
+  assert.ok(printSrc.includes('aria-label="بستن پیش‌نمایش چاپ"'), 'The modal close control must remain accessible');
+  assert.ok(!printSrc.includes('A11B904C8210') && !printSrc.includes('شرکت مهندسی پارس‌الکتریک'), 'Reference sample tax IDs and buyer names must never enter runtime print data');
+  assert.ok(!printSrc.includes('تایید مودیان ✓') && !printSrc.includes('با موفقیت ارسال و کد رهگیری'), 'The print preview must not claim a tax-authority approval or submission without an authority-backed response');
+  assert.ok(referenceSrc.includes('پیش‌نمایش رسمی فاکتور'), 'The mobile reference title must remain present in the source contract');
+  assert.ok(printCss.includes('apex-print-sheets-wrap'), 'The paginated print sheets must retain their isolated print layout styles');
+});
