@@ -1295,7 +1295,7 @@ testCase('6x. Mobile official print preview keeps Stitch invoice hierarchy, resp
 
   assert.ok(printSrc.includes('aria-label="پیش‌نمایش چاپ و انتخاب صفحات"'), 'The print preview must expose an accessible modal identity');
   assert.ok(printSrc.includes('پیش‌نمایش رسمی فاکتور'), 'Invoice entry must retain the official invoice preview heading');
-  assert.ok(printSrc.includes("setShowMobileControls((v) => !v)") && printSrc.includes("'sm:hidden"), 'Phone users must be able to open and close the print settings panel');
+  assert.ok(printSrc.includes("setShowMobileControls((v) => !v)") && printSrc.includes('sm:hidden inline-flex min-h-[44px]'), 'Phone users must be able to open and close the print settings panel');
   assert.ok(printSrc.includes('max-h-[48dvh] sm:max-h-none'), 'Mobile print controls must remain bounded while desktop controls use the full available height');
   assert.ok(printSrc.includes('stageRef.current?.clientWidth || window.innerWidth') && printSrc.includes('new ResizeObserver(computeFit)'), 'The preview sheet must re-fit when the phone or tablet preview stage changes size');
   assert.ok(printSrc.includes("paperSize === 'a4-landscape' ? 1048 : paperSize === 'invoice-a5' ? 560 : 794"), 'A4 portrait, A4 landscape, and A5 invoice widths must each be measured independently');
