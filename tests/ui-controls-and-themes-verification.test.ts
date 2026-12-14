@@ -1472,3 +1472,26 @@ testCase('75. Stitch inventory valuation exposes the persisted FIFO and moving-w
   assert.ok(referenceSrc.includes('روش قیمت‌گذاری:') && referenceSrc.includes('میانگین موزون'), 'The Stitch inventory reference must retain its costing-method selector');
   assert.ok(!inventorySrc.includes('SKU-88412') && !inventorySrc.includes('6260001849201'), 'Reference-only sample product data must not be copied into live inventory state');
 });
+
+testCase('76. Stitch guarantee cheques stay off-ledger and use a separate auditable lifecycle', () => {
+  const typesSrc = readRel('src/types/accounting.ts');
+  const contextSrc = readRel('src/context/AccountingContext.tsx');
+  const accountingEngineSrc = readRel('src/lib/accountingEngine.ts');
+  const treasurySrc = readRel('src/components/TreasuryView.tsx');
+  const forecastSrc = readRel('src/lib/financialForecastEngine.ts');
+  const alertsSrc = readRel('src/lib/chequeAlerts.ts');
+  const batchSrc = readRel('src/components/BatchChequeWizardModal.tsx');
+  const calendarSrc = readRel('src/components/ChequeCashflowCalendar.tsx');
+  const referenceSrc = readRel('stitch-reference/billion.co_33.html');
+
+  assert.ok(typesSrc.includes("export type ChequeNature = 'ordinary' | 'guarantee'") && typesSrc.includes("export type GuaranteeChequeStatus = 'held' | 'returned' | 'called' | 'expired'"), 'Guarantee instruments must have a backward-compatible nature discriminator and their own lifecycle');
+  assert.ok(typesSrc.includes('nature?: ChequeNature') && typesSrc.includes('guaranteeStatus?: GuaranteeChequeStatus'), 'Legacy cheque records must remain valid when guarantee fields are absent');
+  assert.ok(contextSrc.includes("payload.nature !== 'guarantee'") && contextSrc.includes('updateGuaranteeStatus'), 'Guarantee registration and lifecycle updates must use a separate non-posting context path');
+  assert.ok(contextSrc.includes('هیچ سند مالی صادر نشد') && contextSrc.includes("chq.nature === 'guarantee'"), 'Guarantee lifecycle updates must explicitly avoid accounting vouchers and ordinary clearing');
+  assert.ok(accountingEngineSrc.includes("cheque.nature === 'guarantee'") && accountingEngineSrc.includes("c.nature !== 'guarantee'"), 'Guarantee amounts must be excluded from cheque ledger reconciliation and ordinary status transitions');
+  assert.ok(treasurySrc.includes("setChequeNature('guarantee')") && treasurySrc.includes('چک ضمانتی') && treasurySrc.includes('GUARANTEE_STATUS_LABELS'), 'Treasury must expose the reference guarantee tab and its independent status selector');
+  assert.ok(treasurySrc.includes("updateGuaranteeStatus(ch.id") && treasurySrc.includes("c.nature === 'guarantee' || c.status !== statusFilter"), 'Guarantee status changes and filters must not reuse ordinary cheque clearing states');
+  assert.ok(forecastSrc.includes("c.nature !== 'guarantee'") && alertsSrc.includes("c.nature !== 'guarantee'"), 'Guarantees must not inflate forecast cashflows or due-cheque alerts');
+  assert.ok(batchSrc.includes("if (ch.nature === 'guarantee') return false") && calendarSrc.includes("if (c.nature === 'guarantee') return false"), 'Guarantees must not enter bank batch clearing or ordinary cheque cashflow calendar totals');
+  assert.ok(referenceSrc.includes("['دریافتی', 'پرداختی', 'ضمانتی']"), 'The three cheque categories must remain grounded in the Stitch reference');
+});
