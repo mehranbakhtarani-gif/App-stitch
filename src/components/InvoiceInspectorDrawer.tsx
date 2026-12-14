@@ -806,7 +806,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
                             : 'text-amber-700 dark:text-amber-400'
                       }
                     >
-                      {CHEQUE_STATUS_LABELS[ch.status]}
+                      {ch.nature === 'guarantee' ? ({ held: 'ضمانت نزد ذینفع', returned: 'ضمانت عودت‌شده', called: 'ضمانت مطالبه‌شده', expired: 'ضمانت منقضی‌شده' }[ch.guaranteeStatus ?? 'held']) : CHEQUE_STATUS_LABELS[ch.status]}
                     </span>
                   </div>
                   <span className="font-code tabular-nums font-semibold text-[#141C27] dark:text-[#F8FAFC]">
