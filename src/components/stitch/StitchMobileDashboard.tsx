@@ -699,10 +699,6 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
 
       {showMobileDisplayTools && (
         <div className={`${MOBILE_CARD_SURFACE} rounded-2xl p-2.5 grid grid-cols-2 gap-2`}>
-          <button type="button" onClick={() => setWidgetCustomizationOpen(true)} className="stitch-glass-btn col-span-2 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-light-primary dark:text-ice-cyan cursor-pointer">
-            <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
-            <span>مدیریت و چیدمان ویجت‌ها</span>
-          </button>
           <button
             type="button"
             onClick={onOpenVisionScanner}
@@ -1217,6 +1213,13 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
         </div>
 
         <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={() => setWidgetCustomizationOpen(true)} className={`${MOBILE_SUBCARD_SURFACE} min-h-[44px] rounded-xl px-3 py-2.5 flex items-center gap-2 text-right hover:border-cyan-300/45 cursor-pointer col-span-2`}>
+            <SlidersHorizontal className="w-4 h-4 text-[#00668A] dark:text-[#38BDF8] shrink-0" />
+            <div className="min-w-0">
+              <div className="text-[11.5px] font-bold text-light-on-surface dark:text-crisp-white truncate">مدیریت و چیدمان ویجت‌ها</div>
+              <div className="text-[10px] text-slate-500 dark:text-cool-gray truncate">نمایش، پنهان‌سازی و مرتب‌سازی کارت‌های اصلی</div>
+            </div>
+          </button>
           <button
             type="button"
             onClick={() => onNavigate('invoices', 'new-sale', 'inv-sale')}
