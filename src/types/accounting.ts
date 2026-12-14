@@ -133,6 +133,7 @@ export interface Account {
 }
 
 export type PartyType = 'customer' | 'vendor' | 'both' | 'intermediary';
+export type PartyEntityKind = 'individual' | 'legal';
 
 export type PartyPricingTier = 'standard' | 'wholesale' | 'factory' | 'cash_vip';
 
@@ -142,6 +143,7 @@ export interface Party {
   code: string;
   name: string;
   partyType: PartyType;
+  entityKind?: PartyEntityKind; // حقیقی / حقوقی; optional for backward compatibility
   nationalId?: string;
   economicCode?: string;
   phone?: string;
