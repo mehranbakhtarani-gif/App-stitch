@@ -594,7 +594,7 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
                               : 'text-amber-700 dark:text-amber-400'
                           }
                         >
-                          {ch.direction === 'receivable' ? 'دریافتی' : 'پرداختی'}
+                          {ch.nature === 'guarantee' ? (ch.direction === 'receivable' ? 'ضمانت دریافتی' : 'ضمانت صادرشده') : ch.direction === 'receivable' ? 'دریافتی' : 'پرداختی'}
                         </span>
                         <span className="text-slate-300 dark:text-slate-700">|</span>
                         <span>{ch.bankName}</span>
@@ -620,7 +620,7 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
                               : 'text-slate-500 dark:text-slate-400'
                         }`}
                       >
-                        {CHEQUE_STATUS_LABELS[ch.status] || ch.status}
+                        {ch.nature === 'guarantee' ? ({ held: 'نزد شرکت / ذینفع', returned: 'عودت‌شده', called: 'مطالبه‌شده', expired: 'منقضی‌شده' }[ch.guaranteeStatus ?? 'held']) : CHEQUE_STATUS_LABELS[ch.status] || ch.status}
                       </div>
                     </div>
                   </div>
