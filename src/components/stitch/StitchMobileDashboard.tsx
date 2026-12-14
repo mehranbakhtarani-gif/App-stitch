@@ -601,7 +601,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
     <div dir="rtl" className="lg:hidden flex flex-col gap-3.5 min-w-0 overflow-x-hidden pb-[calc(6rem+env(safe-area-inset-bottom))]">
       <div className="flex flex-col gap-3.5 min-w-0" aria-label="ویجت‌های اصلی داشبورد">
       {/* 2. Mobile Hero Card: Net Liquidity & Quick Command (from billion.co_pwa.html) */}
-      <section aria-label="وضعیت نقدینگی و فرماندهی سریع" hidden={!getMobileWidgetPreference('hero-liquidity').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'hero-liquidity') }} className={`${MOBILE_CARD_SURFACE} active-card-glow rounded-[24px] p-4 relative overflow-hidden flex flex-col gap-3.5`}>
+      <section aria-label="وضعیت نقدینگی و فرماندهی سریع" hidden={!getMobileWidgetPreference('hero-liquidity').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'hero-liquidity'), display: getMobileWidgetPreference('hero-liquidity').visible ? undefined : 'none' }} className={`${MOBILE_CARD_SURFACE} active-card-glow rounded-[24px] p-4 relative overflow-hidden flex flex-col gap-3.5`}>
         <div className="spatial-grid-pattern absolute inset-0 opacity-60 pointer-events-none" aria-hidden="true" />
         <div className="relative z-10 flex items-center justify-between gap-2">
           <div className="flex flex-col min-w-0">
@@ -768,7 +768,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
       )}
 
       {/* Stitch PWA widget 2: read-only 30-day cashflow forecast from the financial forecast engine. */}
-      <section aria-label="پیش‌بینی جریان نقدینگی" hidden={!getMobileWidgetPreference('cashflow-forecast').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'cashflow-forecast') }} className={`${MOBILE_CARD_SURFACE} stitch-forecast-card rounded-[22px] p-3.5 flex flex-col gap-3`}>
+      <section aria-label="پیش‌بینی جریان نقدینگی" hidden={!getMobileWidgetPreference('cashflow-forecast').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'cashflow-forecast'), display: getMobileWidgetPreference('cashflow-forecast').visible ? undefined : 'none' }} className={`${MOBILE_CARD_SURFACE} stitch-forecast-card rounded-[22px] p-3.5 flex flex-col gap-3`}>
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <h2 className="text-xs font-extrabold text-light-on-surface dark:text-crisp-white">پیش‌بینی جریان نقدینگی</h2>
@@ -797,7 +797,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
       </section>
 
       {/* 3. Mobile 2x2 Compact KPI Glass Grid */}
-      <section aria-label="شاخص‌های کلیدی داشبورد" hidden={!getMobileWidgetPreference('kpi-grid').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'kpi-grid') }} className="grid grid-cols-2 gap-3 min-w-0">
+      <section aria-label="شاخص‌های کلیدی داشبورد" hidden={!getMobileWidgetPreference('kpi-grid').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'kpi-grid'), display: getMobileWidgetPreference('kpi-grid').visible ? undefined : 'none' }} className="grid grid-cols-2 gap-3 min-w-0">
         <button
           type="button"
           onClick={() => onNavigate('reports', 'pnl', 'rep-pnl')}
@@ -895,7 +895,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
       </section>
 
       {/* 6. Mobile 4-Step Moadian Progress Strip + Expanded VAT & Tax Readiness Tracker */}
-      <section aria-label="سامانه مودیان و آمادگی ارزش افزوده" hidden={!getMobileWidgetPreference('moadian-progress').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'moadian-progress') }} className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
+      <section aria-label="سامانه مودیان و آمادگی ارزش افزوده" hidden={!getMobileWidgetPreference('moadian-progress').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'moadian-progress'), display: getMobileWidgetPreference('moadian-progress').visible ? undefined : 'none' }} className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <FileCheck2 className="w-4 h-4 text-light-primary dark:text-ice-cyan shrink-0" />
@@ -967,7 +967,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
       </section>
 
       {/* 7. Mobile Analytics Switcher Card (Monthly Revenue vs Asset Mix) */}
-      <section aria-label="روند فروش و ترکیب دارایی" hidden={!getMobileWidgetPreference('analytics-chart').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'analytics-chart') }} className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
+      <section aria-label="روند فروش و ترکیب دارایی" hidden={!getMobileWidgetPreference('analytics-chart').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'analytics-chart'), display: getMobileWidgetPreference('analytics-chart').visible ? undefined : 'none' }} className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-xs font-extrabold text-light-on-surface dark:text-crisp-white">
             روند فروش و ترکیب دارایی
@@ -1065,7 +1065,7 @@ export const StitchMobileDashboard: React.FC<StitchMobileDashboardProps> = ({
       </section>
 
       {/* Stitch PWA widget 6: bank SMS and alerts. No fabricated SMS records are shown. */}
-      <section aria-label="پیامک‌های بانکی و هشدارها" hidden={!getMobileWidgetPreference('bank-sms').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'bank-sms') }} className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
+      <section aria-label="پیامک‌های بانکی و هشدارها" hidden={!getMobileWidgetPreference('bank-sms').visible} style={{ order: mobileDashboardWidgets.findIndex((widget) => widget.id === 'bank-sms'), display: getMobileWidgetPreference('bank-sms').visible ? undefined : 'none' }} className={`${MOBILE_CARD_SURFACE} rounded-[22px] p-4 flex flex-col gap-3`}>
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-sky-400/15 border border-sky-300/30 flex items-center justify-center text-light-primary dark:text-ice-cyan shrink-0"><MessageSquare className="w-4 h-4" /></div>
