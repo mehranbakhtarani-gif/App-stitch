@@ -314,6 +314,8 @@ export interface Invoice {
 }
 
 export type ChequeDirection = 'receivable' | 'payable';
+export type ChequeNature = 'ordinary' | 'guarantee';
+export type GuaranteeChequeStatus = 'held' | 'returned' | 'called' | 'expired';
 export type ChequeStatus = 'in_box' | 'deposited' | 'endorsed' | 'cleared' | 'bounced' | 'cancelled';
 
 export interface Cheque {
@@ -322,6 +324,10 @@ export interface Cheque {
   sayadiId: string;
   serial: string;
   direction: ChequeDirection;
+  /** Guarantee instruments are tracked off-ledger; omitted legacy values mean ordinary cheque. */
+  nature?: ChequeNature;
+  /** Separate lifecycle for guarantee instruments; never maps to cheque clearing status. */
+  guaranteeStatus?: GuaranteeChequeStatus;
   partyId: string;
   partyName: string;
   bankName: string;
