@@ -740,7 +740,7 @@ export const StitchDesktopView: React.FC<StitchDesktopViewProps> = ({
     const totalLiabilitiesIrr = Math.max(0, balanceSheet.totalLiabilities);
 
     const activeCheques = cheques.filter(
-      (ch) => ch.status === 'in_box' || ch.status === 'deposited'
+      (ch) => ch.nature !== 'guarantee' && (ch.status === 'in_box' || ch.status === 'deposited')
     );
     const activeChequesSumIrr = activeCheques.reduce((s, c) => s + (c.amount || 0), 0);
     const receivableChequesSumIrr = activeCheques
