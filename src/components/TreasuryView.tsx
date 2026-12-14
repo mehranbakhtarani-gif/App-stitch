@@ -1673,7 +1673,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                           )}
                         </div>
                         <div className="flex items-center gap-1">
-                          {ch.nature !== 'guarantee' && ch.status !== 'cleared' && ch.status !== 'cancelled' &&
+                          {ch.nature !== 'guarantee' && ch.status !== 'cleared' && ch.status !== 'cancelled' && (
                             <MessengerShareActions
                               text={reminderMsg}
                               phone={partyPhone}
