@@ -494,7 +494,7 @@ export function executeSmartGlobalSearch(
         categoryLabel: 'چک صیادی',
         title: `چک صیادی ${toPersianDigits(c.sayadiId)} — ${c.partyName}`,
         subtitle: `سررسید ${toPersianDigits(c.dueDate)} · ${c.bankName} · ${
-          c.direction === 'receivable' ? 'دریافتی' : 'پرداختی'
+          c.nature === 'guarantee' ? 'ضمانتی' : c.direction === 'receivable' ? 'دریافتی' : 'پرداختی'
         }`,
         metaText: formatCompactMoney(c.amount, dataset.unit),
         metaTone: c.status === 'bounced' ? 'negative' : c.direction === 'receivable' ? 'positive' : 'warning',
