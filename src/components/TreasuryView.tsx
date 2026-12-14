@@ -1673,7 +1673,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                           )}
                         </div>
                         <div className="flex items-center gap-1">
-                          {ch.status !== 'cleared' && ch.status !== 'cancelled' && (
+                          {ch.nature !== 'guarantee' && ch.status !== 'cleared' && ch.status !== 'cancelled' &&
                             <MessengerShareActions
                               text={reminderMsg}
                               phone={partyPhone}
@@ -1854,7 +1854,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                               : 'text-rose-700 dark:text-rose-400 font-medium'
                           }
                         >
-                          {ch.direction === 'receivable' ? 'دریافتی' : 'پرداختی'}
+                          {ch.nature === 'guarantee' ? (ch.direction === 'receivable' ? 'ضمانت دریافتی' : 'ضمانت صادرشده') : ch.direction === 'receivable' ? 'دریافتی' : 'پرداختی'}
                         </span>
                       </td>
                       <td className="py-3 px-4">
@@ -1972,7 +1972,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                                 : 'text-amber-700 dark:text-amber-400'
                           }`}
                         >
-                          {CHEQUE_STATUS_LABELS[ch.status]}
+                          {ch.nature === 'guarantee' ? GUARANTEE_STATUS_LABELS[ch.guaranteeStatus ?? 'held'] : CHEQUE_STATUS_LABELS[ch.status]}
                         </span>
                       </td>
                       <td className="py-3 px-4">
@@ -2013,7 +2013,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                       </td>
                       <td className="py-3 px-4 text-center">
                         <div className="inline-flex items-center gap-1">
-                          {ch.status !== 'cleared' && ch.status !== 'cancelled' && (() => {
+                          {ch.nature !== 'guarantee' && ch.status !== 'cleared' && ch.status !== 'cancelled' && (() => {
                             const partyPhone = parties.find((p) => p.id === ch.partyId)?.phone;
                             const reminderMsg = formatChequeReminderShareMessage({
                               cheque: ch,
