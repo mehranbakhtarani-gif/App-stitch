@@ -187,7 +187,7 @@ export function computeChequeAlerts(params: {
   });
 
   const activeCheques = params.cheques.filter(
-    (c) => c.status === 'in_box' || c.status === 'deposited' || c.status === 'bounced'
+    (c) => c.nature !== 'guarantee' && (c.status === 'in_box' || c.status === 'deposited' || c.status === 'bounced')
   );
 
   const allActiveAlerts: ChequeAlertItem[] = [];
